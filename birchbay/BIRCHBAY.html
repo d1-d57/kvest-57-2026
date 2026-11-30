@@ -1457,6 +1457,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <style id="station-directory-style">
 #cc #festival-stations .sample-place,
 #cc #festival-stations .service .station-title {color:#b9ccea}
+#cc #festival-stations .district-intro {margin:0 0 .45em;color:var(--festival-muted);font-size:.92em}
 #cc #festival-stations[data-fit] .venue-column > .school-place {flex:0 0 auto}
 #cc #festival-stations[data-fit] .school-place > ul {justify-content:flex-start}
 </style>
@@ -1495,10 +1496,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <p>У вокзала передают телеграммы, на площади наряжают ёлку, а во дворе фабрики пробуют мосты и игрушки. У каждого места своё дело.</p>
 <p>После первой печати в городе команда получает жетон на остров. Переход отмечен мостиком на карте.</p>
 <p>В мастерских складывают игрушки, вырезают снежинки и собирают многогранники. У входа стоит хижина Деда Мороза.</p>
-<p>В Ледяном квартале зажигают фонарь Театра теней, а на Снежной мостовой достраивают общий узор.</p>
+<p>В Ледяном квартале зажигают фонарь Театра теней и достраивают мозаику в Пещере тролля.</p>
 </div>
 <div aria-label="Расположение" class="city-location" id="school" role="region">
-<ul class="zone-list"><li><button aria-controls="zone-directory-note" aria-expanded="false" aria-haspopup="dialog" class="zone-trigger" data-places="stations-arrival" popovertarget="zone-directory-note" type="button">Вокзальный квартал</button><small>гардероб</small><p>Из гардероба поднимитесь к столам регистрации и возьмите одну карту на команду.</p></li><li><button aria-controls="zone-directory-note" aria-expanded="false" aria-haspopup="dialog" class="zone-trigger" data-places="stations-fair stations-post stations-hill" popovertarget="zone-directory-note" type="button">Торговый ряд и Почтовая слобода</button><small>I этаж</small><p>На I этаже рядом с входом находятся Почтовая слобода и Торговый ряд. В спортзал можно свернуть на Снежную горку.</p></li><li><button aria-controls="zone-directory-note" aria-expanded="false" aria-haspopup="dialog" class="zone-trigger" data-places="stations-old-town stations-quay stations-lab stations-tree" popovertarget="zone-directory-note" type="button">Ёлочная площадь и районы II этажа</button><small>II этаж</small><p>На II этаже вокруг Ёлочной площади работают Училище, Пристань, Фабричный двор и Ярмарка. Учительская у ёлки — Ратуша.</p></li><li><button aria-controls="zone-directory-note" aria-expanded="false" aria-haspopup="dialog" class="zone-trigger" data-places="stations-island stations-lantern" popovertarget="zone-directory-note" type="button">Мастерские Деда Мороза</button><small>III этаж</small><p>На III этаже находятся Мастерские Деда Мороза и Ледяной квартал. В Хижине покажут образец игрушки и подскажут, какая мастерская свободна.</p></li><li><button aria-controls="zone-directory-note" aria-expanded="false" aria-haspopup="dialog" class="zone-trigger" data-places="stations-hall" popovertarget="zone-directory-note" type="button">Дом Деда Мороза</button><small>актовый зал</small><p>У Бюро снежных следов можно взять короткое поручение. Сопровождающим предложим две тихие комнаты; в расписании отдельно отметим взрослую лекцию.</p></li></ul>
+<ul class="zone-list"><li><button aria-controls="zone-directory-note" aria-expanded="false" aria-haspopup="dialog" class="zone-trigger" data-places="stations-arrival" popovertarget="zone-directory-note" type="button">Вокзальный квартал</button><small>гардероб</small><p>Из гардероба поднимитесь к столам регистрации и возьмите одну карту на команду.</p></li><li><button aria-controls="zone-directory-note" aria-expanded="false" aria-haspopup="dialog" class="zone-trigger" data-places="stations-fair stations-post" popovertarget="zone-directory-note" type="button">Торговый ряд и Почтовая слобода</button><small>I этаж</small><p>На I этаже рядом с входом находятся Почтовая слобода и Торговый ряд. В спортзал можно свернуть на Снежную горку.</p></li><li><button aria-controls="zone-directory-note" aria-expanded="false" aria-haspopup="dialog" class="zone-trigger" data-places="stations-old-town stations-quay stations-lab stations-tree" popovertarget="zone-directory-note" type="button">Ёлочная площадь и районы II этажа</button><small>II этаж</small><p>На II этаже вокруг Ёлочной площади работают Училище, Пристань, Фабричный двор и Ярмарка. Учительская у ёлки — Ратуша.</p></li><li><button aria-controls="zone-directory-note" aria-expanded="false" aria-haspopup="dialog" class="zone-trigger" data-places="stations-island stations-lantern" popovertarget="zone-directory-note" type="button">Мастерские Деда Мороза</button><small>III этаж</small><p>На III этаже находятся Мастерские Деда Мороза и Ледяной квартал. В Хижине покажут образец игрушки и подскажут, какая мастерская свободна.</p></li><li><button aria-controls="zone-directory-note" aria-expanded="false" aria-haspopup="dialog" class="zone-trigger" data-places="stations-island" popovertarget="zone-directory-note" type="button">Актовый зал и Бюро</button><small>актовый зал</small><p>У Бюро снежных следов можно взять короткое поручение. Сопровождающим предложим две тихие комнаты; в расписании отдельно отметим взрослую лекцию.</p></li></ul>
 </div>
 </section>
 <div class="zone-card" id="zone-directory-note" popover="auto" role="dialog">
@@ -1515,16 +1516,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <div class="venue-guide">
 <div class="venue-column">
 <section class="school-place" id="stations-arrival" tabindex="-1">
-<h2>Вокзальный квартал<small>Вход</small></h2>
+<h2>Вокзальный квартал<small>Вход и I этаж</small></h2>
 <ul>
-<li class="service"><strong class="station-title">Вокзал</strong><span class="station-action">Оставить куртки в гардеробе и подняться на Привокзальную площадь.</span></li>
-<li class="service"><strong class="station-title">Привокзальная площадь</strong><span class="station-action">Взять у столов под лестницей одну карту на команду.</span></li>
-</ul></section>
-<section class="school-place" id="stations-adults" tabindex="-1">
-<h2>Для взрослых</h2>
-<ul>
-<li class="service"><strong class="station-title">Гостевой дом</strong><span class="station-action">Тихая комната на I этаже.</span></li>
-<li class="service"><strong class="station-title">Читальня</strong><span class="station-action">Тихая комната на II этаже. Здесь возможна лекция.</span></li>
+<li class="service"><strong class="station-title">Вокзал</strong><span class="station-action">Оставить куртки в гардеробе.</span></li>
+<li class="service"><strong class="station-title">Привокзальная площадь</strong><span class="station-action">Взять карту у столов под лестницей.</span></li>
+<li class="service"><strong class="station-title">Гостевой дом</strong><span class="station-action">Тихая комната для взрослых.</span></li>
+<li class="service"><strong class="station-title">Снежная горка</strong><span class="station-action">Зайти размяться в спортзал.</span></li>
 </ul></section>
 <section class="school-place" id="stations-fair" tabindex="-1">
 <h2>Торговый ряд<small>I этаж · длинный коридор</small></h2>
@@ -1537,21 +1534,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <h2>Почтовая слобода<small>I этаж · у вокзала</small></h2>
 <ul>
 <li><strong class="station-title">Сигнальная будка</strong><span class="station-action">Передать слово флажками и прочитать его по азбуке.</span></li>
-<li><strong class="station-title">Городская почта</strong><span class="station-action">Зашифровать письмо и исправить ошибку при передаче.</span></li>
-<li><strong class="station-title">Шифровальное бюро</strong><span class="station-action">Решить задачи про мудрецов.</span></li>
-</ul></section>
-<section class="school-place" id="stations-hill" tabindex="-1">
-<h2>Снежная горка<small>Спортзал</small></h2>
-<ul>
-<li class="service"><strong class="station-title">Ледяная дорожка</strong><span class="station-action">Зайти в спортзал и размяться.</span></li>
+<li><strong class="station-title">Городская почта</strong><span class="station-action">Зашифровать письмо и исправить ошибку в нём.</span></li>
+<li><strong class="station-title">Шифровальное бюро</strong><span class="station-action">Решить задачи про мудрецов вживую.</span></li>
 </ul></section>
 </div>
 <div class="venue-column">
 <section class="school-place" id="stations-tree" tabindex="-1">
 <h2>Ёлочная площадь<small>II этаж</small></h2>
 <ul>
-<li class="service"><strong class="station-title">Общая ёлка</strong><span class="station-action">Добавить своё украшение на городской ёлке.</span></li>
-<li class="service"><strong class="station-title">Ратуша</strong><span class="station-action">Показать карту с семью разными печатями.</span></li>
+<li class="service"><strong class="station-title">Общая ёлка</strong><span class="station-action">Добавить своё украшение.</span></li>
+<li class="service"><strong class="station-title">Ратуша</strong><span class="station-action">Показать карту с семью печатями.</span></li>
 </ul></section>
 <section class="school-place" id="stations-old-town" tabindex="-1">
 <h2>Старый город<small>II этаж · длинное крыло</small></h2>
@@ -1560,6 +1552,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <li><strong class="station-title">Пристань паромщика</strong><span class="station-action">Решить задачу о переправе с фигурками.</span></li>
 <li><strong class="station-title">Училище</strong><span class="station-action">Решить японскую головоломку по числам на полях.</span></li>
 <li><strong class="station-title">Лавка чертёжника</strong><span class="station-action">Дорисовать невозможную фигуру и найти подвох.</span></li>
+<li class="service"><strong class="station-title">Читальня</strong><span class="station-action">Тихая комната для взрослых. Здесь возможна лекция.</span></li>
 </ul></section>
 <section class="school-place" id="stations-lab" tabindex="-1">
 <h2>Ярмарка<small>II этаж · длинное крыло</small></h2>
@@ -1583,24 +1576,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <h2>Мастерские Деда Мороза<small>III этаж · у актового зала</small></h2>
 <ul>
 <li><strong class="station-title">Лавка картографа</strong><span class="station-action">Сложить бумажную модель, которая раскрывается одним движением.</span></li>
-<li><strong class="station-title">Дом эльфов</strong><span class="station-action">Сделать складную открытку с повторяющимся узором.</span></li>
-<li><strong class="station-title">Снежная типография</strong><span class="station-action">Вырезать снежинку со своим симметричным рисунком.</span></li>
+<li><strong class="station-title">Дом эльфов</strong><span class="station-action">Сложить открытку с фрактальным узором.</span></li>
+<li><strong class="station-title">Снежная типография</strong><span class="station-action">Вырезать снежинку с симметричным узором.</span></li>
 <li><strong class="station-title">Дом ёлочных игрушек</strong><span class="station-action">Собрать многогранник из готовых деталей.</span></li>
+<li class="service"><strong class="station-title">Хижина Деда Мороза</strong><span class="station-action">Узнать, в какой мастерской есть места.</span></li>
+<li class="service"><strong class="station-title">Бюро снежных следов</strong><span class="station-action">Взять поручение у снеговика-сыщика.</span></li>
+<li class="service"><strong class="station-title">Актовый зал</strong><span class="station-action">Послушать лекцию и собраться на финал.</span></li>
 </ul></section>
 <section class="school-place" id="stations-lantern" tabindex="-1">
 <h2>Ледяной квартал<small>III этаж · длинный коридор</small></h2>
+<p class="district-intro">Цветные окна, зеркальные вывески и пещера под ледяным сводом.</p>
 <ul>
 <li><strong class="station-title">Стекольная лавка</strong><span class="station-action">Выложить витраж так, чтобы соседние стёкла были разных цветов.</span></li>
 <li><strong class="station-title">Театр теней</strong><span class="station-action">Собрать тень снеговика из двух одинаковых кругов.</span></li>
-<li><strong class="station-title">Снежная мостовая</strong><span class="station-action">Достроить общий узор мозаики Пенроуза.</span></li>
+<li><strong class="station-title">Пещера тролля</strong><span class="station-action">Достроить мозаичный пол плитками Пенроуза.</span></li>
 <li><strong class="station-title">Зеркальная лавка</strong><span class="station-action">Восстановить половину вывески с помощью зеркала.</span></li>
-</ul></section>
-<section class="school-place" id="stations-hall" tabindex="-1">
-<h2>У актового зала<small>III этаж</small></h2>
-<ul>
-<li class="service"><strong class="station-title">Хижина Деда Мороза</strong><span class="station-action">Помощник покажет игрушку и подскажет, какая мастерская свободна.</span></li>
-<li class="service"><strong class="station-title">Бюро снежных следов</strong><span class="station-action">Взять отдельное поручение у снеговика-сыщика.</span></li>
-<li class="service"><strong class="station-title">Актовый зал</strong><span class="station-action">Послушать детскую лекцию и собраться на общий финал.</span></li>
 </ul></section>
 </div>
 </div>
