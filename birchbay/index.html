@@ -12,7 +12,8 @@
 <meta content="13 декабря в школе № 57. Семь районов Бёрчбея, станции и материалы для проведения математического фестиваля." name="description"/>
 <!-- /editorial:description -->
 <link href="festival.css?v=c211afcf9a03" rel="stylesheet"/>
-<meta content="Бюро снежных следов" property="og:title"/><meta content="Бюро снежных следов" property="og:site_name"/><meta content="website" property="og:type"/><meta content="https://d1-d57.github.io/kvest-57-2026/birchbay/" property="og:url"/><meta content="summary" name="twitter:card"/><meta content="#29514b" name="theme-color"/><style id="station-directory-style">
+<meta content="Бюро снежных следов" property="og:title"/><meta content="Бюро снежных следов" property="og:site_name"/><meta content="website" property="og:type"/><meta content="https://d1-d57.github.io/kvest-57-2026/birchbay/" property="og:url"/><meta content="summary" name="twitter:card"/><meta content="#29514b" name="theme-color"/><!-- editorial:station-layout -->
+<style id="station-directory-style">
 #cc #festival-stations .sample-place,
 #cc #festival-stations .service .station-title {color:#b9ccea}
 #cc #festival-stations .district-intro {margin:0 0 .45em;color:var(--festival-muted);font-size:.92em}
@@ -23,11 +24,16 @@
   flex-direction:column;
   font-size:clamp(15px, min(1.4vw, 2.15vh), 24px);
 }
+#cc #festival-stations[data-fit] .venue-column:first-child > .school-place {
+  font-size:clamp(16px, min(1.59vw, 2.4vh), 26px);
+}
+#cc #festival-stations[data-fit] .venue-column:first-child .school-place li {padding-block:.24em}
 #cc #festival-stations[data-fit] .venue-column:last-child > .school-place {
   font-size:clamp(16px, min(1.48vw, 2.25vh), 25px);
 }
 #cc #festival-stations[data-fit] .school-place > ul {flex:1;display:flex;flex-direction:column;justify-content:space-between}
 </style>
+<!-- /editorial:station-layout -->
 <script id="festival-tab-state">
 (() => {
   const pagePath = location.pathname.replace(/index[.]html$/, '');
@@ -78,13 +84,13 @@
 <p>13 декабря в школе № 57 пройдёт математический фестиваль для 5–7 классов. Школа на день превратится в Бёрчбей — вымышленный город игрушечников. Ребята смогут заглянуть в мастерские и узнать, кто делает игрушки для ярмарки.</p>
 <p>По предварительной регистрации ждём около 200 школьников в командах по 1–3 человека. У команды одна карта города. Станции можно проходить <button aria-controls="faq-order" aria-expanded="false" aria-label="в любом порядке. А если мы пришли позже или хотим на лекцию?" class="mechanic-trigger faq-term" popovertarget="faq-order" type="button">в любом порядке</button>.</p>
 <p>Пройдите по одной станции каждого из семи цветов. Собрав семь разных печатей, загляните <button aria-controls="faq-prize" aria-expanded="false" aria-label="за призом в Ратушу. Что нужно для приза?" class="mechanic-trigger faq-term" popovertarget="faq-prize" type="button">за призом в Ратушу</button> на втором этаже.</p>
-<p>С первой печатью на I или II этаже команда получает жетон. Он открывает вход в <button aria-controls="faq-island" aria-expanded="false" aria-label="мастерские на острове. Чем мастерские отличаются от ярмарки и почему открываются позже?" class="mechanic-trigger faq-term" popovertarget="faq-island" type="button">мастерские на острове</button>. Первые станции планируем открыть в 13:00. Примерно через час, когда команды разойдутся по открытым районам, запустим ещё часть мастерских.</p>
+<p>С первой печатью на I или II этаже команда получает жетон. Он открывает вход в <button aria-controls="faq-island" aria-expanded="false" aria-label="мастерские на острове. Чем мастерские отличаются от ярмарки и почему открываются позже?" class="mechanic-trigger faq-term" popovertarget="faq-island" type="button">мастерские на острове</button>. Первые станции планируем открыть в 13:00. Мастерские Деда Мороза откроются примерно через час, когда команды разойдутся по городу.</p>
 <p>На Снежную горку можно свернуть по желанию. Для сопровождающих готовим две тихие комнаты. Об отдельной лекции для взрослых сообщим в расписании.</p>
 <p>В 17:30 на встречу с Дедом Морозом в актовый зал приглашаем только школьников.</p>
 </div>
 <section aria-label="Рабочее расписание фестиваля" class="day-program">
 <div class="program-chart"><div aria-hidden="true" class="program-ruler"><span style="left:0%">13<small>:00</small></span><span style="left:20%">14<small>:00</small></span><span style="left:40%">15<small>:00</small></span><span style="left:60%">16<small>:00</small></span><span style="left:80%">17<small>:00</small></span><span style="left:100%">18<small>:00</small></span></div>
-<ol class="program-events"><li class="program-row" style="--start:0%;--duration:20%"><div class="program-event"><button aria-controls="program-detail-1" aria-expanded="false" aria-label="Регистрация. Подробнее" class="mechanic-trigger" popovertarget="program-detail-1" type="button">Регистрация</button></div><div aria-label="Регистрация, с 13:00 до 14:00" class="program-track" role="img"><span class="program-bar"></span></div></li><li class="program-row" style="--start:0%;--duration:90%"><div class="program-event"><button aria-controls="program-detail-2" aria-expanded="false" aria-label="Ярмарка. Подробнее" class="mechanic-trigger" popovertarget="program-detail-2" type="button">Ярмарка</button></div><div aria-label="Ярмарка, с 13:00 до 17:30" class="program-track" role="img"><span class="program-bar"></span></div></li><li class="program-row" style="--start:20%;--duration:70%"><div class="program-event"><button aria-controls="program-detail-4" aria-expanded="false" aria-label="Часть мастерских. Подробнее" class="mechanic-trigger" popovertarget="program-detail-4" type="button">Часть мастерских</button></div><div aria-label="Часть мастерских, планируем с 14:00 до 17:30" class="program-track" role="img"><span class="program-bar"></span></div></li><li class="program-row" style="--start:40%;--duration:40%"><div class="program-event"><button aria-controls="program-detail-5" aria-expanded="false" aria-label="Детские лекции. Подробнее" class="mechanic-trigger" popovertarget="program-detail-5" type="button">Детские лекции</button></div><div aria-label="Детские лекции, с 15:00 до 17:00" class="program-track" role="img"><span class="program-bar"></span></div></li><li class="program-row" style="--start:90%;--duration:10%"><div class="program-event"><button aria-controls="program-detail-6" aria-expanded="false" aria-label="Общий финал. Подробнее" class="mechanic-trigger" popovertarget="program-detail-6" type="button">Общий финал</button></div><div aria-label="Общий финал, с 17:30 до 18:00" class="program-track" role="img"><span class="program-bar"></span></div></li></ol></div>
+<ol class="program-events"><li class="program-row" style="--start:0%;--duration:20%"><div class="program-event"><button aria-controls="program-detail-1" aria-expanded="false" aria-label="Регистрация. Подробнее" class="mechanic-trigger" popovertarget="program-detail-1" type="button">Регистрация</button></div><div aria-label="Регистрация, с 13:00 до 14:00" class="program-track" role="img"><span class="program-bar"></span></div></li><li class="program-row" style="--start:0%;--duration:90%"><div class="program-event"><button aria-controls="program-detail-2" aria-expanded="false" aria-label="Ярмарка. Подробнее" class="mechanic-trigger" popovertarget="program-detail-2" type="button">Ярмарка</button></div><div aria-label="Ярмарка, с 13:00 до 17:30" class="program-track" role="img"><span class="program-bar"></span></div></li><li class="program-row" style="--start:20%;--duration:70%"><div class="program-event"><button aria-controls="program-detail-4" aria-expanded="false" aria-label="Мастерские. Подробнее" class="mechanic-trigger" popovertarget="program-detail-4" type="button">Мастерские</button></div><div aria-label="Мастерские, планируем с 14:00 до 17:30" class="program-track" role="img"><span class="program-bar"></span></div></li><li class="program-row" style="--start:40%;--duration:40%"><div class="program-event"><button aria-controls="program-detail-5" aria-expanded="false" aria-label="Детские лекции. Подробнее" class="mechanic-trigger" popovertarget="program-detail-5" type="button">Детские лекции</button></div><div aria-label="Детские лекции, с 15:00 до 17:00" class="program-track" role="img"><span class="program-bar"></span></div></li><li class="program-row" style="--start:90%;--duration:10%"><div class="program-event"><button aria-controls="program-detail-6" aria-expanded="false" aria-label="Общий финал. Подробнее" class="mechanic-trigger" popovertarget="program-detail-6" type="button">Общий финал</button></div><div aria-label="Общий финал, с 17:30 до 18:00" class="program-track" role="img"><span class="program-bar"></span></div></li></ol></div>
 </section>
 <!-- /editorial:format --></section>
 <section aria-label="Город" class="festival-panel" hidden="" id="city">
@@ -130,7 +136,7 @@
 <section class="school-place" id="stations-fair" tabindex="-1">
 <h2>Игровой двор<small>I этаж · длинный коридор</small></h2>
 <ul>
-<li><strong class="station-title">Игротека</strong><span class="station-action">Выбрать игру или головоломку из «Квантика».</span></li>
+<li><strong class="station-title">Клуб головоломок</strong><span class="station-action">Выбрать игру или головоломку из «Квантика».</span></li>
 <li><strong class="station-title">Трактир</strong><span class="station-action">Найти тройки карт в игре SET.</span></li>
 <li><strong class="station-title">Турнирный зал</strong><span class="station-action">Сыграть в гекс и найти ход с двумя угрозами.</span></li>
 </ul></section>
@@ -140,12 +146,6 @@
 <li><strong class="station-title">Сигнальная будка</strong><span class="station-action">Передать слово флажками и прочитать его по азбуке.</span></li>
 <li><strong class="station-title">Городская почта</strong><span class="station-action">Зашифровать письмо и исправить ошибку в нём.</span></li>
 <li><strong class="station-title">Шифровальное бюро</strong><span class="station-action">Решить задачи про мудрецов вживую.</span></li>
-</ul></section>
-<section class="school-place" id="stations-tree" tabindex="-1">
-<h2>Ёлочная площадь<small>II этаж</small></h2>
-<ul>
-<li class="service"><strong class="station-title">Общая ёлка</strong><span class="station-action">Добавить своё украшение.</span></li>
-<li class="service"><strong class="station-title">Ратуша</strong><span class="station-action">Показать карту с семью печатями.</span></li>
 </ul></section>
 </div>
 <div class="venue-column">
@@ -176,10 +176,16 @@
 </ul></section>
 </div>
 <div class="venue-column">
+<section class="school-place" id="stations-tree" tabindex="-1">
+<h2>Ёлочная площадь<small>II этаж</small></h2>
+<ul>
+<li class="service"><strong class="station-title">Общая ёлка</strong><span class="station-action">Добавить своё украшение.</span></li>
+<li class="service"><strong class="station-title">Ратуша</strong><span class="station-action">Показать карту с семью печатями.</span></li>
+</ul></section>
 <section class="school-place" id="stations-island" tabindex="-1">
 <h2>Мастерские Деда Мороза<small>III этаж · у актового зала</small></h2>
 <ul>
-<li><strong class="station-title">Комната карт</strong><span class="station-action">Сложить модель из бумаги в технике оригами.</span></li>
+<li><strong class="station-title">Бумажный чердак</strong><span class="station-action">Сложить модель из бумаги в технике оригами.</span></li>
 <li><strong class="station-title">Дом эльфов</strong><span class="station-action">Сложить открытку с фрактальным узором.</span></li>
 <li><strong class="station-title">Снежный цех</strong><span class="station-action">Вырезать снежинку с симметричным узором.</span></li>
 <li><strong class="station-title">Мастерская игрушек</strong><span class="station-action">Собрать ёлочную игрушку в форме многогранника.</span></li>
@@ -188,7 +194,6 @@
 </ul></section>
 <section class="school-place" id="stations-lantern" tabindex="-1">
 <h2>Ледяной квартал<small>III этаж · длинный коридор</small></h2>
-<p class="district-intro">Цветные стёкла, тени на льду и пещера под снежным сводом.</p>
 <ul>
 <li><strong class="station-title">Ледяная галерея</strong><span class="station-action">Сложить витраж, где соседние стёкла разных цветов.</span></li>
 <li><strong class="station-title">Грот теней</strong><span class="station-action">Собрать тень снеговика из двух одинаковых кругов.</span></li>
@@ -202,7 +207,7 @@
 <div aria-label="Что нужно для приза?" autofocus="" class="mechanic-card" id="faq-prize" popover="auto" role="group" tabindex="-1"><p>За призом приходят с семью печатями разных цветов. Снежная горка и поручение Бюро — по желанию.</p></div>
 <!-- /editorial:faq-prize -->
 <!-- editorial:faq-island -->
-<div aria-label="Чем мастерские отличаются от ярмарки и почему открываются позже?" autofocus="" class="mechanic-card" id="faq-island" popover="auto" role="group" tabindex="-1"><p>В первый час команды расходятся по открытым районам. Когда соберётся основной поток, добавим мастерские на III этаже. Ориентир — около 14:00. На входе подскажут точное время. Жетон после первой печати на I или II этаже получает вся команда. Покажите его дежурному перед подъёмом.</p></div>
+<div aria-label="Чем мастерские отличаются от ярмарки и почему открываются позже?" autofocus="" class="mechanic-card" id="faq-island" popover="auto" role="group" tabindex="-1"><p>Пока гости прибывают, команды расходятся по городу. Около 14:00 откроются Мастерские Деда Мороза на III этаже. После первой печати на I или II этаже команда получит один жетон. Покажите его дежурному перед подъёмом.</p></div>
 <!-- /editorial:faq-island -->
 <!-- editorial:faq-order -->
 <div aria-label="А если мы пришли позже или хотим на лекцию?" autofocus="" class="mechanic-card" id="faq-order" popover="auto" role="group" tabindex="-1"><strong class="faq-question">А если мы пришли позже или хотим на лекцию?</strong><p>На регистрации подскажут, какие станции сейчас открыты. Можно зайти в одну лавку, уйти на лекцию и продолжить прогулку с любого места.</p></div>
@@ -212,7 +217,7 @@
 <!-- /editorial:program-detail-1 --><!-- editorial:program-detail-2 -->
 <div aria-label="Ярмарка" autofocus="" class="mechanic-card" id="program-detail-2" popover="auto" role="group" tabindex="-1"><p>Первыми открываем станции на I и II этажах. Команда сама выбирает, с какой начать.</p></div>
 <!-- /editorial:program-detail-2 --><!-- editorial:program-detail-4 -->
-<div aria-label="Часть мастерских" autofocus="" class="mechanic-card" id="program-detail-4" popover="auto" role="group" tabindex="-1"><p>Планируем открыть часть мастерских на III этаже примерно через час после старта. Покажите жетон дежурному перед подъёмом. В Мастерских Деда Мороза и Ледяном квартале можно получить печати синего и малинового цветов.</p></div>
+<div aria-label="Мастерские" autofocus="" class="mechanic-card" id="program-detail-4" popover="auto" role="group" tabindex="-1"><p>Мастерские Деда Мороза откроются примерно через час после старта. Покажите жетон дежурному перед подъёмом. Наверху можно получить синюю и малиновую печати.</p></div>
 <!-- /editorial:program-detail-4 --><!-- editorial:program-detail-5 -->
 <div aria-label="Детские лекции" autofocus="" class="mechanic-card" id="program-detail-5" popover="auto" role="group" tabindex="-1"><p>Актовый зал. Первая детская лекция начнётся в 15:00. Время следующих выступлений уточняется.</p></div>
 <!-- /editorial:program-detail-5 --><!-- editorial:program-detail-6 -->
@@ -247,7 +252,7 @@
 </ol>
 <ol class="day-list">
 <li><time>15:00</time><p><strong class="day-address">Вход на остров</strong> Показывают жетон дежурному у бокового столика.</p></li>
-<li><time>15:10</time><p><strong class="day-address" data-activity="station">Комната карт</strong> Складывают бумажную модель в технике оригами.</p></li>
+<li><time>15:10</time><p><strong class="day-address" data-activity="station">Бумажный чердак</strong> Складывают бумажную модель в технике оригами.</p></li>
 <li><time>15:35</time><p><strong class="day-address" data-activity="station">Грот теней</strong> Из двух одинаковых деталей делают тени снеговика разного размера.</p></li>
 <li><time>16:00</time><p><strong class="day-address">Ратуша</strong> Показывают семь печатей разных цветов.</p></li>
 <li><time>17:30</time><p><strong class="day-address">Дом Деда Мороза</strong> Остаются на детский финал.</p></li>
