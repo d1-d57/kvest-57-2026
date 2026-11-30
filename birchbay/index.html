@@ -10,9 +10,43 @@
 #cc #festival-stations .sample-place,
 #cc #festival-stations .service .station-title {color:#b9ccea}
 #cc #festival-stations .district-intro {margin:0 0 .45em;color:var(--festival-muted);font-size:.92em}
-#cc #festival-stations[data-fit] .venue-column > .school-place {flex:0 0 auto}
-#cc #festival-stations[data-fit] .school-place > ul {justify-content:flex-start}
+#cc #festival-stations[data-fit] .venue-guide {align-items:stretch}
+#cc #festival-stations[data-fit] .venue-column > .school-place {
+  display:flex;
+  flex:1 0 auto;
+  flex-direction:column;
+  font-size:clamp(15px, min(1.4vw, 2.15vh), 24px);
+}
+#cc #festival-stations[data-fit] .school-place > ul {flex:1;display:flex;flex-direction:column;justify-content:space-between}
 </style>
+<script id="festival-tab-state">
+(() => {
+  const pagePath = location.pathname.replace(/index[.]html$/, '');
+  const key = 'birchbay-tab:' + pagePath;
+
+  try {
+    const saved = sessionStorage.getItem(key);
+    if (!location.hash && saved && /^#[a-z][a-z0-9-]*$/.test(saved)) {
+      history.replaceState(history.state, '', saved);
+    }
+  } catch {
+    // The URL still handles navigation when browser storage is unavailable.
+  }
+
+  function rememberTab() {
+    const target = document.getElementById(location.hash.slice(1));
+    try {
+      if (target?.closest('#cc .festival-panel')) sessionStorage.setItem(key, location.hash);
+      else sessionStorage.removeItem(key);
+    } catch {
+      // Navigation does not depend on storage.
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', rememberTab);
+  window.addEventListener('hashchange', rememberTab);
+})();
+</script>
 </head>
 <body>
 <main id="cc">
@@ -47,11 +81,11 @@
 <p>На берегу реки стоит Бёрчбей, город игрушечников. Поезда приходят прямо к ярмарке. Напротив пристани видны светлые окна островных мастерских.</p>
 <p>У вокзала передают телеграммы, на площади наряжают ёлку, а во дворе фабрики пробуют мосты и игрушки. У каждого места своё дело.</p>
 <p>После первой печати в городе команда получает жетон на остров. Переход отмечен мостиком на карте.</p>
-<p>В мастерских складывают игрушки, вырезают снежинки и собирают многогранники. У входа стоит хижина Деда Мороза.</p>
-<p>В Ледяном квартале зажигают фонарь Театра теней и достраивают мозаику в Пещере тролля.</p>
+<p>В мастерских складывают игрушки, вырезают снежинки и собирают многогранники. В Доме Деда Мороза слушают лекции и собираются на финал.</p>
+<p>В Ледяном квартале зажигают фонарь у Стены теней и достраивают мозаику в Пещере тролля.</p>
 </div>
 <div aria-label="Расположение" class="city-location" id="school" role="region">
-<ul class="zone-list"><li><button aria-controls="zone-directory-note" aria-expanded="false" aria-haspopup="dialog" class="zone-trigger" data-places="stations-arrival" popovertarget="zone-directory-note" type="button">Вокзальный квартал</button><small>гардероб</small><p>Из гардероба поднимитесь к столам регистрации и возьмите одну карту на команду.</p></li><li><button aria-controls="zone-directory-note" aria-expanded="false" aria-haspopup="dialog" class="zone-trigger" data-places="stations-fair stations-post" popovertarget="zone-directory-note" type="button">Торговый ряд и Почтовая слобода</button><small>I этаж</small><p>На I этаже рядом с входом находятся Почтовая слобода и Торговый ряд. В спортзал можно свернуть на Снежную горку.</p></li><li><button aria-controls="zone-directory-note" aria-expanded="false" aria-haspopup="dialog" class="zone-trigger" data-places="stations-old-town stations-quay stations-lab stations-tree" popovertarget="zone-directory-note" type="button">Ёлочная площадь и районы II этажа</button><small>II этаж</small><p>На II этаже вокруг Ёлочной площади работают Училище, Пристань, Фабричный двор и Ярмарка. Учительская у ёлки — Ратуша.</p></li><li><button aria-controls="zone-directory-note" aria-expanded="false" aria-haspopup="dialog" class="zone-trigger" data-places="stations-island stations-lantern" popovertarget="zone-directory-note" type="button">Мастерские Деда Мороза</button><small>III этаж</small><p>На III этаже находятся Мастерские Деда Мороза и Ледяной квартал. В Хижине покажут образец игрушки и подскажут, какая мастерская свободна.</p></li><li><button aria-controls="zone-directory-note" aria-expanded="false" aria-haspopup="dialog" class="zone-trigger" data-places="stations-island" popovertarget="zone-directory-note" type="button">Актовый зал и Бюро</button><small>актовый зал</small><p>У Бюро снежных следов можно взять короткое поручение. Сопровождающим предложим две тихие комнаты; в расписании отдельно отметим взрослую лекцию.</p></li></ul>
+<ul class="zone-list"><li><button aria-controls="zone-directory-note" aria-expanded="false" aria-haspopup="dialog" class="zone-trigger" data-places="stations-arrival" popovertarget="zone-directory-note" type="button">Вокзальный квартал</button><small>гардероб</small><p>Из гардероба поднимитесь к столам регистрации и возьмите одну карту на команду.</p></li><li><button aria-controls="zone-directory-note" aria-expanded="false" aria-haspopup="dialog" class="zone-trigger" data-places="stations-fair stations-post" popovertarget="zone-directory-note" type="button">Торговый ряд и Почтовая слобода</button><small>I этаж</small><p>На I этаже рядом с входом находятся Почтовая слобода и Торговый ряд. В спортзал можно свернуть на Снежную горку.</p></li><li><button aria-controls="zone-directory-note" aria-expanded="false" aria-haspopup="dialog" class="zone-trigger" data-places="stations-old-town stations-quay stations-lab stations-tree" popovertarget="zone-directory-note" type="button">Ёлочная площадь и районы II этажа</button><small>II этаж</small><p>На II этаже вокруг Ёлочной площади работают Училище, Пристань, Фабричный двор и Ярмарка. Учительская у ёлки — Ратуша.</p></li><li><button aria-controls="zone-directory-note" aria-expanded="false" aria-haspopup="dialog" class="zone-trigger" data-places="stations-island stations-lantern" popovertarget="zone-directory-note" type="button">Мастерские Деда Мороза</button><small>III этаж</small><p>На III этаже находятся Мастерские Деда Мороза и Ледяной квартал. Рядом Дом Деда Мороза, здесь проходят лекции и финал.</p></li><li><button aria-controls="zone-directory-note" aria-expanded="false" aria-haspopup="dialog" class="zone-trigger" data-places="stations-island" popovertarget="zone-directory-note" type="button">Дом Деда Мороза и Бюро</button><small>актовый зал</small><p>У Бюро снежных следов можно взять короткое поручение. Сопровождающим предложим две тихие комнаты; в расписании отдельно отметим взрослую лекцию.</p></li></ul>
 </div>
 </section>
 <div class="zone-card" id="zone-directory-note" popover="auto" role="dialog">
@@ -78,9 +112,9 @@
 <section class="school-place" id="stations-fair" tabindex="-1">
 <h2>Торговый ряд<small>I этаж · длинный коридор</small></h2>
 <ul>
-<li><strong class="station-title">Лавка головоломок</strong><span class="station-action">Игры и головоломки из журнала «Квантик».</span></li>
+<li><strong class="station-title">Лавка игрушек</strong><span class="station-action">Игры и головоломки из журнала «Квантик».</span></li>
 <li><strong class="station-title">Трактир</strong><span class="station-action">Найти тройки карт в игре SET.</span></li>
-<li><strong class="station-title">Клуб «Два берега»</strong><span class="station-action">Сыграть в гекс и найти ход с двумя угрозами.</span></li>
+<li><strong class="station-title">Игровой шатёр</strong><span class="station-action">Сыграть в гекс и найти ход с двумя угрозами.</span></li>
 </ul></section>
 <section class="school-place" id="stations-post" tabindex="-1">
 <h2>Почтовая слобода<small>I этаж · у вокзала</small></h2>
@@ -89,18 +123,18 @@
 <li><strong class="station-title">Городская почта</strong><span class="station-action">Зашифровать письмо и исправить ошибку в нём.</span></li>
 <li><strong class="station-title">Шифровальное бюро</strong><span class="station-action">Решить задачи про мудрецов вживую.</span></li>
 </ul></section>
-</div>
-<div class="venue-column">
 <section class="school-place" id="stations-tree" tabindex="-1">
 <h2>Ёлочная площадь<small>II этаж</small></h2>
 <ul>
 <li class="service"><strong class="station-title">Общая ёлка</strong><span class="station-action">Добавить своё украшение.</span></li>
 <li class="service"><strong class="station-title">Ратуша</strong><span class="station-action">Показать карту с семью печатями.</span></li>
 </ul></section>
+</div>
+<div class="venue-column">
 <section class="school-place" id="stations-old-town" tabindex="-1">
 <h2>Старый город<small>II этаж · длинное крыло</small></h2>
 <ul>
-<li><strong class="station-title">Зал показаний</strong><span class="station-action">Решить задачи про рыцарей и лжецов.</span></li>
+<li><strong class="station-title">Городской совет</strong><span class="station-action">Решить задачи про рыцарей и лжецов.</span></li>
 <li><strong class="station-title">Пристань паромщика</strong><span class="station-action">Решить задачу о переправе с фигурками.</span></li>
 <li><strong class="station-title">Училище</strong><span class="station-action">Решить японскую головоломку по числам на полях.</span></li>
 <li><strong class="station-title">Лавка чертёжника</strong><span class="station-action">Дорисовать невозможную фигуру и найти подвох.</span></li>
@@ -109,7 +143,7 @@
 <section class="school-place" id="stations-lab" tabindex="-1">
 <h2>Ярмарка<small>II этаж · длинное крыло</small></h2>
 <ul>
-<li><strong class="station-title">Гирлянды у окна</strong><span class="station-action">Разрезать ленту Мёбиуса и сравнить с обычным кольцом.</span></li>
+<li><strong class="station-title">Бумажная лавка</strong><span class="station-action">Разрезать ленту Мёбиуса и сравнить с обычным кольцом.</span></li>
 <li><strong class="station-title">Балаган удачи</strong><span class="station-action">Сколько фишек вытянуть, чтобы точно получить пару одного цвета?</span></li>
 <li><strong class="station-title">Лавка алхимика</strong><span class="station-action">Предсказать результат физического опыта и проверить догадку.</span></li>
 <li><strong class="station-title">Мастерская катков</strong><span class="station-action">Проверить, какие фигуры катятся между параллельными планками.</span></li>
@@ -120,7 +154,7 @@
 <li><strong class="station-title">Артель зодчих</strong><span class="station-action">Соорудить каркас из палочек и нута или газетных трубок.</span></li>
 <li><strong class="station-title">Двор мостостроителей</strong><span class="station-action">Собрать мост Леонардо и испытать бумажный пролёт.</span></li>
 <li><strong class="station-title">Башня плотника</strong><span class="station-action">Выдвинуть бруски за край и удержать башню.</span></li>
-<li><strong class="station-title">Птица на клюве</strong><span class="station-action">Уравновесить бумажную птицу с помощью грузиков.</span></li>
+<li><strong class="station-title">Птичья мастерская</strong><span class="station-action">Уравновесить бумажную птицу с помощью грузиков.</span></li>
 </ul></section>
 </div>
 <div class="venue-column">
@@ -130,19 +164,18 @@
 <li><strong class="station-title">Лавка картографа</strong><span class="station-action">Сложить бумажную модель, которая раскрывается одним движением.</span></li>
 <li><strong class="station-title">Дом эльфов</strong><span class="station-action">Сложить открытку с фрактальным узором.</span></li>
 <li><strong class="station-title">Снежная типография</strong><span class="station-action">Вырезать снежинку с симметричным узором.</span></li>
-<li><strong class="station-title">Дом ёлочных игрушек</strong><span class="station-action">Собрать многогранник из готовых деталей.</span></li>
-<li class="service"><strong class="station-title">Хижина Деда Мороза</strong><span class="station-action">Узнать, в какой мастерской есть места.</span></li>
+<li><strong class="station-title">Ёлочная мастерская</strong><span class="station-action">Собрать многогранник из готовых деталей.</span></li>
+<li class="service"><strong class="station-title">Дом Деда Мороза</strong><span class="station-action">Детские лекции и общий финал в актовом зале.</span></li>
 <li class="service"><strong class="station-title">Бюро снежных следов</strong><span class="station-action">Взять поручение у снеговика-сыщика.</span></li>
-<li class="service"><strong class="station-title">Актовый зал</strong><span class="station-action">Послушать лекцию и собраться на финал.</span></li>
 </ul></section>
 <section class="school-place" id="stations-lantern" tabindex="-1">
 <h2>Ледяной квартал<small>III этаж · длинный коридор</small></h2>
-<p class="district-intro">Цветные окна, зеркальные вывески и пещера под ледяным сводом.</p>
+<p class="district-intro">Цветной лёд, зеркальные стены и пещера под снежным сводом.</p>
 <ul>
-<li><strong class="station-title">Стекольная лавка</strong><span class="station-action">Выложить витраж так, чтобы соседние стёкла были разных цветов.</span></li>
-<li><strong class="station-title">Театр теней</strong><span class="station-action">Собрать тень снеговика из двух одинаковых кругов.</span></li>
+<li><strong class="station-title">Ледяные окна</strong><span class="station-action">Выложить витраж так, чтобы соседние стёкла были разных цветов.</span></li>
+<li><strong class="station-title">Стена теней</strong><span class="station-action">Собрать тень снеговика из двух одинаковых кругов.</span></li>
 <li><strong class="station-title">Пещера тролля</strong><span class="station-action">Достроить мозаичный пол плитками Пенроуза.</span></li>
-<li><strong class="station-title">Зеркальная лавка</strong><span class="station-action">Восстановить половину вывески с помощью зеркала.</span></li>
+<li><strong class="station-title">Зеркальный зал</strong><span class="station-action">Восстановить половину вывески с помощью зеркала.</span></li>
 </ul></section>
 </div>
 </div>
@@ -151,7 +184,7 @@
 <div aria-label="Чем мастерские отличаются от ярмарки и почему открываются позже?" autofocus="" class="mechanic-card" id="faq-island" popover="auto" role="group" tabindex="-1"><p>После первой нижней печати ведущий даёт один жетон на команду. Жетон принимают у бокового столика перед подъёмом. Открытие острова планируем на 14:00, время уточним на Вокзале.</p></div>
 <div aria-label="А если мы пришли позже или хотим на лекцию?" autofocus="" class="mechanic-card" id="faq-order" popover="auto" role="group" tabindex="-1"><strong class="faq-question">А если мы пришли позже или хотим на лекцию?</strong><p>На регистрации подскажут, какие станции сейчас открыты. Можно зайти в одну лавку, уйти на лекцию и продолжить прогулку с любого места.</p></div>
 <div aria-label="Регистрация" autofocus="" class="mechanic-card" id="program-detail-1" popover="auto" role="group" tabindex="-1"><p>Дежурный под лестницей выдаст карту и подскажет, с какой станции начать. Опоздавших зарегистрируют и после 14:00.</p></div><div aria-label="Ярмарка" autofocus="" class="mechanic-card" id="program-detail-2" popover="auto" role="group" tabindex="-1"><p>I и II этажи. Можно выбирать любые открытые станции.</p></div><div aria-label="Мастерские" autofocus="" class="mechanic-card" id="program-detail-4" popover="auto" role="group" tabindex="-1"><p>III этаж. Покажите жетон у бокового столика до подъёма. На острове и в Ледяном квартале действуют обычные цветовые печати.</p></div><div aria-label="Детские лекции" autofocus="" class="mechanic-card" id="program-detail-5" popover="auto" role="group" tabindex="-1"><p>Актовый зал. Первая детская лекция начнётся в 15:00. Время следующих выступлений уточняется.</p></div><div aria-label="Общий финал" autofocus="" class="mechanic-card" id="program-detail-6" popover="auto" role="group" tabindex="-1"><p>Актовый зал. Зрительские места на финале — только для школьников.</p></div><div aria-label="Примеры. Решить задачу" autofocus="" class="mechanic-card" id="mechanic-example-1" popover="auto" role="group" tabindex="-1"><p>В Училище по числам восстанавливают рисунок, на пристани ищут способ переправить всех пассажиров.</p></div>
-<div aria-label="Примеры. Сыграть партию" autofocus="" class="mechanic-card" id="mechanic-example-2" popover="auto" role="group" tabindex="-1"><p>В Трактире ищут тройки в SET, в клубе «Два берега» соединяют края поля, а в Лавке головоломок выбирают игры из «Квантика».</p></div>
+<div aria-label="Примеры. Сыграть партию" autofocus="" class="mechanic-card" id="mechanic-example-2" popover="auto" role="group" tabindex="-1"><p>В Трактире ищут тройки в SET, в Игровом шатре соединяют края поля в гексе, а в Лавке игрушек выбирают игры из «Квантика».</p></div>
 <div aria-label="Примеры. Смастерить игрушку" autofocus="" class="mechanic-card" id="mechanic-example-3" popover="auto" role="group" tabindex="-1"><p>На Острове Деда Мороза складывают модель и собирают ёлочные игрушки. Во Дворе мостостроителей испытывают бумажный пролёт грузом.</p></div>
 <div aria-label="Примеры. Договориться с напарником" autofocus="" class="mechanic-card" id="mechanic-example-4" popover="auto" role="group" tabindex="-1"><p>В будке один посылает сигнал, другой его читает. На почте обмениваются шифровками. В театре теней один двигает фигурки, другой со стороны зала подсказывает, куда их сдвинуть.</p></div>
 <div aria-label="Пройти квест. Примеры" autofocus="" class="mechanic-card" id="mechanic-example-5" popover="auto" role="group" tabindex="-1"><p>Если нужное задание уже выполнено, оно засчитывается. Когда на знакомой станции предлагают новое задание, туда можно вернуться.</p><a class="route-ref" href="#example" tabindex="0">Путь одной команды ↗</a></div>
@@ -163,14 +196,14 @@
 <li><time>13:35</time><p><strong class="day-address" data-activity="station">Городская почта</strong> Угадывают ключ к записке и восстанавливают повреждённый знак.</p></li>
 <li><time>13:55</time><p><strong class="day-address" data-activity="station">Училище</strong> Решают японскую головоломку.</p></li>
 <li><time>14:15</time><p><strong class="day-address" data-activity="station">Двор мостостроителей</strong> Строят мост Леонардо и пробуют бумажную гармошку.</p></li>
-<li><time>14:35</time><p><strong class="day-address" data-activity="station">Гирлянды у окна</strong> Сравнивают, что получилось из двух бумажных колец после разреза.</p></li>
+<li><time>14:35</time><p><strong class="day-address" data-activity="station">Бумажная лавка</strong> Сравнивают, что получилось из двух бумажных колец после разреза.</p></li>
 </ol>
 <ol class="day-list">
 <li><time>15:00</time><p><strong class="day-address">Вход на остров</strong> Показывают жетон дежурному у бокового столика.</p></li>
 <li><time>15:10</time><p><strong class="day-address" data-activity="station">Лавка картографа</strong> Складывают модель и раскрывают её за углы.</p></li>
-<li><time>15:35</time><p><strong class="day-address" data-activity="station">Театр теней</strong> Из двух одинаковых деталей делают тени снеговика разного размера.</p></li>
+<li><time>15:35</time><p><strong class="day-address" data-activity="station">Стена теней</strong> Из двух одинаковых деталей делают тени снеговика разного размера.</p></li>
 <li><time>16:00</time><p><strong class="day-address">Ратуша</strong> Показывают семь печатей разных цветов.</p></li>
-<li><time>17:30</time><p><strong class="day-address">Актовый зал</strong> Остаются на детский финал.</p></li>
+<li><time>17:30</time><p><strong class="day-address">Дом Деда Мороза</strong> Остаются на детский финал.</p></li>
 </ol>
 </div></section><section aria-label="Проведение" class="festival-panel" hidden="" id="guide">
 <div class="guide-inner"><h1>Памятка организатору</h1>

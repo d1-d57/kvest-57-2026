@@ -30,11 +30,13 @@ def transplant(source, target, tag, attributes, *, contents=False):
 
 
 def synchronize(source, illustrated):
-    style_id = 'id="station-directory-style"'
-    if style_id in source:
-        if style_id not in illustrated:
-            illustrated = illustrated.replace('</head>', f'<style {style_id}></style>\n</head>', 1)
-        illustrated = transplant(source, illustrated, "style", style_id)
+    for tag, ident in (("style", "station-directory-style"), ("script", "festival-tab-state")):
+        attribute = f'id="{ident}"'
+        if attribute in source:
+            if attribute not in illustrated:
+                placeholder = f'<{tag} {attribute}></{tag}>'
+                illustrated = illustrated.replace('</head>', placeholder + '\n</head>', 1)
+            illustrated = transplant(source, illustrated, tag, attribute)
 
     # The outer panels retain their own navigation labels and layout hooks.
     for name in ("format", "festival-stations", "example"):
