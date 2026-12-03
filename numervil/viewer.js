@@ -3,7 +3,8 @@
 const collection = window.numervilGallery ?? [];
 const rail = document.querySelector("#rail");
 const canvas = document.querySelector("#canvas");
-const image = document.querySelector("#image");
+let image = document.querySelector("#image");
+const message = document.querySelector("#message");
 const status = document.querySelector("#status");
 const controls = {
   minus: document.querySelector("#minus"),
@@ -11,7 +12,11 @@ const controls = {
   fit: document.querySelector("#fit"),
 };
 const thumbs = [];
-const current = { index: 0, scale: 1, x: 0, y: 0, width: 0, height: 0 };
+const current = { index: -1, scale: 1, x: 0, y: 0, width: 0, height: 0 };
+let selection = 0;
+let version = 0;
+let fullSize = false;
+let fullRequested = false;
 const maxScale = 5;
 const clamp = (n, low, high) => Math.min(high, Math.max(low, n));
 
@@ -24,7 +29,7 @@ function paint() {
   canvas.toggleAttribute("data-zoomed", current.scale > 1);
   controls.minus.disabled = current.scale === 1;
   controls.fit.disabled = current.scale === 1;
-  controls.plus.disabled = current.scale === maxScale;
+  controls.plus.disabled = current.index < 0 || current.scale === maxScale;
 }
 
 function fitSize() {
@@ -43,24 +48,86 @@ function resetZoom() {
   paint();
 }
 
-function show(next) {
-  if (!collection.length) return;
-  current.index = (next + collection.length) % collection.length;
-  const frame = collection[current.index];
-  resetZoom();
-  image.src = frame.image;
-  image.alt = frame.title;
+function decodeImage(url, title, priority) {
+  const next = new Image();
+  next.id = "image";
+  next.alt = title;
+  next.draggable = false;
+  next.fetchPriority = priority;
+  next.src = url;
+  return next.decode().then(() => next);
+}
+
+function setMessage(text = "") {
+  message.textContent = text;
+  message.hidden = !text;
+}
+
+function installImage(next) {
+  image.replaceWith(next);
+  image = next;
   fitSize();
-  thumbs.forEach((thumb, i) => thumb.setAttribute("aria-current", i === current.index ? "true" : "false"));
-  thumbs[current.index].scrollIntoView({block: "nearest", inline: "nearest"});
-  status.textContent = frame.title + ", " + (current.index + 1) + " из " + collection.length;
-  const adjacent = collection[(current.index + 1) % collection.length];
-  if (adjacent && adjacent !== frame && matchMedia("(min-width: 661px)").matches && !navigator.connection?.saveData) {
-    new Image().src = adjacent.image;
+}
+
+async function show(next) {
+  if (!collection.length) return;
+  selection = ((next % collection.length) + collection.length) % collection.length;
+  const index = selection;
+  const frame = collection[index];
+  const request = ++version;
+  thumbs.forEach((thumb, i) => thumb.setAttribute("aria-current", i === index ? "true" : "false"));
+  thumbs[index].scrollIntoView({block: "nearest", inline: "nearest"});
+  canvas.setAttribute("aria-busy", "true");
+  setMessage("Загружаем рисунок…");
+
+  let nextImage;
+  let usingFullSize = !frame.screen;
+  try {
+    try {
+      nextImage = await decodeImage(frame.screen || frame.image, frame.title, "high");
+    } catch (error) {
+      if (!frame.screen || request !== version) throw error;
+      nextImage = await decodeImage(frame.image, frame.title, "high");
+      usingFullSize = true;
+    }
+  } catch {
+    if (request === version) {
+      canvas.removeAttribute("aria-busy");
+      status.textContent = "Не удалось загрузить: " + frame.title;
+      setMessage("Рисунок не загрузился. Нажмите на миниатюру ещё раз.");
+    }
+    return;
+  }
+
+  if (request !== version) return;
+  Object.assign(current, {index, scale: 1, x: 0, y: 0});
+  fullSize = usingFullSize;
+  fullRequested = false;
+  // Change the decoded image and its geometry in the same rendering turn.
+  installImage(nextImage);
+  canvas.removeAttribute("aria-busy");
+  setMessage();
+  status.textContent = frame.title + ", " + (index + 1) + " из " + collection.length;
+}
+
+async function upgradeImage() {
+  if (current.index < 0 || current.index !== selection || fullSize || fullRequested) return;
+  const request = version;
+  const frame = collection[current.index];
+  fullRequested = true;
+  try {
+    const original = await decodeImage(frame.image, frame.title, "auto");
+    if (request !== version) return;
+    fullSize = true;
+    installImage(original);
+  } catch {
+    // The preview stays usable when the original cannot be loaded.
+    if (request === version) fullRequested = false;
   }
 }
 
 function zoomTo(scale, clientX, clientY) {
+  if (current.index < 0) return;
   const b = canvas.getBoundingClientRect();
   const x = clientX === undefined ? 0 : clientX - (b.left + b.width / 2);
   const y = clientY === undefined ? 0 : clientY - (b.top + b.height / 2);
@@ -70,6 +137,7 @@ function zoomTo(scale, clientX, clientY) {
   current.y = y - (y - current.y) * change;
   current.scale = next;
   paint();
+  if (next > 1) upgradeImage();
 }
 
 collection.forEach((frame, i) => {
@@ -87,8 +155,8 @@ collection.forEach((frame, i) => {
   thumbs.push(button);
 });
 
-document.querySelector(".previous").addEventListener("click", () => show(current.index - 1));
-document.querySelector(".next").addEventListener("click", () => show(current.index + 1));
+document.querySelector(".previous").addEventListener("click", () => show(selection - 1));
+document.querySelector(".next").addEventListener("click", () => show(selection + 1));
 controls.minus.addEventListener("click", () => zoomTo(current.scale / 1.4));
 controls.plus.addEventListener("click", () => zoomTo(current.scale * 1.4));
 controls.fit.addEventListener("click", resetZoom);
@@ -96,8 +164,8 @@ window.addEventListener("resize", fitSize);
 window.addEventListener("keydown", (event) => {
   if (event.altKey || event.metaKey || event.ctrlKey) return;
   const actions = {
-    ArrowLeft: () => show(current.index - 1),
-    ArrowRight: () => show(current.index + 1),
+    ArrowLeft: () => show(selection - 1),
+    ArrowRight: () => show(selection + 1),
     Home: () => show(0),
     End: () => show(collection.length - 1),
     "+": () => zoomTo(current.scale * 1.4),
@@ -124,7 +192,7 @@ canvas.addEventListener("wheel", (event) => {
     } else {
       horizontalWheel += event.deltaX;
       if (Math.abs(horizontalWheel) > 65 && performance.now() - lastWheelTurn > 360) {
-        show(current.index + Math.sign(horizontalWheel));
+        show(selection + Math.sign(horizontalWheel));
         horizontalWheel = 0;
         lastWheelTurn = performance.now();
       }
@@ -186,7 +254,7 @@ function endPointer(e) {
   const dx = e.clientX - start.x;
   const dy = e.clientY - start.y;
   if (start.fit && current.scale === 1 && Math.abs(dx) > 45 && Math.abs(dx) > 1.3 * Math.abs(dy)) {
-    show(current.index - Math.sign(dx));
+    show(selection - Math.sign(dx));
   } else if (e.pointerType === "touch" && Math.hypot(dx, dy) < 14 && performance.now() - start.time < 300) {
     if (lastTap && start.time - lastTap.time < 330 && Math.hypot(start.x - lastTap.x, start.y - lastTap.y) < 40) {
       zoomTo(current.scale > 1 ? 1 : 2.4, e.clientX, e.clientY);
@@ -204,4 +272,5 @@ canvas.addEventListener("dblclick", (e) => {
   zoomTo(current.scale > 1 ? 1 : 2.4, e.clientX, e.clientY);
 });
 
+paint();
 show(0);

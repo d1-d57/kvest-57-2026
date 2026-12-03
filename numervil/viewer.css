@@ -27,7 +27,7 @@ button:focus-visible { outline: 2px solid #f3cb8b; outline-offset: -2px; }
 }
 #canvas[data-zoomed] { cursor: grab; }
 #canvas[data-zoomed]:active { cursor: grabbing; }
-#image { display: block; grid-area: 1 / 1; pointer-events: none; user-select: none; }
+#image { display: block; grid-area: 1 / 1; object-fit: contain; pointer-events: none; user-select: none; }
 .edge, .zoom button {
   display: grid; place-items: center; border: 0; background: #24211ee8;
   width: 44px; height: 44px; border-radius: 4px;
@@ -40,6 +40,12 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 .zoom { position: absolute; display: flex; gap: 2px; right: 50px; bottom: max(10px, env(safe-area-inset-bottom)); }
 .zoom button { background: #2e2925f5; box-shadow: inset 0 0 0 1px #706457; }
 .zoom button:disabled { visibility: hidden; }
+#message {
+  position: absolute; z-index: 1; top: max(10px, env(safe-area-inset-top)); left: 50%;
+  width: max-content; max-width: calc(100% - 2rem); margin: 0; padding: 5px 10px;
+  transform: translateX(-50%); border-radius: 4px; background: #24211ef2;
+  color: #eee8df; text-align: center; font-size: .85rem; pointer-events: none;
+}
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 660px) {
   body { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
