@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#214642">
+  <meta name="description" content="Карта фестиваля на Знаменке. Этажи, кварталы и локации.">
+  <title>Атлас Знаменки · Бюро снежных следов</title>
+  <link rel="stylesheet" href="atlas.css">
+  <script src="atlas-data.js" defer></script>
+  <script src="atlas.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="page masthead-inner">
+      <a class="brand" href="../">Бюро снежных следов</a>
+      <a href="../../birchbay-illustrated/">Версия с иллюстрациями</a>
+    </div>
+  </header>
+  <main class="page">
+    <div class="intro">
+      <div>
+        <h1>Атлас Знаменки</h1>
+        <p>Рабочая расстановка на 13 декабря</p>
+      </div>
+      <nav class="floors" aria-label="Этажи">
+        <a href="#floor-1" data-floor="1" aria-current="page">I этаж</a>
+        <a href="#floor-2" data-floor="2">II этаж</a>
+        <a href="#floor-3" data-floor="3">III этаж</a>
+      </nav>
+    </div>
+    <div class="atlas">
+      <section class="plan-pane" aria-label="План этажа">
+        <div class="map-scroll" tabindex="0" aria-label="План. На узком экране можно прокручивать по горизонтали">
+          <div class="map-stage" id="map-stage"></div>
+        </div>
+        <div class="map-caption">
+          <ul id="districts" class="districts" aria-label="Кварталы этажа"></ul>
+          <div class="selection" id="selection" aria-live="polite"></div>
+        </div>
+      </section>
+      <section class="places" aria-labelledby="places-title">
+        <h2 id="places-title">Локации</h2>
+        <ul id="locations"></ul>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
