@@ -8,8 +8,13 @@
   <link rel="stylesheet" href="viewer.css?v=57e8fedac9">
   <script defer src="catalog.js?v=28c96ebfa0"></script>
   <script defer src="viewer.js?v=230e919655"></script>
+  <link rel="stylesheet" href="sections.css?v=1">
 </head>
-<body>
+<body class="gallery-layout">
+  <nav class="gallery-sections" aria-label="Подборки рисунков">
+    <a href="./" aria-current="page">Персонажи</a>
+    <a href="posters/">Плакаты А3</a>
+  </nav>
   <nav id="rail" aria-label="Миниатюры"></nav>
   <main id="viewer" aria-label="Просмотр рисунков">
     <div id="canvas" aria-label="Рисунок">
