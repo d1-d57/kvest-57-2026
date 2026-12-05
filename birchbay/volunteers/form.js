@@ -4,6 +4,7 @@ const progress = document.querySelector('#progress');
 const back = document.querySelector('#back');
 const button = document.querySelector('#submit');
 const status = document.querySelector('#status');
+const editHint = document.querySelector('#edit-hint');
 const apiBase = form.dataset.apiBase || location.href;
 const formatChoices = [...form.querySelectorAll('[name=preferences]')];
 const organization = form.querySelector('[name=festival_help]');
@@ -28,6 +29,7 @@ if (!/^[a-f0-9]{32,64}$/.test(key ?? '')) {
 }
 
 function showStatus(message, failed = false) {
+  editHint.hidden = true;
   status.textContent = message;
   status.classList.toggle('error', failed);
 }
@@ -40,7 +42,6 @@ function lastStep() {
 function updateNavigation() {
   back.hidden = step === 0;
   const canSave = step === lastStep();
-  document.getElementById('edit-hint').hidden = !canSave;
   progress.textContent = `Шаг ${step + 1}`;
   button.textContent = canSave ? 'Сохранить ответ' : 'Далее';
 }
@@ -157,6 +158,19 @@ function validateStep(index) {
   return true;
 }
 
+for (const row of form.querySelectorAll('.format-row')) {
+  row.addEventListener('mouseleave', () => row.removeAttribute('data-preview-dismissed'));
+  row.addEventListener('focusout', event => {
+    if (!row.contains(event.relatedTarget)) row.removeAttribute('data-preview-dismissed');
+  });
+}
+form.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || form.querySelector('.format-popover:popover-open')) return;
+  for (const row of form.querySelectorAll('.format-row:hover, .format-row:focus-within')) {
+    row.setAttribute('data-preview-dismissed', '');
+  }
+});
+
 form.addEventListener('change', event => {
   if (event.target === selectAll) for (const box of choices) box.checked = selectAll.checked;
   updateConditionalFields();
@@ -210,6 +224,7 @@ form.addEventListener('submit', async event => {
     });
     stored = data;
     showStatus('Ответ сохранён.');
+    editHint.hidden = false;
   } catch (error) {
     showStatus(error.message || 'Не удалось сохранить ответ. Попробуйте ещё раз.', true);
   } finally {

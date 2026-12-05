@@ -7,8 +7,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://math-kluychiki.ru; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Анкета проводящих · Фестиваль 57-й школы</title>
-  <link rel="stylesheet" href="style.css?v=89cd9a9452">
-  <script defer src="form.js?v=e043b697ff"></script>
+  <link rel="stylesheet" href="style.css?v=2d0e0b2a2d">
+  <script defer src="form.js?v=b34b7fbbd2"></script>
 </head>
 <body>
   <div id="cc" class="festival-shell">
@@ -129,88 +129,96 @@
 
       <section class="step" aria-labelledby="formats-title" hidden>
         <h2 id="formats-title" tabindex="-1">Где хотите помочь</h2>
-        <div class="step-grid format-grid">
-        <fieldset id="festival-formats">
-          <legend>Типы станций</legend>
-          <label class="inline-choice select-all"><input id="select-all" type="checkbox"> Выбрать всё</label>
+        <fieldset id="festival-formats" aria-labelledby="formats-title">
+          <div class="format-heading">
+            <p>Каждый цвет обозначает квартал города с несколькими станциями.</p>
+            <label class="inline-choice select-all"><input id="select-all" type="checkbox"> Выбрать всё</label>
+          </div>
           <div class="format-options">
-            <div class="format-row">
-              <label><input type="checkbox" name="preferences" value="Предметные головоломки"> Квантик</label>
+            <div class="format-row" data-district="quantik">
+              <label><input type="checkbox" name="preferences" value="Предметные головоломки" aria-label="Квантик" aria-describedby="info-quantik-desc"><span><strong>Квантик</strong><small>Портовый квартал</small></span></label>
               <button type="button" class="format-info" popovertarget="info-quantik" aria-label="Подробнее о Квантике">ⓘ</button>
               <div id="info-quantik" class="format-popover" popover role="group" aria-labelledby="info-quantik-title">
                 <h3 id="info-quantik-title">Квантик</h3>
-                <p>Дети выбирают предметную головоломку, например складывают фигуру из деталей. Ведущий помогает начать и принимает решение.</p>
+                <p id="info-quantik-desc">Дети выбирают предметную головоломку, например складывают фигуру из деталей. Ведущий помогает начать и принимает решение.</p>
                 <button type="button" class="secondary" popovertarget="info-quantik" popovertargetaction="hide">Закрыть</button>
               </div>
             </div>
-            <div class="format-row">
-              <label><input type="checkbox" name="preferences" value="Игры"> Игры</label>
+            <div class="format-row" data-district="games">
+              <label><input type="checkbox" name="preferences" value="Игры" aria-label="Игры" aria-describedby="info-games-desc"><span><strong>Игры</strong><small>Караван-сарай</small></span></label>
               <button type="button" class="format-info" popovertarget="info-games" aria-label="Подробнее об играх">ⓘ</button>
               <div id="info-games" class="format-popover" popover role="group" aria-labelledby="info-games-title">
                 <h3 id="info-games-title">Игры</h3>
-                <p>Дети играют партию по коротким правилам. Ведущий объясняет, как ходить, помогает начать и готовит стол к следующей партии.</p>
+                <p id="info-games-desc">Дети играют партию по коротким правилам. Ведущий объясняет, как ходить, помогает начать и готовит стол к следующей партии.</p>
                 <button type="button" class="secondary" popovertarget="info-games" popovertargetaction="hide">Закрыть</button>
               </div>
             </div>
-            <div class="format-row">
-              <label><input type="checkbox" name="preferences" value="Головоломки на раздатке"> Головоломки</label>
+            <div class="format-row" data-district="puzzles">
+              <label><input type="checkbox" name="preferences" value="Головоломки на раздатке" aria-label="Головоломки" aria-describedby="info-puzzles-desc"><span><strong>Головоломки</strong><small>Ярмарка</small></span></label>
               <button type="button" class="format-info" popovertarget="info-puzzles" aria-label="Подробнее о головоломках">ⓘ</button>
               <div id="info-puzzles" class="format-popover" popover role="group" aria-labelledby="info-puzzles-title">
                 <h3 id="info-puzzles-title">Головоломки</h3>
-                <p>Дети решают задачи на листке. Ведущий выдаёт листки, подсказывает и проверяет решения.</p>
+                <p id="info-puzzles-desc">Дети решают задачи на листке. Ведущий выдаёт листки, подсказывает и проверяет решения.</p>
                 <button type="button" class="secondary" popovertarget="info-puzzles" popovertargetaction="hide">Закрыть</button>
               </div>
             </div>
-            <div class="format-row">
-              <label><input type="checkbox" name="preferences" value="Развивающие задачи по математике"> Задачки</label>
+            <div class="format-row" data-district="logic">
+              <label><input type="checkbox" name="preferences" value="Развивающие задачи по математике" aria-label="Задачки" aria-describedby="info-logic-desc"><span><strong>Задачки</strong><small>Старый город</small></span></label>
               <button type="button" class="format-info" popovertarget="info-logic" aria-label="Подробнее о задачках">ⓘ</button>
               <div id="info-logic" class="format-popover" popover role="group" aria-labelledby="info-logic-title">
                 <h3 id="info-logic-title">Задачки</h3>
-                <p>Дети разбирают логическую ситуацию и объясняют решение. Например, выясняют, кому верить в задаче про рыцарей и лжецов. Ведущий помогает разобраться в условии и выслушивает ход мысли.</p>
+                <p id="info-logic-desc">Дети разбирают логическую ситуацию и объясняют решение. Например, выясняют, кому верить в задаче про рыцарей и лжецов. Ведущий помогает разобраться в условии и выслушивает ход мысли.</p>
                 <button type="button" class="secondary" popovertarget="info-logic" popovertargetaction="hide">Закрыть</button>
               </div>
             </div>
-            <div class="format-row">
-              <label><input type="checkbox" name="preferences" value="Испытание конструкций"> Конструкции</label>
+            <div class="format-row" data-district="build">
+              <label><input type="checkbox" name="preferences" value="Испытание конструкций" aria-label="Конструкции" aria-describedby="info-build-desc"><span><strong>Конструкции</strong><small>Фабричный двор</small></span></label>
               <button type="button" class="format-info" popovertarget="info-build" aria-label="Подробнее о конструкциях">ⓘ</button>
               <div id="info-build" class="format-popover" popover role="group" aria-labelledby="info-build-title">
                 <h3 id="info-build-title">Конструкции</h3>
-                <p>Дети собирают и испытывают модели, например мост Леонардо. Ведущий показывает, как провести пробу, и возвращает установку в исходное состояние.</p>
+                <p id="info-build-desc">Дети собирают и испытывают модели, например мост Леонардо. Ведущий показывает, как провести пробу, и возвращает установку в исходное состояние.</p>
                 <button type="button" class="secondary" popovertarget="info-build" popovertargetaction="hide">Закрыть</button>
               </div>
             </div>
-            <div class="format-row">
-              <label><input type="checkbox" name="preferences" value="Сгибы и разрезы"> Разрезы</label>
+            <div class="format-row" data-district="cuts">
+              <label><input type="checkbox" name="preferences" value="Сгибы и разрезы" aria-label="Разрезы" aria-describedby="info-cuts-desc"><span><strong>Разрезы</strong><small>Магические мастерские</small></span></label>
               <button type="button" class="format-info" popovertarget="info-cuts" aria-label="Подробнее о разрезах">ⓘ</button>
               <div id="info-cuts" class="format-popover" popover role="group" aria-labelledby="info-cuts-title">
                 <h3 id="info-cuts-title">Разрезы</h3>
-                <p>Дети складывают и разрезают бумагу, а затем сравнивают результат с догадкой. Например, заранее угадывают, какой узор получится у снежинки. Ведущий показывает первый сгиб или разрез.</p>
+                <p id="info-cuts-desc">Дети складывают и разрезают бумагу, а затем сравнивают результат с догадкой. Например, заранее угадывают, какой узор получится у снежинки. Ведущий показывает первый сгиб или разрез.</p>
                 <button type="button" class="secondary" popovertarget="info-cuts" popovertargetaction="hide">Закрыть</button>
               </div>
             </div>
-            <div class="format-row">
-              <label><input type="checkbox" name="preferences" value="Сборка объёмных вещей"> Сборка</label>
+            <div class="format-row" data-district="fold">
+              <label><input type="checkbox" name="preferences" value="Сборка объёмных вещей" aria-label="Сборка" aria-describedby="info-fold-desc"><span><strong>Сборка</strong><small>Чердаки дворца</small></span></label>
               <button type="button" class="format-info" popovertarget="info-fold" aria-label="Подробнее о сборке">ⓘ</button>
               <div id="info-fold" class="format-popover" popover role="group" aria-labelledby="info-fold-title">
                 <h3 id="info-fold-title">Сборка</h3>
-                <p>Дети складывают или соединяют детали, например собирают объёмную модель без клея. Ведущий выдаёт заготовки, помогает на сложном шаге и проверяет модель.</p>
+                <p id="info-fold-desc">Дети складывают или соединяют детали, например собирают объёмную модель без клея. Ведущий выдаёт заготовки, помогает на сложном шаге и проверяет модель.</p>
                 <button type="button" class="secondary" popovertarget="info-fold" popovertargetaction="hide">Закрыть</button>
+              </div>
+            </div>
+            <div class="format-row" data-district="organization">
+              <label><input type="checkbox" name="festival_help" value="organization" aria-label="Оргпомощь" aria-describedby="info-org-desc"><span><strong>Оргпомощь</strong><small>На фестивале</small></span></label>
+              <button type="button" class="format-info" popovertarget="info-org" aria-label="Подробнее об оргпомощи">ⓘ</button>
+              <div id="info-org" class="format-popover" popover role="group" aria-labelledby="info-org-title">
+                <h3 id="info-org-title">Оргпомощь</h3>
+                <p id="info-org-desc">Регистрация, награждение и дежурство по этажам.</p>
+                <button type="button" class="secondary" popovertarget="info-org" popovertargetaction="hide">Закрыть</button>
               </div>
             </div>
           </div>
         </fieldset>
-        <div class="step-panel other-help">
-          <div class="choices compact">
-            <label><input type="checkbox" name="festival_help" value="organization"> Готов помочь с организацией (регистрация, награждение, дежурство по этажам)</label>
-            <label><input type="checkbox" name="own_station" value="yes"> Я веду свою станцию</label>
+        <div class="station-details">
+          <div class="step-panel">
+            <label class="inline-choice"><input type="checkbox" name="own_station" value="yes"> Я веду свою станцию</label>
+            <label id="station-field" hidden>Название станции <span class="required-mark" aria-hidden="true">*</span>
+              <input name="station" maxlength="150" required disabled>
+            </label>
           </div>
-          <label id="station-field" hidden>Название станции <span class="required-mark" aria-hidden="true">*</span>
-            <input name="station" maxlength="150" required disabled>
-          </label>
           <label>Что ещё учесть?
             <textarea name="note" rows="2" maxlength="500"></textarea>
           </label>
-        </div>
         </div>
       </section>
 
@@ -220,7 +228,7 @@
           <button id="submit" type="submit" disabled>Далее</button>
         </div>
         <p id="status" role="status" aria-live="polite"></p>
-        <p id="edit-hint" class="footnote" hidden>Ответ можно изменить по этой ссылке в том же браузере.</p>
+        <p id="edit-hint" class="footnote" hidden>Если планы изменятся, откройте эту же ссылку в том же браузере и сохраните ответ заново.</p>
       </footer>
     </form>
   </main>

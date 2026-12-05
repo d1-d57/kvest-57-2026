@@ -177,3 +177,46 @@ button.secondary { background: var(--paper); border-color: var(--line); color: v
   #cc.festival-shell .festival-header-inner { grid-template-columns: minmax(0, 1fr) auto; gap: .5rem; }
   #cc.festival-shell .festival-nav { justify-content: flex-start; }
 }
+
+.form-layout { font-size: clamp(1.05rem, 1.35vw, 1.35rem); }
+.form-layout .step h2 { font-size: clamp(1.55rem, 2.2vw, 2.3rem); }
+.form-layout input:not([type=checkbox]):not([type=radio]), .form-layout select, .form-layout textarea,
+.form-layout .step-actions button { min-block-size: 3rem; }
+.form-layout input[type=checkbox], .form-layout input[type=radio] { inline-size: 1.05em; block-size: 1.05em; flex: none; }
+.form-layout .step-actions button { padding-inline: clamp(1rem, 1.8vw, 2rem); }
+.format-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem 1rem; margin-bottom: .65rem; }
+#festival-formats .format-heading p { margin: 0; }
+#intake .select-all { font-size: .9em; margin: 0; min-height: 2rem; }
+#festival-formats .format-options { gap: .5rem; }
+#intake .format-row { position: relative; align-items: center; min-height: 3.65rem; border-radius: .45rem; background: var(--district, #e1ece6); }
+#intake .format-row:has(input:checked) { background: color-mix(in srgb, var(--district, #e1ece6) 72%, #769583); }
+#intake .format-row label { display: flex; align-items: center; gap: .65rem; min-height: inherit; padding: .5rem .65rem; line-height: 1.18; }
+.format-row strong { display: block; font-size: 1.02em; }
+#intake .format-row small { margin-top: .15rem; color: #233e36; font-size: .76em; }
+.format-row[data-district=quantik] { --district: #aad1c9; }
+.format-row[data-district=games] { --district: #e5bf7c; }
+.format-row[data-district=puzzles] { --district: #fae1a3; }
+.format-row[data-district=logic] { --district: #becbec; }
+.format-row[data-district=build] { --district: #c9d6a8; }
+.format-row[data-district=cuts] { --district: #d3caed; }
+.format-row[data-district=fold] { --district: #ebc2d0; }
+.format-row[data-district=organization] { --district: #e0e9e3; }
+.format-info { inline-size: 2.9rem; min-block-size: 2.9rem; flex: none; }
+.station-details { display: grid; align-items: start; gap: .7rem 1.35rem; margin-top: .85rem; }
+.station-details .inline-choice { min-height: 2.5rem; }
+.station-details textarea { max-block-size: 12rem; }
+@media (min-width: 56.25rem) {
+  #festival-formats .format-options { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .station-details { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  #intake .format-row { min-height: 4.65rem; }
+}
+@media (hover: hover) {
+  .format-row .format-info { opacity: 0; }
+  .format-row:hover .format-info, .format-row:focus-within .format-info { opacity: 1; }
+  .format-row:not([data-preview-dismissed]):hover .format-popover:not(:popover-open),
+  .format-row:not([data-preview-dismissed]):has(input:focus-visible) .format-popover:not(:popover-open) {
+    display: block; position: absolute; z-index: 4; inset: calc(100% - .15rem) 0 auto;
+    margin: 0; max-width: none; max-height: none; pointer-events: auto;
+  }
+  .format-row .format-popover:not(:popover-open) button { display: none; }
+}
