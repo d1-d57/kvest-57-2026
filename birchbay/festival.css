@@ -1614,6 +1614,9 @@ html:has(#cc[data-map-open]) { background: #181e21 }
     gap: clamp(16px, 3.2vw, 60px);
     padding-block: clamp(6px, 1vh, 15px);
   }
+  html:not([data-edition]) #cc #festival-stations .school-place:last-child {
+    border-bottom: 1px solid var(--festival-rule);
+  }
   html:not([data-edition]) #cc #festival-stations .station-heading {
     display: grid;
     margin: 0;
