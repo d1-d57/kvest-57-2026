@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Четыре опыта с лентой Мёбиуса. Экран, инструкция и раздатка.">
+  <title>Лента Мёбиуса · Магические мастерские</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #fcfcf8;
+      --ink: #202b2a;
+      --muted: #4a605b;
+      --accent: #20554b;
+      --rule: #cbd6ce;
+      --wash: #eff3ee;
+      --sans: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      --prompt: Georgia, "Times New Roman", serif;
+    }
+    * { box-sizing: border-box }
+    html { scroll-padding-top: 5rem }
+    body { margin: 0; color: var(--ink); background: var(--paper); font: 1.06rem/1.49 var(--sans) }
+    [hidden] { display: none !important }
+    a { color: var(--accent); text-underline-offset: .2em }
+    button { font: inherit }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+    h1, h2, p { margin: 0 }
+    .shell { max-width: 88rem; margin-inline: auto; padding: 1rem clamp(.8rem, 3vw, 2.4rem) 2rem }
+    .masthead { display: flex; align-items: end; justify-content: space-between; gap: .75rem; margin: 0 0 .65rem }
+    .quarter { color: var(--muted); font-size: .79rem; letter-spacing: .035em }
+    h1 { font-size: clamp(1.95rem, 4vw, 3rem); line-height: 1.04; letter-spacing: -.05em; margin: .2rem 0 }
+    .tabs { display: flex; gap: clamp(.85rem, 4vw, 2.2rem); background: var(--paper); border-bottom: 1px solid var(--rule) }
+    .tabs a { min-height: 45px; display: inline-flex; align-items: center; padding: .3rem .1rem;
+      border-bottom: 2px solid transparent; margin-bottom: -1px; color: var(--muted); text-decoration: none }
+    .tabs a[aria-selected="true"] { border-color: var(--accent); color: var(--ink); font-weight: 650 }
+    .panel { padding-top: clamp(.8rem, 2vw, 1.3rem) }
+    .bar { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; column-gap: 1.2rem; row-gap: .25rem; margin-bottom: .65rem }
+    .bar p { color: var(--muted); font-size: .9rem }
+    .tool { min-height: 44px; display: inline-flex; align-items: center; color: var(--accent); padding: 0 .2rem; background: none; border: 0;
+      text-decoration: underline; text-underline-offset: .2em; cursor: pointer; white-space: nowrap; font-size: .88rem }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem clamp(.8rem, 2.6vw, 2.1rem) }
+    .glance { border-top: 1px solid var(--rule); padding-top: .65rem }
+    .tile { display: block; min-height: 100%; color: var(--ink); text-decoration: none }
+    .tile .open-mark { margin-left: auto; color: var(--accent); font-weight: 400; }
+    .board-identity { display: none; }
+    .board-identity strong { font-size: clamp(1.75rem, 3vw, 2.45rem); letter-spacing: -.045em; }
+    .board-identity p { margin-top: .13rem; }
+    .board-qr { display: none; margin-left: auto; }
+    .board-qr img { display: block; width: clamp(72px, 11vh, 105px); height: auto; }
+    .tile:hover h2 { text-decoration: underline; text-underline-offset: .2em }
+    .tile h2, .step h2 { display: flex; align-items: baseline; gap: .55rem;
+      font-size: clamp(1.19rem, 1.8vw, 1.6rem); font-weight: 650; letter-spacing: -.025em; line-height: 1.2 }
+    .num { color: var(--accent); min-width: 1.22em; font-weight: 650; font-variant-numeric: tabular-nums }
+    .drawing { display: block; width: 100%; height: auto; aspect-ratio: 30 / 13; background: var(--wash);
+      object-fit: contain; margin: .5rem 0 }
+    .glance .drawing { max-height: clamp(9rem, 22vh, 15.5rem) }
+    .prompt { font: italic 1.16em/1.31 var(--prompt); color: var(--accent) }
+    .glance .prompt { min-height: 1.3em }
+    .glance .action-cue { font-size: .91em; margin-bottom: .15em; color: var(--ink); }
+    .instructions { max-width: 65rem }
+    .step { border-top: 1px solid var(--rule); padding: .8rem 0 1rem; scroll-margin-top: 4.5rem }
+    .step .body { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: .45rem 1.2rem; align-items: center }
+    .step .body .copy { max-width: 48ch; font-size: 1.06em }
+    .step .prompt { margin-bottom: .45em }
+    .step .observe { margin-top: .48em; margin-bottom: 0 }
+    .actions { margin: 0; padding: 0; list-style: none }
+    .actions li + li { margin-top: .28em }
+    .leader { margin-bottom: .6rem; font-size: .9em }
+    .print-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.1rem 2rem }
+    .print-item { border-top: 1px solid var(--rule); padding-top: .72rem; min-width: 0 }
+    .print-item h2 { font-size: 1.3rem }
+    .print-item p { color: var(--muted); font-size: .9em; margin: .2rem 0 .45rem }
+    .preview { margin: .65rem 0; height: clamp(13rem, 35vw, 25rem); width: 100%; object-fit: contain; object-position: center top;
+      display: block; border: 1px solid var(--rule); background: white; padding: .55rem }
+    .file-link { min-height: 44px; display: inline-flex; align-items: center; font-weight: 650 }
+    @media (max-width: 680px) {
+      body { font-size: 1.06rem }
+      .tabs { gap: clamp(.8rem, 5vw, 1.45rem) }
+      .shell { padding-top: .8rem }
+      .grid, .print-grid { grid-template-columns: 1fr; gap: .75rem }
+      .glance .drawing { max-height: none }
+      .glance .prompt { min-height: 0 }
+      .step .body { grid-template-columns: 1fr; gap: 0 }
+      .step .drawing { order: 0 }
+      .preview { height: 11rem }
+      .desktop-tip { display: none }
+      .fullscreen { display: none }
+    }
+    @media (min-width: 681px) {
+      body.board-focus .masthead, body.board-focus .tabs, body.board-focus .regular-tip { display: none }
+      body.board-focus .board-identity, body.board-focus .board-qr { display: block; }
+      body.board-focus .open-mark { display: none; }
+      body.board-focus .tile { pointer-events: none; }
+      body.board-focus .action-cue { font-size: clamp(.95rem, 1.35vw, 1.5rem); }
+      body.board-focus .glance .prompt { font-size: clamp(1.05rem, 1.65vw, 1.8rem); }
+      body.board-focus .shell { max-width: none }
+      body.board-focus #ekran { padding-top: 0 }
+      body.board-focus .grid { gap: .5rem 2rem }
+      body.board-focus .glance .drawing { max-height: 23vh }
+      body.board-focus .bar { align-items: center; margin-bottom: .55rem }
+    }
+    @media print {
+      .tabs,.bar,.leader,.quarter { display:none }
+      body { background:white }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <div>
+        <p class="quarter">Магические мастерские</p>
+        <h1>Лента Мёбиуса</h1>
+      </div>
+    </header>
+    <nav class="tabs" aria-label="Материалы станции">
+      <a id="tab-ekran" href="#ekran">Экран</a>
+      <a id="tab-instrukciya" href="#instrukciya">Инструкция</a>
+      <a id="tab-razdatka" href="#razdatka">Раздатка</a>
+    </nav>
+    <section class="panel" id="ekran" aria-label="Экран">
+      <div class="bar">
+        <p class="regular-tip"><span class="desktop-tip">Для доски можно оставить этот обзор. </span>Нажми на задание, чтобы открыть шаги</p>
+        <div class="board-identity"><strong>Лента Мёбиуса</strong><p>Задания на телефоне</p></div>
+        <a class="board-qr" href="#instrukciya"><img src="qr-instrukciya.svg" width="100" height="100" alt="QR-код на инструкцию для телефона"></a>
+        <button class="tool fullscreen" type="button" id="fullscreen" hidden>На весь экран</button>
+      </div>
+      <div class="grid"><article class="glance">
+      <a class="tile" href="#shag-1">
+        <h2><span class="num">1</span>Склей ленту<span class="open-mark" aria-hidden="true">›</span></h2>
+        <img class="drawing" src="join.svg" alt="">
+        <p class="action-cue">Поверни конец и склей по меткам</p>
+        <p class="prompt caption">Сколько сторон? Сколько краёв?</p>
+      </a>
+    </article>
+<article class="glance">
+      <a class="tile" href="#shag-2">
+        <h2><span class="num">2</span>Разрежь по середине<span class="open-mark" aria-hidden="true">›</span></h2>
+        <img class="drawing" src="middle.svg" alt="">
+        <p class="action-cue">Режь по линии карандаша</p>
+        <p class="prompt caption">Сколько частей получится?</p>
+      </a>
+    </article>
+<article class="glance">
+      <a class="tile" href="#shag-3">
+        <h2><span class="num">3</span>Разрез на трети<span class="open-mark" aria-hidden="true">›</span></h2>
+        <img class="drawing" src="third.svg" alt="">
+        <p class="action-cue">Режь по линии, продолжай у стыка</p>
+        <p class="prompt caption">Сколько частей? Их можно разнять?</p>
+      </a>
+    </article>
+<article class="glance">
+      <a class="tile" href="#shag-4">
+        <h2><span class="num">4</span>Три полуповорота<span class="open-mark" aria-hidden="true">›</span></h2>
+        <img class="drawing" src="three.svg" alt="">
+        <p class="action-cue">Один конец держи, другой поверни трижды. Склей и разрежь по середине</p>
+        <p class="prompt caption">Сравни с результатом задания 2</p>
+      </a>
+    </article></div>
+    </section>
+    <section class="panel instructions" id="instrukciya" aria-label="Инструкция">
+      <div class="leader"><a href="vedushchemu.html">Ключ для ведущего</a></div>
+      <article class="step" id="shag-1">
+      <h2 tabindex="-1"><span class="num">1</span>Склей ленту</h2>
+      <div class="body">
+        <img class="drawing" src="join.svg" alt="Три вида одной бумаги: плоская полоска с метками, полоска с перевёрнутым концом и склеенная лента." loading="lazy">
+        <div class="copy"><ul class="actions"><li>Вырежи полоску 1–2. Поверни один конец на пол-оборота. Склей по меткам.</li><li>Проведи карандашом по середине до замыкания линии. Обойди край пальцем.</li></ul><p class="prompt observe">Сколько сторон? Сколько краёв?</p></div>
+      </div>
+    </article>
+<article class="step" id="shag-2">
+      <h2 tabindex="-1"><span class="num">2</span>Разрежь по середине</h2>
+      <div class="body">
+        <img class="drawing" src="middle.svg" alt="Средняя линия на плоской полоске и на замкнутой ленте Мёбиуса. На ленте коричневая линия проходит через стык." loading="lazy">
+        <div class="copy"><p class="prompt prediction">Сколько частей получится?</p><ul class="actions"><li>Надрежь ленту из задания 1 по линии карандаша. Режь, пока не вернёшься к надрезу.</li></ul></div>
+      </div>
+    </article>
+<article class="step" id="shag-3">
+      <h2 tabindex="-1"><span class="num">3</span>Разрез на трети</h2>
+      <div class="body">
+        <img class="drawing" src="third.svg" alt="Две линии на плоской полоске, крупный план стыка и путь на склеенной ленте." loading="lazy">
+        <div class="copy"><p class="prompt prediction">Сколько частей? Их можно разнять?</p><ul class="actions"><li>Склей полоску с двумя линиями, как в задании 1.</li><li>Режь по любой линии. У стыка найди продолжение. Остановись у первого надреза.</li></ul><p class="prompt observe">Покажи переход через стык</p></div>
+      </div>
+    </article>
+<article class="step" id="shag-4">
+      <h2 tabindex="-1"><span class="num">4</span>Три полуповорота</h2>
+      <div class="body">
+        <img class="drawing" src="three.svg" alt="В каждом из четырёх кадров руки держат ту же длинную полоску. Левая рука остаётся на месте, правая переворачивает конец полоски." loading="lazy">
+        <div class="copy"><ul class="actions"><li>Поверни один конец новой полоски трижды на пол-оборота в одну сторону.</li><li>Склей. Разрежь по середине.</li></ul><p class="prompt observe">Сравни с результатом задания 2</p></div>
+      </div>
+    </article>
+    </section>
+    <section class="panel" id="razdatka" aria-label="Раздатка">
+      <div class="print-grid">
+        <article class="print-item">
+          <h2>Листок с заданиями</h2>
+          <p>Все четыре задачи на одном А4</p>
+          <a class="file-link" href="zadaniya.pdf">Открыть задания (PDF)</a>
+          <a href="zadaniya.pdf" tabindex="-1" aria-hidden="true"><img class="preview" src="zadaniya.png" alt="" loading="lazy"></a>
+        </article>
+        <article class="print-item">
+          <h2>Полосы для вырезания</h2>
+          <p>Две команды на лист. Печать 100 %. Вырежьте полосы по сплошным линиям</p>
+          <a class="file-link" href="polosy.pdf">Открыть полосы (PDF)</a>
+          <a href="polosy.pdf" tabindex="-1" aria-hidden="true"><img class="preview" src="polosy.png" alt="" loading="lazy"></a>
+        </article>
+      </div>
+    </section>
+  </main>
+  <script>
+    (() => {
+      const tabs = [...document.querySelectorAll('.tabs a')];
+      const panels = tabs.map(tab => document.querySelector(tab.hash));
+      const fullscreen = document.querySelector('#fullscreen');
+      const screen = panels[0];
+      tabs[0].parentElement.setAttribute('role', 'tablist');
+      tabs.forEach((tab, index) => {
+        tab.setAttribute('role', 'tab');
+        tab.setAttribute('aria-controls', panels[index].id);
+        panels[index].setAttribute('role', 'tabpanel');
+        panels[index].setAttribute('aria-labelledby', tab.id);
+      });
+      function update(scroll) {
+        const hash = location.hash;
+        const isStep = /^#shag-[1-4]$/.test(hash);
+        const selected = isStep ? 1 : Math.max(0, tabs.findIndex(tab => tab.hash === hash));
+        tabs.forEach((tab, index) => {
+          const active = index === selected;
+          tab.setAttribute('aria-selected', String(active));
+          tab.tabIndex = active ? 0 : -1;
+          panels[index].hidden = !active;
+        });
+        const isBoard = selected === 0 && Boolean(document.fullscreenElement);
+        document.body.classList.toggle('board-focus', isBoard);
+        screen.querySelectorAll('.tile').forEach(tile => { tile.tabIndex = isBoard ? -1 : 0; });
+        if (isStep) requestAnimationFrame(() => {
+          const step = document.querySelector(hash);
+          if (scroll) step.querySelector('h2').focus({preventScroll:true});
+          step.scrollIntoView({block:'start'});
+        });
+        else if (scroll) window.scrollTo({top:0,left:0});
+      }
+      document.querySelector('main').addEventListener('click', event => {
+        const link = event.target.closest('a[href^="#"]');
+        if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
+        event.preventDefault();
+        if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+        update(true);
+      });
+      tabs.forEach((tab, index) => tab.addEventListener('keydown', event => {
+        const keys = {ArrowRight:(index + 1) % tabs.length, ArrowLeft:(index + tabs.length - 1) % tabs.length,
+          Home:0, End:tabs.length - 1};
+        if (!(event.key in keys)) return;
+        event.preventDefault();
+        const next = tabs[keys[event.key]];
+        next.click();
+        next.focus();
+      }));
+      if (document.fullscreenEnabled && screen.requestFullscreen) {
+        fullscreen.hidden = false;
+        fullscreen.addEventListener('click', async () => {
+          try {
+            if (document.fullscreenElement) await document.exitFullscreen();
+            else await document.documentElement.requestFullscreen();
+          } catch {
+            fullscreen.hidden = true;
+          }
+        });
+        document.addEventListener('fullscreenchange', () => {
+          fullscreen.textContent = document.fullscreenElement ? 'Выйти из полноэкранного режима' : 'На весь экран';
+          update(false);
+        });
+      }
+      window.addEventListener('popstate', () => update(true));
+      window.addEventListener('hashchange', () => update(true));
+      update(false);
+    })();
+  </script>
+</body>
+</html>
