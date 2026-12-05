@@ -7,7 +7,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://math-kluychiki.ru; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Анкета проводящих · Фестиваль 57-й школы</title>
-  <link rel="stylesheet" href="style.css?v=7029534f11">
+  <link rel="stylesheet" href="style.css?v=79401ef700">
   <script defer src="form.js?v=9b0898ff7a"></script>
 </head>
 <body>
@@ -21,7 +21,6 @@
   <main class="form-layout">
     <header class="form-intro">
       <h1>Анкета проводящих</h1>
-      <p>Дети проходят по одной станции в каждом из семи кварталов. Каждый цвет даёт подсказку. Все подсказки раскрывают сюжет.</p>
     </header>
     <form id="intake" data-api-base="https://math-kluychiki.ru/festival-57/volunteers/" method="post" novalidate>
       <noscript><p>Чтобы заполнить анкету, включите JavaScript в браузере.</p></noscript>
@@ -130,11 +129,13 @@
       <section class="step" aria-labelledby="formats-title" hidden>
         <div class="format-heading">
           <h2 id="formats-title" tabindex="-1">Где готовы помочь</h2>
-          <p>Цвет обозначает квартал</p>
           <label class="inline-choice select-all"><input id="select-all" type="checkbox"> Выбрать всё</label>
         </div>
         <fieldset id="festival-formats" aria-labelledby="formats-title">
-          <p class="station-routine">Дайте детям задание по силам, объясните все условия и, если нужно, помогите выполнить. Проверьте результат и поставьте печать</p>
+          <div class="station-intro">
+            <p>Станции разбиты на семь цветных кварталов. Дети ходят в любом порядке. Для квеста нужно пройти хотя бы одну станцию в каждом квартале. Каждый цвет даёт подсказку. Все подсказки раскрывают сюжет.</p>
+            <p>У каждого квартала свой формат, с ним можно разобраться на месте. На любой станции дайте детям задание по силам, объясните все условия и, если нужно, помогите выполнить. Проверьте результат и поставьте печать.</p>
+          </div>
           <div class="format-options">
             <div class="format-row" data-district="quantik">
               <label><input type="checkbox" name="preferences" value="Квантик" aria-label="Квантик" aria-describedby="info-quantik-desc"><span><strong>Квантик</strong><small>Портовый квартал</small></span></label>

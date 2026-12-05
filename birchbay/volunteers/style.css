@@ -124,7 +124,6 @@ button.secondary { background: var(--paper); border-color: var(--line); color: v
 
 #cc.festival-shell { min-height: 0; }
 .form-intro { margin-bottom: 1rem; }
-.form-intro p { margin: .4rem 0 0; max-width: 62ch; color: var(--muted); line-height: 1.32; }
 .poster-links { display: flex; flex-wrap: wrap; gap: .25rem .4rem; }
 .poster-links a { color: var(--action); }
 @media (max-width: 740px) {
@@ -228,7 +227,7 @@ button.secondary { background: var(--paper); border-color: var(--line); color: v
 @media (min-width: 56.25rem), (min-width: 50rem) and (hover: hover) {
   .festival-header-inner { min-height: clamp(42px, 6.7vh, 58px); }
   .form-layout { padding-block: clamp(.5rem, 1.65vh, 1.2rem); font-size: clamp(.875rem, 2.2vh, 1.1rem); }
-  .form-intro { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: center; gap: .3rem clamp(.8rem, 2.1vw, 2.4rem); margin-bottom: clamp(.35rem, 1vh, .8rem); }
+  .form-intro { margin-bottom: clamp(.35rem, 1vh, .8rem); }
   .form-intro h1 { font-size: clamp(1.55rem, 5.2vh, 2.6rem); }
   .form-layout .step h2 { margin-bottom: .4rem; font-size: clamp(1.15rem, 3.1vh, 1.55rem); }
   .form-layout #intake { padding-block-end: .55rem; }
@@ -295,7 +294,6 @@ button.secondary { background: var(--paper); border-color: var(--line); color: v
   .form-layout { padding-block: .4rem; }
   .form-intro { margin-bottom: .28rem; }
   .form-intro h1 { font-size: clamp(1.45rem, 4.3vh, 2rem); }
-  .form-intro p { margin: 0; font-size: .92em; }
   #intake .form-meta { margin-top: .32rem; }
   .form-layout .step h2 { font-size: 1.15rem; margin-bottom: .2rem; }
   #intake .step { margin-block: .12rem .3rem; }
@@ -312,7 +310,8 @@ button.secondary { background: var(--paper); border-color: var(--line); color: v
 
 @media (min-width: 56.25rem) and (max-height: 640px),
        (min-width: 50rem) and (hover: hover) and (max-height: 640px) {
-  #intake { zoom: .85; }
+  .form-layout #intake { zoom: .79; padding-block-end: .25rem; }
+  #intake .station-intro { margin-bottom: .2rem; }
 }
 
 @media (min-width: 50rem) and (hover: hover) and (max-height: 700px) {
@@ -340,9 +339,10 @@ button.secondary { background: var(--paper); border-color: var(--line); color: v
   #intake .format-heading .select-all { margin-inline-start: auto; }
 }
 
-#intake .station-routine { margin: 0 0 .35rem; line-height: 1.28; }
+#intake .station-intro { margin: 0 0 .35rem; line-height: 1.25; }
+#intake .station-intro p { margin: .15rem 0; }
 @media (min-width: 56.25rem), (min-width: 50rem) and (hover: hover) {
-  #intake .station-routine { font-size: .86em; }
+  #intake .station-intro { font-size: .86em; }
 }
 
 .own-station-tools { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem 1rem; }
@@ -351,5 +351,9 @@ button.secondary { background: var(--paper); border-color: var(--line); color: v
 @media (min-width: 56.25rem) and (max-height: 640px),
        (min-width: 50rem) and (hover: hover) and (max-height: 640px) {
   .form-layout { padding-block: .3rem; }
-  .form-intro p { line-height: 1.16; }
+}
+
+@media (min-width: 56.25rem) and (min-height: 641px) and (max-height: 800px),
+       (min-width: 50rem) and (hover: hover) and (min-height: 641px) and (max-height: 800px) {
+  #intake { zoom: .95; }
 }
