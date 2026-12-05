@@ -1,6 +1,8 @@
 """Собрать две версии Нумервиля из общего текста и основной страницы."""
 
 import argparse
+from hashlib import sha256
+from html import escape
 from pathlib import Path
 import re
 
@@ -27,13 +29,58 @@ def edition_link(*, illustrated=False):
     )
 
 
-ILLUSTRATIONS = {
-    "quay": "Причал Нумервиля",
-    "caravan": "Караван-сарай Нумервиля",
-    "port": "Ладьи у Причала",
-    "fair": "Ярмарка Нумервиля",
-    "workshops": "Мастерские во Дворце",
+ART = "../numervil/posters/art/"
+MEDIA = "../birchbay/media/"
+GALLERIES = {
+    "story": ("Виды Нумервиля", ART, (1491, 1055), [
+        ("quay", "Причал Нумервиля"),
+        ("caravan", "Караван-сарай"),
+    ]),
+    "logistics": ("Кварталы Нумервиля", ART, (1491, 1055), [
+        ("port", "Портовый квартал"),
+        ("fair", "Ярмарка"),
+        ("workshops", "Мастерские во Дворце"),
+    ]),
+    "mechanics": ("Игры и занятия на станциях", MEDIA, (1536, 1024), [
+        ("set", "Игроки ищут тройку карт в SET"),
+        ("most", "Дети проверяют, какую нагрузку выдержит мост из линеек"),
+        ("zerkalo", "Ребята пробуют собрать рисунок с помощью зеркала"),
+        ("flagi", "Игроки передают знак флажками"),
+        ("teatr-teney", "Дети собирают силуэт на экране театра теней"),
+    ]),
+    "example": ("Начало маршрута", MEDIA, (1536, 1024), [
+        ("karta-na-vhode", "На регистрации детям показывают карту"),
+    ]),
 }
+
+
+def scene_navigation():
+    return (
+        '<div class="scene-buttons">'
+        '<button aria-label="Предыдущая иллюстрация" data-step="-1" type="button">←</button>'
+        '<output aria-live="polite"></output>'
+        '<button aria-label="Следующая иллюстрация" data-step="1" type="button">→</button></div>'
+    )
+
+
+def gallery(name):
+    label, directory, dimensions, frames = GALLERIES[name]
+    width, height = dimensions
+    figures = []
+    for index, (file, alt) in enumerate(frames):
+        hidden = " hidden" if index else ""
+        alt = escape(alt, quote=True)
+        figures.append(
+            f'<figure{hidden}><button class="zoom-img" type="button" aria-haspopup="dialog" '
+            f'aria-label="Увеличить. {alt}"><img src="{directory}{file}.webp" '
+            f'alt="{alt}" width="{width}" height="{height}" loading="lazy" decoding="async" '
+            f'draggable="false"></button></figure>'
+        )
+    controls = scene_navigation() if len(frames) > 1 else ""
+    controls = controls.replace("</output>", f"1 / {len(frames)}</output>")
+    return f'<div class="scene-gallery" role="region" aria-label="{label}">\n' + "\n".join(figures) + controls + "</div>"
+
+
 LOCAL_URL = re.compile(r'((?:href|src)=")(?![.#/?]|[a-z][a-z0-9+.-]*:)([^"]+)(")', re.I)
 BLOCK = re.compile(
     r"(<!-- editorial:(?P<name>[a-z0-9-]+) -->\n)"
@@ -80,12 +127,48 @@ def illustrated_edition(main):
     html = LOCAL_URL.sub(r"\1../birchbay/\2\3", main)
     html = html.replace('<html lang="ru">', '<html lang="ru" data-edition="illustrated">', 1)
     html = html.replace(edition_link(), edition_link(illustrated=True))
-    for name, alt in ILLUSTRATIONS.items():
-        marker = f"<!-- edition:art-{name} -->"
+    nav_items = (
+        ("format", "Формат"), ("city", "Сюжет"), ("school", "Логистика"),
+        ("festival-stations", "Локации"), ("games", "Механики"),
+        ("example", "Пример"), ("festival-atlas", "Карта"),
+    )
+    nav = '<nav aria-label="Разделы фестиваля" class="festival-nav">\n'
+    nav += "\n".join(f'<a href="#{section}">{label}</a>' for section, label in nav_items) + "\n</nav>"
+    html, count = re.subn(r'<nav aria-label="Разделы фестиваля" class="festival-nav">.*?</nav>',
+                          lambda _: nav, html, count=1, flags=re.DOTALL)
+    if count != 1:
+        raise ValueError("В основном шаблоне отсутствует навигация фестиваля.")
+    html = html.replace('id="school" role="region"', 'id="school-directory" role="region"')
+    station_copy = re.findall(
+        r'<section class="school-place" id="([^"]+)"[^>]*>\s*<h3>([^<]+)</h3>\s*'
+        r'<p class="quarter-name">[^<]+</p>\s*<p class="district-intro">([^<]+)</p>',
+        html,
+    )
+    if not station_copy:
+        raise ValueError("Для экрана механик нужны описания из раздела локаций.")
+    mechanics_list = "".join(
+        f'<li><a href="#{code}">{label}</a><p>{description}</p></li>'
+        for code, label, description in station_copy
+    )
+    fragments = {
+        "story-split": gallery("story") + '</section>\n'
+                       '<section aria-label="Логистика" class="festival-panel" id="school" hidden>',
+        "logistics-end": gallery("logistics"),
+        "mechanics": '<section aria-label="Механики" class="festival-panel" id="games" hidden>'
+                     '<ul class="scene-formats">' + mechanics_list + '</ul>'
+                     + gallery("mechanics") + '</section>',
+        "example-art": gallery("example"),
+        "picture": '<dialog id="picture" aria-label="Увеличенная иллюстрация">'
+                   '<button class="picture-close" aria-label="Закрыть" type="button" autofocus>×</button>'
+                   '<img class="picture-full" alt="">' + scene_navigation() + '</dialog>',
+    }
+    for name, fragment in fragments.items():
+        marker = f"<!-- edition:{name} -->"
         if html.count(marker) != 1:
             raise ValueError(f"В основном шаблоне нужен один маркер {marker}")
-        html = html.replace(marker, f'<img class="floor-art" src="../numervil/posters/art/{name}.webp" '
-                            f'alt="{alt}" loading="lazy" decoding="async" width="1491" height="1055">')
+        html = html.replace(marker, fragment)
+    gallery_version = sha256(ILLUSTRATED.with_name("gallery.js").read_bytes()).hexdigest()[:12]
+    html = html.replace('</body>', f'<script defer src="gallery.js?v={gallery_version}"></script>\n</body>', 1)
     return '<!-- Собрано _tools/sync_birchbay.py из основной страницы. -->\n' + html
 
 

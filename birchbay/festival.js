@@ -4,6 +4,7 @@
   const nav = presentation.querySelector('.festival-nav');
   const links = [...nav.querySelectorAll('a')];
   const pages = [...presentation.querySelectorAll('.festival-panel')];
+  const illustrated = document.documentElement.dataset.edition === 'illustrated';
   const slideHeader = presentation.querySelector('.festival-header');
   const editionLink = slideHeader.querySelector('[data-edition-switch]');
   const editionURL = editionLink ? new URL(editionLink.href) : null;
@@ -13,14 +14,7 @@
   function fitSlide() {
     if (presentation.hidden) return;
     const page = pages.find(item => !item.hidden);
-    if (!page || page.id === 'guide') return;
-    if (page.id === 'festival-atlas') {
-      delete page.dataset.fit;
-      for (const name of ['zoom', 'width', 'min-height']) page.style.removeProperty(name);
-      const height = document.documentElement.clientHeight - slideHeader.getBoundingClientRect().height;
-      page.style.height = Math.max(0, height) + 'px';
-      return;
-    }
+    if (!page || ['guide', 'festival-atlas'].includes(page.id)) return;
     if (mobileNavigation.matches || !desktopSlides.matches || (page.id === 'format' && window.matchMedia('(max-width:960px) and (max-height:500px)').matches)) {
       delete page.dataset.fit;
       for (const name of ['zoom', 'width', 'min-height']) page.style.removeProperty(name);
@@ -65,7 +59,7 @@
   const mobileNavigation = window.matchMedia('(max-width: 740px), (max-width: 960px) and (pointer: coarse)');
   const mapFrame = presentation.querySelector('.festival-map-frame');
   const routeLink = document.querySelector('.route-link');
-  if (routeLink && typeof HTMLElement.prototype.showPopover === 'function') {
+  if (!illustrated && routeLink && typeof HTMLElement.prototype.showPopover === 'function') {
     const routeCard = document.createElement('div');
     routeCard.className = 'mechanic-card route-card';
     routeCard.id = 'route-preview';
@@ -101,11 +95,15 @@
 
   function showPage(scroll) {
     if (editionURL) {
-      editionURL.hash = location.hash;
+      editionURL.hash = illustrated && /^#games?$/.test(location.hash)
+        ? '#festival-stations'
+        : location.hash || '#format';
       editionLink.href = editionURL.href;
     }
     const [section, mapFloor] = location.hash.slice(1).split('/');
-    const id = section === 'games' ? 'festival-stations' : section;
+    const id = section === 'games' && !illustrated
+      ? 'festival-stations'
+      : section === 'fabula' ? 'city' : section;
     if (id === 'festival-atlas' && /^floor-[123]$/.test(mapFloor)) {
       const url = new URL(mapFrame.src);
       url.hash = mapFloor;
@@ -123,7 +121,8 @@
       page.hidden = i !== active;
     }
     const activePage = pages[active];
-    const topSection = activePage.id === 'example' ? 'festival-stations' : activePage.id;
+    presentation.toggleAttribute('data-map-open', activePage.id === 'festival-atlas');
+    const topSection = activePage.id === 'example' && !illustrated ? 'festival-stations' : activePage.id;
     for (const link of links) {
       if (link.hash === '#' + topSection) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');

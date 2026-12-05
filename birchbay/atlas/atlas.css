@@ -310,5 +310,6 @@ h1 { margin: 0; font-size: clamp(1.7rem, 3.2vw, 2.4rem); font-weight: 600; line-
 
 :root[data-embedded], :root[data-embedded] body { width: 100%; height: 100%; background: var(--bg) }
 :root[data-embedded] body { grid-template-rows: minmax(0, 1fr) }
+:root[data-embedded] main.page { max-width: none }
 :root[data-embedded] .masthead { display: none }
 :root[data-embedded] h1 { font-size: clamp(1.2rem, 2.45vw, 2.4rem) }

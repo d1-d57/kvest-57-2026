@@ -1375,21 +1375,26 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   #cc .city-story p, #cc .city-location .zone-list li {font-size:11pt}
 }
 
+html:has(#cc[data-map-open]) { background: #181e21 }
+#cc[data-map-open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  width: 100%;
+  height: 100dvh;
+  min-height: 0;
+  background: #181e21;
+}
 #cc #festival-atlas {
   display: block;
-  position: relative;
   width: 100%;
   max-width: none;
   min-height: 0;
   margin: 0;
   padding: 0;
-  height: calc(100dvh - 66px);
   overflow: hidden;
   background: #181e21;
 }
 #cc #festival-atlas .festival-map-frame {
-  position: absolute;
-  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
@@ -1463,14 +1468,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   color: var(--festival-muted);
   font: 400 clamp(15px, min(1.28vw, 2vh), 22px)/1.24 var(--festival-sans);
 }
-#cc .floor-art {
-  display: block;
-  width: 100%;
-  height: clamp(100px, 17vh, 185px);
-  object-fit: cover;
-  object-position: 50% 40%;
-  border-radius: 4px;
-}
 @media (min-width: 741px) {
   #cc .festival-header-inner { grid-template-columns: auto minmax(0,1fr) max-content }
 }
@@ -1510,7 +1507,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     padding: clamp(8px,2vh,28px) clamp(10px,1.35vw,25px);
     font-size: clamp(17px, min(1.52vw, 2.4vh), 26px);
   }
-  #cc .floor-programme .floor-art { border-radius: 0 }
 }
 @media screen and (max-width: 740px), screen and (max-width: 960px) and (pointer: coarse) {
   #cc .festival-header-inner {
@@ -1527,10 +1523,125 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     gap: clamp(14px,5vw,25px);
   }
   #cc .festival-nav a { min-height: 38px; width: auto }
-  #cc .floor-art { height: auto; max-height: 215px }
 }
 
-#cc :is(.festival-copy, .city-story) > .floor-art {
-  height: clamp(90px,18vh,190px);
-  margin-bottom: .65em;
+
+/* Illustrated edition: story and geography on separate screens, with the original picture viewer. */
+[data-edition="illustrated"] #cc .festival-nav a { white-space: nowrap }
+[data-edition="illustrated"] #cc .scene-gallery { width: 100%; min-width: 0; align-self: center }
+[data-edition="illustrated"] #cc .scene-gallery figure { margin: 0 }
+[data-edition="illustrated"] #cc .zoom-img {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+[data-edition="illustrated"] #cc .zoom-img img {
+  display: block;
+  width: 100%;
+  height: clamp(180px, 59dvh, 760px);
+  object-fit: contain;
+}
+[data-edition="illustrated"] #cc .scene-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .85em;
+  margin-top: 8px;
+}
+[data-edition="illustrated"] #cc .scene-buttons output {
+  min-width: 3.5em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+[data-edition="illustrated"] #cc :is(.scene-buttons, #picture) button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 1px solid var(--festival-rule);
+  border-radius: 4px;
+  background: var(--festival-panel);
+  color: var(--festival-ink);
+  font-size: 1.3rem;
+  cursor: pointer;
+}
+[data-edition="illustrated"] #cc .scene-formats {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(17px, 2.7vh, 25px);
+}
+[data-edition="illustrated"] #cc .scene-formats li {
+  padding: .35em 0;
+  border-bottom: 1px solid var(--festival-rule);
+}
+[data-edition="illustrated"] #cc .scene-formats p {
+  margin: 0;
+  color: var(--festival-muted);
+  font-size: .79em;
+  line-height: 1.28;
+}
+[data-edition="illustrated"] #cc #festival-stations .district-intro { display: none }
+[data-edition="illustrated"] #cc .scene-formats a {
+  color: var(--festival-gold);
+  text-decoration: none;
+}
+[data-edition="illustrated"] #cc .scene-formats a:hover { text-decoration: underline }
+[data-edition="illustrated"] #cc #picture {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: min(2vw,18px);
+  border: 0;
+  background: #121917;
+  color: var(--festival-ink);
+}
+[data-edition="illustrated"] #cc #picture[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0,1fr) auto;
+}
+[data-edition="illustrated"] #cc .picture-close { justify-self: end }
+[data-edition="illustrated"] #cc .picture-full {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+@media (min-width: 901px) {
+  [data-edition="illustrated"] #cc .festival-header-inner { column-gap: clamp(8px,1.3vw,24px) }
+  [data-edition="illustrated"] #cc .festival-nav { gap: clamp(8px,1.5vw,25px) }
+  [data-edition="illustrated"] #cc :is(#school, #games, #example) {
+    grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr);
+    gap: clamp(16px,3vw,60px);
+  }
+  [data-edition="illustrated"] #cc #example .day-route {
+    grid-column: auto;
+    grid-template-columns: minmax(0,1fr);
+  }
+}
+@media (max-width: 900px) {
+  [data-edition="illustrated"] #cc .festival-header-inner {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    gap: 0 8px;
+  }
+  [data-edition="illustrated"] #cc .festival-brand { grid-column: 1; grid-row: 1 }
+  [data-edition="illustrated"] #cc .festival-edition { grid-column: 2; grid-row: 1 }
+  [data-edition="illustrated"] #cc .festival-nav {
+    display: flex;
+    flex-wrap: wrap;
+    grid-column: 1 / -1;
+    justify-content: start;
+    gap: 0 16px;
+  }
+  [data-edition="illustrated"] #cc .festival-nav a { min-height: 36px; width: auto }
+  [data-edition="illustrated"] #cc .zoom-img img { height: auto; max-height: 64dvh }
 }
