@@ -5,7 +5,9 @@ const back = document.querySelector('#back');
 const button = document.querySelector('#submit');
 const status = document.querySelector('#status');
 const apiBase = form.dataset.apiBase || location.href;
-const choices = [...form.querySelectorAll('[name=preferences]')];
+const formatChoices = [...form.querySelectorAll('[name=preferences]')];
+const organization = form.querySelector('[name=festival_help]');
+const choices = [...formatChoices, organization];
 const selectAll = document.querySelector('#select-all');
 const keyName = 'festival-57-volunteer-response';
 let key;
@@ -63,15 +65,13 @@ function updateConditionalFields() {
   toggleField('other-contact-field', 'contact', noTelegram);
   document.getElementById('contact-hint').hidden = !noTelegram;
   const role = form.elements.role.value;
-  const otherEvening = form.querySelector('[name=preparation][value=other_evening]').checked;
   document.getElementById('name-hint').textContent = role === 'school'
     ? 'Для охраны.'
     : 'Как в паспорте. Для охраны.';
-  toggleField('passport-choice', 'passport', role !== 'school');
+  toggleField('passport-choice', 'passport', attends && role !== 'school');
   toggleField('practice-choice', 'practice', role === 'student');
   toggleField('availability-field', 'availability', attends);
-  toggleField('decoration-fields', 'decoration_day', otherEvening);
-  form.elements.decoration_time.disabled = !otherEvening;
+  document.getElementById('attendance-time').hidden = !attends;
   toggleField('station-field', 'station', form.elements.own_station.checked);
   const parking = form.elements.parking.checked;
   const parkingFields = document.getElementById('parking-fields');
@@ -99,19 +99,17 @@ async function restore() {
     const data = await request('./api/response');
     if (data) {
       stored = data;
-      for (const name of ['name', 'telegram', 'attendance', 'role', 'decoration_day', 'decoration_time', 'note', 'station', 'car_make', 'car_plate', 'driver_name', 'phone', 'email']) {
+      for (const name of ['name', 'telegram', 'attendance', 'role', 'note', 'station', 'car_make', 'car_plate', 'driver_name', 'phone', 'email']) {
         form.elements[name].value = data[name] ?? '';
       }
       form.elements.availability.value = data.availability ?? (data.start && data.end ? `${data.start}–${data.end}` : '');
       const selectedFormats = data.preferences ?? (data.preference === 'Могу помочь где нужно'
-        ? choices.map(box => box.value)
+        ? formatChoices.map(box => box.value)
         : [data.preference]);
-      for (const box of choices) box.checked = selectedFormats.includes(box.value);
-      for (const name of ['festival_help', 'preparation']) {
-        for (const box of form.querySelectorAll(`[name=${name}]`)) {
-          box.checked = (data[name] ?? []).includes(box.value)
-            || (name === 'festival_help' && box.value === 'registration' && data.preference === 'Регистрация или помощь с организацией');
-        }
+      for (const box of formatChoices) box.checked = selectedFormats.includes(box.value);
+      organization.checked = Boolean(data.festival_help?.length) || data.preference === 'Регистрация или помощь с организацией';
+      for (const box of form.querySelectorAll('[name=preparation]')) {
+        box.checked = (data.preparation ?? []).includes(box.value);
       }
       form.elements.own_station.checked = Boolean(data.station);
       form.elements.no_telegram.checked = !data.telegram;
@@ -176,13 +174,6 @@ back.addEventListener('click', () => {
 form.addEventListener('submit', async event => {
   event.preventDefault();
   if (!ready || saving || !validateStep(step)) return;
-  if (step === 1 && form.elements.attendance.value === 'yes'
-      && !form.elements.passport.disabled && !form.elements.passport.checked) {
-    showStep(0);
-    showStatus('Отметьте, пожалуйста, что возьмёте паспорт.', true);
-    form.elements.passport.focus();
-    return;
-  }
   if (step < lastStep()) {
     showStatus('');
     showStep(step + 1);
