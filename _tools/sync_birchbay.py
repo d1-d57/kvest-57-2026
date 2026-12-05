@@ -5,6 +5,7 @@ from hashlib import sha256
 from html import escape
 from pathlib import Path
 import re
+from textwrap import dedent
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -12,6 +13,9 @@ SOURCE = ROOT / "_tools" / "birchbay-editorial.html"
 MAIN = ROOT / "birchbay" / "index.html"
 OFFLINE = ROOT / "birchbay" / "BIRCHBAY.html"
 ILLUSTRATED = ROOT / "birchbay-illustrated" / "index.html"
+QUESTIONNAIRE = ROOT / "birchbay" / "volunteers" / "index.html"
+
+
 def edition_link(*, illustrated=False):
     if illustrated:
         target = "../birchbay/"
@@ -93,6 +97,37 @@ BLOCK = re.compile(
 )
 
 
+QUESTIONNAIRE_SLOT = re.compile(r"<!-- questionnaire:([a-z-]+) -->")
+QUESTIONNAIRE_DISTRICT = re.compile(
+    r'<div class="format-row" data-district="([a-z-]+)">\s*'
+    r'<label>\s*<input\b[^>]*>\s*<span>\s*<strong>([^<]+)</strong>\s*<small>([^<]+)</small>'
+    r'\s*</span>\s*</label>\s*<div\b[^>]*\bclass="format-details">\s*\n(.*?)\n\s*</div>',
+    re.DOTALL,
+)
+
+
+def questionnaire_copy(stations, questionnaire):
+    guide = re.search(r'<div class="station-intro">\s*\n(.*?)\n\s*</div>', questionnaire, re.DOTALL)
+    if not guide or not guide[1].strip():
+        raise ValueError("В анкете нет общего описания станций.")
+    fragments = {"guide": dedent(guide[1]).strip()}
+    for key, title, quarter, details in QUESTIONNAIRE_DISTRICT.findall(questionnaire):
+        if not details.strip() or f"{key}-details" in fragments:
+            raise ValueError(f"В анкете пустое или повторное описание: {key}.")
+        fragments.update({
+            f"{key}-title": title,
+            f"{key}-quarter": quarter,
+            f"{key}-details": dedent(details).strip(),
+        })
+
+    def fill(match):
+        if match[1] not in fragments:
+            raise ValueError(f"В анкете нет текста для вставки: {match[1]}.")
+        return fragments[match[1]]
+
+    return QUESTIONNAIRE_SLOT.sub(fill, stations)
+
+
 def editorial_blocks(html):
     blocks = {}
     for match in BLOCK.finditer(html):
@@ -170,8 +205,10 @@ def main():
     parser.add_argument("--check", action="store_true", help="проверить сборки без записи")
     args = parser.parse_args()
 
-    blocks = editorial_blocks(SOURCE.read_text(encoding="utf-8"))
+
     try:
+        blocks = editorial_blocks(SOURCE.read_text(encoding="utf-8"))
+        blocks["stations"] = questionnaire_copy(blocks["stations"], QUESTIONNAIRE.read_text(encoding="utf-8"))
         main_page = render(MAIN.read_text(encoding="utf-8"), blocks)
         offline_page = render(OFFLINE.read_text(encoding="utf-8"), blocks, offline=True)
         outputs = {MAIN: main_page, OFFLINE: offline_page, ILLUSTRATED: illustrated_edition(main_page)}

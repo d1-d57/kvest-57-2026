@@ -1471,12 +1471,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   color:var(--festival-ink);
   font:400 clamp(16px,min(1.45vw,2.4vh),22px)/1.32 var(--festival-sans);
 }
-#cc #festival-stations .station-rule .faq-term {
-  display:inline;
-  font:inherit;
-  text-decoration:underline dotted;
-  text-underline-offset:.2em;
-}
+#cc .station-rule p,#cc .district-intro p {margin:0}
+#cc .station-rule p + p {margin-top:.4em}
+#cc .district-intro p + p {margin-top:.25em;color:var(--festival-muted);font-size:.89em}
 #cc #festival-stations .station-directory,#cc #festival-stations .station-list {display:grid;min-width:0}
 #cc #festival-stations .station-list {align-content:start;gap:0 clamp(16px,2.7vw,42px)}
 #cc #festival-stations .school-place {
@@ -1496,6 +1493,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   html:not([data-edition]) #cc #festival-stations[data-fit] .station-list {grid-auto-rows:minmax(min-content,1fr);align-content:stretch}
 }
 @media(min-width:901px) {
+  #cc #festival-stations .station-rule {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    column-gap:clamp(20px,4vw,70px);
+    max-width:none;
+  }
+  #cc #festival-stations .station-rule p + p {margin-top:0}
   [data-edition="illustrated"] #cc #festival-stations .station-directory {
     grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
     gap:clamp(20px,4vw,70px);
@@ -1585,7 +1589,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <button aria-label="Закрыть" class="zone-close" type="button">×</button>
 </div>
 <section aria-label="Механики" class="festival-panel" hidden="" id="festival-stations"><!-- editorial:stations -->
-<p class="station-rule">Команда проходит по одной станции в каждом из семи кварталов <button aria-controls="faq-order" aria-expanded="false" class="mechanic-trigger faq-term" popovertarget="faq-order" type="button">в любом порядке</button>. За каждый новый цвет команда получает печать и подсказку. Вместе подсказки раскрывают сюжет. Семь печатей — <button aria-controls="faq-prize" aria-expanded="false" class="mechanic-trigger faq-term" popovertarget="faq-prize" type="button">приз</button>.</p>
+<div class="station-rule"><p>Станции разбиты на семь цветных кварталов. Дети ходят в любом порядке. Для квеста нужно пройти хотя бы одну станцию в каждом квартале. Каждый цвет даёт подсказку. Все подсказки раскрывают сюжет. Семь печатей разных цветов дают право на приз. У каждого квартала свой формат, с ним можно разобраться на месте.</p>
+<p>На любой станции дайте детям задание по силам, объясните все условия и, если нужно, помогите выполнить. Проверьте результат и поставьте печать.</p></div>
 <div class="station-directory">
 <div class="station-list">
 <section class="school-place" id="stations-post" tabindex="-1">
@@ -1593,49 +1598,55 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <h3>Квантик</h3>
 <p class="quarter-name">Портовый квартал · I этаж</p>
 </div>
-<p class="district-intro">Дети решают головоломки из набора «Квантика», пробуя разные способы сложить фигуру или найти путь</p>
+<div class="district-intro"><p>Головоломки подготовлены коллективом журнала «Квантик»</p></div>
 </section>
 <section class="school-place" id="stations-fair" tabindex="-1">
 <div class="station-heading">
 <h3>Игры</h3>
 <p class="quarter-name">Караван-сарай · I этаж</p>
 </div>
-<p class="district-intro">Дети знакомятся с короткими правилами и играют партию</p>
+<div class="district-intro"><p>Дети играют вдвоём в простую игру, с товарищем по команде или с ведущим</p>
+<p><b>Пример</b> Крестики-нолики 9×9</p></div>
 </section>
 <section class="school-place" id="stations-old-town" tabindex="-1">
 <div class="station-heading">
 <h3>Головоломки</h3>
 <p class="quarter-name">Ярмарка · II этаж</p>
 </div>
-<p class="district-intro">Дети разбираются в правилах головоломки и решают несколько примеров на листе</p>
+<div class="district-intro"><p>Дети разбираются в необычной головоломке и решают несколько примеров на листке</p>
+<p><b>Примеры</b> Футошики, небоскрёбы, сикаку</p></div>
 </section>
 <section class="school-place" id="stations-lab" tabindex="-1">
 <div class="station-heading">
 <h3>Задачки</h3>
 <p class="quarter-name">Старый город · II этаж</p>
 </div>
-<p class="district-intro">Дети решают короткую логическую задачу и объясняют, почему ответ верен</p>
+<div class="district-intro"><p>Дети решают кружковые задачи в необычном формате</p>
+<p><b>Примеры</b> Переправа с фишками, рыцари и лжецы</p></div>
 </section>
 <section class="school-place" id="stations-quay" tabindex="-1">
 <div class="station-heading">
 <h3>Конструкции</h3>
 <p class="quarter-name">Фабричный двор · II этаж</p>
 </div>
-<p class="district-intro">Дети собирают модель из готовых деталей и испытывают её на прочность или равновесие</p>
+<div class="district-intro"><p>Дети собирают конструкции из деталей</p>
+<p><b>Примеры</b> Мост Леонардо, модель гиперболоида, равновесие вилок, ТИКО</p></div>
 </section>
 <section class="school-place" id="stations-lantern" tabindex="-1">
 <div class="station-heading">
 <h3>Разрезы</h3>
 <p class="quarter-name">Магические мастерские · III этаж</p>
 </div>
-<p class="district-intro">Дети складывают и разрезают бумагу, затем разворачивают лист и проверяют, получилось ли задуманное</p>
+<div class="district-intro"><p>Дети вырезают из бумаги узор или фигуру</p>
+<p><b>Примеры</b> Снежинка, лента Мёбиуса, фигура одним разрезом</p></div>
 </section>
 <section class="school-place" id="stations-island" tabindex="-1">
 <div class="station-heading">
 <h3>Сборка</h3>
 <p class="quarter-name">Чердаки дворца · III этаж</p>
 </div>
-<p class="district-intro">Дети складывают или соединяют бумажные заготовки, чтобы собрать фигурку или объёмную модель</p>
+<div class="district-intro"><p>Дети собирают объёмную модель из заготовок</p>
+<p><b>Примеры</b> Оригами, фрактальная открытка, балансирующая птица, «Волшебные грани»</p></div>
 </section>
 </div>
 <!-- edition:mechanics-art -->
@@ -1644,15 +1655,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <a href="https://d1-d57.github.io/kvest-57-2026/birchbay/volunteers/">Анкета проводящих</a>
 </footer>
 <!-- /editorial:stations --></section>
-<!-- editorial:faq-prize -->
-<div aria-label="Что нужно для приза?" autofocus="" class="mechanic-card" id="faq-prize" popover="auto" role="group" tabindex="-1"><p>Для приза нужны семь печатей разных цветов. Где показать карту, подскажут на фестивале. После приза можно вернуться на открытые станции.</p></div>
-<!-- /editorial:faq-prize -->
 <!-- editorial:faq-island -->
 <div aria-label="Когда откроется Дворец?" autofocus="" class="mechanic-card" id="faq-island" popover="auto" role="group" tabindex="-1"><p>Город на I и II этажах открывается первым. Когда заработают два квартала Дворца, подскажут ведущие.</p></div>
 <!-- /editorial:faq-island -->
-<!-- editorial:faq-order -->
-<div aria-label="А если мы пришли позже или хотим на лекцию?" autofocus="" class="mechanic-card" id="faq-order" popover="auto" role="group" tabindex="-1"><strong class="faq-question">А если мы пришли позже или хотим на лекцию?</strong><p>На входе подскажут, куда уже можно идти. Если у станции очередь, можно выбрать другую в том же квартале. После лекции маршрут продолжается в любом порядке.</p></div>
-<!-- /editorial:faq-order -->
 <!-- editorial:program-detail-1 -->
 <div aria-label="Регистрация" autofocus="" class="mechanic-card" id="program-detail-1" popover="auto" role="group" tabindex="-1"><p>На регистрации выдают карту и подсказывают, с какой станции начать.</p></div>
 <!-- /editorial:program-detail-1 --><!-- editorial:program-detail-2 -->
