@@ -13,6 +13,8 @@
     const page = pages.find(item => !item.hidden);
     if (!page || page.id === 'guide') return;
     if (page.id === 'festival-atlas') {
+      delete page.dataset.fit;
+      for (const name of ['zoom', 'width', 'min-height']) page.style.removeProperty(name);
       const height = document.documentElement.clientHeight - slideHeader.getBoundingClientRect().height;
       page.style.height = Math.max(0, height) + 'px';
       return;
@@ -86,6 +88,20 @@
     document.getElementById(link.hash.slice(1))?.append(next);
     return item;
   });
+  const festivalSections = ['festival-stations', 'example'];
+  const festivalNav = document.createElement('nav');
+  festivalNav.className = 'festival-subnav';
+  festivalNav.setAttribute('aria-label', 'Разделы фестиваля');
+  const festivalTabs = new Map(
+    ['Станции', 'Пример прохождения'].map((name, index) => {
+      const section = festivalSections[index];
+      const link = document.createElement('a');
+      link.textContent = name;
+      link.href = '#' + section;
+      festivalNav.append(link);
+      return [section, link];
+    })
+  );
   presentation.append(contentsButton, contents);
   mobileNavigation.addEventListener('change', event => {
     if (!event.matches) contents.hidePopover();
@@ -104,9 +120,19 @@
     for (const [i, page] of pages.entries()) {
       page.hidden = i !== active;
     }
+    const activePage = pages[active];
+    const festivalActive = festivalTabs.has(activePage.id);
+    const topSection = festivalActive ? 'festival-stations' : activePage.id;
     for (const link of [...links, ...contentsLinks]) {
-      if (link.hash === '#' + pages[active].id) link.setAttribute('aria-current', 'page');
+      if (link.hash === '#' + topSection) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
+    }
+    if (festivalActive) {
+      activePage.prepend(festivalNav);
+      for (const [section, link] of festivalTabs) {
+        if (section === activePage.id) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      }
     }
     fitSlide();
     if (scroll) requestAnimationFrame(() => {
