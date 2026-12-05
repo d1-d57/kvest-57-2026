@@ -113,7 +113,7 @@ button.secondary { background: var(--paper); border-color: var(--line); color: v
 .contact-fields > label:last-child { margin-bottom: 0; }
 .contact-fields > p { margin: 0 0 .45rem; }
 .step-panel > fieldset:first-child, .step-grid > fieldset { margin-block: 0; }
-@media (min-width: 56.25rem) {
+@media (min-width: 56.25rem), (min-width: 50rem) and (hover: hover) {
   .form-layout { max-width: none; padding-inline: clamp(1.5rem, 3vw, 4rem); }
   .form-layout h1 { max-width: none; }
   .step-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2.75vw, 3rem); }
@@ -157,7 +157,7 @@ button.secondary { background: var(--paper); border-color: var(--line); color: v
 .poster-links a:hover { text-decoration: underline; }
 #station-field, .other-help > label { margin-top: .65rem; }
 #parking-fields, #car-fields { margin-block: .4rem; }
-@media (min-width: 56.25rem) {
+@media (min-width: 56.25rem), (min-width: 50rem) and (hover: hover) {
   body:has(.form-layout) { display: flex; flex-direction: column; min-height: 100svh; }
   .form-layout { width: 100%; flex: 1; display: flex; flex-direction: column; padding: 1.5rem clamp(1.5rem, 3vw, 4rem); }
   #intake { flex: 1; display: flex; flex-direction: column; }
@@ -197,7 +197,7 @@ button.secondary { background: var(--paper); border-color: var(--line); color: v
 .station-details { display: grid; align-items: start; gap: .7rem 1.35rem; margin-top: .85rem; }
 .station-details .inline-choice { min-height: 2.5rem; }
 .station-details textarea { max-block-size: 12rem; }
-@media (min-width: 56.25rem) {
+@media (min-width: 56.25rem), (min-width: 50rem) and (hover: hover) {
   #festival-formats .format-options { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .station-details { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   #intake .format-row { min-height: 4.65rem; }
@@ -225,11 +225,105 @@ button.secondary { background: var(--paper); border-color: var(--line); color: v
     inset: calc(100% - .15rem) auto auto 0; box-shadow: 0 .5rem 1.5rem #14332b45;
   }
 }
-@media (hover: hover) and (min-width: 56.25rem) {
+@media (hover: hover) and (min-width: 50rem) {
   .format-row:is(:nth-child(4n), :nth-child(4n + 3)) .format-details { inset-inline: auto 0 !important; }
 }
-@media (min-width: 56.25rem) {
+@media (min-width: 56.25rem), (min-width: 50rem) and (hover: hover) {
   #intake footer { display: grid; grid-template-columns: minmax(0, 1fr) max-content; align-items: start; gap: .75rem 1.25rem; }
   #intake .feedback { grid-area: 1 / 1; min-block-size: 2.8em; }
   #intake .step-actions { grid-area: 1 / 2; }
+}
+
+@media (min-width: 56.25rem), (min-width: 50rem) and (hover: hover) {
+  .festival-header-inner { min-height: clamp(42px, 6.7vh, 58px); }
+  .form-layout { padding-block: clamp(.5rem, 1.65vh, 1.2rem); font-size: clamp(.875rem, 2.2vh, 1.1rem); }
+  .form-layout > h1 { margin-bottom: clamp(.35rem, 1vh, .8rem); font-size: clamp(1.55rem, 5.2vh, 2.6rem); }
+  .form-layout .step h2 { margin-bottom: .4rem; font-size: clamp(1.15rem, 3.1vh, 1.55rem); }
+  .form-layout #intake { padding-block-end: .55rem; }
+  .form-layout .form-meta { margin-top: .5rem; }
+  .form-layout .step { margin-block: .15rem .65rem; }
+  .form-layout .step-grid { gap: .55rem clamp(.8rem, 2.25vw, 2.2rem); }
+  #intake input:not([type=checkbox]):not([type=radio]), #intake select, #intake textarea {
+    min-block-size: clamp(1.8rem, 4.65vh, 2.55rem); padding-block: .22rem; margin-top: .16rem;
+  }
+  #intake .choices label { min-block-size: 1.4rem; padding-block: .12rem; }
+  #intake .compact { gap: .12rem .65rem; }
+  #intake fieldset > legend { font-size: 1.05em; margin-bottom: .3rem; }
+  .step-panel > label + label, .step-panel > label + .choices { margin-top: .4rem; }
+  .form-layout .contact-choice { padding-block: .16rem; }
+  #intake [id=parking-fields], #intake [id=car-fields] { margin-block: .25rem 0; }
+  #intake footer { padding-top: .4rem; }
+  #intake .step-actions button { min-block-size: 2.65rem; padding-block: .42rem; }
+  #intake .feedback { min-block-size: 2.8em; }
+  #intake .feedback p { margin: 0; line-height: 1.3; }
+  #intake[data-expanded-step="3"] {
+    display: grid;
+    grid-template-columns: minmax(12rem, .34fr) minmax(0, 1fr);
+    grid-template-areas: "meta meta" "about about" "participation formats" "footer footer";
+    grid-template-rows: auto auto minmax(min-content, 1fr) auto;
+    align-items: start;
+    column-gap: clamp(.85rem, 2.2vw, 2.4rem);
+  }
+  #intake[data-expanded-step="3"] .form-meta { grid-area: meta; }
+  #intake[data-expanded-step="3"] .step[aria-labelledby=about-title] { grid-area: about; }
+  #intake[data-expanded-step="3"] .step[aria-labelledby=participation-title] { grid-area: participation; }
+  #intake[data-expanded-step="3"] .step[aria-labelledby=formats-title] { grid-area: formats; }
+  #intake[data-expanded-step="3"] footer { grid-area: footer; }
+  #intake[data-expanded-step="3"] .step[aria-labelledby=participation-title] .step-grid { grid-template-columns: 1fr; }
+  #intake[data-expanded-step="3"] .step[aria-labelledby=participation-title] .poster-choice { margin-top: .28rem; }
+  #festival-formats .format-heading { gap: .15rem .5rem; margin-bottom: .3rem; }
+  #festival-formats .format-heading p { font-size: .9em; }
+  #festival-formats .format-options { gap: .27rem; }
+  #intake .select-all { min-height: 1.45rem; }
+  #intake .format-row { min-height: clamp(2.45rem, 5.8vh, 3.6rem); }
+  #intake .format-row label { padding: .26rem .35rem; gap: .32rem; }
+  #intake .format-row small { margin-top: .12rem; }
+  .station-details { gap: .3rem .8rem; margin-top: .38rem; }
+  .station-details .inline-choice { min-height: 1.45rem; }
+  #station-field { margin-top: .3rem; }
+}
+
+@media (min-width: 56.25rem), (min-width: 50rem) and (hover: hover) {
+  .about-grid:has(#parking-fields:not([hidden])) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .form-layout .contact-options { margin-top: .25rem; }
+  .form-layout #other-contact-field { margin-top: .4rem; }
+  #intake .station-details textarea { block-size: 2.45em; }
+  #intake .format-row { min-height: clamp(2.2rem, 5.2vh, 3.25rem); }
+  .form-layout .step { margin-block-end: .48rem; }
+  .form-layout .step h2 { margin-bottom: .28rem; }
+}
+
+@media (min-width: 56.25rem), (min-width: 50rem) and (hover: hover) {
+  #intake[data-expanded-step="3"] .poster-choice { display: grid; gap: .15rem; }
+  #intake[data-expanded-step="3"] .poster-links { gap: .2rem; }
+  #intake[data-expanded-step="3"] .poster-links a { padding: .12rem .35rem; }
+}
+@media (min-width: 56.25rem) and (max-height: 800px),
+       (min-width: 50rem) and (hover: hover) and (max-height: 800px) {
+  .festival-header-inner { min-height: 42px; padding-block: .3rem; }
+  .form-layout { padding-block: .4rem; }
+  .form-layout > h1 { font-size: clamp(1.45rem, 4.3vh, 2rem); margin-bottom: .28rem; }
+  #intake .form-meta { margin-top: .32rem; }
+  .form-layout .step h2 { font-size: 1.15rem; margin-bottom: .2rem; }
+  #intake .step { margin-block: .12rem .3rem; }
+  #intake .step-grid { row-gap: .3rem; }
+  #intake .step-panel > label + label, #intake .step-panel > label + .choices { margin-top: .27rem; }
+  #intake .choices label { min-block-size: 1.22rem; padding-block: .03rem; }
+  #intake fieldset > legend { margin-bottom: .17rem; }
+  #intake #contact-hint { margin-bottom: .23rem; }
+  #intake .format-row { min-height: 2.15rem; }
+  #intake .format-row label { padding-block: .17rem; }
+  #intake .step-actions button { min-block-size: 2.35rem; padding-block: .25rem; }
+  #intake footer { padding-top: .28rem; }
+}
+
+@media (min-width: 56.25rem) and (max-height: 640px),
+       (min-width: 50rem) and (hover: hover) and (max-height: 640px) {
+  #intake[data-expanded-step="3"] { zoom: .87; }
+}
+
+@media (min-width: 50rem) and (hover: hover) and (max-height: 700px) {
+  #intake[data-expanded-step="3"] .format-row .format-details {
+    inset-block: auto calc(100% - .15rem);
+  }
 }
