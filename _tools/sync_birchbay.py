@@ -132,7 +132,7 @@ def illustrated_edition(main):
     html = html.replace('<html lang="ru">', '<html lang="ru" data-edition="illustrated">', 1)
     html = html.replace(edition_link(), edition_link(illustrated=True))
     nav_items = (
-        ("city", "Сюжет и город"), ("school", "Логистика"),
+        ("city", "Сюжет"), ("school", "Город"),
         ("festival-stations", "Локации"),
         ("example", "Пример"), ("festival-atlas", "Карта"),
     )
@@ -143,11 +143,11 @@ def illustrated_edition(main):
     if count != 1:
         raise ValueError("В основном шаблоне отсутствует навигация фестиваля.")
     html = html.replace('id="school" role="region"', 'id="school-directory" role="region"')
-    html = html.replace('<section aria-label="Город"', '<section aria-label="Сюжет и город"', 1)
+    html = html.replace('<section aria-label="Город"', '<section aria-label="Сюжет"', 1)
     fragments = {
         "story-art": gallery("story"),
         "story-split": '</section>\n'
-                       '<section aria-label="Логистика" class="festival-panel" id="school" hidden>'
+                       '<section aria-label="Город" class="festival-panel" id="school" hidden>'
                        + gallery("logistics"),
         "mechanics-art": gallery("mechanics"),
         "example-art": gallery("example"),
