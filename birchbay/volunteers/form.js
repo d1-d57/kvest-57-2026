@@ -6,6 +6,12 @@ const button = document.querySelector('#submit');
 const status = document.querySelector('#status');
 const editHint = document.querySelector('#edit-hint');
 const apiBase = form.dataset.apiBase || location.href;
+const parkingDialog = document.getElementById('parking-dialog');
+const parkingEdit = document.getElementById('parking-edit');
+const parking = form.elements.parking;
+const parkingInputs = [...parkingDialog.querySelectorAll('input')];
+let parkingDraft;
+
 const formatChoices = [...form.querySelectorAll('[name=preferences]')];
 const organization = form.querySelector('[name=festival_help]');
 const choices = [...formatChoices, organization];
@@ -78,12 +84,49 @@ function updateConditionalFields() {
   toggleField('availability-field', 'availability', attends);
   document.getElementById('attendance-time').hidden = !attends;
   toggleField('station-field', 'station', form.elements.own_station.checked);
-  const parking = form.elements.parking.checked;
+  const needsParking = parking.checked;
   const parkingFields = document.getElementById('parking-fields');
   const carFields = document.getElementById('car-fields');
-  parkingFields.hidden = parkingFields.disabled = !parking;
-  carFields.hidden = carFields.disabled = !parking || form.elements.parking_already_sent.checked;
+  parkingFields.hidden = parkingFields.disabled = !needsParking;
+  carFields.hidden = carFields.disabled = !needsParking || form.elements.parking_already_sent.checked;
+  parkingEdit.hidden = !needsParking;
 }
+
+function openParking(wasChecked) {
+  parkingDraft = {
+    wasChecked,
+    inputs: parkingInputs.map(input => [input, input.value, input.checked]),
+  };
+  parkingDialog.showModal();
+}
+
+function finishParking(save) {
+  if (save) {
+    for (const input of parkingInputs) {
+      if (input.matches(':disabled')) continue;
+      if (input.type === 'text') input.value = input.value.trim();
+      if (!input.reportValidity()) return;
+    }
+  } else {
+    parking.checked = parkingDraft.wasChecked;
+    for (const [input, value, checked] of parkingDraft.inputs) {
+      input.value = value;
+      input.checked = checked;
+    }
+  }
+  parkingDialog.close();
+  parkingDraft = undefined;
+  updateConditionalFields();
+  (parking.checked ? parkingEdit : parking).focus();
+}
+
+parkingEdit.addEventListener('click', () => openParking(true));
+document.getElementById('parking-done').addEventListener('click', () => finishParking(true));
+document.getElementById('parking-cancel').addEventListener('click', () => finishParking(false));
+parkingDialog.addEventListener('cancel', event => {
+  event.preventDefault();
+  finishParking(false);
+});
 
 function updateSelectAll() {
   const count = choices.filter(box => box.checked).length;
@@ -160,6 +203,9 @@ function validateStep(index) {
       input.setCustomValidity(input.checked ? '' : 'Подтвердите, что возьмёте паспорт.');
     }
     if (input.type === 'text' && input.required) input.value = input.value.trim();
+    if (parkingDialog.contains(input) && !input.checkValidity() && !parkingDialog.open) {
+      openParking(true);
+    }
     if (!input.reportValidity()) return false;
   }
   return true;
@@ -195,6 +241,7 @@ form.addEventListener('change', event => {
     row.toggleAttribute('data-preview-touch', !wasOpen);
   }
   updateConditionalFields();
+  if (event.target === parking && parking.checked) openParking(false);
   updateSelectAll();
   showStep(Math.min(step, lastStep()), false);
   showStatus('');
@@ -208,6 +255,10 @@ back.addEventListener('click', () => {
 
 form.addEventListener('submit', async event => {
   event.preventDefault();
+  if (parkingDialog.open) {
+    finishParking(true);
+    return;
+  }
   if (!ready || saving) return;
   for (let index = 0; index <= step; index++) {
     if (!validateStep(index)) return;

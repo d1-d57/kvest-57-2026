@@ -7,8 +7,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://math-kluychiki.ru; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Анкета проводящих · Фестиваль 57-й школы</title>
-  <link rel="stylesheet" href="style.css?v=066a8ca220">
-  <script defer src="form.js?v=9b0898ff7a"></script>
+  <link rel="stylesheet" href="style.css?v=9dd22e2fc5">
+  <script defer src="form.js?v=7bf10dce1d"></script>
 </head>
 <body>
   <div id="cc" class="festival-shell">
@@ -81,10 +81,16 @@
               <label id="passport-choice" hidden><input type="checkbox" name="passport" value="yes" required disabled> Возьму паспорт <span class="required-mark" aria-hidden="true">*</span></label>
             </div>
             <div class="choices compact">
-              <label><input type="checkbox" name="parking" value="yes"> Нужна парковка</label>
+              <div class="parking-choice">
+                <label><input type="checkbox" name="parking" value="yes"> Нужна парковка</label>
+                <button id="parking-edit" class="link-button" type="button" hidden>Данные машины</button>
+              </div>
             </div>
           </div>
 
+        </div>
+        <dialog id="parking-dialog" aria-labelledby="parking-title">
+          <h2 id="parking-title">Парковка</h2>
           <fieldset id="parking-fields" hidden disabled>
             <div class="choices compact">
               <label><input type="checkbox" name="parking_already_sent" value="yes"> Данные уже сообщал(а)</label>
@@ -99,7 +105,11 @@
               </label>
             </fieldset>
           </fieldset>
-        </div>
+          <div class="parking-actions">
+            <button type="button" class="secondary" id="parking-cancel">Отмена</button>
+            <button type="button" id="parking-done">Готово</button>
+          </div>
+        </dialog>
       </section>
 
       <section class="step" aria-labelledby="participation-title" hidden>
@@ -195,8 +205,8 @@
         </fieldset>
         <div class="station-details">
           <div class="own-station-tools">
-            <label class="inline-choice"><input type="checkbox" name="own_station" value="yes"> Я веду свою станцию</label>
-            <a href="https://d1-d57.github.io/kvest-57-2026/birchbay/examples/" target="_blank" rel="noopener">Примеры станций</a>
+            <label class="inline-choice"><input type="checkbox" name="own_station" value="yes"> Я веду свою станцию или хочу придумать новую</label>
+            <span>(<a href="https://d1-d57.github.io/kvest-57-2026/birchbay/examples/" target="_blank" rel="noopener">Референсы</a>)</span>
           </div>
           <div class="station-fields">
             <label id="station-field" hidden>Название станции <span class="required-mark" aria-hidden="true">*</span>
