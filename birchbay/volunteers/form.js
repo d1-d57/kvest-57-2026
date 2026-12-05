@@ -46,12 +46,15 @@ function updateNavigation() {
   button.textContent = canSave ? 'Сохранить ответ' : 'Далее';
 }
 
-function showStep(index) {
+function showStep(index, focus = true) {
   step = index;
-  for (const [position, section] of steps.entries()) section.hidden = position !== index;
+  for (const [position, section] of steps.entries()) section.hidden = position > index;
   updateNavigation();
-  steps[index].querySelector('h2').focus({preventScroll: true});
-  form.scrollIntoView({block: 'start'});
+  if (focus) {
+    const heading = steps[index].querySelector('h2');
+    heading.focus({preventScroll: true});
+    heading.scrollIntoView({block: 'nearest'});
+  }
 }
 
 function toggleField(id, field, visible) {
@@ -60,7 +63,8 @@ function toggleField(id, field, visible) {
 }
 
 function updateConditionalFields() {
-  const attends = form.elements.attendance.value === 'yes';
+  const attendance = form.elements.attendance.value;
+  const attends = attendance === 'yes';
   const noTelegram = form.elements.no_telegram.checked;
   toggleField('telegram-field', 'telegram', !noTelegram);
   toggleField('other-contact-field', 'contact', noTelegram);
@@ -69,7 +73,7 @@ function updateConditionalFields() {
   document.getElementById('name-hint').textContent = role === 'school'
     ? 'Для охраны.'
     : 'Как в паспорте. Для охраны.';
-  toggleField('passport-choice', 'passport', attends && role !== 'school');
+  toggleField('passport-choice', 'passport', (attends || attendance === 'maybe') && role !== 'school');
   toggleField('practice-choice', 'practice', role === 'student');
   toggleField('availability-field', 'availability', attends);
   document.getElementById('attendance-time').hidden = !attends;
@@ -168,17 +172,31 @@ for (const row of form.querySelectorAll('.format-row')) {
   });
 }
 form.addEventListener('keydown', event => {
-  if (event.key !== 'Escape' || form.querySelector('.format-popover:popover-open')) return;
-  for (const row of form.querySelectorAll('.format-row:hover, .format-row:focus-within')) {
+  if (event.key !== 'Escape') return;
+  for (const row of form.querySelectorAll('.format-row:hover, .format-row:focus-within, .format-row[data-preview-touch]')) {
     row.setAttribute('data-preview-dismissed', '');
+    row.removeAttribute('data-preview-touch');
   }
 });
 
+const touchPreview = window.matchMedia('(hover: none)');
+form.addEventListener('click', event => {
+  if (!touchPreview.matches || event.target.matches('input[type=checkbox]')) return;
+  if (!event.target.closest('.format-row')) {
+    form.querySelector('[data-preview-touch]')?.removeAttribute('data-preview-touch');
+  }
+});
 form.addEventListener('change', event => {
   if (event.target === selectAll) for (const box of choices) box.checked = selectAll.checked;
+  const row = event.target.closest('.format-row');
+  if (row && touchPreview.matches) {
+    const wasOpen = row.hasAttribute('data-preview-touch');
+    form.querySelector('[data-preview-touch]')?.removeAttribute('data-preview-touch');
+    row.toggleAttribute('data-preview-touch', !wasOpen);
+  }
   updateConditionalFields();
   updateSelectAll();
-  updateNavigation();
+  showStep(Math.min(step, lastStep()), false);
   showStatus('');
 });
 
@@ -190,7 +208,10 @@ back.addEventListener('click', () => {
 
 form.addEventListener('submit', async event => {
   event.preventDefault();
-  if (!ready || saving || !validateStep(step)) return;
+  if (!ready || saving) return;
+  for (let index = 0; index <= step; index++) {
+    if (!validateStep(index)) return;
+  }
   if (step < lastStep()) {
     showStatus('');
     showStep(step + 1);
