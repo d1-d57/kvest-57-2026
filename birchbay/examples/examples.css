@@ -1,0 +1,17 @@
+.examples { max-width: 76rem; }
+.examples h1 { max-width: none; }
+.examples p { max-width: 70ch; }
+.proposal { display: flex; gap: .45rem 1rem; flex-wrap: wrap; align-items: center; margin: 1.15rem 0 1.4rem; }
+.proposal span { color: var(--muted); }
+.example-list { display: grid; align-items: start; gap: .55rem .8rem; }
+.example { background: var(--paper); border-radius: .45rem; }
+.example summary { cursor: pointer; min-block-size: 3rem; padding: .65rem .85rem; }
+.example[open] summary { background: var(--selected); }
+.example-body { padding: .4rem .85rem .85rem; }
+.example-body h2 { font-size: 1.025rem; margin: .55rem 0 .1rem; }
+.example-body ol { margin: .2rem 0; padding-inline-start: 1.35rem; }
+.example-body li + li { margin-top: .2rem; }
+.example-body a { color: var(--action); }
+@media (min-width: 48rem) {
+  .example-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

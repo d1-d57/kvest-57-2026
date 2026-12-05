@@ -128,22 +128,16 @@ button.secondary { background: var(--paper); border-color: var(--line); color: v
 .poster-links a { color: var(--action); }
 @media (max-width: 740px) {
   #cc.festival-shell .festival-header-inner { padding-inline: .85rem; padding-bottom: .35rem; }
-  #cc.festival-shell .festival-brand { max-width: none; }
-  #cc.festival-shell .festival-edition { position: static; grid-column: 2; grid-row: 1; }
-  #cc.festival-shell .festival-nav { display: flex; grid-column: 1 / -1; grid-row: 2; flex-wrap: wrap; justify-content: space-between; }
 }
 
 .festival-header { background: #29514b; color: #f0efea; }
 .festival-header-inner {
-  display: grid; grid-template-columns: auto minmax(0, 1fr) max-content; align-items: center;
-  gap: clamp(.75rem, 2vw, 2rem); min-height: 65px; padding: .55rem clamp(.85rem, 2.5vw, 3.75rem);
+  display: flex; align-items: center;
+  min-height: 54px; padding: .55rem clamp(.85rem, 2.5vw, 3.75rem);
 }
 .festival-header a { color: inherit; text-decoration: none; }
 .festival-header a:hover { color: #e4ce93; }
 .festival-brand { line-height: 1.24; }
-.festival-brand small { display: block; color: #dceae4; font-size: .79rem; }
-.festival-nav { display: flex; justify-content: flex-end; gap: clamp(.75rem, 2vw, 1.9rem); }
-.festival-edition { font-size: .9rem; }
 #intake { border: 0; border-radius: .6rem; }
 #intake footer { border: 0; }
 #intake .choices label, #intake .format-row { border: 0; }
@@ -165,10 +159,6 @@ button.secondary { background: var(--paper); border-color: var(--line); color: v
   .about-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   #intake .step-panel + .step-panel, #intake .other-help { border: 0; padding-inline-start: 0; }
   .step-grid:has(#attendance-time[hidden]) { grid-template-columns: minmax(0, 1fr); }
-}
-@media (max-width: 740px) {
-  #cc.festival-shell .festival-header-inner { grid-template-columns: minmax(0, 1fr) auto; gap: .5rem; }
-  #cc.festival-shell .festival-nav { justify-content: flex-start; }
 }
 
 .form-layout { font-size: clamp(1.05rem, 1.35vw, 1.35rem); }
@@ -350,3 +340,6 @@ button.secondary { background: var(--paper); border-color: var(--line); color: v
 @media (min-width: 56.25rem), (min-width: 50rem) and (hover: hover) {
   #intake .station-routine { font-size: .86em; }
 }
+
+.own-station-tools { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem 1rem; }
+.own-station-tools a { color: var(--action); text-underline-offset: .15em; font-size: .9em; }

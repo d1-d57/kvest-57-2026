@@ -7,20 +7,14 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://math-kluychiki.ru; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Анкета проводящих · Фестиваль 57-й школы</title>
-  <link rel="stylesheet" href="style.css?v=35df0094c9">
+  <link rel="stylesheet" href="style.css?v=b4f503413c">
   <script defer src="form.js?v=9b0898ff7a"></script>
 </head>
 <body>
   <div id="cc" class="festival-shell">
 <header class="festival-header">
 <div class="festival-header-inner">
-<a class="festival-brand" href="https://d1-d57.github.io/kvest-57-2026/birchbay/#format"><strong>Нумервиль</strong> <small>Материалы для проводящих · 13 декабря</small></a>
-<nav aria-label="Разделы фестиваля" class="festival-nav">
-<a href="https://d1-d57.github.io/kvest-57-2026/birchbay/#city">Город</a>
-<a href="https://d1-d57.github.io/kvest-57-2026/birchbay/#festival-stations">Локации</a>
-<a href="https://d1-d57.github.io/kvest-57-2026/birchbay/#festival-atlas">Карта</a>
-</nav>
-<a class="festival-edition" data-edition-switch href="https://d1-d57.github.io/kvest-57-2026/birchbay-illustrated/">С иллюстрациями</a>
+<a class="festival-brand" href="https://d1-d57.github.io/kvest-57-2026/birchbay/"><strong>Нумервиль</strong></a>
 </div>
 </header>
   </div>
@@ -202,7 +196,10 @@
           </div>
         </fieldset>
         <div class="station-details">
-          <label class="inline-choice"><input type="checkbox" name="own_station" value="yes"> Я веду свою станцию</label>
+          <div class="own-station-tools">
+            <label class="inline-choice"><input type="checkbox" name="own_station" value="yes"> Я веду свою станцию</label>
+            <a href="https://d1-d57.github.io/kvest-57-2026/birchbay/examples/" target="_blank" rel="noopener">Примеры станций</a>
+          </div>
           <div class="station-fields">
             <label id="station-field" hidden>Название станции <span class="required-mark" aria-hidden="true">*</span>
               <input name="station" maxlength="150" required disabled>
