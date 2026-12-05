@@ -1622,8 +1622,12 @@ html:has(#cc[data-map-open]) { background: #181e21 }
     grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr);
     gap: clamp(16px,3vw,60px);
   }
-  [data-edition="illustrated"] #cc #games .scene-formats { grid-area: 1 / 1 }
-  [data-edition="illustrated"] #cc #games .scene-gallery { grid-area: 1 / 2 }
+  [data-edition="illustrated"] #cc :is(.city-story, .city-location, .scene-formats, #example .day-route) {
+    grid-area: 1 / 1;
+  }
+  [data-edition="illustrated"] #cc :is(#city, #school, #games, #example) > .scene-gallery {
+    grid-area: 1 / 2;
+  }
   [data-edition="illustrated"] #cc #example .day-route {
     grid-column: auto;
     grid-template-columns: minmax(0,1fr);

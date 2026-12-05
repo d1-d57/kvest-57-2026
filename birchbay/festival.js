@@ -84,13 +84,18 @@
     });
     window.addEventListener('hashchange', () => routeCard.hidePopover());
   }
-  editionLink?.addEventListener('click', () => {
-    if (!location.hash.startsWith('#festival-atlas') || !mapFrame) return;
-    const floor = mapFrame.contentWindow?.location.hash;
-    if (/^#floor-[123]$/.test(floor)) {
-      editionURL.hash = 'festival-atlas/' + floor.slice(1);
-      editionLink.href = editionURL.href;
+  let atlasFloor = null;
+  window.addEventListener('message', event => {
+    const atlasOrigin = location.protocol === 'file:' ? 'null' : location.origin;
+    if (event.source !== mapFrame?.contentWindow || event.origin !== atlasOrigin) return;
+    if (event.data?.type === 'numervil-floor' && [1, 2, 3].includes(event.data.floor)) {
+      atlasFloor = event.data.floor;
     }
+  });
+  editionLink?.addEventListener('click', () => {
+    if (!location.hash.startsWith('#festival-atlas') || !atlasFloor) return;
+    editionURL.hash = 'festival-atlas/floor-' + atlasFloor;
+    editionLink.href = editionURL.href;
   });
 
   function showPage(scroll) {

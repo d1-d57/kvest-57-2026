@@ -232,6 +232,10 @@ function showFloor(number) {
   if (number === floor) return;
   const data = festivalAtlas[number];
   floor = number;
+  if (window.parent !== window) {
+    const targetOrigin = location.protocol === 'file:' ? '*' : location.origin;
+    window.parent.postMessage({type:'numervil-floor', floor}, targetOrigin);
+  }
   atlasLayout.dataset.activeFloor = number;
   for (const link of floorLinks) {
     if (Number(link.dataset.floor) === floor) link.setAttribute('aria-current', 'page');

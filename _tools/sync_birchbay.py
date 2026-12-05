@@ -151,9 +151,10 @@ def illustrated_edition(main):
         for code, label, description in station_copy
     )
     fragments = {
-        "story-split": gallery("story") + '</section>\n'
-                       '<section aria-label="Логистика" class="festival-panel" id="school" hidden>',
-        "logistics-end": gallery("logistics"),
+        "story-art": gallery("story"),
+        "story-split": '</section>\n'
+                       '<section aria-label="Логистика" class="festival-panel" id="school" hidden>'
+                       + gallery("logistics"),
         "mechanics": '<section aria-label="Механики" class="festival-panel" id="games" hidden>'
                      f'{gallery("mechanics")}<ul class="scene-formats">{mechanics_list}</ul></section>',
         "example-art": gallery("example"),
