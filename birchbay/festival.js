@@ -5,6 +5,8 @@
   const links = [...nav.querySelectorAll('a')];
   const pages = [...presentation.querySelectorAll('.festival-panel')];
   const slideHeader = presentation.querySelector('.festival-header');
+  const editionLink = slideHeader.querySelector('[data-edition-switch]');
+  const editionURL = editionLink ? new URL(editionLink.href) : null;
   const desktopSlides = window.matchMedia('(min-width: 901px), (min-width: 741px) and (orientation: landscape) and (hover: hover) and (pointer: fine)');
   let fitRequest = 0;
 
@@ -108,6 +110,10 @@
   });
 
   function showPage(scroll) {
+    if (editionURL) {
+      editionURL.hash = location.hash;
+      editionLink.href = editionURL.href;
+    }
     const id = location.hash === '#games' ? 'festival-stations' : location.hash.slice(1);
     const target = document.getElementById(id);
     const zone = target?.matches('#festival-stations .school-place') ? target : null;
@@ -146,21 +152,6 @@
     if (event.target.tagName === 'DETAILS') scheduleFit();
   }, true);
 
-  const statusWrap = document.querySelector('.catalog-note');
-  const statusButton = statusWrap.querySelector('button');
-  const statusText = statusWrap.querySelector('.note-text');
-  let pinned = false;
-  function displayStatus(visible) {
-    statusText.hidden = !visible;
-    statusButton.setAttribute('aria-expanded', String(visible));
-  }
-  statusWrap.addEventListener('pointerenter', e => {if (e.pointerType === 'mouse') displayStatus(true);});
-  statusWrap.addEventListener('pointerleave', () => {if (!pinned) displayStatus(false);});
-  statusButton.addEventListener('focus', () => displayStatus(true));
-  statusButton.addEventListener('click', () => {pinned = !pinned; displayStatus(pinned);});
-  statusButton.addEventListener('blur', () => {pinned = false; displayStatus(false);});
-  statusButton.addEventListener('keydown', e => {if (e.key === 'Escape') {pinned = false; displayStatus(false);}});
-  document.addEventListener('pointerdown', e => {if (!statusWrap.contains(e.target)) {pinned = false; displayStatus(false);}});
   // Measure in viewport pixels. The cards sit outside the scaled slide.
   let exampleButton = null;
   let exampleCard = null;

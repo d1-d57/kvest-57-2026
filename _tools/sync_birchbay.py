@@ -1,4 +1,4 @@
-"""Собрать читательские блоки Бёрчбея из birchbay-editorial.html."""
+"""Собрать две версии Нумервиля из общего текста и основной страницы."""
 
 import argparse
 from pathlib import Path
@@ -7,10 +7,16 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "_tools" / "birchbay-editorial.html"
-EDITIONS = (
-    ROOT / "birchbay" / "index.html",
-    ROOT / "birchbay" / "BIRCHBAY.html",
-)
+MAIN = ROOT / "birchbay" / "index.html"
+OFFLINE = ROOT / "birchbay" / "BIRCHBAY.html"
+ILLUSTRATED = ROOT / "birchbay-illustrated" / "index.html"
+EDITION_LINK = '<a class="festival-edition" data-edition-switch href="../birchbay-illustrated/">С иллюстрациями</a>'
+ILLUSTRATIONS = {
+    "port": "Ладьи у Причала",
+    "fair": "Ярмарка Нумервиля",
+    "workshops": "Мастерские во Дворце",
+}
+LOCAL_URL = re.compile(r'((?:href|src)=")(?![.#/?]|[a-z][a-z0-9+.-]*:)([^"]+)(")', re.I)
 BLOCK = re.compile(
     r"(<!-- editorial:(?P<name>[a-z0-9-]+) -->\n)"
     r"(?P<content>.*?)\n(<!-- /editorial:(?P=name) -->)",
@@ -50,21 +56,38 @@ def render(html, blocks, *, offline=False):
     return BLOCK.sub(fill, html)
 
 
+def illustrated_edition(main):
+    if main.count(EDITION_LINK) != 1 or main.count('<html lang="ru">') != 1:
+        raise ValueError("В основном шаблоне нужен один переключатель редакций.")
+    html = LOCAL_URL.sub(r"\1../birchbay/\2\3", main)
+    html = html.replace('<html lang="ru">', '<html lang="ru" data-edition="illustrated">', 1)
+    html = html.replace(EDITION_LINK, EDITION_LINK.replace("../birchbay-illustrated/", "../birchbay/")
+                        .replace("С иллюстрациями", "Без иллюстраций"))
+    for name, alt in ILLUSTRATIONS.items():
+        marker = f"<!-- edition:art-{name} -->"
+        if html.count(marker) != 1:
+            raise ValueError(f"В основном шаблоне нужен один маркер {marker}")
+        html = html.replace(marker, f'<img class="floor-art" src="../numervil/posters/art/{name}.webp" '
+                            f'alt="{alt}" width="1491" height="1055">')
+    return '<!-- Собрано _tools/sync_birchbay.py из основной страницы. -->\n' + html
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="проверить сборки без записи")
     args = parser.parse_args()
 
     blocks = editorial_blocks(SOURCE.read_text(encoding="utf-8"))
-    changed = {}
-    for path in EDITIONS:
-        original = path.read_text(encoding="utf-8")
-        try:
-            updated = render(original, blocks, offline=path.name == "BIRCHBAY.html")
-        except ValueError as error:
-            parser.exit(1, f"{path.relative_to(ROOT)}: {error}\n")
-        if original != updated:
-            changed[path] = updated
+    try:
+        main_page = render(MAIN.read_text(encoding="utf-8"), blocks)
+        offline_page = render(OFFLINE.read_text(encoding="utf-8"), blocks, offline=True)
+        outputs = {MAIN: main_page, OFFLINE: offline_page, ILLUSTRATED: illustrated_edition(main_page)}
+    except ValueError as error:
+        parser.exit(1, f"{error}\n")
+    changed = {
+        path: html for path, html in outputs.items()
+        if not path.is_file() or path.read_text(encoding="utf-8") != html
+    }
 
     if args.check and changed:
         paths = ", ".join(str(path.relative_to(ROOT)) for path in changed)
