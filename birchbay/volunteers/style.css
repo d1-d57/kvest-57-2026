@@ -97,7 +97,7 @@ button.secondary { background: var(--paper); border-color: var(--line); color: v
 
 #parking-fields { margin-block: .8rem 0; }
 #car-fields { margin-block: .5rem 0; }
-#car-fields > label, #station-field { margin-top: .5rem; }
+#car-fields > label { margin-top: .5rem; }
 
 .contact-choice { display: flex; align-items: flex-start; gap: .45rem; padding-block: .4rem; width: fit-content; font-size: .9rem; }
 
@@ -155,7 +155,7 @@ button.secondary { background: var(--paper); border-color: var(--line); color: v
 .poster-choice { display: flex; align-items: baseline; flex-wrap: wrap; gap: .35rem 1rem; margin-top: .65rem; }
 .poster-links a { border-radius: .35rem; padding: .2rem .55rem; background: var(--selected); text-decoration: none; }
 .poster-links a:hover { text-decoration: underline; }
-#station-field, .other-help > label { margin-top: .65rem; }
+
 #parking-fields, #car-fields { margin-block: .4rem; }
 @media (min-width: 56.25rem), (min-width: 50rem) and (hover: hover) {
   body:has(.form-layout) { display: flex; flex-direction: column; min-height: 100svh; }
@@ -178,7 +178,7 @@ button.secondary { background: var(--paper); border-color: var(--line); color: v
 .form-layout input[type=checkbox], .form-layout input[type=radio] { inline-size: 1.05em; block-size: 1.05em; flex: none; }
 .form-layout .step-actions button { padding-inline: clamp(1rem, 1.8vw, 2rem); }
 .format-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem 1rem; margin-bottom: .65rem; }
-#festival-formats .format-heading p { margin: 0; }
+#intake .format-heading p { margin: 0; }
 #intake .select-all { font-size: .9em; margin: 0; min-height: 2rem; }
 #festival-formats .format-options { gap: .5rem; }
 #intake .format-row { position: relative; display: block; min-height: 3.65rem; border-radius: .45rem; background: var(--district, #e1ece6); }
@@ -199,7 +199,7 @@ button.secondary { background: var(--paper); border-color: var(--line); color: v
 .station-details textarea { max-block-size: 12rem; }
 @media (min-width: 56.25rem), (min-width: 50rem) and (hover: hover) {
   #festival-formats .format-options { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .station-details { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .station-fields:has(#station-field:not([hidden])) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #intake .format-row { min-height: 4.65rem; }
 }
 
@@ -271,8 +271,8 @@ button.secondary { background: var(--paper); border-color: var(--line); color: v
   #intake[data-expanded-step="3"] footer { grid-area: footer; }
   #intake[data-expanded-step="3"] .step[aria-labelledby=participation-title] .step-grid { grid-template-columns: 1fr; }
   #intake[data-expanded-step="3"] .step[aria-labelledby=participation-title] .poster-choice { margin-top: .28rem; }
-  #festival-formats .format-heading { gap: .15rem .5rem; margin-bottom: .3rem; }
-  #festival-formats .format-heading p { font-size: .9em; }
+  #intake .format-heading { gap: .15rem .5rem; margin-bottom: .3rem; }
+  #intake .format-heading p { font-size: .9em; }
   #festival-formats .format-options { gap: .27rem; }
   #intake .select-all { min-height: 1.45rem; }
   #intake .format-row { min-height: clamp(2.45rem, 5.8vh, 3.6rem); }
@@ -280,7 +280,6 @@ button.secondary { background: var(--paper); border-color: var(--line); color: v
   #intake .format-row small { margin-top: .12rem; }
   .station-details { gap: .3rem .8rem; margin-top: .38rem; }
   .station-details .inline-choice { min-height: 1.45rem; }
-  #station-field { margin-top: .3rem; }
 }
 
 @media (min-width: 56.25rem), (min-width: 50rem) and (hover: hover) {
@@ -326,4 +325,23 @@ button.secondary { background: var(--paper); border-color: var(--line); color: v
   #intake[data-expanded-step="3"] .format-row .format-details {
     inset-block: auto calc(100% - .15rem);
   }
+}
+
+#intake .format-heading h2 { margin: 0; }
+#intake .format-heading p { color: var(--muted); }
+#intake .decoration-address { display: inline; white-space: normal; font-size: .85em; }
+.station-fields { display: grid; align-items: start; gap: .45rem .8rem; }
+#intake .choice-hint { position: relative; }
+.choice-tip {
+  display: none; position: absolute; z-index: 4; inset: 100% auto auto 0; pointer-events: none;
+  padding: .3rem .55rem; background: var(--paper); color: var(--ink);
+  box-shadow: 0 .25rem .75rem #14332b45; border-radius: .35rem; font-size: .9em;
+}
+.choice-hint:focus-within .choice-tip { display: block; }
+@media (hover: hover) {
+  .choice-hint:hover .choice-tip { display: block; }
+}
+@media (min-width: 56.25rem), (min-width: 50rem) and (hover: hover) {
+  #intake .format-heading { justify-content: flex-start; }
+  #intake .format-heading .select-all { margin-inline-start: auto; }
 }

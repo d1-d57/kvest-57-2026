@@ -7,7 +7,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://math-kluychiki.ru; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Анкета проводящих · Фестиваль 57-й школы</title>
-  <link rel="stylesheet" href="style.css?v=4515095913">
+  <link rel="stylesheet" href="style.css?v=0c30badbed">
   <script defer src="form.js?v=06c8d189ab"></script>
 </head>
 <body>
@@ -50,8 +50,8 @@
               </select>
             </label>
             <div class="choices compact">
-              <label><input type="checkbox" name="volunteer_hours" value="yes"> Волонтёрские часы</label>
-              <label id="practice-choice" hidden><input type="checkbox" name="practice" value="yes" disabled> Педпрактика</label>
+              <label class="choice-hint"><input type="checkbox" name="volunteer_hours" value="yes" aria-label="Волонтёрские часы" aria-describedby="hours-hint"> Волонтёрские часы<span class="choice-tip" id="hours-hint" role="tooltip">Хочу оформить волонтёрские часы</span></label>
+              <label id="practice-choice" class="choice-hint" hidden><input type="checkbox" name="practice" value="yes" aria-label="Педпрактика" aria-describedby="practice-hint" disabled> Педпрактика<span class="choice-tip" id="practice-hint" role="tooltip">Хочу оформить педагогическую практику</span></label>
             </div>
           </div>
           <div class="step-panel contact-fields">
@@ -59,7 +59,7 @@
               <input name="telegram" maxlength="150" placeholder="@username" required>
             </label>
             <label class="contact-choice"><input type="checkbox" name="no_telegram"> У меня нет Telegram</label>
-            <p class="optional" id="contact-hint" hidden>Укажите хотя бы один способ связи <span class="required-mark" aria-hidden="true">*</span></p>
+            <p class="optional" id="contact-hint" hidden>Укажите хотя бы один способ <span class="required-mark" aria-hidden="true">*</span></p>
             <div class="columns contact-options">
               <label>Телефон
                 <input type="tel" name="phone" maxlength="40" autocomplete="tel">
@@ -98,8 +98,8 @@
                 <label>Марка <span class="required-mark" aria-hidden="true">*</span><input name="car_make" maxlength="70" required></label>
                 <label>Госномер <span class="required-mark" aria-hidden="true">*</span><input name="car_plate" maxlength="30" required></label>
               </div>
-              <label>ФИО водителя <span class="optional">если отличается</span>
-                <input name="driver_name" maxlength="100">
+              <label>ФИО водителя
+                <input name="driver_name" maxlength="100" placeholder="Если отличается">
               </label>
             </fieldset>
           </fieldset>
@@ -115,9 +115,9 @@
             </label>
           </div>
           <fieldset class="step-panel">
-            <legend>Оформление школы</legend>
+            <legend>Помощь с оформлением</legend>
             <div class="choices compact">
-              <label><input type="checkbox" name="preparation" value="hang"> Помогу с оформлением накануне, 12 декабря после 16:00 · у кабинета 17</label>
+              <label><input type="checkbox" name="preparation" value="hang"> <span>Приду оформлять <small class="decoration-address">12.12 после 16:00 · у кабинета 17</small></span></label>
             </div>
             <div class="poster-choice">
               <label class="inline-choice"><input type="checkbox" name="preparation" value="poster"> Оформлю постер</label>
@@ -131,12 +131,12 @@
       </section>
 
       <section class="step" aria-labelledby="formats-title" hidden>
-        <h2 id="formats-title" tabindex="-1">Где хотите помочь</h2>
+        <div class="format-heading">
+          <h2 id="formats-title" tabindex="-1">Где готовы помочь</h2>
+          <p>Цвет обозначает квартал</p>
+          <label class="inline-choice select-all"><input id="select-all" type="checkbox"> Выбрать всё</label>
+        </div>
         <fieldset id="festival-formats" aria-labelledby="formats-title">
-          <div class="format-heading">
-            <p>Каждый цвет обозначает квартал города с несколькими станциями.</p>
-            <label class="inline-choice select-all"><input id="select-all" type="checkbox"> Выбрать всё</label>
-          </div>
           <div class="format-options">
             <div class="format-row" data-district="quantik">
               <label><input type="checkbox" name="preferences" value="Предметные головоломки" aria-label="Квантик" aria-describedby="info-quantik-desc"><span><strong>Квантик</strong><small>Портовый квартал</small></span></label>
@@ -202,15 +202,15 @@
           </div>
         </fieldset>
         <div class="station-details">
-          <div class="step-panel">
-            <label class="inline-choice"><input type="checkbox" name="own_station" value="yes"> Я веду свою станцию</label>
+          <label class="inline-choice"><input type="checkbox" name="own_station" value="yes"> Я веду свою станцию</label>
+          <div class="station-fields">
             <label id="station-field" hidden>Название станции <span class="required-mark" aria-hidden="true">*</span>
               <input name="station" maxlength="150" required disabled>
             </label>
+            <label>Комментарии
+              <textarea name="note" rows="2" maxlength="500"></textarea>
+            </label>
           </div>
-          <label>Комментарии
-            <textarea name="note" rows="2" maxlength="500"></textarea>
-          </label>
         </div>
       </section>
 
