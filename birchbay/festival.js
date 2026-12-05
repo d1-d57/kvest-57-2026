@@ -8,20 +8,11 @@
   const editionLink = slideHeader.querySelector('[data-edition-switch]');
   const editionURL = editionLink ? new URL(editionLink.href) : null;
   const desktopSlides = window.matchMedia('(min-width: 901px), (min-width: 741px) and (orientation: landscape) and (hover: hover) and (pointer: fine)');
-  const stationViews = document.documentElement.hasAttribute('data-edition')
+  const exampleOnLocations = document.documentElement.hasAttribute('data-edition')
     ? null
-    : document.createElement('nav');
-  let requestedStationFocus = null;
-  if (stationViews) {
-    stationViews.className = 'station-views';
-    stationViews.setAttribute('aria-label', 'Раздел «Локации»');
-    stationViews.innerHTML = '<a href="#festival-stations">Кварталы</a><a href="#example">Пример дня</a>';
-    stationViews.addEventListener('click', event => {
-      const link = event.target.closest('a');
-      if (event.detail === 0 && link && !event.ctrlKey && !event.metaKey && link.hash !== location.hash) {
-        requestedStationFocus = link;
-      }
-    });
+    : presentation.querySelector('#example .day-timeline');
+  if (exampleOnLocations) {
+    presentation.querySelector('#festival-stations .festival-locations-footer').before(exampleOnLocations);
   }
   let fitRequest = 0;
 
@@ -94,7 +85,8 @@
       editionLink.href = editionURL.href;
     }
     const [section, mapFloor] = location.hash.slice(1).split('/');
-    const id = ['game', 'games'].includes(section)
+    const openExampleOnLocations = section === 'example' && exampleOnLocations;
+    const id = ['game', 'games'].includes(section) || openExampleOnLocations
       ? 'festival-stations'
       : section === 'fabula' ? 'city' : section;
     if (id === 'festival-atlas' && /^floor-[123]$/.test(mapFloor)) {
@@ -110,35 +102,20 @@
       place.toggleAttribute('data-selected', place === zone);
     }
     const active = Math.max(index, 0);
-    const focusedStationView = requestedStationFocus?.hash === '#' + pages[active].id
-      ? requestedStationFocus
-      : stationViews?.contains(document.activeElement) ? document.activeElement : null;
-    requestedStationFocus = null;
     for (const [i, page] of pages.entries()) {
       page.hidden = i !== active;
     }
     const activePage = pages[active];
-    const stationPage = ['festival-stations', 'example'].includes(activePage.id);
-    if (stationViews && stationPage) {
-      if (stationViews.parentElement !== activePage) {
-        activePage.prepend(stationViews);
-        focusedStationView?.focus({preventScroll:true});
-      }
-      for (const link of stationViews.querySelectorAll('a')) {
-        if (link.hash === '#' + activePage.id) link.setAttribute('aria-current', 'page');
-        else link.removeAttribute('aria-current');
-      }
-    }
-    const navPage = stationViews && stationPage ? 'festival-stations' : activePage.id;
     presentation.toggleAttribute('data-map-open', activePage.id === 'festival-atlas');
     for (const link of links) {
-      if (link.hash === '#' + navPage) link.setAttribute('aria-current', 'page');
+      if (link.hash === '#' + activePage.id) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     }
     fitSlide();
     if (scroll) requestAnimationFrame(() => {
       if (zone) zone.focus({preventScroll:true});
-      if (!desktopSlides.matches && (zone || id === 'school')) target.scrollIntoView({block:'start'});
+      if (!desktopSlides.matches && openExampleOnLocations) exampleOnLocations.scrollIntoView({block:'start'});
+      else if (!desktopSlides.matches && (zone || id === 'school')) target.scrollIntoView({block:'start'});
       else window.scrollTo(0, 0);
     });
   }
@@ -324,7 +301,6 @@
 
   function changeSection(event) {
     if (zoneCard.matches(':popover-open')) return;
-    if (stationViews?.contains(event.target)) return;
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (event.target.isContentEditable || event.target.closest?.('input, textarea, select')) return;
     if (exampleCard && exampleCard !== hoverExample) return;

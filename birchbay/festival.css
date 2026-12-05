@@ -1668,36 +1668,51 @@ html:has(#cc[data-map-open]) { background: #181e21 }
   }
 }
 
-#cc .station-views {
-  grid-column: 1 / -1;
-  justify-self: start;
-  display: inline-grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: center;
-  padding: 2px;
-  border: 1px solid var(--festival-rule);
-  border-radius: 6px;
-  font: 600 .95rem/1.2 var(--festival-sans);
+
+html:not([data-edition]) #cc #festival-stations .day-timeline {
+  grid-column: auto;
+  grid-template-columns: minmax(0, 1fr);
 }
-#cc .station-views a {
-  display: grid;
-  place-items: center;
-  min-height: 36px;
-  padding: 3px 12px;
-  border-radius: 4px;
-  color: var(--festival-muted);
-  text-decoration: none;
-}
-#cc .station-views a:is(:hover, [aria-current="page"]) {
-  color: var(--festival-gold);
-  background: var(--festival-panel);
-}
-@media (min-width: 741px) and (hover: hover) {
+html:not([data-edition]) #cc #festival-stations .day-address { display: inline }
+@media screen and (min-width: 741px) and (hover: hover) {
   html:not([data-edition]) #cc #festival-stations[data-fit] {
-    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    column-gap: clamp(24px, 4vw, 72px);
   }
-  html:not([data-edition]) #cc #example[data-fit] {
-    grid-template-rows: auto minmax(0, 1fr);
-    row-gap: clamp(9px, 1.8vh, 20px);
+  html:not([data-edition]) #cc #festival-stations .station-rule,
+  html:not([data-edition]) #cc #festival-stations .station-directory,
+  html:not([data-edition]) #cc #festival-stations .festival-locations-footer {
+    grid-column: 1;
+  }
+  html:not([data-edition]) #cc #festival-stations .station-rule {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: .35em;
+    font-size: clamp(15px, min(1.3vw, 2.3vh), 21px);
+  }
+  html:not([data-edition]) #cc #festival-stations .school-place {
+    display: block;
+    align-content: center;
+    padding-block: clamp(4px, .7vh, 12px);
+    font-size: clamp(15px, min(1.3vw, 2.15vh), 20px);
+  }
+  html:not([data-edition]) #cc #festival-stations .station-heading {
+    display: flex;
+    margin-bottom: .15em;
+  }
+  html:not([data-edition]) #cc #festival-stations .festival-locations-footer {
+    justify-content: flex-start;
+  }
+  html:not([data-edition]) #cc #festival-stations .day-timeline {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    grid-template-rows: auto auto minmax(0, 1fr);
+    align-self: stretch;
+  }
+  html:not([data-edition]) #cc #festival-stations .day-list {
+    display: grid;
+    grid-template-rows: repeat(13, minmax(min-content, 1fr));
+  }
+  html:not([data-edition]) #cc #festival-stations .day-list li {
+    align-content: center;
   }
 }
