@@ -1439,74 +1439,8 @@ html:has(#cc[data-map-open]) { background: #181e21 }
 }
 #cc .route-card .day-list li { padding-block: .2em }
 #cc .route-card .day-lead { margin-bottom: .6em }
-#cc .venue-floor {
-  margin: 0;
-  padding-block-end: .38em;
-  border-bottom: 1px solid var(--festival-rule);
-  color: var(--festival-green);
-  font: 600 clamp(17px, min(1.47vw, 2.31vh), 26px)/1.14 var(--festival-sans);
-}
-#cc .floor-programme h3 {
-  margin: 0 0 .22em;
-  color: var(--festival-gold);
-  font: 600 1.28em/1.1 var(--festival-sans);
-}
-#cc .floor-programme .quarter-name {
-  margin: 0 0 .45em;
-  color: var(--festival-green);
-  font-size: .85em;
-}
-#cc .floor-programme .district-intro {
-  margin: 0;
-  color: var(--festival-ink);
-  line-height: 1.3;
-}
-#cc .floor-programme .festival-place {
-  margin: 0;
-  padding-block: .52em 0;
-  border-top: 1px solid var(--festival-rule);
-  color: var(--festival-muted);
-  font: 400 clamp(15px, min(1.28vw, 2vh), 22px)/1.24 var(--festival-sans);
-}
 @media (min-width: 741px) {
   #cc .festival-header-inner { grid-template-columns: auto minmax(0,1fr) max-content }
-}
-@media (min-width: 741px) {
-  #cc #festival-stations[data-fit] {
-    grid-template-columns: minmax(0,1fr);
-    grid-template-rows: minmax(0,1fr) auto;
-    align-content: stretch;
-    gap: 7px;
-    padding-block: clamp(10px,2.4vh,24px) 7px;
-  }
-  #cc #festival-stations[data-fit] .floor-programme {
-    align-self: stretch;
-    grid-template-columns: repeat(3,minmax(0,1fr));
-    gap: clamp(12px,2vw,32px);
-  }
-  #cc #festival-stations[data-fit] .floor-programme .venue-column {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    border: 1px solid var(--festival-rule);
-    border-radius: 6px;
-    background: var(--festival-panel);
-  }
-  #cc .floor-programme .venue-floor,
-  #cc .floor-programme .festival-place { padding: .65em clamp(10px,1.35vw,25px) }
-  #cc .floor-programme .festival-place {
-    order: 2;
-    min-height: 2.85em;
-    align-content: center;
-  }
-  #cc #festival-stations[data-fit] .floor-programme .school-place {
-    flex: 1;
-    justify-content: center;
-    border-top: 1px solid var(--festival-rule);
-    margin: 0;
-    padding: clamp(8px,2vh,28px) clamp(10px,1.35vw,25px);
-    font-size: clamp(17px, min(1.52vw, 2.4vh), 26px);
-  }
 }
 @media screen and (max-width: 740px), screen and (max-width: 960px) and (pointer: coarse) {
   #cc .festival-header-inner {
@@ -1567,29 +1501,6 @@ html:has(#cc[data-map-open]) { background: #181e21 }
   font-size: 1.3rem;
   cursor: pointer;
 }
-[data-edition="illustrated"] #cc .scene-formats {
-  display: grid;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: clamp(17px, 2.7vh, 25px);
-}
-[data-edition="illustrated"] #cc .scene-formats li {
-  padding: .35em 0;
-  border-bottom: 1px solid var(--festival-rule);
-}
-[data-edition="illustrated"] #cc .scene-formats p {
-  margin: 0;
-  color: var(--festival-muted);
-  font-size: .79em;
-  line-height: 1.28;
-}
-[data-edition="illustrated"] #cc #festival-stations .district-intro { display: none }
-[data-edition="illustrated"] #cc .scene-formats a {
-  color: var(--festival-gold);
-  text-decoration: none;
-}
-[data-edition="illustrated"] #cc .scene-formats a:hover { text-decoration: underline }
 [data-edition="illustrated"] #cc #picture {
   position: fixed;
   inset: 0;
@@ -1618,14 +1529,14 @@ html:has(#cc[data-map-open]) { background: #181e21 }
 @media (min-width: 901px) {
   [data-edition="illustrated"] #cc .festival-header-inner { column-gap: clamp(8px,1.3vw,24px) }
   [data-edition="illustrated"] #cc .festival-nav { gap: clamp(8px,1.5vw,25px) }
-  [data-edition="illustrated"] #cc :is(#school, #games, #example) {
+  [data-edition="illustrated"] #cc :is(#school, #example) {
     grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr);
     gap: clamp(16px,3vw,60px);
   }
-  [data-edition="illustrated"] #cc :is(.city-story, .city-location, .scene-formats, #example .day-route) {
+  [data-edition="illustrated"] #cc :is(.city-story, .city-location, #example .day-route) {
     grid-area: 1 / 1;
   }
-  [data-edition="illustrated"] #cc :is(#city, #school, #games, #example) > .scene-gallery {
+  [data-edition="illustrated"] #cc :is(#city, #school, #example) > .scene-gallery {
     grid-area: 1 / 2;
   }
   [data-edition="illustrated"] #cc #example .day-route {

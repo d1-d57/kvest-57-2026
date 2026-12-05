@@ -100,13 +100,13 @@
 
   function showPage(scroll) {
     if (editionURL) {
-      editionURL.hash = illustrated && /^#games?$/.test(location.hash)
+      editionURL.hash = /^#games?$/.test(location.hash)
         ? '#festival-stations'
         : location.hash || '#format';
       editionLink.href = editionURL.href;
     }
     const [section, mapFloor] = location.hash.slice(1).split('/');
-    const id = section === 'games' && !illustrated
+    const id = ['game', 'games'].includes(section)
       ? 'festival-stations'
       : section === 'fabula' ? 'city' : section;
     if (id === 'festival-atlas' && /^floor-[123]$/.test(mapFloor)) {

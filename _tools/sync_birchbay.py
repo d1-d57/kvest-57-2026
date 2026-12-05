@@ -132,7 +132,7 @@ def illustrated_edition(main):
     html = html.replace(edition_link(), edition_link(illustrated=True))
     nav_items = (
         ("city", "Сюжет"), ("school", "Логистика"),
-        ("festival-stations", "Локации"), ("games", "Механики"),
+        ("festival-stations", "Локации"),
         ("example", "Пример"), ("festival-atlas", "Карта"),
     )
     nav = '<nav aria-label="Разделы фестиваля" class="festival-nav">\n'
@@ -142,24 +142,12 @@ def illustrated_edition(main):
     if count != 1:
         raise ValueError("В основном шаблоне отсутствует навигация фестиваля.")
     html = html.replace('id="school" role="region"', 'id="school-directory" role="region"')
-    station_copy = re.findall(
-        r'<section class="school-place" id="([^"]+)"[^>]*>\s*<h3>([^<]+)</h3>\s*'
-        r'<p class="quarter-name">[^<]+</p>\s*<p class="district-intro">([^<]+)</p>',
-        html,
-    )
-    if not station_copy:
-        raise ValueError("Для экрана механик нужны описания из раздела локаций.")
-    mechanics_list = "".join(
-        f'<li><a href="#{code}">{label}</a><p>{description}</p></li>'
-        for code, label, description in station_copy
-    )
     fragments = {
         "story-art": gallery("story"),
         "story-split": '</section>\n'
                        '<section aria-label="Логистика" class="festival-panel" id="school" hidden>'
                        + gallery("logistics"),
-        "mechanics": '<section aria-label="Механики" class="festival-panel" id="games" hidden>'
-                     f'{gallery("mechanics")}<ul class="scene-formats">{mechanics_list}</ul></section>',
+        "mechanics-art": gallery("mechanics"),
         "example-art": gallery("example"),
         "picture": '<dialog id="picture" aria-label="Увеличенная иллюстрация">'
                    '<button class="picture-close" aria-label="Закрыть" type="button" autofocus>×</button>'
