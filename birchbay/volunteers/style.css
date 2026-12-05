@@ -256,7 +256,7 @@ button.secondary { background: var(--paper); border-color: var(--line); color: v
   #intake .step-actions button { min-block-size: 2.65rem; padding-block: .42rem; }
   #intake .feedback { min-block-size: 2.8em; }
   #intake .feedback p { margin: 0; line-height: 1.3; }
-  #intake[data-expanded-step="3"] {
+  #intake {
     display: grid;
     grid-template-columns: minmax(12rem, .34fr) minmax(0, 1fr);
     grid-template-areas: "meta meta" "about about" "participation formats" "footer footer";
@@ -264,13 +264,13 @@ button.secondary { background: var(--paper); border-color: var(--line); color: v
     align-items: start;
     column-gap: clamp(.85rem, 2.2vw, 2.4rem);
   }
-  #intake[data-expanded-step="3"] .form-meta { grid-area: meta; }
-  #intake[data-expanded-step="3"] .step[aria-labelledby=about-title] { grid-area: about; }
-  #intake[data-expanded-step="3"] .step[aria-labelledby=participation-title] { grid-area: participation; }
-  #intake[data-expanded-step="3"] .step[aria-labelledby=formats-title] { grid-area: formats; }
-  #intake[data-expanded-step="3"] footer { grid-area: footer; }
-  #intake[data-expanded-step="3"] .step[aria-labelledby=participation-title] .step-grid { grid-template-columns: 1fr; }
-  #intake[data-expanded-step="3"] .step[aria-labelledby=participation-title] .poster-choice { margin-top: .28rem; }
+  #intake .form-meta { grid-area: meta; }
+  #intake .step[aria-labelledby=about-title] { grid-area: about; }
+  #intake .step[aria-labelledby=participation-title] { grid-area: participation; }
+  #intake .step[aria-labelledby=formats-title] { grid-area: formats; }
+  #intake footer { grid-area: footer; }
+  #intake .step[aria-labelledby=participation-title] .step-grid { grid-template-columns: 1fr; }
+  #intake .step[aria-labelledby=participation-title] .poster-choice { margin-top: .28rem; }
   #intake .format-heading { gap: .15rem .5rem; margin-bottom: .3rem; }
   #intake .format-heading p { font-size: .9em; }
   #festival-formats .format-options { gap: .27rem; }
@@ -293,9 +293,9 @@ button.secondary { background: var(--paper); border-color: var(--line); color: v
 }
 
 @media (min-width: 56.25rem), (min-width: 50rem) and (hover: hover) {
-  #intake[data-expanded-step="3"] .poster-choice { display: grid; gap: .15rem; }
-  #intake[data-expanded-step="3"] .poster-links { gap: .2rem; }
-  #intake[data-expanded-step="3"] .poster-links a { padding: .12rem .35rem; }
+  #intake .poster-choice { display: grid; gap: .15rem; }
+  #intake .poster-links { gap: .2rem; }
+  #intake .poster-links a { padding: .12rem .35rem; }
 }
 @media (min-width: 56.25rem) and (max-height: 800px),
        (min-width: 50rem) and (hover: hover) and (max-height: 800px) {
@@ -318,11 +318,11 @@ button.secondary { background: var(--paper); border-color: var(--line); color: v
 
 @media (min-width: 56.25rem) and (max-height: 640px),
        (min-width: 50rem) and (hover: hover) and (max-height: 640px) {
-  #intake[data-expanded-step="3"] { zoom: .87; }
+  #intake { zoom: .85; }
 }
 
 @media (min-width: 50rem) and (hover: hover) and (max-height: 700px) {
-  #intake[data-expanded-step="3"] .format-row .format-details {
+  #intake .format-row .format-details {
     inset-block: auto calc(100% - .15rem);
   }
 }
@@ -344,4 +344,9 @@ button.secondary { background: var(--paper); border-color: var(--line); color: v
 @media (min-width: 56.25rem), (min-width: 50rem) and (hover: hover) {
   #intake .format-heading { justify-content: flex-start; }
   #intake .format-heading .select-all { margin-inline-start: auto; }
+}
+
+#intake .station-routine { margin: 0 0 .35rem; line-height: 1.28; }
+@media (min-width: 56.25rem), (min-width: 50rem) and (hover: hover) {
+  #intake .station-routine { font-size: .86em; }
 }

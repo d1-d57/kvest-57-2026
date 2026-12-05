@@ -48,7 +48,6 @@ function updateNavigation() {
 
 function showStep(index, focus = true) {
   step = index;
-  form.dataset.expandedStep = String(step + 1);
   for (const [position, section] of steps.entries()) section.hidden = position > index;
   updateNavigation();
   if (focus) {
