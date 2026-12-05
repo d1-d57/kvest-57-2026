@@ -123,7 +123,8 @@ button.secondary { background: var(--paper); border-color: var(--line); color: v
 }
 
 #cc.festival-shell { min-height: 0; }
-.form-layout > h1 { margin-bottom: 1rem; }
+.form-intro { margin-bottom: 1rem; }
+.form-intro p { margin: .4rem 0 0; max-width: 62ch; color: var(--muted); line-height: 1.32; }
 .poster-links { display: flex; flex-wrap: wrap; gap: .25rem .4rem; }
 .poster-links a { color: var(--action); }
 @media (max-width: 740px) {
@@ -227,7 +228,8 @@ button.secondary { background: var(--paper); border-color: var(--line); color: v
 @media (min-width: 56.25rem), (min-width: 50rem) and (hover: hover) {
   .festival-header-inner { min-height: clamp(42px, 6.7vh, 58px); }
   .form-layout { padding-block: clamp(.5rem, 1.65vh, 1.2rem); font-size: clamp(.875rem, 2.2vh, 1.1rem); }
-  .form-layout > h1 { margin-bottom: clamp(.35rem, 1vh, .8rem); font-size: clamp(1.55rem, 5.2vh, 2.6rem); }
+  .form-intro { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: center; gap: .3rem clamp(.8rem, 2.1vw, 2.4rem); margin-bottom: clamp(.35rem, 1vh, .8rem); }
+  .form-intro h1 { font-size: clamp(1.55rem, 5.2vh, 2.6rem); }
   .form-layout .step h2 { margin-bottom: .4rem; font-size: clamp(1.15rem, 3.1vh, 1.55rem); }
   .form-layout #intake { padding-block-end: .55rem; }
   .form-layout .form-meta { margin-top: .5rem; }
@@ -291,7 +293,9 @@ button.secondary { background: var(--paper); border-color: var(--line); color: v
        (min-width: 50rem) and (hover: hover) and (max-height: 800px) {
   .festival-header-inner { min-height: 42px; padding-block: .3rem; }
   .form-layout { padding-block: .4rem; }
-  .form-layout > h1 { font-size: clamp(1.45rem, 4.3vh, 2rem); margin-bottom: .28rem; }
+  .form-intro { margin-bottom: .28rem; }
+  .form-intro h1 { font-size: clamp(1.45rem, 4.3vh, 2rem); }
+  .form-intro p { margin: 0; font-size: .92em; }
   #intake .form-meta { margin-top: .32rem; }
   .form-layout .step h2 { font-size: 1.15rem; margin-bottom: .2rem; }
   #intake .step { margin-block: .12rem .3rem; }
@@ -343,3 +347,9 @@ button.secondary { background: var(--paper); border-color: var(--line); color: v
 
 .own-station-tools { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem 1rem; }
 .own-station-tools a { color: var(--action); text-underline-offset: .15em; font-size: .9em; }
+
+@media (min-width: 56.25rem) and (max-height: 640px),
+       (min-width: 50rem) and (hover: hover) and (max-height: 640px) {
+  .form-layout { padding-block: .3rem; }
+  .form-intro p { line-height: 1.16; }
+}
