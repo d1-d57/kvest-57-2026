@@ -4,7 +4,6 @@
   const nav = presentation.querySelector('.festival-nav');
   const links = [...nav.querySelectorAll('a')];
   const pages = [...presentation.querySelectorAll('.festival-panel')];
-  const illustrated = document.documentElement.dataset.edition === 'illustrated';
   const slideHeader = presentation.querySelector('.festival-header');
   const editionLink = slideHeader.querySelector('[data-edition-switch]');
   const editionURL = editionLink ? new URL(editionLink.href) : null;
@@ -58,32 +57,6 @@
 
   const mobileNavigation = window.matchMedia('(max-width: 740px), (max-width: 960px) and (pointer: coarse)');
   const mapFrame = presentation.querySelector('.festival-map-frame');
-  const routeLink = document.querySelector('.route-link');
-  if (!illustrated && routeLink && typeof HTMLElement.prototype.showPopover === 'function') {
-    const routeCard = document.createElement('div');
-    routeCard.className = 'mechanic-card route-card';
-    routeCard.id = 'route-preview';
-    routeCard.setAttribute('popover', 'auto');
-    routeCard.setAttribute('role', 'group');
-    routeCard.setAttribute('aria-label', routeLink.textContent);
-    routeCard.tabIndex = -1;
-    routeCard.setAttribute('autofocus', '');
-    routeCard.append(document.querySelector('#example .day-route').cloneNode(true));
-    presentation.append(routeCard);
-    routeLink.setAttribute('aria-controls', routeCard.id);
-    routeLink.setAttribute('aria-expanded', 'false');
-    routeLink.addEventListener('click', event => {
-      event.preventDefault();
-      routeCard.togglePopover({source: routeLink});
-    });
-    routeCard.addEventListener('beforetoggle', event => {
-      routeLink.setAttribute('aria-expanded', String(event.newState === 'open'));
-    });
-    routeCard.addEventListener('keydown', event => {
-      if (event.key === 'Escape') routeLink.focus({preventScroll:true});
-    });
-    window.addEventListener('hashchange', () => routeCard.hidePopover());
-  }
   let atlasFloor = null;
   window.addEventListener('message', event => {
     const atlasOrigin = location.protocol === 'file:' ? 'null' : location.origin;
@@ -127,9 +100,8 @@
     }
     const activePage = pages[active];
     presentation.toggleAttribute('data-map-open', activePage.id === 'festival-atlas');
-    const topSection = activePage.id === 'example' && !illustrated ? 'festival-stations' : activePage.id;
     for (const link of links) {
-      if (link.hash === '#' + topSection) link.setAttribute('aria-current', 'page');
+      if (link.hash === '#' + activePage.id) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     }
     fitSlide();
@@ -320,7 +292,7 @@
   });
 
   function changeSection(event) {
-    if (zoneCard.matches(':popover-open') || document.querySelector('.route-card:popover-open')) return;
+    if (zoneCard.matches(':popover-open')) return;
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (event.target.isContentEditable || event.target.closest?.('input, textarea, select')) return;
     if (exampleCard && exampleCard !== hoverExample) return;

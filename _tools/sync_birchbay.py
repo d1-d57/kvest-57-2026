@@ -15,17 +15,18 @@ ILLUSTRATED = ROOT / "birchbay-illustrated" / "index.html"
 def edition_link(*, illustrated=False):
     if illustrated:
         target = "../birchbay/"
-        label = "Открыть стандартную версию"
+        label = "Версия без иллюстраций"
         icon = '<path d="M5 8h14M5 12h14M5 16h10"/>'
     else:
         target = "../birchbay-illustrated/"
-        label = "Открыть версию с иллюстрациями"
+        label = "Версия с иллюстрациями"
         icon = '<circle cx="8.5" cy="8.5" r="1.25"/><path d="m3.5 17 5-5 3.5 3 3.5-4 5 6"/>'
     return (
-        f'<a class="festival-edition" data-edition-switch href="{target}" aria-label="{label}" title="{label}">'
+        f'<a class="festival-edition" data-edition-switch href="{target}" aria-label="{label}">'
         '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
         'stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">'
-        f'<rect x="3" y="4" width="18" height="16" rx="2"/>{icon}</svg></a>'
+        f'<rect x="3" y="4" width="18" height="16" rx="2"/>{icon}</svg>'
+        f'<span class="edition-tooltip" aria-hidden="true">{label}</span></a>'
     )
 
 
@@ -131,7 +132,7 @@ def illustrated_edition(main):
     html = html.replace('<html lang="ru">', '<html lang="ru" data-edition="illustrated">', 1)
     html = html.replace(edition_link(), edition_link(illustrated=True))
     nav_items = (
-        ("city", "Сюжет"), ("school", "Логистика"),
+        ("city", "Сюжет и город"), ("school", "Логистика"),
         ("festival-stations", "Локации"),
         ("example", "Пример"), ("festival-atlas", "Карта"),
     )
@@ -142,6 +143,7 @@ def illustrated_edition(main):
     if count != 1:
         raise ValueError("В основном шаблоне отсутствует навигация фестиваля.")
     html = html.replace('id="school" role="region"', 'id="school-directory" role="region"')
+    html = html.replace('<section aria-label="Город"', '<section aria-label="Сюжет и город"', 1)
     fragments = {
         "story-art": gallery("story"),
         "story-split": '</section>\n'

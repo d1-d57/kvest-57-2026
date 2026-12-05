@@ -1402,6 +1402,8 @@ html:has(#cc[data-map-open]) { background: #181e21 }
   background: #181e21;
 }
 #cc .festival-edition {
+  position: relative;
+  z-index: 1;
   display: grid;
   place-items: center;
   width: 44px;
@@ -1412,6 +1414,22 @@ html:has(#cc[data-map-open]) { background: #181e21 }
 }
 #cc .festival-edition:hover { color: var(--festival-gold); background: #193b36 }
 #cc .festival-edition svg { width: 23px; height: 23px }
+#cc .edition-tooltip {
+  visibility: hidden;
+  position: absolute;
+  inset-block-start: calc(100% + 6px);
+  inset-inline-end: 0;
+  white-space: nowrap;
+  padding: 6px 9px;
+  border: 1px solid var(--festival-rule);
+  border-radius: 5px;
+  background: var(--festival-panel);
+  color: var(--festival-ink);
+  font: 500 .9rem/1.2 var(--festival-sans);
+  box-shadow: 0 3px 12px #0005;
+  pointer-events: none;
+}
+#cc .festival-edition:is(:hover, :focus-visible) .edition-tooltip { visibility: visible }
 #cc .festival-locations-footer {
   display: flex;
   flex-wrap: wrap;
@@ -1429,16 +1447,6 @@ html:has(#cc[data-map-open]) { background: #181e21 }
   text-underline-offset: .2em;
 }
 #cc .festival-locations-footer a:hover { color: var(--festival-gold) }
-#cc .route-card:popover-open {
-  inset: 50% auto auto 50%;
-  transform: translate(-50%,-50%);
-  max-width: min(390px,calc(100vw - 28px));
-  max-height: calc(100dvh - 28px);
-  overflow: auto;
-  margin: 0;
-}
-#cc .route-card .day-list li { padding-block: .2em }
-#cc .route-card .day-lead { margin-bottom: .6em }
 @media (min-width: 741px) {
   #cc .festival-header-inner { grid-template-columns: auto minmax(0,1fr) max-content }
 }
@@ -1575,8 +1583,6 @@ html:has(#cc[data-map-open]) { background: #181e21 }
   font: 400 clamp(.95rem, min(1.28vw, 2.15vh), 1.18rem)/1.22 var(--festival-sans);
 }
 #cc #example .day-timeline .day-address { display: inline }
-#cc .route-card:popover-open { width: min(660px, calc(100vw - 28px)); max-width: none }
-#cc .route-card .day-timeline .day-list li { font-size: .96rem }
 #cc .scene-caption {
   margin: .55rem 0 0;
   color: var(--festival-muted);
