@@ -92,7 +92,7 @@
   });
 
   function showPage(scroll) {
-    const id = location.hash.slice(1);
+    const id = location.hash === '#games' ? 'festival-stations' : location.hash.slice(1);
     const target = document.getElementById(id);
     const zone = target?.matches('#festival-stations .school-place') ? target : null;
     const requested = target?.closest('.festival-panel')?.id;
