@@ -152,6 +152,9 @@ function validateStep(index) {
   }
   for (const input of steps[index].querySelectorAll('input, select, textarea')) {
     if (input.matches(':disabled')) continue;
+    if (input.name === 'passport') {
+      input.setCustomValidity(input.checked ? '' : 'Подтвердите, что возьмёте паспорт.');
+    }
     if (input.type === 'text' && input.required) input.value = input.value.trim();
     if (!input.reportValidity()) return false;
   }

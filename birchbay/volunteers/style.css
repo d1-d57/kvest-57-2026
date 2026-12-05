@@ -83,7 +83,7 @@ td small { display: block; color: var(--muted); }
 .step fieldset > p { font-size: .93rem; }
 .compact { gap: .25rem; }
 .compact label { min-height: 2.5rem; padding: .45rem .6rem; }
-.attendance { grid-template-columns: repeat(3, max-content); }
+.attendance { display: flex; flex-wrap: wrap; gap: .22rem .85rem; }
 .format-options { display: grid; gap: .15rem; margin-top: .3rem; }
 .format-row { display: flex; align-items: stretch; border: 1px solid var(--line); border-radius: .34rem; min-width: 0; }
 .format-row:has(input:checked) { background: var(--selected); border-color: var(--action); }
@@ -99,7 +99,6 @@ td small { display: block; color: var(--muted); }
 button.secondary { background: var(--paper); border-color: var(--line); color: var(--action); }
 @media (max-width: 36rem) {
   .step-actions button { width: auto; flex: 1; }
-  .attendance { display: flex; flex-wrap: wrap; }
 }
 
 #parking-fields { margin-block: .8rem 0; }
