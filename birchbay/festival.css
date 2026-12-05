@@ -1667,3 +1667,37 @@ html:has(#cc[data-map-open]) { background: #181e21 }
     grid-row: span 2;
   }
 }
+
+#cc .station-views {
+  grid-column: 1 / -1;
+  justify-self: start;
+  display: inline-grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  padding: 2px;
+  border: 1px solid var(--festival-rule);
+  border-radius: 6px;
+  font: 600 .95rem/1.2 var(--festival-sans);
+}
+#cc .station-views a {
+  display: grid;
+  place-items: center;
+  min-height: 36px;
+  padding: 3px 12px;
+  border-radius: 4px;
+  color: var(--festival-muted);
+  text-decoration: none;
+}
+#cc .station-views a:is(:hover, [aria-current="page"]) {
+  color: var(--festival-gold);
+  background: var(--festival-panel);
+}
+@media (min-width: 741px) and (hover: hover) {
+  html:not([data-edition]) #cc #festival-stations[data-fit] {
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+  }
+  html:not([data-edition]) #cc #example[data-fit] {
+    grid-template-rows: auto minmax(0, 1fr);
+    row-gap: clamp(9px, 1.8vh, 20px);
+  }
+}

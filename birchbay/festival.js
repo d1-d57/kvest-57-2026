@@ -8,6 +8,21 @@
   const editionLink = slideHeader.querySelector('[data-edition-switch]');
   const editionURL = editionLink ? new URL(editionLink.href) : null;
   const desktopSlides = window.matchMedia('(min-width: 901px), (min-width: 741px) and (orientation: landscape) and (hover: hover) and (pointer: fine)');
+  const stationViews = document.documentElement.hasAttribute('data-edition')
+    ? null
+    : document.createElement('nav');
+  let requestedStationFocus = null;
+  if (stationViews) {
+    stationViews.className = 'station-views';
+    stationViews.setAttribute('aria-label', 'Раздел «Локации»');
+    stationViews.innerHTML = '<a href="#festival-stations">Кварталы</a><a href="#example">Пример дня</a>';
+    stationViews.addEventListener('click', event => {
+      const link = event.target.closest('a');
+      if (event.detail === 0 && link && !event.ctrlKey && !event.metaKey && link.hash !== location.hash) {
+        requestedStationFocus = link;
+      }
+    });
+  }
   let fitRequest = 0;
 
   function fitSlide() {
@@ -95,13 +110,29 @@
       place.toggleAttribute('data-selected', place === zone);
     }
     const active = Math.max(index, 0);
+    const focusedStationView = requestedStationFocus?.hash === '#' + pages[active].id
+      ? requestedStationFocus
+      : stationViews?.contains(document.activeElement) ? document.activeElement : null;
+    requestedStationFocus = null;
     for (const [i, page] of pages.entries()) {
       page.hidden = i !== active;
     }
     const activePage = pages[active];
+    const stationPage = ['festival-stations', 'example'].includes(activePage.id);
+    if (stationViews && stationPage) {
+      if (stationViews.parentElement !== activePage) {
+        activePage.prepend(stationViews);
+        focusedStationView?.focus({preventScroll:true});
+      }
+      for (const link of stationViews.querySelectorAll('a')) {
+        if (link.hash === '#' + activePage.id) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      }
+    }
+    const navPage = stationViews && stationPage ? 'festival-stations' : activePage.id;
     presentation.toggleAttribute('data-map-open', activePage.id === 'festival-atlas');
     for (const link of links) {
-      if (link.hash === '#' + activePage.id) link.setAttribute('aria-current', 'page');
+      if (link.hash === '#' + navPage) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     }
     fitSlide();
@@ -293,6 +324,7 @@
 
   function changeSection(event) {
     if (zoneCard.matches(':popover-open')) return;
+    if (stationViews?.contains(event.target)) return;
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (event.target.isContentEditable || event.target.closest?.('input, textarea, select')) return;
     if (exampleCard && exampleCard !== hoverExample) return;
