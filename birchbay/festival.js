@@ -14,6 +14,21 @@
   if (exampleOnLocations) {
     presentation.querySelector('#festival-stations .festival-locations-footer').before(exampleOnLocations);
   }
+  const screenOrder = [{hash:'#format', textContent:'Главная'}, ...links];
+  for (const [index, screen] of screenOrder.entries()) {
+    const next = screenOrder[index + 1];
+    const page = document.getElementById(screen.hash.slice(1));
+    const forward = document.createElement('a');
+    forward.className = 'mobile-forward';
+    forward.href = next?.hash ?? '#format';
+    forward.textContent = next ? 'Вперед' : 'К началу';
+    if (next) {
+      const destination = document.createElement('span');
+      destination.textContent = next.textContent;
+      forward.append(destination);
+    }
+    page.append(forward);
+  }
   let fitRequest = 0;
 
   function fitSlide() {
@@ -115,7 +130,7 @@
     if (scroll) requestAnimationFrame(() => {
       if (zone) zone.focus({preventScroll:true});
       if (!desktopSlides.matches && openExampleOnLocations) exampleOnLocations.scrollIntoView({block:'start'});
-      else if (!desktopSlides.matches && (zone || id === 'school')) target.scrollIntoView({block:'start'});
+      else if (!desktopSlides.matches && (zone || (id === 'school' && target !== activePage))) target.scrollIntoView({block:'start'});
       else window.scrollTo(0, 0);
     });
   }
