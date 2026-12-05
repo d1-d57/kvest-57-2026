@@ -108,6 +108,7 @@ button.secondary { background: var(--paper); border-color: var(--line); color: v
 .required-mark { color: #962e2e; font-weight: 750; }
 .step-grid { display: grid; align-items: start; gap: 1rem; }
 .step-panel { min-width: 0; }
+#availability-hint { display: block; margin-block: .2em .35em; line-height: 1.4; }
 .step-panel > label + label, .step-panel > label + .choices { margin-top: .65rem; }
 .contact-fields > .contact-choice { margin-top: .2rem; }
 .contact-fields > label:last-child { margin-bottom: 0; }
