@@ -156,7 +156,7 @@ button.secondary { background: var(--paper); border-color: var(--line); color: v
   .form-layout { width: 100%; flex: 1; display: flex; flex-direction: column; padding: 1.5rem clamp(1.5rem, 3vw, 4rem); }
   #intake { flex: 1; display: flex; flex-direction: column; }
   #intake footer { margin-top: auto; }
-  .about-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .about-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   #intake .step-panel + .step-panel, #intake .other-help { border: 0; padding-inline-start: 0; }
   .step-grid:has(#attendance-time[hidden]) { grid-template-columns: minmax(0, 1fr); }
 }
@@ -274,7 +274,6 @@ button.secondary { background: var(--paper); border-color: var(--line); color: v
 }
 
 @media (min-width: 56.25rem), (min-width: 50rem) and (hover: hover) {
-  .about-grid:has(#parking-fields:not([hidden])) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .form-layout .contact-options { margin-top: .25rem; }
   .form-layout #other-contact-field { margin-top: .4rem; }
   #intake .station-details textarea { block-size: 2.45em; }
@@ -291,7 +290,8 @@ button.secondary { background: var(--paper); border-color: var(--line); color: v
 @media (min-width: 56.25rem) and (max-height: 800px),
        (min-width: 50rem) and (hover: hover) and (max-height: 800px) {
   .festival-header-inner { min-height: 42px; padding-block: .3rem; }
-  .form-layout { padding-block: .4rem; }
+  .form-layout { padding-block: .3rem; }
+  .form-layout #intake { padding-block-end: .25rem; }
   .form-intro { margin-bottom: .28rem; }
   .form-intro h1 { font-size: clamp(1.45rem, 4.3vh, 2rem); }
   #intake .form-meta { margin-top: .32rem; }
@@ -322,7 +322,7 @@ button.secondary { background: var(--paper); border-color: var(--line); color: v
 
 #intake .format-heading h2 { margin: 0; }
 #intake .format-heading p { color: var(--muted); }
-#intake .decoration-address { display: inline; white-space: normal; font-size: .85em; }
+#intake .decoration-address { display: block; white-space: nowrap; font-size: .85em; }
 .station-fields { display: grid; align-items: start; gap: .45rem .8rem; }
 #intake .choice-hint { position: relative; }
 .choice-tip {
@@ -353,7 +353,7 @@ button.secondary { background: var(--paper); border-color: var(--line); color: v
   .form-layout { padding-block: .3rem; }
 }
 
-@media (min-width: 56.25rem) and (min-height: 641px) and (max-height: 800px),
-       (min-width: 50rem) and (hover: hover) and (min-height: 641px) and (max-height: 800px) {
+@media (min-width: 56.25rem) and (min-height: 641px) and (max-height: 950px),
+       (min-width: 50rem) and (hover: hover) and (min-height: 641px) and (max-height: 950px) {
   #intake { zoom: .95; }
 }
