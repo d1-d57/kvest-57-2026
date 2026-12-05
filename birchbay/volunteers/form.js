@@ -1,0 +1,211 @@
+const form = document.querySelector('#intake');
+const steps = [...form.querySelectorAll('.step')];
+const progress = document.querySelector('#progress');
+const back = document.querySelector('#back');
+const button = document.querySelector('#submit');
+const status = document.querySelector('#status');
+const apiBase = form.dataset.apiBase || location.href;
+const choices = [...form.querySelectorAll('[name=preferences]')];
+const selectAll = document.querySelector('#select-all');
+const keyName = 'festival-57-volunteer-response';
+let key;
+let step = 0;
+let stored = {};
+let ready = false;
+let saving = false;
+
+try {
+  key = localStorage.getItem(keyName);
+} catch {
+  // The form still works if browser storage is disabled.
+}
+
+if (!/^[a-f0-9]{32,64}$/.test(key ?? '')) {
+  key = Array.from(crypto.getRandomValues(new Uint8Array(24)), n => n.toString(16).padStart(2, '0')).join('');
+  try { localStorage.setItem(keyName, key); } catch { /* Continue in this tab. */ }
+}
+
+function showStatus(message, failed = false) {
+  status.textContent = message;
+  status.classList.toggle('error', failed);
+}
+
+function showStep(index) {
+  step = index;
+  for (const [position, section] of steps.entries()) section.hidden = position !== index;
+  back.hidden = index === 0;
+  document.getElementById('edit-hint').hidden = index !== steps.length - 1;
+  progress.textContent = `Шаг ${index + 1} из ${steps.length}`;
+  button.textContent = index === steps.length - 1 ? 'Сохранить ответ' : 'Далее';
+  steps[index].querySelector('h2').focus({preventScroll: true});
+  form.scrollIntoView({block: 'start'});
+}
+
+function toggleField(id, field, visible) {
+  document.getElementById(id).hidden = !visible;
+  form.elements[field].disabled = !visible;
+}
+
+function updateConditionalFields() {
+  const attends = form.elements.attendance.value === 'yes';
+  const noTelegram = form.elements.no_telegram.checked;
+  toggleField('telegram-field', 'telegram', !noTelegram);
+  toggleField('other-contact-field', 'contact', noTelegram);
+  document.getElementById('contact-hint').hidden = !noTelegram;
+  const role = form.elements.role.value;
+  const otherEvening = form.querySelector('[name=preparation][value=other_evening]').checked;
+  document.getElementById('name-hint').textContent = role === 'school'
+    ? 'Для охраны.'
+    : 'Как в паспорте. Для охраны.';
+  toggleField('passport-choice', 'passport', role !== 'school');
+  toggleField('practice-choice', 'practice', role === 'student');
+  toggleField('availability-field', 'availability', attends);
+  toggleField('decoration-fields', 'decoration_day', otherEvening);
+  form.elements.decoration_time.disabled = !otherEvening;
+  toggleField('station-field', 'station', form.elements.own_station.checked);
+  const parking = form.elements.parking.checked;
+  const parkingFields = document.getElementById('parking-fields');
+  const carFields = document.getElementById('car-fields');
+  parkingFields.hidden = parkingFields.disabled = !parking;
+  carFields.hidden = carFields.disabled = !parking || form.elements.parking_already_sent.checked;
+}
+
+function updateSelectAll() {
+  const count = choices.filter(box => box.checked).length;
+  selectAll.checked = count === choices.length;
+  selectAll.indeterminate = count > 0 && count < choices.length;
+}
+
+async function request(path, settings = {}) {
+  const headers = { 'X-Response-Key': key, ...settings.headers };
+  const result = await fetch(new URL(path, apiBase), { ...settings, headers });
+  const body = await result.json();
+  if (!result.ok) throw new Error(body.error);
+  return body;
+}
+
+async function restore() {
+  try {
+    const data = await request('./api/response');
+    if (data) {
+      stored = data;
+      for (const name of ['name', 'telegram', 'attendance', 'role', 'decoration_day', 'decoration_time', 'note', 'station', 'car_make', 'car_plate', 'driver_name', 'phone', 'email']) {
+        form.elements[name].value = data[name] ?? '';
+      }
+      form.elements.availability.value = data.availability ?? (data.start && data.end ? `${data.start}–${data.end}` : '');
+      const selectedFormats = data.preferences ?? (data.preference === 'Могу помочь где нужно'
+        ? choices.map(box => box.value)
+        : [data.preference]);
+      for (const box of choices) box.checked = selectedFormats.includes(box.value);
+      for (const name of ['festival_help', 'preparation']) {
+        for (const box of form.querySelectorAll(`[name=${name}]`)) {
+          box.checked = (data[name] ?? []).includes(box.value)
+            || (name === 'festival_help' && box.value === 'registration' && data.preference === 'Регистрация или помощь с организацией');
+        }
+      }
+      form.elements.own_station.checked = Boolean(data.station);
+      form.elements.no_telegram.checked = !data.telegram;
+      const previousContact = data.contact ?? '';
+      if (!data.email && /^[^@\s]+@[^@\s]+$/.test(previousContact)) form.elements.email.value = previousContact;
+      else if (!data.phone && validPhone(previousContact)) form.elements.phone.value = previousContact;
+      if (previousContact !== form.elements.phone.value && previousContact !== form.elements.email.value) {
+        form.elements.contact.value = previousContact;
+      }
+      for (const name of ['passport', 'volunteer_hours', 'practice', 'parking', 'parking_already_sent']) {
+        form.elements[name].checked = data[name] === true;
+      }
+      showStatus('Ваш предыдущий ответ загружен.');
+    }
+    updateConditionalFields();
+    updateSelectAll();
+    ready = true;
+    button.disabled = false;
+  } catch {
+    showStatus('Не удалось загрузить анкету. Обновите страницу и попробуйте ещё раз.', true);
+  }
+}
+
+function validPhone(value) {
+  const digits = value.replace(/[^0-9]/g, '');
+  return /^\+?[0-9 ()\u00a0.\-]+$/.test(value) && digits.length >= 7 && digits.length <= 15;
+}
+
+function validateStep(index) {
+  if (index === 0) {
+    const phone = form.elements.phone;
+    phone.value = phone.value.trim();
+    const needsContact = form.elements.no_telegram.checked
+      && ![phone.value, form.elements.email.value, form.elements.contact.value].some(value => value.trim());
+    const message = needsContact ? 'Укажите телефон, почту или другой контакт.'
+      : phone.value && !validPhone(phone.value) ? 'Проверьте номер телефона.' : '';
+    phone.setCustomValidity(message);
+  }
+  for (const input of steps[index].querySelectorAll('input, select, textarea')) {
+    if (input.matches(':disabled')) continue;
+    if (input.type === 'text' && input.required) input.value = input.value.trim();
+    if (!input.reportValidity()) return false;
+  }
+  return true;
+}
+
+form.addEventListener('change', event => {
+  if (event.target === selectAll) for (const box of choices) box.checked = selectAll.checked;
+  updateConditionalFields();
+  updateSelectAll();
+  showStatus('');
+});
+
+back.addEventListener('click', () => {
+  if (saving) return;
+  showStatus('');
+  showStep(step - 1);
+});
+
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (!ready || saving || !validateStep(step)) return;
+  if (step === 1 && form.elements.attendance.value === 'yes'
+      && !form.elements.passport.disabled && !form.elements.passport.checked) {
+    showStep(0);
+    showStatus('Отметьте, пожалуйста, что возьмёте паспорт.', true);
+    form.elements.passport.focus();
+    return;
+  }
+  if (step < steps.length - 1) {
+    showStatus('');
+    showStep(step + 1);
+    return;
+  }
+
+  const values = new FormData(form);
+  const data = Object.fromEntries(values);
+  for (const name of ['preferences', 'preparation', 'festival_help']) data[name] = values.getAll(name);
+  for (const name of ['passport', 'volunteer_hours', 'practice', 'parking', 'parking_already_sent']) {
+    data[name] = values.has(name);
+  }
+  data.early_help = stored.early_help ?? '';
+  // Keep the original sortable times only while their displayed interval is unchanged.
+  if (stored.start && stored.end && data.availability === `${stored.start}–${stored.end}`) {
+    data.start = stored.start;
+    data.end = stored.end;
+  }
+  saving = true;
+  back.disabled = button.disabled = true;
+  showStatus('Сохраняем ответ…');
+  try {
+    await request('./api/response', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+    });
+    if (data.attendance !== 'yes') stored = {};
+    showStatus('Ответ сохранён.');
+  } catch (error) {
+    showStatus(error.message || 'Не удалось сохранить ответ. Попробуйте ещё раз.', true);
+  } finally {
+    saving = false;
+    back.disabled = button.disabled = false;
+  }
+});
+
+restore();

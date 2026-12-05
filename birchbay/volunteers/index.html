@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://math-kluychiki.ru; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Анкета проводящих · Фестиваль 57-й школы</title>
+  <link rel="stylesheet" href="https://d1-d57.github.io/kvest-57-2026/birchbay/festival.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="form.js"></script>
+</head>
+<body>
+  <div id="cc" class="festival-shell">
+<header class="festival-header">
+<div class="festival-header-inner">
+<a class="festival-brand" href="https://d1-d57.github.io/kvest-57-2026/birchbay/#format"><strong>Нумервиль</strong> <small>Материалы для проводящих · 13 декабря</small></a>
+<nav aria-label="Разделы фестиваля" class="festival-nav">
+<a href="https://d1-d57.github.io/kvest-57-2026/birchbay/#city">Город</a>
+<a href="https://d1-d57.github.io/kvest-57-2026/birchbay/#festival-stations">Фестиваль</a>
+<a href="https://d1-d57.github.io/kvest-57-2026/birchbay/#festival-atlas">Карта</a>
+</nav>
+<a class="festival-edition" data-edition-switch href="https://d1-d57.github.io/kvest-57-2026/birchbay-illustrated/">С иллюстрациями</a>
+</div>
+</header>
+  </div>
+  <main class="form-layout">
+    <h1>Анкета проводящих</h1>
+    <form id="intake" data-api-base="https://math-kluychiki.ru/festival-57/volunteers/" method="post" novalidate>
+      <noscript><p>Чтобы заполнить анкету, включите JavaScript в браузере.</p></noscript>
+      <div class="form-meta">
+        <p id="progress" class="progress" aria-live="polite">Шаг 1 из 3</p>
+        <p class="optional"><span class="required-mark" aria-hidden="true">*</span> — обязательное поле</p>
+      </div>
+
+      <section class="step" aria-labelledby="about-title">
+        <h2 id="about-title" tabindex="-1">О вас</h2>
+        <div class="step-grid about-grid">
+          <div class="step-panel">
+            <label>Фамилия, имя, отчество <span class="required-mark" aria-hidden="true">*</span>
+              <input name="name" maxlength="100" autocomplete="name" aria-describedby="name-hint" required>
+              <small id="name-hint">Как в паспорте. Для охраны.</small>
+            </label>
+            <label>Статус
+              <select name="role">
+                <option value="">Не указывать</option>
+                <option value="school">Школьник</option>
+                <option value="student">Студент</option>
+                <option value="graduate">Выпускник</option>
+              </select>
+            </label>
+            <div class="choices compact">
+              <label id="passport-choice"><input type="checkbox" name="passport" value="yes">Возьму паспорт</label>
+              <label><input type="checkbox" name="volunteer_hours" value="yes"> Нужны волонтёрские часы</label>
+              <label id="practice-choice" hidden><input type="checkbox" name="practice" value="yes" disabled> Нужна педагогическая практика</label>
+            </div>
+          </div>
+          <div class="step-panel contact-fields">
+            <label id="telegram-field">Telegram <span class="required-mark" aria-hidden="true">*</span>
+              <input name="telegram" maxlength="150" placeholder="@username" required>
+            </label>
+            <label class="contact-choice"><input type="checkbox" name="no_telegram"> У меня нет Telegram</label>
+            <p class="optional" id="contact-hint" hidden>Укажите хотя бы один способ связи <span class="required-mark" aria-hidden="true">*</span></p>
+            <label>Телефон
+              <input type="tel" name="phone" maxlength="40" autocomplete="tel">
+            </label>
+            <label>Почта
+              <input type="email" name="email" maxlength="150" autocomplete="email">
+            </label>
+            <label id="other-contact-field" hidden>Другой контакт
+              <input name="contact" maxlength="150" disabled>
+            </label>
+          </div>
+          <div class="step-panel parking-panel">
+            <div class="choices compact">
+              <label><input type="checkbox" name="parking" value="yes"> Нужна парковка</label>
+            </div>
+            <fieldset id="parking-fields" hidden disabled>
+              <legend>Данные для парковки</legend>
+              <div class="choices compact">
+                <label><input type="checkbox" name="parking_already_sent" value="yes"> Данные уже сообщал(а)</label>
+              </div>
+              <fieldset id="car-fields" hidden disabled>
+                <div class="columns">
+                  <label>Марка <span class="required-mark" aria-hidden="true">*</span><input name="car_make" maxlength="70" required></label>
+                  <label>Госномер <span class="required-mark" aria-hidden="true">*</span><input name="car_plate" maxlength="30" required></label>
+                </div>
+                <label>ФИО водителя <span class="optional">если отличается</span>
+                  <input name="driver_name" maxlength="100">
+                </label>
+              </fieldset>
+            </fieldset>
+          </div>
+        </div>
+      </section>
+
+      <section class="step" aria-labelledby="time-title" hidden>
+        <h2 id="time-title" tabindex="-1">Время</h2>
+        <div class="step-grid">
+          <div class="step-panel">
+            <fieldset>
+              <legend>Сможете прийти 13 декабря? <span class="required-mark" aria-hidden="true">*</span></legend>
+              <div class="choices compact attendance">
+                <label><input type="radio" name="attendance" value="yes" required> Да</label>
+                <label><input type="radio" name="attendance" value="no"> Нет</label>
+                <label><input type="radio" name="attendance" value="maybe"> Пока уточняю</label>
+              </div>
+            </fieldset>
+            <label id="availability-field" hidden>Во сколько сможете помочь? <span class="required-mark" aria-hidden="true">*</span>
+              <input name="availability" maxlength="250" placeholder="Например, 12:00–14:00 и 15:30–18:00" disabled required>
+            </label>
+          </div>
+          <fieldset class="step-panel">
+            <legend>Помощь с оформлением школы</legend>
+            <div class="choices compact">
+              <label><input type="checkbox" name="preparation" value="hang"> 12 декабря после 16:00 · у кабинета 17</label>
+              <label><input type="checkbox" name="preparation" value="other_evening"> Могу в другой вечер</label>
+            </div>
+            <div class="columns" id="decoration-fields" hidden>
+              <label>Дата <span class="required-mark" aria-hidden="true">*</span>
+                <input type="date" name="decoration_day" min="2026-12-05" max="2026-12-11" disabled required>
+              </label>
+              <label>Время <span class="required-mark" aria-hidden="true">*</span>
+                <input name="decoration_time" maxlength="200" placeholder="Например, после 18:00" disabled required>
+              </label>
+            </div>
+            <div class="choices compact poster-choice">
+              <label><input type="checkbox" name="preparation" value="poster"> Оформлю постер</label>
+            </div>
+            <div class="poster-links">
+              <a href="https://docs.google.com/spreadsheets/d/1Qfwab8v9CPZKB4LnARnECB7m-YyGk4jUlIhMrQYUjFs/edit#gid=1085822093" target="_blank" rel="noopener">Таблица постеров</a>
+              <a href="https://d1-d57.github.io/kvest-57-2026/numervil/posters/" target="_blank" rel="noopener">Референсы</a>
+            </div>
+          </fieldset>
+        </div>
+      </section>
+
+      <section class="step" aria-labelledby="formats-title" hidden>
+        <h2 id="formats-title" tabindex="-1">Где хотите помочь</h2>
+        <div class="step-grid format-grid">
+        <fieldset id="festival-formats">
+          <legend>Семь типов станций</legend>
+          <div class="choices compact">
+            <label class="select-all"><input id="select-all" type="checkbox"> Выбрать все</label>
+          </div>
+          <div class="format-options">
+            <div class="format-row">
+              <label><input type="checkbox" name="preferences" value="Предметные головоломки"> Квантик</label>
+              <button type="button" class="format-info" popovertarget="info-quantik" aria-label="Подробнее о Квантике">ⓘ</button>
+              <div id="info-quantik" class="format-popover" popover role="group" aria-labelledby="info-quantik-title">
+                <h3 id="info-quantik-title">Квантик</h3>
+                <p>Дети выбирают предметную головоломку, например складывают фигуру из деталей. Ведущий помогает начать и принимает решение.</p>
+                <button type="button" class="secondary" popovertarget="info-quantik" popovertargetaction="hide">Закрыть</button>
+              </div>
+            </div>
+            <div class="format-row">
+              <label><input type="checkbox" name="preferences" value="Игры"> Игры</label>
+              <button type="button" class="format-info" popovertarget="info-games" aria-label="Подробнее об играх">ⓘ</button>
+              <div id="info-games" class="format-popover" popover role="group" aria-labelledby="info-games-title">
+                <h3 id="info-games-title">Игры</h3>
+                <p>Дети играют партию по коротким правилам. Ведущий объясняет, как ходить, помогает начать и готовит стол к следующей партии.</p>
+                <button type="button" class="secondary" popovertarget="info-games" popovertargetaction="hide">Закрыть</button>
+              </div>
+            </div>
+            <div class="format-row">
+              <label><input type="checkbox" name="preferences" value="Головоломки на раздатке"> Головоломки</label>
+              <button type="button" class="format-info" popovertarget="info-puzzles" aria-label="Подробнее о головоломках">ⓘ</button>
+              <div id="info-puzzles" class="format-popover" popover role="group" aria-labelledby="info-puzzles-title">
+                <h3 id="info-puzzles-title">Головоломки</h3>
+                <p>Дети решают задачи на листке. Ведущий выдаёт листки, подсказывает и проверяет решения.</p>
+                <button type="button" class="secondary" popovertarget="info-puzzles" popovertargetaction="hide">Закрыть</button>
+              </div>
+            </div>
+            <div class="format-row">
+              <label><input type="checkbox" name="preferences" value="Развивающие задачи по математике"> Задачки</label>
+              <button type="button" class="format-info" popovertarget="info-logic" aria-label="Подробнее о задачках">ⓘ</button>
+              <div id="info-logic" class="format-popover" popover role="group" aria-labelledby="info-logic-title">
+                <h3 id="info-logic-title">Задачки</h3>
+                <p>Дети разбирают логическую ситуацию и объясняют решение. Например, выясняют, кому верить в задаче про рыцарей и лжецов. Ведущий помогает разобраться в условии и выслушивает ход мысли.</p>
+                <button type="button" class="secondary" popovertarget="info-logic" popovertargetaction="hide">Закрыть</button>
+              </div>
+            </div>
+            <div class="format-row">
+              <label><input type="checkbox" name="preferences" value="Испытание конструкций"> Конструкции</label>
+              <button type="button" class="format-info" popovertarget="info-build" aria-label="Подробнее о конструкциях">ⓘ</button>
+              <div id="info-build" class="format-popover" popover role="group" aria-labelledby="info-build-title">
+                <h3 id="info-build-title">Конструкции</h3>
+                <p>Дети собирают и испытывают модели, например мост Леонардо. Ведущий показывает, как провести пробу, и возвращает установку в исходное состояние.</p>
+                <button type="button" class="secondary" popovertarget="info-build" popovertargetaction="hide">Закрыть</button>
+              </div>
+            </div>
+            <div class="format-row">
+              <label><input type="checkbox" name="preferences" value="Сгибы и разрезы"> Разрезы</label>
+              <button type="button" class="format-info" popovertarget="info-cuts" aria-label="Подробнее о разрезах">ⓘ</button>
+              <div id="info-cuts" class="format-popover" popover role="group" aria-labelledby="info-cuts-title">
+                <h3 id="info-cuts-title">Разрезы</h3>
+                <p>Дети складывают и разрезают бумагу, а затем сравнивают результат с догадкой. Например, заранее угадывают, какой узор получится у снежинки. Ведущий показывает первый сгиб или разрез.</p>
+                <button type="button" class="secondary" popovertarget="info-cuts" popovertargetaction="hide">Закрыть</button>
+              </div>
+            </div>
+            <div class="format-row">
+              <label><input type="checkbox" name="preferences" value="Сборка объёмных вещей"> Сборка</label>
+              <button type="button" class="format-info" popovertarget="info-fold" aria-label="Подробнее о сборке">ⓘ</button>
+              <div id="info-fold" class="format-popover" popover role="group" aria-labelledby="info-fold-title">
+                <h3 id="info-fold-title">Сборка</h3>
+                <p>Дети складывают или соединяют детали, например собирают объёмную модель без клея. Ведущий выдаёт заготовки, помогает на сложном шаге и проверяет модель.</p>
+                <button type="button" class="secondary" popovertarget="info-fold" popovertargetaction="hide">Закрыть</button>
+              </div>
+            </div>
+          </div>
+          <div class="choices compact festival-help">
+            <label><input type="checkbox" name="own_station" value="yes" aria-describedby="station-hint"> Я введу свою станцию</label>
+          </div>
+          <small id="station-hint">Если уже сообщали станцию, пропустите.</small>
+          <label id="station-field" hidden>Название станции <span class="required-mark" aria-hidden="true">*</span>
+            <input name="station" maxlength="150" required disabled>
+          </label>
+        </fieldset>
+        <div class="step-panel other-help">
+          <fieldset>
+            <legend>Организационная помощь</legend>
+            <div class="choices compact">
+              <label><input type="checkbox" name="festival_help" value="registration"> Регистрация</label>
+              <label><input type="checkbox" name="festival_help" value="awards"> Награждение</label>
+              <label><input type="checkbox" name="festival_help" value="floor_duty"> Дежурство по этажам</label>
+              <label><input type="checkbox" name="festival_help" value="substitute"> Подмена ведущих</label>
+            </div>
+          </fieldset>
+          <label>Что ещё учесть?
+            <textarea name="note" rows="2" maxlength="500"></textarea>
+          </label>
+        </div>
+        </div>
+      </section>
+
+      <footer>
+        <div class="step-actions">
+          <button id="back" class="secondary" type="button" hidden>Назад</button>
+          <button id="submit" type="submit" disabled>Далее</button>
+        </div>
+        <p id="status" role="status" aria-live="polite"></p>
+        <p id="edit-hint" class="footnote" hidden>Ответ можно изменить по этой ссылке в том же браузере.</p>
+      </footer>
+    </form>
+  </main>
+</body>
+</html>
