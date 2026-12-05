@@ -1651,3 +1651,24 @@ html:has(#cc[data-map-open]) { background: #181e21 }
   [data-edition="illustrated"] #cc .festival-nav a { min-height: 36px; width: auto }
   [data-edition="illustrated"] #cc .zoom-img img { height: auto; max-height: 64dvh }
 }
+
+#cc .day-timeline .day-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--festival-muted);
+  font: 400 .94rem/1.26 var(--festival-sans);
+}
+#cc .day-timeline .day-list { grid-column: 1 / -1 }
+#cc .day-timeline .day-list li {
+  grid-template-columns: 3.1em minmax(0,1fr);
+  font: 400 clamp(.95rem, min(1.28vw, 2.15vh), 1.18rem)/1.22 var(--festival-sans);
+}
+#cc #example .day-timeline .day-address { display: inline }
+#cc .route-card:popover-open { width: min(660px, calc(100vw - 28px)); max-width: none }
+#cc .route-card .day-timeline .day-list li { font-size: .96rem }
+#cc .scene-caption {
+  margin: .55rem 0 0;
+  color: var(--festival-muted);
+  text-align: center;
+  font: 400 .9rem/1.2 var(--festival-sans);
+}

@@ -32,24 +32,26 @@ def edition_link(*, illustrated=False):
 ART = "../numervil/posters/art/"
 MEDIA = "../birchbay/media/"
 GALLERIES = {
-    "story": ("Виды Нумервиля", ART, (1491, 1055), [
-        ("quay", "Причал Нумервиля"),
-        ("caravan", "Караван-сарай"),
+    "story": ("Персонажи и виды Нумервиля", [
+        ("../numervil/assets/01-screen-12d7550628.webp", (900, 1200), "Дед Мороз на Ниле"),
+        (ART + "quay.webp", (1491, 1055), "Причал Нумервиля"),
+        ("../numervil/assets/10-screen-e2a75d06dc.webp", (1200, 676), "Тот со списком подарков"),
+        (ART + "caravan.webp", (1491, 1055), "Караван-сарай"),
     ]),
-    "logistics": ("Кварталы Нумервиля", ART, (1491, 1055), [
-        ("port", "Портовый квартал"),
-        ("fair", "Ярмарка"),
-        ("workshops", "Мастерские во Дворце"),
+    "logistics": ("Кварталы Нумервиля", [
+        (ART + "port.webp", (1491, 1055), "Портовый квартал"),
+        (ART + "fair.webp", (1491, 1055), "Ярмарка"),
+        (ART + "workshops.webp", (1491, 1055), "Мастерские во Дворце"),
     ]),
-    "mechanics": ("Игры и занятия на станциях", MEDIA, (1536, 1024), [
-        ("set", "Игроки ищут тройку карт в SET"),
-        ("most", "Дети проверяют, какую нагрузку выдержит мост из линеек"),
-        ("zerkalo", "Ребята пробуют собрать рисунок с помощью зеркала"),
-        ("flagi", "Игроки передают знак флажками"),
-        ("teatr-teney", "Дети собирают силуэт на экране театра теней"),
+    "mechanics": ("Игры и занятия на станциях", [
+        (MEDIA + "set.webp", (1536, 1024), "Игроки ищут тройку карт в SET"),
+        (MEDIA + "most.webp", (1536, 1024), "Дети проверяют, какую нагрузку выдержит мост из линеек"),
+        (MEDIA + "zerkalo.webp", (1536, 1024), "Ребята пробуют собрать рисунок с помощью зеркала"),
+        (MEDIA + "flagi.webp", (1536, 1024), "Игроки передают знак флажками"),
+        (MEDIA + "teatr-teney.webp", (1536, 1024), "Дети собирают силуэт на экране театра теней"),
     ]),
-    "example": ("Начало маршрута", MEDIA, (1536, 1024), [
-        ("karta-na-vhode", "На регистрации детям показывают карту"),
+    "example": ("Начало маршрута", [
+        (MEDIA + "karta-na-vhode.webp", (1536, 1024), "На регистрации детям показывают карту"),
     ]),
 }
 
@@ -64,20 +66,21 @@ def scene_navigation():
 
 
 def gallery(name):
-    label, directory, dimensions, frames = GALLERIES[name]
-    width, height = dimensions
+    label, images = GALLERIES[name]
     figures = []
-    for index, (file, alt) in enumerate(frames):
+    for index, (source, (width, height), alt) in enumerate(images):
         hidden = " hidden" if index else ""
         alt = escape(alt, quote=True)
         figures.append(
             f'<figure{hidden}><button class="zoom-img" type="button" aria-haspopup="dialog" '
-            f'aria-label="Увеличить. {alt}"><img src="{directory}{file}.webp" '
+            f'aria-label="Увеличить. {alt}"><img src="{source}" '
             f'alt="{alt}" width="{width}" height="{height}" loading="lazy" decoding="async" '
             f'draggable="false"></button></figure>'
         )
-    controls = scene_navigation() if len(frames) > 1 else ""
-    controls = controls.replace("</output>", f"1 / {len(frames)}</output>")
+    controls = scene_navigation() if len(images) > 1 else ""
+    controls = controls.replace("</output>", f"1 / {len(images)}</output>")
+    if name == "example":
+        controls += '<p class="scene-caption">На иллюстрации — условная карта города</p>'
     return f'<div class="scene-gallery" role="region" aria-label="{label}">\n' + "\n".join(figures) + controls + "</div>"
 
 
@@ -128,7 +131,7 @@ def illustrated_edition(main):
     html = html.replace('<html lang="ru">', '<html lang="ru" data-edition="illustrated">', 1)
     html = html.replace(edition_link(), edition_link(illustrated=True))
     nav_items = (
-        ("format", "Формат"), ("city", "Сюжет"), ("school", "Логистика"),
+        ("city", "Сюжет"), ("school", "Логистика"),
         ("festival-stations", "Локации"), ("games", "Механики"),
         ("example", "Пример"), ("festival-atlas", "Карта"),
     )
