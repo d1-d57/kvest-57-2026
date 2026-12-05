@@ -14,7 +14,7 @@
 <meta content="13 декабря. Программа, станции и рабочий комплект команды фестиваля." property="og:description"/>
 <meta content="13 декабря в школе № 57. Семь районов Нумервиля, станции и материалы для проведения математического фестиваля." name="description"/>
 <!-- /editorial:description -->
-<link href="../birchbay/festival.css?v=4d7abc334a3b" rel="stylesheet"/>
+<link href="../birchbay/festival.css?v=6dfbcc2b96d2" rel="stylesheet"/>
 <meta content="website" property="og:type"/><meta content="https://d1-d57.github.io/kvest-57-2026/birchbay/" property="og:url"/><meta content="summary" name="twitter:card"/><meta content="#29514b" name="theme-color"/><!-- editorial:station-layout -->
 <style id="station-directory-style">
 #cc #festival-stations .sample-place,
@@ -35,10 +35,6 @@
   font-size:clamp(16px, min(1.48vw, 2.25vh), 25px);
 }
 #cc #festival-stations[data-fit] .school-place > ul {flex:1;display:flex;flex-direction:column;justify-content:space-between}
-#cc #festival-stations .catalog-key a {color:var(--festival-green);text-underline-offset:.18em}
-@media(min-width:901px){
-  #cc #festival-stations[data-fit]:has(.festival-subnav):has(.catalog-key) {grid-template-rows:auto auto minmax(0,1fr)}
-}
 </style>
 <!-- /editorial:station-layout -->
 <script id="festival-tab-state">
@@ -79,17 +75,18 @@
 <!-- /editorial:brand -->
 <nav aria-label="Разделы фестиваля" class="festival-nav">
 <a href="#city">Город</a>
-<a href="#festival-stations">Фестиваль</a>
+<a href="#festival-stations">Локации</a>
 <a href="#festival-atlas">Карта</a>
 </nav>
-<a class="festival-edition" data-edition-switch href="../birchbay/">Без иллюстраций</a>
+<a class="festival-edition" data-edition-switch href="../birchbay/" aria-label="Открыть стандартную версию" title="Открыть стандартную версию"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M5 8h14M5 12h14M5 16h10"/></svg></a>
 </div>
 </header>
 <section aria-label="Формат" class="festival-panel hero" id="format"><!-- editorial:format -->
 <div class="festival-copy">
+<img class="floor-art" src="../numervil/posters/art/quay.webp" alt="Причал Нумервиля" loading="lazy" decoding="async" width="1491" height="1055">
 <p>13 декабря школа № 57 на день станет Нумервилем, зимним городом игрушечников. На математический фестиваль ждём ребят из 5–7 классов.</p>
 <p>По предварительной записи ждём около 200 школьников, по 1–3 человека в команде. На входе команда получает карту. Станции можно проходить <button aria-controls="faq-order" aria-expanded="false" aria-label="в любом порядке. А если мы пришли позже или хотим на лекцию?" class="mechanic-trigger faq-term" popovertarget="faq-order" type="button">в любом порядке</button>.</p>
-<p>Команда проходит по одной станции в каждом квартале. С картой, на которой есть семь разных печатей, она приходит <button aria-controls="faq-prize" aria-expanded="false" aria-label="Что нужно для приза?" class="mechanic-trigger faq-term" popovertarget="faq-prize" type="button">за призом</button>.</p>
+<p>У фестиваля есть общий квест. Команда проходит по одной станции в каждом из семи кварталов. С картой, на которой есть семь разных печатей, она приходит <button aria-controls="faq-prize" aria-expanded="false" aria-label="Что нужно для приза?" class="mechanic-trigger faq-term" popovertarget="faq-prize" type="button">за призом</button>.</p>
 <p>Первыми открываются станции I и II этажей. Два <button aria-controls="faq-island" aria-expanded="false" aria-label="Когда откроются кварталы III этажа?" class="mechanic-trigger faq-term" popovertarget="faq-island" type="button">квартала III этажа</button> откроются позже.</p>
 <p>Встреча с Дедом Морозом в 17:30 в актовом зале. Вход только для школьников.</p>
 </div>
@@ -100,6 +97,7 @@
 <!-- /editorial:format --></section>
 <section aria-label="Город" class="festival-panel" hidden="" id="city">
 <div aria-label="Сюжет" class="city-story" id="fabula" role="region"><!-- editorial:story -->
+<img class="floor-art" src="../numervil/posters/art/caravan.webp" alt="Караван-сарай Нумервиля" loading="lazy" decoding="async" width="1491" height="1055">
 <p>Нумервиль стоит на берегу моря, в Египте. Даже зимой ветер здесь тёплый. Дед Мороз так замёрз на севере, что открыл в замке над портом вторую мастерскую.</p>
 <p>Перед Новым годом местные мастера взялись за приготовления. Пока они вспоминали северные обычаи, вокруг будто ожил Древний Египет. На площади нарядили финиковую пальму, а за воротами замка появились ладьи, навесы и верблюды.</p>
 <p>На Ярмарке уже шумно, а хозяина замка всё ещё ищут. В это время в Нумервиль прибывают его гости. Одни идут узнать, куда он делся, другие поднимаются в мастерские доделывать украшения.</p>
@@ -121,54 +119,65 @@
 <div class="zone-card-inner" tabindex="0"></div>
 <button aria-label="Закрыть" class="zone-close" type="button">×</button>
 </div>
-<section aria-label="Механики" class="festival-panel" hidden="" id="festival-stations"><!-- editorial:stations -->
-<div class="catalog-key"><a href="https://d1-d57.github.io/kvest-57-2026/birchbay/volunteers/">Заполнить анкету проводящих</a></div>
+<section aria-label="Локации" class="festival-panel" hidden="" id="festival-stations"><!-- editorial:stations -->
 <div class="venue-guide floor-programme">
 <div class="venue-column">
 <h2 class="venue-floor">I этаж</h2>
-<img class="floor-art" src="../numervil/posters/art/port.webp" alt="Ладьи у Причала" width="1491" height="1055">
-<p class="festival-place">На входе команда получает карту.</p>
+<img class="floor-art" src="../numervil/posters/art/port.webp" alt="Ладьи у Причала" loading="lazy" decoding="async" width="1491" height="1055">
+<p class="festival-place">Гардероб у входа.</p>
 <section class="school-place" id="stations-post" tabindex="-1">
 <h3>Квантик</h3>
+<p class="quarter-name">Портовый квартал</p>
 <p class="district-intro">Дети выбирают предметную головоломку, работают с деталями или предметами и показывают решение.</p>
 </section>
 <section class="school-place" id="stations-fair" tabindex="-1">
 <h3>Игры</h3>
+<p class="quarter-name">Караван-сарай</p>
 <p class="district-intro">Дети играют партию по коротким правилам.</p>
 </section>
 </div>
 <div class="venue-column">
 <h2 class="venue-floor">II этаж</h2>
-<img class="floor-art" src="../numervil/posters/art/fair.webp" alt="Ярмарка Нумервиля" width="1491" height="1055">
+<img class="floor-art" src="../numervil/posters/art/fair.webp" alt="Ярмарка Нумервиля" loading="lazy" decoding="async" width="1491" height="1055">
 <p class="festival-place">Два зала для родителей.</p>
 <section class="school-place" id="stations-old-town" tabindex="-1">
 <h3>Головоломки</h3>
+<p class="quarter-name">Ярмарка</p>
 <p class="district-intro">Дети решают задачу на листке.</p>
 </section>
 <section class="school-place" id="stations-lab" tabindex="-1">
 <h3>Задачки</h3>
+<p class="quarter-name">Старый город</p>
 <p class="district-intro">Дети разбирают логическую ситуацию и объясняют свой ход мысли.</p>
 </section>
 <section class="school-place" id="stations-quay" tabindex="-1">
 <h3>Конструкции</h3>
-<p class="district-intro">Дети собирают или меняют часть модели и проверяют, что держится или меняет форму.</p>
+<p class="quarter-name">Фабричный двор</p>
+<p class="district-intro">Дети собирают модели из деталей и проверяют их на прочность или равновесие.</p>
 </section>
 </div>
 <div class="venue-column">
 <h2 class="venue-floor">III этаж</h2>
-<img class="floor-art" src="../numervil/posters/art/workshops.webp" alt="Мастерские во Дворце" width="1491" height="1055">
+<img class="floor-art" src="../numervil/posters/art/workshops.webp" alt="Мастерские во Дворце" loading="lazy" decoding="async" width="1491" height="1055">
 <p class="festival-place">Лекции и финал в актовом зале.</p>
 <section class="school-place" id="stations-lantern" tabindex="-1">
 <h3>Разрезы</h3>
+<p class="quarter-name">Магические мастерские</p>
 <p class="district-intro">Дети складывают и разрезают бумагу, затем сравнивают результат с предположением.</p>
 </section>
 <section class="school-place" id="stations-island" tabindex="-1">
 <h3>Сборка</h3>
-<p class="district-intro">Дети складывают или соединяют детали, чтобы получить предмет или объёмную модель.</p>
+<p class="quarter-name">Чердаки дворца</p>
+<p class="district-intro">Дети собирают предмет или объёмную модель из бумажных заготовок.</p>
 </section>
 </div>
 </div>
-<!-- /editorial:stations --></section>
+<footer class="festival-locations-footer">
+<a href="https://d1-d57.github.io/kvest-57-2026/birchbay/volunteers/">Анкета проводящих</a>
+<a class="route-link" href="#example">Пример маршрута</a>
+</footer>
+<!-- /editorial:stations -->
+</section>
 <!-- editorial:faq-prize -->
 <div aria-label="Что нужно для приза?" autofocus="" class="mechanic-card" id="faq-prize" popover="auto" role="group" tabindex="-1"><p>Для приза нужны семь печатей разных цветов. Где показать карту, подскажут на фестивале.</p></div>
 <!-- /editorial:faq-prize -->
@@ -189,7 +198,7 @@
 <!-- /editorial:program-detail-5 --><!-- editorial:program-detail-6 -->
 <div aria-label="Финал" autofocus="" class="mechanic-card" id="program-detail-6" popover="auto" role="group" tabindex="-1"><p>Актовый зал. Вход только для школьников.</p></div>
 <!-- /editorial:program-detail-6 --><section aria-label="Карта школы" class="festival-panel" hidden id="festival-atlas">
-<iframe class="festival-map-frame" title="Атлас Знаменки" src="../birchbay/atlas/?embed=1&amp;v=4e903d213c01"></iframe>
+<iframe class="festival-map-frame" title="Атлас Знаменки" loading="lazy" src="../birchbay/atlas/?embed=1&amp;v=a67be5bda78c"></iframe>
 </section>
 <section aria-label="Пример" class="festival-panel" id="example"><!-- editorial:example -->
 <div class="day-route"><p class="day-lead">Пример порядка обхода кварталов. Станцию в каждом квартале выбирает команда.</p>
@@ -226,5 +235,5 @@
 <!-- /editorial:organizer-archive -->
 <p class="guide-bottom"><a class="save-guide" download="BIRCHBAY.html" href="../birchbay/BIRCHBAY.html">Скачать весь комплект одним HTML-файлом</a></p></div></section>
 </main>
-<script defer="" src="../birchbay/festival.js?v=929fc0fa1469"></script>
+<script defer="" src="../birchbay/festival.js?v=a4f55f4f82e2"></script>
 </body></html>

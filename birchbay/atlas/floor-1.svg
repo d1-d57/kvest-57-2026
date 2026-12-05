@@ -6,11 +6,11 @@
       <path d="M0 0v6" stroke="#aab5ae" stroke-width="1.35" />
     </pattern>
     <clipPath id="school-clip">
-      <polygon points="85,34 238,34 238,82 770,82 770,326 286,326 286,374 238,374 238,516 286,516 286,572 85,572" />
+      <polygon points="85,34 238,34 238,82 770,82 770,326 286,326 286,339 85,339" />
     </clipPath>
   </defs>
-  <rect width="800" height="600" fill="#eef1ec" />
-  <polygon points="85,34 238,34 238,82 770,82 770,326 286,326 286,374 238,374 238,516 286,516 286,572 85,572" fill="url(#closed)" />
+  <rect width="800" height="345" fill="#eef1ec" />
+  <polygon points="85,34 238,34 238,82 770,82 770,326 286,326 286,339 85,339" fill="url(#closed)" />
   <g clip-path="url(#school-clip)">
     <g data-floor-plan="1">
       <defs>
@@ -53,5 +53,5 @@
       </g>
     </g>
   </g>
-  <polygon points="85,34 238,34 238,82 770,82 770,326 286,326 286,374 238,374 238,516 286,516 286,572 85,572" fill="none" stroke="#465a58" stroke-width="2.5" stroke-linejoin="round" data-building-outline="" />
+  <polygon points="85,34 238,34 238,82 770,82 770,326 286,326 286,339 85,339" fill="none" stroke="#465a58" stroke-width="2.5" stroke-linejoin="round" data-building-outline="" />
 </svg>

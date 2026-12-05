@@ -10,8 +10,26 @@ SOURCE = ROOT / "_tools" / "birchbay-editorial.html"
 MAIN = ROOT / "birchbay" / "index.html"
 OFFLINE = ROOT / "birchbay" / "BIRCHBAY.html"
 ILLUSTRATED = ROOT / "birchbay-illustrated" / "index.html"
-EDITION_LINK = '<a class="festival-edition" data-edition-switch href="../birchbay-illustrated/">С иллюстрациями</a>'
+def edition_link(*, illustrated=False):
+    if illustrated:
+        target = "../birchbay/"
+        label = "Открыть стандартную версию"
+        icon = '<path d="M5 8h14M5 12h14M5 16h10"/>'
+    else:
+        target = "../birchbay-illustrated/"
+        label = "Открыть версию с иллюстрациями"
+        icon = '<circle cx="8.5" cy="8.5" r="1.25"/><path d="m3.5 17 5-5 3.5 3 3.5-4 5 6"/>'
+    return (
+        f'<a class="festival-edition" data-edition-switch href="{target}" aria-label="{label}" title="{label}">'
+        '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+        'stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">'
+        f'<rect x="3" y="4" width="18" height="16" rx="2"/>{icon}</svg></a>'
+    )
+
+
 ILLUSTRATIONS = {
+    "quay": "Причал Нумервиля",
+    "caravan": "Караван-сарай Нумервиля",
     "port": "Ладьи у Причала",
     "fair": "Ярмарка Нумервиля",
     "workshops": "Мастерские во Дворце",
@@ -57,18 +75,17 @@ def render(html, blocks, *, offline=False):
 
 
 def illustrated_edition(main):
-    if main.count(EDITION_LINK) != 1 or main.count('<html lang="ru">') != 1:
+    if main.count(edition_link()) != 1 or main.count('<html lang="ru">') != 1:
         raise ValueError("В основном шаблоне нужен один переключатель редакций.")
     html = LOCAL_URL.sub(r"\1../birchbay/\2\3", main)
     html = html.replace('<html lang="ru">', '<html lang="ru" data-edition="illustrated">', 1)
-    html = html.replace(EDITION_LINK, EDITION_LINK.replace("../birchbay-illustrated/", "../birchbay/")
-                        .replace("С иллюстрациями", "Без иллюстраций"))
+    html = html.replace(edition_link(), edition_link(illustrated=True))
     for name, alt in ILLUSTRATIONS.items():
         marker = f"<!-- edition:art-{name} -->"
         if html.count(marker) != 1:
             raise ValueError(f"В основном шаблоне нужен один маркер {marker}")
         html = html.replace(marker, f'<img class="floor-art" src="../numervil/posters/art/{name}.webp" '
-                            f'alt="{alt}" width="1491" height="1055">')
+                            f'alt="{alt}" loading="lazy" decoding="async" width="1491" height="1055">')
     return '<!-- Собрано _tools/sync_birchbay.py из основной страницы. -->\n' + html
 
 

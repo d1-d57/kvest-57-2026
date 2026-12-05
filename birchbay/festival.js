@@ -63,50 +63,40 @@
   }
 
   const mobileNavigation = window.matchMedia('(max-width: 740px), (max-width: 960px) and (pointer: coarse)');
-  const contentsButton = document.createElement('button');
-  contentsButton.className = 'festival-contents-button';
-  contentsButton.type = 'button';
-  contentsButton.textContent = '☰';
-  contentsButton.setAttribute('aria-label', 'Оглавление');
-  contentsButton.setAttribute('popovertarget', 'festival-mobile-contents');
-
-  const contents = document.createElement('nav');
-  contents.id = 'festival-mobile-contents';
-  contents.className = 'festival-contents';
-  contents.setAttribute('aria-label', 'Оглавление фестиваля');
-  contents.setAttribute('popover', 'auto');
-
-  const contentsLinks = links.map((link, index) => {
-    const item = link.cloneNode(true);
-    item.addEventListener('click', () => contents.hidePopover());
-    contents.append(item);
-
-    const following = links[index + 1];
-    const next = document.createElement('a');
-    next.className = 'festival-next';
-    next.href = (following || links[0]).hash;
-    next.textContent = following ? 'Дальше →' : 'К началу ↑';
-    if (following) next.setAttribute('aria-label', 'Дальше — ' + following.textContent.trim());
-    document.getElementById(link.hash.slice(1))?.append(next);
-    return item;
-  });
-  const festivalSections = ['festival-stations', 'example'];
-  const festivalNav = document.createElement('nav');
-  festivalNav.className = 'festival-subnav';
-  festivalNav.setAttribute('aria-label', 'Разделы фестиваля');
-  const festivalTabs = new Map(
-    ['Станции', 'Пример прохождения'].map((name, index) => {
-      const section = festivalSections[index];
-      const link = document.createElement('a');
-      link.textContent = name;
-      link.href = '#' + section;
-      festivalNav.append(link);
-      return [section, link];
-    })
-  );
-  presentation.append(contentsButton, contents);
-  mobileNavigation.addEventListener('change', event => {
-    if (!event.matches) contents.hidePopover();
+  const mapFrame = presentation.querySelector('.festival-map-frame');
+  const routeLink = document.querySelector('.route-link');
+  if (routeLink && typeof HTMLElement.prototype.showPopover === 'function') {
+    const routeCard = document.createElement('div');
+    routeCard.className = 'mechanic-card route-card';
+    routeCard.id = 'route-preview';
+    routeCard.setAttribute('popover', 'auto');
+    routeCard.setAttribute('role', 'group');
+    routeCard.setAttribute('aria-label', routeLink.textContent);
+    routeCard.tabIndex = -1;
+    routeCard.setAttribute('autofocus', '');
+    routeCard.append(document.querySelector('#example .day-route').cloneNode(true));
+    presentation.append(routeCard);
+    routeLink.setAttribute('aria-controls', routeCard.id);
+    routeLink.setAttribute('aria-expanded', 'false');
+    routeLink.addEventListener('click', event => {
+      event.preventDefault();
+      routeCard.togglePopover({source: routeLink});
+    });
+    routeCard.addEventListener('beforetoggle', event => {
+      routeLink.setAttribute('aria-expanded', String(event.newState === 'open'));
+    });
+    routeCard.addEventListener('keydown', event => {
+      if (event.key === 'Escape') routeLink.focus({preventScroll:true});
+    });
+    window.addEventListener('hashchange', () => routeCard.hidePopover());
+  }
+  editionLink?.addEventListener('click', () => {
+    if (!location.hash.startsWith('#festival-atlas') || !mapFrame) return;
+    const floor = mapFrame.contentWindow?.location.hash;
+    if (/^#floor-[123]$/.test(floor)) {
+      editionURL.hash = 'festival-atlas/' + floor.slice(1);
+      editionLink.href = editionURL.href;
+    }
   });
 
   function showPage(scroll) {
@@ -114,7 +104,13 @@
       editionURL.hash = location.hash;
       editionLink.href = editionURL.href;
     }
-    const id = location.hash === '#games' ? 'festival-stations' : location.hash.slice(1);
+    const [section, mapFloor] = location.hash.slice(1).split('/');
+    const id = section === 'games' ? 'festival-stations' : section;
+    if (id === 'festival-atlas' && /^floor-[123]$/.test(mapFloor)) {
+      const url = new URL(mapFrame.src);
+      url.hash = mapFloor;
+      if (mapFrame.src !== url.href) mapFrame.src = url.href;
+    }
     const target = document.getElementById(id);
     const zone = target?.matches('#festival-stations .school-place') ? target : null;
     const requested = target?.closest('.festival-panel')?.id;
@@ -127,18 +123,10 @@
       page.hidden = i !== active;
     }
     const activePage = pages[active];
-    const festivalActive = festivalTabs.has(activePage.id);
-    const topSection = festivalActive ? 'festival-stations' : activePage.id;
-    for (const link of [...links, ...contentsLinks]) {
+    const topSection = activePage.id === 'example' ? 'festival-stations' : activePage.id;
+    for (const link of links) {
       if (link.hash === '#' + topSection) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
-    }
-    if (festivalActive) {
-      activePage.prepend(festivalNav);
-      for (const [section, link] of festivalTabs) {
-        if (section === activePage.id) link.setAttribute('aria-current', 'page');
-        else link.removeAttribute('aria-current');
-      }
     }
     fitSlide();
     if (scroll) requestAnimationFrame(() => {
@@ -328,8 +316,7 @@
   });
 
   function changeSection(event) {
-    if (contents.matches(':popover-open')) return;
-    if (zoneCard.matches(':popover-open')) return;
+    if (zoneCard.matches(':popover-open') || document.querySelector('.route-card:popover-open')) return;
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (event.target.isContentEditable || event.target.closest?.('input, textarea, select')) return;
     if (exampleCard && exampleCard !== hoverExample) return;
