@@ -12,6 +12,11 @@
     if (presentation.hidden) return;
     const page = pages.find(item => !item.hidden);
     if (!page || page.id === 'guide') return;
+    if (page.id === 'festival-atlas') {
+      const height = document.documentElement.clientHeight - slideHeader.getBoundingClientRect().height;
+      page.style.height = Math.max(0, height) + 'px';
+      return;
+    }
     if (mobileNavigation.matches || !desktopSlides.matches || (page.id === 'format' && window.matchMedia('(max-width:960px) and (max-height:500px)').matches)) {
       delete page.dataset.fit;
       for (const name of ['zoom', 'width', 'min-height']) page.style.removeProperty(name);

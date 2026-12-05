@@ -1,1 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="135 190 734 570"><rect x="135" y="190" width="734" height="570" fill="#eef1ec" /><g transform=""><path d="M149 203L321 206V257L859 265L854 508L378 502V550L316 557V675L370 680V747L147 753Z" fill="#f9fbf7" stroke="#465a58" stroke-width="2.5" /></g><g font-family="system-ui,sans-serif" font-size="9.5" text-anchor="middle" fill="#193b47"><rect x="154.0" y="213.0" width="95.0" height="81.0" rx="4" fill="#eff2ed" stroke="#a0ada5" stroke-dasharray="2.3 2.3" /><rect x="154.0" y="308.0" width="95.0" height="97.0" rx="4" fill="#eff2ed" stroke="#a0ada5" stroke-dasharray="2.3 2.3" /><rect x="154.0" y="420.0" width="95.0" height="109.0" rx="4" fill="#eff2ed" stroke="#a0ada5" stroke-dasharray="2.3 2.3" /><rect x="154.0" y="544.0" width="95.0" height="83.0" rx="4" fill="#eff2ed" stroke="#a0ada5" /><rect x="154.0" y="641.0" width="95.0" height="97.0" rx="4" fill="#eff2ed" stroke="#a0ada5" stroke-dasharray="2.3 2.3" /><rect x="323.0" y="264.0" width="151.0" height="109.0" rx="4" fill="#eff2ed" stroke="#a0ada5" /><rect x="425.0" y="423.0" width="70.0" height="70.00000000000001" rx="4" fill="#eff2ed" stroke="#a0ada5" stroke-dasharray="2.3 2.3" /><rect x="503.0" y="423.0" width="69.0" height="70.00000000000001" rx="4" fill="#eff2ed" stroke="#a0ada5" stroke-dasharray="2.3 2.3" /><rect x="580.0" y="423.0" width="88.0" height="70.00000000000001" rx="4" fill="#eff2ed" stroke="#a0ada5" stroke-dasharray="2.3 2.3" /><rect x="678.0" y="423.0" width="71.0" height="70.00000000000001" rx="4" fill="#eff2ed" stroke="#a0ada5" stroke-dasharray="2.3 2.3" /><rect x="759.0" y="423.0" width="88.0" height="70.00000000000001" rx="4" fill="#eff2ed" stroke="#a0ada5" /><rect x="482.0" y="269.0" width="39.0" height="96.0" rx="4" fill="#eff2ed" stroke="#a0ada5" stroke-dasharray="2.3 2.3" /><rect x="529.0" y="269.0" width="70.0" height="99.0" rx="4" fill="#eff2ed" stroke="#a0ada5" stroke-dasharray="2.3 2.3" /><rect x="686.0000000000001" y="272.0" width="35.0" height="99.0" rx="4" fill="#eff2ed" stroke="#a0ada5" stroke-dasharray="2.3 2.3" /><rect x="729.0" y="273.0" width="120.00000000000001" height="103.0" rx="4" fill="#eff2ed" stroke="#a0ada5" stroke-dasharray="2.3 2.3" /><path d="M253 682H311L317 686H362L362 730H318V708H253Z" fill="#edf0f4" stroke="#586b78" stroke-width="1.25" /><rect x="319" y="419" width="97" height="81" fill="#e4edf0" stroke="#718f98" stroke-width="0.95" rx="1.5" /><rect x="607" y="269" width="34" height="101" fill="#edf0f4" stroke="#586b78" stroke-width="0.95" rx="1.5" /><rect x="644" y="269" width="36" height="103" fill="#e4edf0" stroke="#718f98" stroke-width="0.95" rx="1.5" /><rect x="830" y="393" width="18" height="7" rx="1" fill="#d3c7b5" stroke="#8f8577" stroke-width="0.9" /><g aria-hidden="true" class="district-areas"><path d="M150 304H319V414H315L314 682H251V742L149 748Z" fill="#ebc689" fill-opacity=".48" data-district="Ярмарка" /><path d="M324 262L851 269V392H324Z" fill="#a9b8de" fill-opacity=".48" data-district="Старый город" /><path d="M419 406L850 409V505L419 501Z" fill="#b2c398" fill-opacity=".48" data-district="Фабричный двор" /></g><g transform="translate(330 694)" fill="#354c56" stroke="none" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="2.4" r="1.6" /><path d="M6 4.4h4l2.4 6.3H9.9v4.1H8.5v-4h-1v4H6.1v-4.1H3.6z" /></g><g transform="translate(616 330)" fill="#354c56" stroke="none" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="2.4" r="1.6" /><path d="M5.2 4.5h5.6l1.6 5.2h-1.6V7.5h-.6v7.3H8.5v-4.3h-1v4.3H5.8V7.5h-.6v2.2H3.6z" /></g><g transform="translate(654 316)" fill="none" stroke="#354c56" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10 M3 5.5h10 M3 8h10 M3 10.5h10 M3 13h10" /></g><g transform="translate(387 461)" fill="none" stroke="#354c56" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10 M3 5.5h10 M3 8h10 M3 10.5h10 M3 13h10" /></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <title>II этаж Знаменки</title>
+  <defs>
+    <pattern id="closed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="6" height="6" fill="#e9ece7" />
+      <path d="M0 0v6" stroke="#aab5ae" stroke-width="1.35" />
+    </pattern>
+    <clipPath id="school-clip">
+      <polygon points="85,34 238,34 238,82 770,82 770,326 286,326 286,374 238,374 238,516 286,516 286,572 85,572" />
+    </clipPath>
+  </defs>
+  <rect width="800" height="600" fill="#eef1ec" />
+  <polygon points="85,34 238,34 238,82 770,82 770,326 286,326 286,374 238,374 238,516 286,516 286,572 85,572" fill="#e1ebe4" />
+  <g clip-path="url(#school-clip)">
+    <g data-floor-plan="2">
+      <path d="M181.87 123.94 H238 V192.57 H770 V235.47 H259.48 V320.87 H238.52 V538.84 H181.87 Z" fill="#e7eee8" />
+      <g class="district-areas" fill-opacity=".48">
+        <path d="M85 34 L238 34 V192.57 H326.25 V326 H286 V374 H238 V532.95 H181.87 V572 H85 Z" fill="#ebc689" data-district="Ярмарка" />
+        <path d="M388.64 82 L514.42 82 V192.57 H388.64 Z M552.65 82 L770 82 L770 214.5 H326.25 V192.57 H552.65 Z" fill="#a9b8de" data-district="Старый город" />
+        <path d="M326.25 214.5 H770 V326 H326.25 Z" fill="#b2c398" data-district="Фабричный двор" />
+        <path d="M238 82 L388.64 82 V192.57 H238 Z" fill="#918cb4" data-district="Ратуша · штаб преподавателей" />
+      </g>
+      <path d="M250 343 H286 V374 H250 Z" fill="url(#closed)" />
+      <path d="M181.87 532.95 H238 V516 H286 V572 H181.87 Z M514.42 82 H552.65 V194.48 H514.42 Z" fill="#e1e9ed" />
+      <g fill="none" stroke="#647571" stroke-width="1.65">
+        <path d="M85 124.89 H181.87 M85 232.61 H181.87 M85 355 H181.87 M85 467.11 H181.87 M181.87 34 V74 M181.87 94.39 V131.57 M181.87 153.49 V176.37 M181.87 196.39 V240.23 M181.87 263.46 V305.49 M181.87 329 V378.66 M181.87 405.43 V448.49 M181.87 474.1 V500.87 M181.87 524.11 V565.37 M238 82 V199.25 M238 229.75 V247.05 M238 291.14 V319.85 M239.57 192.57 H332.29 M353.42 192.57 H377.57 M394.67 192.57 H450.02 M474.17 192.57 H521.46 M540.58 192.57 H551.65 M589.88 193.53 H604.98 M624.1 194.48 H686.48 M708.62 196.39 H770 M388.64 82 V179.23 M416.81 82 V192.57 M514.42 82 V192.57 M552.65 82 V194.48 M589.88 82 V194.48 M633.15 82 V194.48 M257.38 233.56 H326.25 M357.44 234.51 H385.62 M407.75 234.51 H459.07 M484.23 235.47 H561.71 M585.86 237.37 H655.29 M679.44 237.37 H770 M326.25 233.56 V326 M406.75 234.51 V326 M487.25 236.42 V326 M583.85 237.37 V326 M666.36 237.37 V326 M238 318.82 H286 M250 343 H286 V374 H250 Z M181.87 532.95 H210.84 M228.04 532.95 H237.09 V516" />
+      </g>
+      <g transform="translate(222.61 545.47)" fill="#354c56" aria-hidden="true">
+        <circle cx="8" cy="2.4" r="1.6" />
+        <path d="M6 4.4h4l2.4 6.3H9.9v4.1H8.5v-4h-1v4H6.1v-4.1H3.6z" />
+      </g>
+      <g transform="translate(525.48 131.57)" fill="#354c56" aria-hidden="true">
+        <circle cx="8" cy="2.4" r="1.6" />
+        <path d="M5.2 4.5h5.6l1.6 5.2h-1.6V7.5h-.6v7.3H8.5v-4.3h-1v4.3H5.8V7.5h-.6v2.2H3.6z" />
+      </g>
+      <g fill="none" stroke="#354c56" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M560.7 127.75h20m-20 4h20m-20 4h20m-20 4h20m-20 4h20" />
+      </g>
+    </g>
+    <g transform="translate(260 245)" fill="none" stroke="#354c56" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" data-main-stair="">
+      <g transform="translate(0 0)" data-run="1">
+        <title>Спуск на I этаж</title>
+        <rect width="52" height="14" fill="#e7eeea" />
+        <path d="M6.5 0v14 M13 0v14 M19.5 0v14 M26 0v14 M32.5 0v14 M39 0v14 M45.5 0v14" />
+        <path d="M47 7H5l4-3m-4 3 4 3" stroke="#fcfdf9" stroke-width="3.5" />
+        <path d="M47 7H5l4-3m-4 3 4 3" />
+      </g>
+      <g transform="translate(0 20)" data-run="2">
+        <title>Подъём на III этаж</title>
+        <rect width="52" height="14" fill="#e7eeea" />
+        <path d="M6.5 0v14 M13 0v14 M19.5 0v14 M26 0v14 M32.5 0v14 M39 0v14 M45.5 0v14" />
+        <path d="M5 7H47l-4-3m4 3 -4 3" stroke="#fcfdf9" stroke-width="3.5" />
+        <path d="M5 7H47l-4-3m4 3 -4 3" />
+      </g>
+    </g>
+  </g>
+  <polygon points="85,34 238,34 238,82 770,82 770,326 286,326 286,374 238,374 238,516 286,516 286,572 85,572" fill="none" stroke="#465a58" stroke-width="2.5" stroke-linejoin="round" data-building-outline="" />
+</svg>

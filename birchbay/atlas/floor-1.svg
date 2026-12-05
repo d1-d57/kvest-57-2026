@@ -1,1 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="270 275 520 363"><rect x="270" y="275" width="520" height="363" fill="#eef1ec" /><g transform=""><path d="M295 294H388V314H783V485H469V632H297Z" fill="#f9fbf7" stroke="#465a58" stroke-width="2.5" /></g><g font-family="system-ui,sans-serif" font-size="9.5" text-anchor="middle" fill="#193b47"><rect x="391" y="404" width="290" height="16" rx="3" fill="#eff2ed" stroke="#a0ada5" /><rect x="301.2" y="318.56" width="119.6" height="50.82" rx="4" fill="#eff2ed" stroke="#a0ada5" /><rect x="327.2" y="441.98" width="98.8" height="36.3" rx="4" fill="#eff2ed" stroke="#a0ada5" /><rect x="327.2" y="489.16999999999996" width="88.4" height="32.67" rx="4" fill="#eff2ed" stroke="#a0ada5" /><rect x="446.8" y="336.71" width="61" height="50.82" rx="4" fill="#eff2ed" stroke="#a0ada5" /><rect x="478.0" y="434.72" width="46.8" height="47.19" rx="4" fill="#eff2ed" stroke="#a0ada5" /><rect x="530.0" y="434.72" width="41.6" height="47.19" rx="4" fill="#eff2ed" stroke="#a0ada5" stroke-dasharray="2.3 2.3" /><rect x="576.8" y="434.72" width="46.8" height="47.19" rx="4" fill="#eff2ed" stroke="#a0ada5" /><rect x="628.8" y="434.72" width="46.8" height="47.19" rx="4" fill="#eff2ed" stroke="#a0ada5" stroke-dasharray="2.3 2.3" /><rect x="680.8" y="434.72" width="41.6" height="47.19" rx="4" fill="#eff2ed" stroke="#a0ada5" stroke-dasharray="2.3 2.3" /><rect x="727.6" y="434.72" width="52.0" height="47.19" rx="4" fill="#eff2ed" stroke="#a0ada5" stroke-dasharray="2.3 2.3" /><rect x="513" y="319" width="66" height="55" fill="#eff2ed" stroke="#a0ada5" stroke-width="0.95" rx="1.5" /><rect x="584" y="319" width="20" height="52" fill="#edf0f4" stroke="#586b78" stroke-width="0.95" rx="1.5" /><rect x="607" y="319" width="19" height="52" fill="#edf0f4" stroke="#586b78" stroke-width="0.95" rx="1.5" /><rect x="628" y="319" width="24" height="64" fill="#e4edf0" stroke="#718f98" stroke-width="0.95" rx="1.5" /><rect x="658" y="319" width="118" height="52" fill="#eff2ed" stroke="#a0ada5" stroke-width="0.95" rx="1.5" /><rect x="414" y="516" width="49" height="39" fill="#edf0f4" stroke="#586b78" stroke-width="0.95" rx="1.5" /><rect x="414" y="558" width="49" height="36" fill="#edf0f4" stroke="#586b78" stroke-width="0.95" rx="1.5" /><g aria-hidden="true" class="district-areas"><path d="M389 400H681V424H389Z" fill="#86bcb5" fill-opacity=".48" data-district="Портовый квартал" /><path d="M656 314H780V484H676V425H681V399H656Z" fill="#e5bf7c" fill-opacity=".48" data-district="Караван-сарай" /></g><g transform="translate(586 337)" fill="none" stroke="#354c56" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.4 2.7h3.4v5.1h7.6c-.2 2.5-2 4.6-4.9 5l-.6 1.1h3.4 M2.4 7.8h3.4l1.4 5.1" /></g><g transform="translate(608.5 337)" fill="none" stroke="#354c56" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.4 2.7h3.4v5.1h7.6c-.2 2.5-2 4.6-4.9 5l-.6 1.1h3.4 M2.4 7.8h3.4l1.4 5.1" /></g><g transform="translate(632 340)" fill="none" stroke="#354c56" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10 M3 5.5h10 M3 8h10 M3 10.5h10 M3 13h10" /></g><g transform="translate(362 496)" fill="none" stroke="#354c56" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10 M3 5.5h10 M3 8h10 M3 10.5h10 M3 13h10" /></g><g transform="translate(430.5 528)" fill="none" stroke="#354c56" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.4 2.7h3.4v5.1h7.6c-.2 2.5-2 4.6-4.9 5l-.6 1.1h3.4 M2.4 7.8h3.4l1.4 5.1" /></g><g transform="translate(430.5 568)" fill="none" stroke="#354c56" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.4 2.7h3.4v5.1h7.6c-.2 2.5-2 4.6-4.9 5l-.6 1.1h3.4 M2.4 7.8h3.4l1.4 5.1" /></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 345">
+  <title>I этаж Знаменки</title>
+  <defs>
+    <pattern id="closed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="6" height="6" fill="#e9ece7" />
+      <path d="M0 0v6" stroke="#aab5ae" stroke-width="1.35" />
+    </pattern>
+    <clipPath id="school-clip">
+      <polygon points="85,34 238,34 238,82 770,82 770,326 286,326 286,374 238,374 238,516 286,516 286,572 85,572" />
+    </clipPath>
+  </defs>
+  <rect width="800" height="600" fill="#eef1ec" />
+  <polygon points="85,34 238,34 238,82 770,82 770,326 286,326 286,374 238,374 238,516 286,516 286,572 85,572" fill="url(#closed)" />
+  <g clip-path="url(#school-clip)">
+    <g data-floor-plan="1">
+      <defs>
+        <g id="toilet">
+          <circle cx="8" cy="3" r="2" />
+          <path d="M5 6h6l2 5h-2v5H9v-4H7v4H5v-5H3z" />
+        </g>
+      </defs>
+      <path d="M85 34 H238 V82 H770 V326 H356.2 V339 H88.33 V239.28 H85 Z" fill="#e1ebe4" />
+      <path d="M85 146.34 H238 V170.65 H565.74 V82 H605.27 V169.22 H770 V240.71 H356.2 V339 H88.33 V239.28 H85 Z" fill="#e7eee8" />
+      <path d="M181.46 34 H238 V174.94 H181.46 Z M238 82 H505.12 V170.65 H238 Z M88.33 240.71 H196.42 V339 H88.33 Z M356.2 240.71 H478.76 V326 H356.2 Z M552.56 240.71 H643.49 V326 H552.56 Z" fill="url(#closed)" />
+      <path d="M505.12 82 H565.74 V170.65 H505.12 Z" fill="#e1e9ed" />
+      <g class="district-areas" fill-opacity=".58">
+        <path d="M85 34 H181.46 V174.94 H238 V240.71 H88.33 V222.12 H85 Z" fill="#b9c9b0" data-district="Причал" />
+        <path d="M196.42 240.71 H356.2 V339 H196.42 Z" fill="#d9a990" data-district="Городские ворота · регистрация" />
+        <path d="M478.76 240.71 H552.56 V326 H478.76 Z" fill="#918cb4" data-district="Резерв I этажа · кабинет 8" />
+        <path d="M238 170.65 H565.74 V82 H605.27 V240.71 H238 Z" fill="#86bcb5" data-district="Портовый квартал" />
+        <path d="M605.27 82 H770 V326 H643.49 V240.71 H605.27 Z" fill="#e5bf7c" data-district="Караван-сарай" />
+      </g>
+      <g fill="none" stroke="#647571" stroke-width="1.55">
+        <path d="M238 170.65 H510.39 M531.47 170.65 H543.33 M557.83 170.65 H576.28 M505.12 82 V170.65 M535.43 82 V170.65 M565.74 82 V170.65 M605.27 82 V169.22 H660.62 M679.07 169.22 H770" />
+        <path d="M88.33 240.71 H223.03 M260 240.71 H501.16 M519.61 240.71 H665.89 M688.29 240.71 H734.42 M754.19 240.71 H770 M196.42 274.33 V339 M356.2 240.71 V326 M478.76 240.71 V326 M552.56 240.71 V326 M643.49 240.71 V326 M721.24 240.71 V326" />
+      </g>
+      <g fill="#354c56" aria-hidden="true">
+        <use href="#toilet" x="509.73" y="113.46" />
+        <use href="#toilet" x="540.04" y="113.46" />
+      </g>
+      <g fill="none" stroke="#354c56" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M576.28 100.59h14m-14 3h14m-14 3h14m-14 3h14m-14 3h14" />
+      </g>
+      <path d="M89 210h20l-5-4m5 4-5 4" fill="none" stroke="#354c56" stroke-width="1.4" aria-hidden="true" />
+    </g>
+    <g transform="translate(260 245)" fill="none" stroke="#354c56" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" data-main-stair="">
+      <g transform="translate(0 0)" data-run="1">
+        <title>Подъём на II этаж</title>
+        <rect width="52" height="14" fill="#e7eeea" />
+        <path d="M6.5 0v14 M13 0v14 M19.5 0v14 M26 0v14 M32.5 0v14 M39 0v14 M45.5 0v14" />
+        <path d="M5 7H47l-4-3m4 3 -4 3" stroke="#fcfdf9" stroke-width="3.5" />
+        <path d="M5 7H47l-4-3m4 3 -4 3" />
+      </g>
+    </g>
+  </g>
+  <polygon points="85,34 238,34 238,82 770,82 770,326 286,326 286,374 238,374 238,516 286,516 286,572 85,572" fill="none" stroke="#465a58" stroke-width="2.5" stroke-linejoin="round" data-building-outline="" />
+</svg>

@@ -1,1 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="295 165 570 441"><rect x="295" y="165" width="570" height="441" fill="#eef1ec" /><g transform="translate(1160 771) rotate(180)"><path d="M686 193L850 178L853 593H727V566H308L306 375L681 373V332H723V234H686Z" fill="#f9fbf7" stroke="#465a58" stroke-width="2.5" /></g><g font-family="system-ui,sans-serif" font-size="9.5" text-anchor="middle" fill="#193b47"><rect x="314.0" y="391.0" width="114.0" height="184.0" rx="4" fill="#eff2ed" stroke="#a0ada5" /><rect x="442.0" y="337.0" width="57.0" height="55.0" rx="4" fill="#eff2ed" stroke="#a0ada5" /><rect x="315.0" y="331" width="113.0" height="43" rx="4" fill="#eff2ed" stroke="#a0ada5" /><rect x="440.0" y="213.0" width="58.0" height="78.99999999999999" rx="4" fill="#eff2ed" stroke="#a0ada5" /><rect x="507.0" y="213.0" width="53.0" height="78.99999999999999" rx="4" fill="#eff2ed" stroke="#a0ada5" stroke-dasharray="2.3 2.3" /><rect x="568.0" y="213.0" width="53.0" height="78.99999999999999" rx="4" fill="#eff2ed" stroke="#a0ada5" stroke-dasharray="2.3 2.3" /><rect x="680.0" y="213.0" width="25.0" height="76.99999999999999" rx="4" fill="#eff2ed" stroke="#a0ada5" /><rect x="709.0" y="213.0" width="44.0" height="74.99999999999999" rx="4" fill="#eff2ed" stroke="#a0ada5" stroke-dasharray="2.3 2.3" /><rect x="761.0" y="213.0" width="86.0" height="70.99999999999999" rx="4" fill="#eff2ed" stroke="#a0ada5" /><rect x="508.0" y="337.0" width="52.0" height="53.0" rx="4" fill="#eff2ed" stroke="#a0ada5" stroke-dasharray="2.3 2.3" /><rect x="567.0" y="337.0" width="59.0" height="53.0" rx="4" fill="#eff2ed" stroke="#a0ada5" stroke-dasharray="2.3 2.3" /><rect x="635.0" y="337.0" width="65.00000000000001" height="53.0" rx="4" fill="#eff2ed" stroke="#a0ada5" stroke-dasharray="2.3 2.3" /><rect x="709.0" y="337.0" width="60.0" height="53.0" rx="4" fill="#eff2ed" stroke="#a0ada5" stroke-dasharray="2.3 2.3" /><rect x="777.0" y="337.0" width="69.0" height="53.0" rx="4" fill="#eff2ed" stroke="#a0ada5" stroke-dasharray="2.3 2.3" /><rect x="811.0" y="298.0" width="34.0" height="36.0" rx="4" fill="#eff2ed" stroke="#a0ada5" stroke-dasharray="2.3 2.3" /><rect x="310" y="179" width="73" height="71" fill="#eff2ed" stroke="#a0ada5" stroke-width="0.95" rx="1.5" /><rect x="391" y="178" width="38" height="51" fill="#eff2ed" stroke="#a0ada5" stroke-width="0.95" rx="1.5" /><rect x="311" y="279" width="72" height="48" fill="#eff2ed" stroke="#a0ada5" stroke-width="0.95" rx="1.5" /><rect x="627" y="213" width="23" height="76" fill="#edf0f4" stroke="#586b78" stroke-width="0.95" rx="1.5" /><rect x="653" y="213" width="23" height="76" fill="#edf0f4" stroke="#586b78" stroke-width="0.95" rx="1.5" /><g aria-hidden="true" class="district-areas"><path d="M437 210H622V293H632V394H505V331H437Z" fill="#bdb3dd" fill-opacity=".48" data-district="Магические мастерские" /><path d="M707 208H849V393H707Z" fill="#d9a8bc" fill-opacity=".48" data-district="Чердаки дворца" /></g><g transform="translate(630.5 242)" fill="none" stroke="#354c56" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.4 2.7h3.4v5.1h7.6c-.2 2.5-2 4.6-4.9 5l-.6 1.1h3.4 M2.4 7.8h3.4l1.4 5.1" /></g><g transform="translate(656.5 242)" fill="none" stroke="#354c56" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.4 2.7h3.4v5.1h7.6c-.2 2.5-2 4.6-4.9 5l-.6 1.1h3.4 M2.4 7.8h3.4l1.4 5.1" /></g><g transform="translate(684.5 242)" fill="none" stroke="#354c56" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10 M3 5.5h10 M3 8h10 M3 10.5h10 M3 13h10" /></g><g transform="translate(462.5 353)" fill="none" stroke="#354c56" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h10 M3 5.5h10 M3 8h10 M3 10.5h10 M3 13h10" /></g><g transform="translate(445 539)" fill="none" stroke="#354c56" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.2 2.4H3.9v11.2h4.3 M7.4 8h7 M11.5 5.2 14.3 8l-2.8 2.8" /></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <title>III этаж Знаменки</title>
+  <defs>
+    <pattern id="closed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="6" height="6" fill="#e9ece7" />
+      <path d="M0 0v6" stroke="#aab5ae" stroke-width="1.35" />
+    </pattern>
+    <clipPath id="school-clip">
+      <polygon points="85,34 238,34 238,82 770,82 770,326 286,326 286,374 238,374 238,516 286,516 286,572 85,572" />
+    </clipPath>
+  </defs>
+  <rect width="800" height="600" fill="#eef1ec" />
+  <polygon points="85,34 238,34 238,82 770,82 770,326 286,326 286,374 238,374 238,516 286,516 286,572 85,572" fill="#e1ebe4" />
+  <g clip-path="url(#school-clip)">
+    <g data-floor-plan="3">
+      <defs>
+        <g id="toilet">
+          <circle cx="8" cy="3" r="2" />
+          <path d="M5 6h6l2 5h-2v5H9v-4H7v4H5v-5H3z" />
+        </g>
+      </defs>
+      <path d="M183.27 104.23 H239.38 V185.73 H682.7 V165.97 H737.9 V262.82 H666.01 V225.24 H239.38 V274.16 H88.73 V231.42 H183.27 Z" fill="#e7eee8" />
+      <path d="M476.01 82 L541.48 82 V185.73 H476.01 Z" fill="#e1e9ed" />
+      <g class="district-areas" fill-opacity=".54">
+        <path d="M85 34 L238 34 V231.42 H86.24 Z" fill="#d9c491" data-district="Пески времени · возможная площадка" />
+        <path d="M85 231.42 H238 V228.95 H323.23 V326 H286 V374 H238 V516 H286 V572 H85 Z" fill="#a2c2b3" data-district="Дворец · актовый зал" />
+        <path d="M481 228.95 H574.86 V326 H481 Z" fill="#918cb4" data-district="Резерв III этажа · кабинет 32" />
+        <path d="M238 82 H476.01 V185.73 H533 V228.95 H238 Z" fill="#bdb3dd" data-district="Магические мастерские" />
+        <path d="M682.7 82 H770 V326 H574.86 V228.95 H533 V185.73 H682.7 Z" fill="#d9a8bc" data-district="Чердаки дворца" />
+      </g>
+      <path d="M583.85 82 L682.7 82 V183.26 H583.85 Z M323.23 228.95 H481 V326 H323.23 Z" fill="url(#closed)" />
+      <g fill="none" stroke="#647571" stroke-width="1.55">
+        <path d="M85 231.42 H193.22 M238 82 V199.31 M225.56 231.42 H240.75 V285.5 M87.49 274.16 H113.61 M134.76 274.16 H240.75 M243.5 317.9 V516 M243.5 516 H196.95 M243.5 534.67 V562.18" />
+        <path d="M320.66 82 V186.96 M401.54 82 V185.73 M476.01 82 V185.73 M508.1 82 V185.73 M541.48 82 V185.73 M583.85 82 V184.49 M682.7 82 V158.56 M276.77 188.2 H382.29 M402.83 185.73 H455.46 M476.01 185.73 H484.99 M502.97 185.73 H515.8 M533.78 185.73 H549.18 M583.85 184.49 H600.54 M619.79 183.26 H680.13 M699.39 182.02 H732.77 M759.73 182.02 H770 M723.78 182.02 V226.48 H735.34 M759.73 226.48 H770" />
+        <path d="M266.71 228.95 H516 M538 228.95 H581.28 M608.24 225.24 H686.55 M323.23 228.95 V326 M481 228.95 V326 M574.86 226.48 V326 M664.73 225.24 V326" />
+      </g>
+      <g fill="none" stroke="#354c56" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M553.03 104.23h15m-15 3h15m-15 3h15m-15 3h15m-15 3h15" />
+        <path d="M121.07 511.65h-6v15h6m-2-7h14m-4-4 4 4-4 4" />
+      </g>
+      <g fill="#354c56" aria-hidden="true">
+        <use href="#toilet" x="481.78" y="119.05" />
+        <use href="#toilet" x="514.52" y="119.05" />
+      </g>
+    </g>
+    <g transform="translate(260 245)" fill="none" stroke="#354c56" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" data-main-stair="">
+      <rect x="0" y="0" width="52" height="14" fill="#e7eeea" stroke-dasharray="3 2">
+        <title>Открытое пространство за перилами</title>
+      </rect>
+      <g transform="translate(0 20)" data-run="2">
+        <title>Спуск на II этаж</title>
+        <rect width="52" height="14" fill="#e7eeea" />
+        <path d="M6.5 0v14 M13 0v14 M19.5 0v14 M26 0v14 M32.5 0v14 M39 0v14 M45.5 0v14" />
+        <path d="M47 7H5l4-3m-4 3 4 3" stroke="#fcfdf9" stroke-width="3.5" />
+        <path d="M47 7H5l4-3m-4 3 4 3" />
+      </g>
+    </g>
+  </g>
+  <polygon points="85,34 238,34 238,82 770,82 770,326 286,326 286,374 238,374 238,516 286,516 286,572 85,572" fill="none" stroke="#465a58" stroke-width="2.5" stroke-linejoin="round" data-building-outline="" />
+</svg>

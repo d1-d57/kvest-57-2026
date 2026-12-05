@@ -9,7 +9,6 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "_tools" / "birchbay-editorial.html"
 EDITIONS = (
     ROOT / "birchbay" / "index.html",
-    ROOT / "birchbay-illustrated" / "index.html",
     ROOT / "birchbay" / "BIRCHBAY.html",
 )
 BLOCK = re.compile(
@@ -31,7 +30,7 @@ def editorial_blocks(html):
     return blocks
 
 
-def render(html, blocks, *, illustrated=False):
+def render(html, blocks, *, offline=False):
     slots = editorial_blocks(html)
     if not blocks or slots.keys() != blocks.keys():
         missing = ", ".join(sorted(blocks.keys() - slots.keys()))
@@ -41,8 +40,11 @@ def render(html, blocks, *, illustrated=False):
     def fill(match):
         name = match["name"]
         content = blocks[name]
-        if illustrated and name in {"organizer-map", "organizer-archive"}:
-            content = re.sub(r'href="([a-z]+\.html)"', r'href="../birchbay/\1"', content)
+        if offline:
+            content = content.replace(
+                'href="#festival-atlas"',
+                'href="https://d1-d57.github.io/kvest-57-2026/birchbay/#festival-atlas"',
+            )
         return match[1] + content + "\n" + match[4]
 
     return BLOCK.sub(fill, html)
@@ -58,7 +60,7 @@ def main():
     for path in EDITIONS:
         original = path.read_text(encoding="utf-8")
         try:
-            updated = render(original, blocks, illustrated=path.parent.name == "birchbay-illustrated")
+            updated = render(original, blocks, offline=path.name == "BIRCHBAY.html")
         except ValueError as error:
             parser.exit(1, f"{path.relative_to(ROOT)}: {error}\n")
         if original != updated:

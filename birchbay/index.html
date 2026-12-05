@@ -11,7 +11,7 @@
 <meta content="13 декабря. Программа, станции и рабочий комплект команды фестиваля." property="og:description"/>
 <meta content="13 декабря в школе № 57. Семь районов Бёрчбея, станции и материалы для проведения математического фестиваля." name="description"/>
 <!-- /editorial:description -->
-<link href="festival.css?v=c211afcf9a03" rel="stylesheet"/>
+<link href="festival.css?v=75a11f59608f" rel="stylesheet"/>
 <meta content="Бюро снежных следов" property="og:title"/><meta content="Бюро снежных следов" property="og:site_name"/><meta content="website" property="og:type"/><meta content="https://d1-d57.github.io/kvest-57-2026/birchbay/" property="og:url"/><meta content="summary" name="twitter:card"/><meta content="#29514b" name="theme-color"/><!-- editorial:station-layout -->
 <style id="station-directory-style">
 #cc #festival-stations .sample-place,
@@ -75,6 +75,7 @@
 <a href="#city">Город</a>
 <a href="#games">Механики</a>
 <a href="#festival-stations">Станции</a>
+<a href="#festival-atlas">Карта</a>
 <a href="#example">Пример</a>
 </nav>
 </div>
@@ -99,7 +100,13 @@
 <!-- /editorial:story --></div>
 <div aria-label="Расположение" class="city-location" id="school" role="region">
 <!-- editorial:floor-directory -->
-<ul class="zone-list"><li><button aria-controls="zone-directory-note" aria-expanded="false" aria-haspopup="dialog" class="zone-trigger" data-places="stations-arrival" popovertarget="zone-directory-note" type="button">Вход</button><small>регистрация</small><p>На входе команда получает карту.</p></li><li><button aria-controls="zone-directory-note" aria-expanded="false" aria-haspopup="dialog" class="zone-trigger" data-places="stations-post stations-fair" popovertarget="zone-directory-note" type="button">Игры и головоломки «Квантика»</button><small>два квартала</small><p>Команда выбирает задачу или игру.</p></li><li><button aria-controls="zone-directory-note" aria-expanded="false" aria-haspopup="dialog" class="zone-trigger" data-places="stations-old-town stations-lab stations-quay" popovertarget="zone-directory-note" type="button">Задачи и конструкции</button><small>три квартала</small><p>Головоломки на раздатке, логические задачи и испытание конструкций.</p></li><li><button aria-controls="zone-directory-note" aria-expanded="false" aria-haspopup="dialog" class="zone-trigger" data-places="stations-lantern stations-island" popovertarget="zone-directory-note" type="button">Мастерские</button><small>два квартала</small><p>Сгибы и разрезы, сборка объёмных вещей.</p></li><li><button aria-controls="zone-directory-note" aria-expanded="false" aria-haspopup="dialog" class="zone-trigger" data-places="stations-tree" popovertarget="zone-directory-note" type="button">Финиш</button><small>семь печатей</small><p>Покажите карту с печатями всех семи цветов.</p></li></ul>
+<ul class="zone-list">
+<li><button aria-controls="zone-directory-note" aria-expanded="false" aria-haspopup="dialog" class="zone-trigger" data-places="stations-arrival" popovertarget="zone-directory-note" type="button">Вход</button><small>гардероб и регистрация</small><p>На входном уровне оставьте вещи в гардеробе. Карту команды выдадут на регистрации в холле I этажа.</p></li>
+<li><button aria-controls="zone-directory-note" aria-expanded="false" aria-haspopup="dialog" class="zone-trigger" data-places="stations-post stations-fair" popovertarget="zone-directory-note" type="button">I этаж</button><small>два квартала</small><p>В коридоре вдоль библиотеки стоят головоломки «Квантика». Игры идут в малом спортзале и соседних кабинетах.</p></li>
+<li><button aria-controls="zone-directory-note" aria-expanded="false" aria-haspopup="dialog" class="zone-trigger" data-places="stations-old-town stations-lab stations-quay" popovertarget="zone-directory-note" type="button">II этаж</button><small>три квартала</small><p>В коротком крыле решают головоломки на раздатке. В длинном — логические задачи и испытания конструкций. На этаже есть залы отдыха родителей.</p></li>
+<li><button aria-controls="zone-directory-note" aria-expanded="false" aria-haspopup="dialog" class="zone-trigger" data-places="stations-lantern stations-island stations-tree" popovertarget="zone-directory-note" type="button">III этаж</button><small>два квартала и актовый зал</small><p>Здесь складывают, режут и собирают модели. В актовом зале проходят лекции и финал.</p></li>
+</ul>
+<a class="city-map-link" href="#festival-atlas">Карта школы</a>
 <!-- /editorial:floor-directory -->
 </div>
 </section>
@@ -115,7 +122,7 @@
 <!-- /editorial:mechanics --></div>
 </section>
 <section aria-label="Станции" class="festival-panel" hidden="" id="festival-stations"><!-- editorial:stations -->
-<div class="catalog-key"><span class="sample-station">Семь зачётных кварталов</span><span class="sample-place">Вход и финиш</span><a href="../birchbay/atlas/">Карта школы</a>
+<div class="catalog-key"><span class="sample-station">Семь зачётных кварталов</span><span class="sample-place">Вход и финиш</span><a href="#festival-atlas">Карта школы</a>
 <div class="catalog-note"><button aria-controls="provisional-note" aria-describedby="provisional-note" aria-expanded="false" type="button">Уточняем программу</button>
 <p class="note-text" hidden="" id="provisional-note" role="tooltip">Задания, кабинеты и время открытия уточняем. Показы и выступления идут в отдельной программе.</p></div></div>
 <div class="venue-guide">
@@ -129,35 +136,35 @@
 <section class="school-place" id="stations-post" tabindex="-1">
 <h2>Предметные головоломки «Квантика»</h2>
 
-<p class="district-intro">Предметные головоломки, которые привезёт команда «Квантика».</p></section>
+<p class="district-intro">Берите головоломку, пробуйте складывать и переставлять детали. Решение покажите ведущему.</p></section>
 <section class="school-place" id="stations-fair" tabindex="-1">
 <h2>Игры</h2>
 
-<p class="district-intro">Математические игры.</p></section>
+<p class="district-intro">Сыграйте партию. Ведущий объяснит правила и поможет начать.</p></section>
 </div>
 <div class="venue-column">
 <section class="school-place" id="stations-old-town" tabindex="-1">
 <h2>Головоломки на раздатке</h2>
 
-<p class="district-intro">Планируем три станции с головоломками на раздатке.</p></section>
+<p class="district-intro">Выберите головоломку на листе. Попробуйте разные ходы и покажите ведущему, что получилось.</p></section>
 <section class="school-place" id="stations-lab" tabindex="-1">
 <h2>Логические задачи</h2>
 
-<p class="district-intro">Задачи, в которых нужно найти решение и объяснить его.</p></section>
+<p class="district-intro">Разберите условие и объясните ведущему, как вы нашли ответ.</p></section>
 <section class="school-place" id="stations-quay" tabindex="-1">
 <h2>Испытание конструкций</h2>
 
-<p class="district-intro">Собираем и испытываем конструкции.</p></section>
+<p class="district-intro">Соберите конструкцию и испытайте её. Посмотрите, что меняется, если переставить деталь или опору.</p></section>
 </div>
 <div class="venue-column">
 <section class="school-place" id="stations-lantern" tabindex="-1">
 <h2>Сгибы и разрезы</h2>
 
-<p class="district-intro">Исследуем, что меняется при сгибе и разрезе.</p></section>
+<p class="district-intro">Сложите или разрежьте бумагу. Сравните результат с тем, что ожидали увидеть.</p></section>
 <section class="school-place" id="stations-island" tabindex="-1">
 <h2>Сборка объёмных вещей</h2>
 
-<p class="district-intro">Собираем объёмные модели.</p></section>
+<p class="district-intro">Соедините детали или сложите заготовку, чтобы получилась объёмная модель.</p></section>
 <section class="school-place" id="stations-tree" tabindex="-1">
 <h2>Финиш</h2>
 <ul>
@@ -204,6 +211,9 @@
 <!-- editorial:mechanic-example-6 -->
 <div aria-label="Получить отметку. Примеры" autofocus="" class="mechanic-card" id="mechanic-example-6" popover="auto" role="group" tabindex="-1"><p>В игровом квартале печать ставят за сыгранную партию.</p></div>
 <!-- /editorial:mechanic-example-6 -->
+<section aria-label="Карта школы" class="festival-panel" hidden id="festival-atlas">
+<iframe class="festival-map-frame" title="Атлас Знаменки" src="atlas/?embed=1&amp;v=c6c73e1f28fc"></iframe>
+</section>
 <section aria-label="Пример" class="festival-panel" id="example"><!-- editorial:example -->
 <div class="day-route"><p class="day-lead">Пример порядка обхода кварталов. Станцию в каждом квартале выбирает команда.</p>
 <ol class="day-list">
@@ -239,5 +249,5 @@
 <!-- /editorial:organizer-archive -->
 <p class="guide-bottom"><a class="save-guide" download="BIRCHBAY.html" href="BIRCHBAY.html">Скачать весь комплект одним HTML-файлом</a></p></div></section>
 </main>
-<script defer="" src="festival.js?v=aeea0e3dd7e1"></script>
+<script defer="" src="festival.js?v=f1572bd22d4c"></script>
 </body></html>
