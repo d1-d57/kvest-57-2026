@@ -30,7 +30,7 @@
     <form id="intake" data-api-base="https://math-kluychiki.ru/festival-57/volunteers/" method="post" novalidate>
       <noscript><p>Чтобы заполнить анкету, включите JavaScript в браузере.</p></noscript>
       <div class="form-meta">
-        <p id="progress" class="progress" aria-live="polite">Шаг 1 из 3</p>
+        <p id="progress" class="progress" aria-live="polite">Шаг 1</p>
         <p class="optional"><span class="required-mark" aria-hidden="true">*</span> — обязательное поле</p>
       </div>
 
@@ -95,19 +95,19 @@
         </div>
       </section>
 
-      <section class="step" aria-labelledby="time-title" hidden>
-        <h2 id="time-title" tabindex="-1">Время</h2>
+      <section class="step" aria-labelledby="participation-title" hidden>
+        <h2 id="participation-title" tabindex="-1">Участие</h2>
         <div class="step-grid">
           <div class="step-panel">
             <fieldset>
-              <legend>Сможете прийти 13 декабря? <span class="required-mark" aria-hidden="true">*</span></legend>
+              <legend>Фестиваль · 13 декабря <span class="required-mark" aria-hidden="true">*</span></legend>
               <div class="choices compact attendance">
-                <label><input type="radio" name="attendance" value="yes" required> Да</label>
-                <label><input type="radio" name="attendance" value="no"> Нет</label>
+                <label><input type="radio" name="attendance" value="yes" required> Приду</label>
+                <label><input type="radio" name="attendance" value="no"> Не приду</label>
                 <label><input type="radio" name="attendance" value="maybe"> Пока уточняю</label>
               </div>
             </fieldset>
-            <label id="availability-field" hidden>Во сколько сможете помочь? <span class="required-mark" aria-hidden="true">*</span>
+            <label id="availability-field" hidden>Во сколько будете на фестивале? <span class="required-mark" aria-hidden="true">*</span>
               <input name="availability" maxlength="250" placeholder="Например, 12:00–14:00 и 15:30–18:00" disabled required>
             </label>
           </div>

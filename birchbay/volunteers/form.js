@@ -30,13 +30,23 @@ function showStatus(message, failed = false) {
   status.classList.toggle('error', failed);
 }
 
+function lastStep() {
+  const attendance = form.elements.attendance.value;
+  return attendance === 'no' || attendance === 'maybe' ? 1 : 2;
+}
+
+function updateNavigation() {
+  back.hidden = step === 0;
+  const canSave = step === lastStep();
+  document.getElementById('edit-hint').hidden = !canSave;
+  progress.textContent = `Шаг ${step + 1}`;
+  button.textContent = canSave ? 'Сохранить ответ' : 'Далее';
+}
+
 function showStep(index) {
   step = index;
   for (const [position, section] of steps.entries()) section.hidden = position !== index;
-  back.hidden = index === 0;
-  document.getElementById('edit-hint').hidden = index !== steps.length - 1;
-  progress.textContent = `Шаг ${index + 1} из ${steps.length}`;
-  button.textContent = index === steps.length - 1 ? 'Сохранить ответ' : 'Далее';
+  updateNavigation();
   steps[index].querySelector('h2').focus({preventScroll: true});
   form.scrollIntoView({block: 'start'});
 }
@@ -118,6 +128,7 @@ async function restore() {
     }
     updateConditionalFields();
     updateSelectAll();
+    updateNavigation();
     ready = true;
     button.disabled = false;
   } catch {
@@ -152,6 +163,7 @@ form.addEventListener('change', event => {
   if (event.target === selectAll) for (const box of choices) box.checked = selectAll.checked;
   updateConditionalFields();
   updateSelectAll();
+  updateNavigation();
   showStatus('');
 });
 
@@ -171,7 +183,7 @@ form.addEventListener('submit', async event => {
     form.elements.passport.focus();
     return;
   }
-  if (step < steps.length - 1) {
+  if (step < lastStep()) {
     showStatus('');
     showStep(step + 1);
     return;
@@ -179,11 +191,18 @@ form.addEventListener('submit', async event => {
 
   const values = new FormData(form);
   const data = Object.fromEntries(values);
-  for (const name of ['preferences', 'preparation', 'festival_help']) data[name] = values.getAll(name);
+  const attends = data.attendance === 'yes';
+  data.preparation = values.getAll('preparation');
+  data.preferences = attends ? values.getAll('preferences') : [];
+  data.festival_help = attends ? values.getAll('festival_help') : [];
+  if (!attends) {
+    delete data.station;
+    data.note = stored.note ?? '';
+  }
   for (const name of ['passport', 'volunteer_hours', 'practice', 'parking', 'parking_already_sent']) {
     data[name] = values.has(name);
   }
-  data.early_help = stored.early_help ?? '';
+  data.early_help = attends ? stored.early_help ?? '' : '';
   // Keep the original sortable times only while their displayed interval is unchanged.
   if (stored.start && stored.end && data.availability === `${stored.start}–${stored.end}`) {
     data.start = stored.start;
@@ -198,7 +217,7 @@ form.addEventListener('submit', async event => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data),
     });
-    if (data.attendance !== 'yes') stored = {};
+    stored = data;
     showStatus('Ответ сохранён.');
   } catch (error) {
     showStatus(error.message || 'Не удалось сохранить ответ. Попробуйте ещё раз.', true);
