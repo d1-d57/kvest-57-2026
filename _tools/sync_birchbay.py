@@ -155,8 +155,7 @@ def illustrated_edition(main):
                        '<section aria-label="Логистика" class="festival-panel" id="school" hidden>',
         "logistics-end": gallery("logistics"),
         "mechanics": '<section aria-label="Механики" class="festival-panel" id="games" hidden>'
-                     '<ul class="scene-formats">' + mechanics_list + '</ul>'
-                     + gallery("mechanics") + '</section>',
+                     f'{gallery("mechanics")}<ul class="scene-formats">{mechanics_list}</ul></section>',
         "example-art": gallery("example"),
         "picture": '<dialog id="picture" aria-label="Увеличенная иллюстрация">'
                    '<button class="picture-close" aria-label="Закрыть" type="button" autofocus>×</button>'
