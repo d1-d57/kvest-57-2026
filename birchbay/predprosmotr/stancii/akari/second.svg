@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg role="img" width="148" height="148" preserveAspectRatio="xMinYMin meet" viewBox="0 0 148 148" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="148" height="148"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-148)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="5" y="97" width="46" height="46" style="stroke: rgb(14%,13%,12%); stroke-linecap: butt; stroke-width: 0.75; fill: rgb(14%,13%,12%); fill-rule: evenodd;"/>
+			<text x="22.50116" y="113.1" style="font-family: Helvetica-Bold; font-size: 19.78px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,226) scale(1,-1)">0</text>
+			<rect x="51" y="97" width="46" height="46" style="stroke: rgb(14%,13%,12%); stroke-linecap: butt; stroke-width: 0.75; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="97" y="97" width="46" height="46" style="stroke: rgb(14%,13%,12%); stroke-linecap: butt; stroke-width: 0.75; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="5" y="51" width="46" height="46" style="stroke: rgb(14%,13%,12%); stroke-linecap: butt; stroke-width: 0.75; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="51" y="51" width="46" height="46" style="stroke: rgb(14%,13%,12%); stroke-linecap: butt; stroke-width: 0.75; fill: rgb(14%,13%,12%); fill-rule: evenodd;"/>
+			<text x="68.50116" y="67.1" style="font-family: Helvetica-Bold; font-size: 19.78px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,134) scale(1,-1)">0</text>
+			<rect x="97" y="51" width="46" height="46" style="stroke: rgb(14%,13%,12%); stroke-linecap: butt; stroke-width: 0.75; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="5" y="5" width="46" height="46" style="stroke: rgb(14%,13%,12%); stroke-linecap: butt; stroke-width: 0.75; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="51" y="5" width="46" height="46" style="stroke: rgb(14%,13%,12%); stroke-linecap: butt; stroke-width: 0.75; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="97" y="5" width="46" height="46" style="stroke: rgb(14%,13%,12%); stroke-linecap: butt; stroke-width: 0.75; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<rect x="9.600000000000001" y="55.6" width="36.8" height="36.800000000000004" style="stroke: rgb(55%,27%,19%); stroke-linecap: butt; stroke-width: 1.8; fill: none; fill-rule: evenodd; stroke-dasharray: 4, 3;"/>
+		</g>
+	</g>
+</svg>

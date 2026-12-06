@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 130" role="img">
+<style>
+.cut { fill: white; stroke: #26332f; stroke-width: 1.05; stroke-linejoin: round; }
+.mountain, .valley { fill: none; stroke: #26332f; stroke-width: .43; }
+.valley { stroke-dasharray: 2 1.55; }
+.grip { fill: #26332f; }
+.silhouette { fill: none; stroke: #26332f; stroke-width: 2.1; stroke-linejoin: round; }
+.face { stroke: #26332f; stroke-width: 1.3; stroke-linejoin: round; }
+.light { fill: #fff; }
+.shade { fill: #dce5df; }
+.long-edge { stroke: #20554b; stroke-width: 3; }
+.measure { fill: #fff; stroke: #26332f; stroke-width: 2; }
+.handle { fill: #20554b; stroke: #fff; stroke-width: 1; }
+.wash { fill: #eff3ee; }
+.arrow { fill: none; stroke: #20554b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.label { font: 4px Arial, sans-serif; fill: #26332f; }
+</style>
+<rect class="wash" width="300" height="130"/><polygon class="face light" points="49,23 71.61,28.7541 95.1381,41.9259 72.5281,36.1719"/>
+<polygon class="face shade" points="71.61,28.7541 94.22,19.6 117.748,32.7719 95.1381,41.9259"/>
+<polygon class="face light" points="94.22,19.6 116.83,25.3541 140.358,38.5259 117.748,32.7719"/>
+<polygon class="face shade" points="116.83,25.3541 139.44,16.2 162.968,29.3719 140.358,38.5259"/>
+<polygon class="face light" points="139.44,16.2 162.05,21.9541 185.578,35.1259 162.968,29.3719"/>
+<polygon class="face shade" points="162.05,21.9541 184.66,12.8 208.188,25.9719 185.578,35.1259"/>
+<polygon class="face light" points="184.66,12.8 207.27,18.5541 230.798,31.7259 208.188,25.9719"/>
+<polygon class="face shade" points="72.5281,36.1719 95.1381,41.9259 82.6154,57.8084 60.0054,52.0543"/>
+<polygon class="face light" points="95.1381,41.9259 117.748,32.7719 105.225,48.6543 82.6154,57.8084"/>
+<polygon class="face shade" points="117.748,32.7719 140.358,38.5259 127.835,54.4084 105.225,48.6543"/>
+<polygon class="face light" points="140.358,38.5259 162.968,29.3719 150.445,45.2543 127.835,54.4084"/>
+<polygon class="face shade" points="162.968,29.3719 185.578,35.1259 173.055,51.0084 150.445,45.2543"/>
+<polygon class="face light" points="185.578,35.1259 208.188,25.9719 195.665,41.8543 173.055,51.0084"/>
+<polygon class="face shade" points="208.188,25.9719 230.798,31.7259 218.275,47.6084 195.665,41.8543"/>
+<polygon class="face light" points="60.0054,52.0543 82.6154,57.8084 106.144,70.9803 83.5336,65.2262"/>
+<polygon class="face shade" points="82.6154,57.8084 105.225,48.6543 128.754,61.8262 106.144,70.9803"/>
+<polygon class="face light" points="105.225,48.6543 127.835,54.4084 151.364,67.5803 128.754,61.8262"/>
+<polygon class="face shade" points="127.835,54.4084 150.445,45.2543 173.974,58.4262 151.364,67.5803"/>
+<polygon class="face light" points="150.445,45.2543 173.055,51.0084 196.584,64.1803 173.974,58.4262"/>
+<polygon class="face shade" points="173.055,51.0084 195.665,41.8543 219.194,55.0262 196.584,64.1803"/>
+<polygon class="face light" points="195.665,41.8543 218.275,47.6084 241.804,60.7803 219.194,55.0262"/>
+<polygon class="face shade" points="83.5336,65.2262 106.144,70.9803 93.6209,86.8627 71.0109,81.1087"/>
+<polygon class="face light" points="106.144,70.9803 128.754,61.8262 116.231,77.7087 93.6209,86.8627"/>
+<polygon class="face shade" points="128.754,61.8262 151.364,67.5803 138.841,83.4627 116.231,77.7087"/>
+<polygon class="face light" points="151.364,67.5803 173.974,58.4262 161.451,74.3087 138.841,83.4627"/>
+<polygon class="face shade" points="173.974,58.4262 196.584,64.1803 184.061,80.0627 161.451,74.3087"/>
+<polygon class="face light" points="196.584,64.1803 219.194,55.0262 206.671,70.9087 184.061,80.0627"/>
+<polygon class="face shade" points="219.194,55.0262 241.804,60.7803 229.281,76.6627 206.671,70.9087"/>
+<polygon class="face light" points="71.0109,81.1087 93.6209,86.8627 117.149,100.035 94.539,94.2805"/>
+<polygon class="face shade" points="93.6209,86.8627 116.231,77.7087 139.759,90.8805 117.149,100.035"/>
+<polygon class="face light" points="116.231,77.7087 138.841,83.4627 162.369,96.6346 139.759,90.8805"/>
+<polygon class="face shade" points="138.841,83.4627 161.451,74.3087 184.979,87.4805 162.369,96.6346"/>
+<polygon class="face light" points="161.451,74.3087 184.061,80.0627 207.589,93.2346 184.979,87.4805"/>
+<polygon class="face shade" points="184.061,80.0627 206.671,70.9087 230.199,84.0805 207.589,93.2346"/>
+<polygon class="face light" points="206.671,70.9087 229.281,76.6627 252.809,89.8346 230.199,84.0805"/>
+<polygon class="silhouette" points="49,23 71.61,28.7541 94.22,19.6 116.83,25.3541 139.44,16.2 162.05,21.9541 184.66,12.8 207.27,18.5541 230.798,31.7259 218.275,47.6084 241.804,60.7803 229.281,76.6627 252.809,89.8346 230.199,84.0805 207.589,93.2346 184.979,87.4805 162.369,96.6346 139.759,90.8805 117.149,100.035 94.539,94.2805 71.0109,81.1087 83.5336,65.2262 60.0054,52.0543 72.5281,36.1719"/>
+<circle class="measure" cx="49" cy="23" r="4"/>
+<circle class="handle" cx="207.27" cy="18.5541" r="4"/>
+<path class="arrow" d="M 213.75,15.3141 L 231.27,6.55407"/><path class="arrow" d="M 220.984,6.10686 L 231.27,6.55407"/><path class="arrow" d="M 231.27,6.55407 L 225.456,15.0511"/>
+<circle class="handle" cx="94.539" cy="94.2805" r="4"/>
+<path class="arrow" d="M 87.789,98.6005 L 69.539,110.281"/><path class="arrow" d="M 79.8147,109.64 L 69.539,110.281"/><path class="arrow" d="M 69.539,110.281 L 74.4242,101.218"/>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 85"  role="img" aria-label="Два надреза от сгиба сложенной открытки">
+<g stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(0 79) scale(1 -1)"><path d="M10 72H200V0H10Z" fill="#f3f0f7" stroke="#26313c" stroke-width="1.1"/>
+<path d="M73 0V32 M137 0V32" fill="none" stroke="#50446f" stroke-width="2.5"/>
+<path d="M73 32H137" fill="none" stroke="#26313c" stroke-width="1.1" stroke-dasharray="3 2"/></g>
+</g>
+</svg>

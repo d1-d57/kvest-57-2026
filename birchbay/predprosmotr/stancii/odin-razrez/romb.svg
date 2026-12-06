@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="154mm" height="154mm" viewBox="0 0 154 154" role="img" aria-label="Ромб в центре квадратной заготовки без линий сгиба">
+  <style>
+    .s-line { fill: none; stroke: #222; stroke-width: .34; }
+    .s-accent { fill: none; stroke: #20616b; stroke-width: .64; }
+  </style>
+  <rect class="s-line" x="3" y="3" width="148" height="148"/>
+  <polygon class="s-accent" points="125,77 77,109 29,77 77,45"/>
+</svg>

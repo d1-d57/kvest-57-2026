@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" role="img" aria-label="Три человека у левого причала и лодка с двумя свободными местами.">
+  <title>Три человека у левого причала и лодка с двумя свободными местами.</title>
+  <style>
+  .s-line,.s-thin,.s-dash,.s-ar-m { fill:none;stroke:#273d3f;stroke-width:3;
+        stroke-linecap:round;stroke-linejoin:round; }
+  .s-thin { stroke-width:2; }
+  .s-dash { stroke-dasharray:4 4;stroke-width:2; }
+  .s-ar-m { stroke:#3e7787;stroke-width:3; }
+  .s-fillsh { fill:#f3e7cc; }
+  .s-node { fill:#fffaf0;stroke:#273d3f;stroke-width:2; }
+  .water { fill:#d9ebec; }
+  .wood { fill:#b18a57; }
+  .paper,.face,.detail { fill:#fffaf0; }
+  .blue { fill:#3e7787; }.ochre { fill:#b56b38; }.green { fill:#51794d; }
+  .wolf-body { fill:#68767c; }.goat-body { fill:#f9f0d7; }
+  .group { fill:#d9ebec;stroke:#3e7787;stroke-width:2; }
+  .wave { stroke:#3e7787;opacity:.35; }
+</style>
+  <rect width="600" height="260" class="water"/>
+  <path d="M0 0H182V161Q171 185 174 260H0ZM600 0H418V161Q429 185 426 260H600Z" class="s-fillsh"/>
+  <path d="M0 143H182V161M600 143H418V161" class="s-line"/>
+  <path d="M131 147H222V157H131ZM469 147H378V157H469Z" class="s-line wood"/>
+  <path d="M145 157V185M213 157V185M455 157V185M387 157V185" class="s-line"/>
+  <path d="M245 200q12-6 24 0t24 0m55 0q12-6 24 0t24 0m-106 23q12-6 24 0t24 0" class="s-thin wave"/>
+<path d="M252 78H351m0 0-12-9m12 9-12 9" class="s-ar-m"/>
+  <g transform="translate(42 127) scale(1)"><path d="M-14 14V4Q-14-6 0-7Q14-6 14 4V14Z" class="s-line blue"/>
+        <circle cy="-17" r="9" class="s-line face"/><circle cx="0" cy="3" r="4" class="detail"/></g>
+  <g transform="translate(87 127) scale(1)"><path d="M-14 14V4Q-14-6 0-7Q14-6 14 4V14Z" class="s-line ochre"/>
+        <circle cy="-17" r="9" class="s-line face"/><path d="M0 -3 5 5H-5Z" class="detail"/></g>
+  <g transform="translate(132 127) scale(1)"><path d="M-14 14V4Q-14-6 0-7Q14-6 14 4V14Z" class="s-line green"/>
+        <circle cy="-17" r="9" class="s-line face"/><path d="M-4 -1H4V7H-4Z" class="detail"/></g>
+  <g transform="translate(229 173) scale(1)"><path d="M-43 1H43L30 19H-28Z" class="s-line wood"/>
+    <path d="M-29 11H28" class="s-thin"/>  <g transform="translate(-17 0) scale(1)"><rect x="-13" y="-25" width="26" height="23" rx="4" class="s-dash"/></g>
+  <g transform="translate(17 0) scale(1)"><rect x="-13" y="-25" width="26" height="23" rx="4" class="s-dash"/></g>
+</g>
+</svg>

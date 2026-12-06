@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 208" role="img" aria-label="Три окна 2 на 2 клетки в среднем ряду целого квадрата">
+  <title>Узор из трёх окон</title>
+  <style>
+    svg { --paper: #fff; --grid: #bdccc8; --ink: #3c5550; --guide: #637d76; --window: #fbefe8; --cut: #973b31; }
+    .paper { fill: #fff; fill: var(--paper); stroke: #3c5550; stroke: var(--ink); stroke-width: 1.6; }
+    .grid, .mid { fill: none; stroke: #bdccc8; stroke: var(--grid); stroke-width: 1; }
+    .mid { stroke: #637d76; stroke: var(--guide); stroke-width: 1.25; stroke-dasharray: 4 3; }
+    .window { fill: #fbefe8; fill: var(--window); stroke: #973b31; stroke: var(--cut); stroke-width: 1.7; }
+  </style>
+  <defs>
+    <pattern id="cells" width="11" height="11" patternUnits="userSpaceOnUse">
+      <path class="grid" d="M0 11V0H11"/>
+    </pattern>
+    <pattern id="shade" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path d="M0 0V4" stroke="#973b31" stroke-opacity=".48" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <g transform="translate(152 16)">
+    <rect class="paper" width="176" height="176"/>
+    <rect width="176" height="176" fill="url(#cells)"/>
+    <path class="mid" d="M88 0v176 M0 88h176"/>
+    <g class="window">
+      <rect x="44" y="77" width="22" height="22"/>
+      <rect x="77" y="77" width="22" height="22"/>
+      <rect x="110" y="77" width="22" height="22"/>
+    </g>
+    <path fill="url(#shade)" d="M44 77h22v22H44z M77 77h22v22H77z M110 77h22v22h-22z"/>
+  </g>
+</svg>

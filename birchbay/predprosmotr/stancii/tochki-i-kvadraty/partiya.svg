@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" role="img" aria-label="Чистое поле 4 × 4 точки">
+<style>
+.s-node { fill: #242321 }
+.s-line, .s-dash { stroke: #242321; fill: none; stroke-linecap: round }
+.s-dash { stroke: #5f5b52 }
+.board-label { fill: #242321; font: 5px Arial, sans-serif }
+</style>
+<circle class="s-node" cx="201" cy="31" r="6.7"/>
+<circle class="s-node" cx="267" cy="31" r="6.7"/>
+<circle class="s-node" cx="333" cy="31" r="6.7"/>
+<circle class="s-node" cx="399" cy="31" r="6.7"/>
+<circle class="s-node" cx="201" cy="97" r="6.7"/>
+<circle class="s-node" cx="267" cy="97" r="6.7"/>
+<circle class="s-node" cx="333" cy="97" r="6.7"/>
+<circle class="s-node" cx="399" cy="97" r="6.7"/>
+<circle class="s-node" cx="201" cy="163" r="6.7"/>
+<circle class="s-node" cx="267" cy="163" r="6.7"/>
+<circle class="s-node" cx="333" cy="163" r="6.7"/>
+<circle class="s-node" cx="399" cy="163" r="6.7"/>
+<circle class="s-node" cx="201" cy="229" r="6.7"/>
+<circle class="s-node" cx="267" cy="229" r="6.7"/>
+<circle class="s-node" cx="333" cy="229" r="6.7"/>
+<circle class="s-node" cx="399" cy="229" r="6.7"/>
+</svg>

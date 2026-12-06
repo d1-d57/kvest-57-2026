@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Возьми квадратную заготовку. Вырежи намеченный квадрат одним прямым разрезом сложенного листа. Квадрат и рамка должны остаться целыми.">
+  <title>Одним прямым разрезом · Магические мастерские</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #fcfcf8;
+      --ink: #202b2a;
+      --muted: #4a605b;
+      --accent: #20554b;
+      --rule: #cbd6ce;
+      --wash: #eff3ee;
+      --sans: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      --serif: Georgia, "Times New Roman", serif;
+      --header-height: 3.65rem;
+    }
+    * { box-sizing: border-box }
+    html { scroll-padding-top: 4.3rem }
+    body { margin: 0; color: var(--ink); background: var(--paper); font: 1.06rem/1.44 var(--sans) }
+    [hidden] { display: none !important }
+    a { color: inherit }
+    button { font: inherit }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+    h1, h2, p { margin: 0 }
+    .shell { margin-inline: auto; padding-inline: clamp(.65rem, 2vw, 1.65rem) }
+    .masthead { z-index: 2; position: sticky; top: 0; background: var(--paper) }
+    .header-row { min-height: var(--header-height); display: flex; align-items: center; gap: clamp(.42rem, 1.7vw, 1.2rem) }
+    .quarter { margin-left: auto; color: var(--muted); font-size: clamp(.64rem, 1.2vw, .89rem); white-space: nowrap }
+    h1 { font-size: clamp(1.05rem, 2.4vw, 1.65rem); line-height: 1.15; letter-spacing: -.042em; white-space: nowrap }
+    h1 a { text-decoration: none }
+    h1 a:hover, h1 a:focus-visible { color: var(--accent); text-decoration: underline; text-underline-offset: .22em }
+    .tools { display: flex; gap: .1rem; align-items: center }
+    .icon-button { position: relative; display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+      appearance: none; background: transparent; border: 0; text-decoration: none; color: var(--muted); cursor: pointer; border-radius: .3rem }
+    .icon-button:hover, .icon-button:focus-visible, .icon-button[aria-current="page"] { color: var(--accent); background: var(--wash) }
+    .icon-button svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round }
+    .tooltip { pointer-events: none; visibility: hidden; opacity: 0; border-radius: .2rem; position: absolute;
+      right: 0; top: calc(100% + .26rem); white-space: nowrap; padding: .29rem .46rem; background: var(--ink);
+      color: white; font: 400 .76rem/1.2 var(--sans) }
+    .icon-button:focus-visible .tooltip { visibility: visible; opacity: 1 }
+    @media (hover: hover) { .icon-button:hover .tooltip { visibility: visible; opacity: 1 } }
+    .panel { padding-block: .9rem 1.4rem }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem clamp(.8rem, 2.55vw, 2.15rem) }
+    .glance { min-width: 0 }
+    .tile { display: block; min-height: 100%; color: var(--ink); text-decoration: none }
+    .tile:hover h2 { color: var(--accent) }
+    .tile h2, .step h2 { display: flex; align-items: baseline; gap: .53rem;
+      font-size: clamp(1.12rem, 1.9vw, 1.52rem); font-weight: 650; letter-spacing: -.025em; line-height: 1.2 }
+    .num { color: var(--accent); min-width: 1em; font-weight: 650; font-variant-numeric: tabular-nums }
+    .drawing { display: block; width: 100%; height: auto; aspect-ratio: 30 / 13; background: var(--wash);
+      object-fit: contain; margin: .45rem 0 }
+    .glance .drawing { max-height: clamp(8rem, 24vh, 17rem) }
+    .prompt { font: italic 1.09em/1.28 var(--serif); color: var(--accent) }
+    .caption { margin-top: .12rem }
+    .action-cue { font: 400 1em/1.34 var(--sans); color: var(--ink) }
+    .spread { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(.65rem, 2vw, 1.25rem);
+      width: 100%; margin-inline: auto; align-items: stretch }
+    .sheet { padding: clamp(.6rem, 2vw, 1.25rem); background: white; border: 1px solid var(--rule); min-width: 0; }
+    .strip-sheet { position: relative; padding: 0; }
+    .strips { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
+    .step + .step { margin-top: .52rem; padding-top: .42rem }
+    .step { scroll-margin-top: 4.25rem; }
+    .step h2 { font-size: clamp(1rem, 1.3vw, 1.24rem) }
+    .body { display: grid; grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr); gap: .36rem .62rem; align-items: center }
+    .body .drawing { margin: .3rem 0 }
+    .body .copy { font-size: clamp(.8rem, 1vw, 1rem); line-height: 1.34 }
+    .step .prompt { margin-bottom: .28rem }
+    .step .observe { margin-top: .3rem; margin-bottom: 0 }
+    .actions { margin: 0; padding: 0; list-style: none }
+    .actions li + li { margin-top: .2rem }
+    .sheet-picker { display: none; }
+    @media (max-width: 760px) {
+      .spread, .grid { grid-template-columns: 1fr; }
+      .spread { max-width: 36rem }
+      .sheet-picker { display: flex; position: sticky; z-index: 1;
+        top: calc(var(--header-height) + 1px); gap: 1rem; margin: -.9rem 0 .58rem;
+        padding-inline: .14rem; background: var(--paper); }
+      .sheet-picker button { padding: .15rem .03rem; min-height: 44px; border: 0;
+        border-bottom: 2px solid transparent; background: none; color: var(--muted); cursor: pointer; }
+      .sheet-picker button[aria-pressed="true"] { border-color: var(--accent); color: var(--ink); font-weight: 650; }
+      .spread[data-sheet="tasks"] .strip-sheet, .spread[data-sheet="strips"] .tasks { display: none }
+      .step { scroll-margin-top: 6.5rem }
+      .glance .drawing { max-height: none }
+      .body .copy { font-size: .99rem }
+      .body { grid-template-columns: 1fr; }
+      .strips { position: static; height: auto; aspect-ratio: 210 / 297 }
+    }
+    @media (max-width: 370px) {
+      .header-row { gap: .32rem }
+      .header-row.shell { padding-inline: .5rem }
+      .quarter { max-width: 4.65rem; font-size: .59rem; line-height: 1.15; white-space: normal }
+      .tools { gap: 0 }
+    }
+    @media (min-width: 761px) and (min-height: 600px) {
+      main { --work-height: calc(100svh - var(--header-height) - 1px - 1.5rem); }
+      .panel { padding-block: .7rem .8rem; }
+      .grid, .spread { height: var(--work-height); }
+      .grid { grid-template-rows: repeat(2, minmax(0, 1fr)); }
+      .glance { min-height: 0; }
+      .tile { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+      .glance .drawing { flex: 1 1 0; min-height: 0; height: 0; max-height: none; aspect-ratio: auto; }
+      .sheet { min-height: 0; padding: clamp(.56rem, 1.5vh, 1.05rem); }
+      .strip-sheet { padding: 0; }
+      .tasks { display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); }
+      .step { display: flex; flex-direction: column; min-height: 0; }
+      .step .body { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr); }
+      .step .body .drawing { height: min(100%, 12rem); min-height: 0; margin: 0; aspect-ratio: auto; }
+    }
+    :root { --accent: #20616b; --wash: #eff6f6; }
+  </style>
+  <style>.quarter{text-decoration:none}.quarter:hover,.quarter:focus-visible{text-decoration:underline}</style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell header-row">
+      <h1><a id="home" href="./">Одним прямым разрезом</a></h1>
+      <a class="quarter" href="../../lokacii/magicheskie-masterskie/index.html" aria-label="К локации «Магические мастерские»">Магические мастерские</a>
+      <nav class="tools" aria-label="Виды станции">
+        <a id="handout-link" class="icon-button" href="#razdatka" aria-label="Раздатка" aria-controls="razdatka">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.8C9.6 4.2 6.1 3.9 3.4 4.7v13.8c2.8-.8 6.3-.5 8.6 1.1 2.3-1.6 5.8-1.9 8.6-1.1V4.7c-2.7-.8-6.2-.5-8.6 1.1Zm0 0v13.7"/></svg>
+          <span class="tooltip" aria-hidden="true">Раздатка</span>
+        </a>
+
+      </nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="panel" id="ekran" aria-label="Обзор">
+      <div class="grid"><article class="glance">
+      <a class="tile" href="#shag-1">
+        <h2><span class="num">1</span>Сделай первый сгиб</h2>
+        <img class="drawing" src="pervyi-sgib.svg" alt="">
+        <p class="action-cue">Вырежи намеченный квадрат одним прямым разрезом. Начни с одного сгиба.</p>
+        <p class="prompt caption">Удастся ли вырезать квадрат после одного сгиба?</p>
+      </a>
+    </article>
+<article class="glance">
+      <a class="tile" href="#shag-2">
+        <h2><span class="num">2</span>Наметь разрез</h2>
+        <img class="drawing" src="razrez.svg" alt="">
+        <p class="action-cue">Сложи лист ещё раз. Покажи, где ножницы войдут в стопку и где выйдут.</p>
+        
+      </a>
+    </article>
+<article class="glance">
+      <a class="tile" href="#shag-3">
+        <h2><span class="num">3</span>Раскрой сгибы по одному</h2>
+        <img class="drawing" src="razvorot.svg" alt="">
+        <p class="action-cue">Примерь квадрат к рамке. Снова сложи вырезанный квадрат.</p>
+        <p class="prompt caption">Сколько сторон даёт каждое раскрытие?</p>
+      </a>
+    </article>
+<article class="glance">
+      <a class="tile" href="#shag-4">
+        <h2><span class="num">4</span>Ромб без пунктира</h2>
+        <img class="drawing" src="romb.svg" alt="">
+        <p class="action-cue">На новой заготовке сам найди два сгиба для ромба.</p>
+        
+      </a>
+    </article></div>
+    </section>
+    <section class="panel" id="razdatka" aria-label="Раздатка">
+      <div class="sheet-picker" role="group" aria-label="Листы раздатки">
+        <button type="button" data-sheet="tasks" aria-controls="task-sheet" aria-pressed="true">Задания</button>
+        <button type="button" data-sheet="strips" aria-controls="strip-sheet" aria-pressed="false">Заготовка</button>
+      </div>
+      <div class="spread">
+        <section class="sheet tasks" id="task-sheet" aria-label="Задания"><article class="step" id="shag-1">
+      <h2 tabindex="-1"><span class="num">1</span>Сделай первый сгиб</h2>
+      <div class="body">
+        <img class="drawing" src="pervyi-sgib.svg" alt="Внешний квадрат, маленький квадрат по центру и две пунктирные диагонали." loading="lazy">
+        <div class="copy"><p class="prompt prediction">Удастся ли вырезать квадрат после одного сгиба?</p><ul class="actions"><li>Положи лист рисунком вверх.</li><li>По пунктиру подогни нижний левый угол под верхний правый.</li></ul><p class="prompt observe">Проверь стороны линейкой. Где поворот?</p></div>
+      </div>
+    </article>
+<article class="step" id="shag-2">
+      <h2 tabindex="-1"><span class="num">2</span>Наметь разрез</h2>
+      <div class="body">
+        <img class="drawing" src="razrez.svg" alt="Контур сложенного листа: треугольник длинной стороной сверху." loading="lazy">
+        <div class="copy"><ul class="actions"><li>Возьми нижний правый угол стопки за оба слоя и подогни его под верхний левый по оставшемуся пунктиру.</li><li>Покажи ведущему, где начать и закончить разрез, чтобы вырезать маленький квадрат. Разрежь сразу все слои по этой прямой.</li></ul></div>
+      </div>
+    </article>
+<article class="step" id="shag-3">
+      <h2 tabindex="-1"><span class="num">3</span>Раскрой сгибы по одному</h2>
+      <div class="body">
+        <img class="drawing" src="razvorot.svg" alt="Отдельный маленький квадрат со следами двух старых сгибов." loading="lazy">
+        <div class="copy"><ul class="actions"><li>Разверни обе части. Примерь квадрат к рамке.</li><li>Пунктир — старые сгибы. Сложи по ним квадрат и покажи край разреза.</li></ul><p class="prompt observe">Сколько сторон даёт каждое раскрытие?</p></div>
+      </div>
+    </article>
+<article class="step" id="shag-4">
+      <h2 tabindex="-1"><span class="num">4</span>Ромб без пунктира</h2>
+      <div class="body">
+        <img class="drawing" src="romb.svg" alt="Ромб в центре квадратной заготовки. Линии сгиба не отмечены." loading="lazy">
+        <div class="copy"><ul class="actions"><li>Покажи две линии сгиба, по которым стороны ромба лягут одна на другую.</li><li>Сложи лист и покажи, где начнёшь и закончишь разрез. Вырежи ромб одним прямым разрезом и примерь его к отверстию.</li></ul></div>
+      </div>
+    </article></section>
+        <section class="sheet strip-sheet" id="strip-sheet" aria-label="Заготовка">
+          <img class="strips" src="razvertka.svg" alt="Внешний квадрат, маленький квадрат по центру и две пунктирные диагонали.">
+        </section>
+      </div>
+    </section>
+  </main>
+  <script>
+    (() => {
+      const overview = document.querySelector('#ekran');
+      const handout = document.querySelector('#razdatka');
+      const handoutLink = document.querySelector('#handout-link');
+      const home = document.querySelector('#home');
+      const spread = document.querySelector('.spread');
+      const sheetButtons = [...document.querySelectorAll('.sheet-picker button')];
+      const mobile = matchMedia('(max-width: 760px)');
+      let touchStart;
+      function chooseSheet(sheet, resetScroll = false) {
+        spread.dataset.sheet = sheet;
+        sheetButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.sheet === sheet)));
+        if (resetScroll) window.scrollTo({top:0,left:0});
+      }
+      sheetButtons.forEach(button => button.addEventListener('click', () => chooseSheet(button.dataset.sheet, true)));
+      spread.addEventListener('touchstart', event => {
+        touchStart = mobile.matches && event.touches.length === 1 && (window.visualViewport?.scale ?? 1) < 1.05
+          ? event.touches[0] : null;
+      }, {passive:true});
+      spread.addEventListener('touchcancel', () => { touchStart = null; });
+      spread.addEventListener('touchend', event => {
+        const start = touchStart;
+        touchStart = null;
+        if (!start || event.touches.length || event.changedTouches.length !== 1) return;
+        const end = event.changedTouches[0];
+        const horizontal = end.clientX - start.clientX;
+        const vertical = end.clientY - start.clientY;
+        if (Math.abs(horizontal) > 60 && Math.abs(horizontal) > Math.abs(vertical) * 1.7)
+          chooseSheet(horizontal < 0 ? 'strips' : 'tasks', true);
+      }, {passive:true});
+      chooseSheet('tasks');
+      function update(scroll) {
+        const hash = location.hash;
+        const isStep = /^#shag-[1-4]$/.test(hash);
+        const showHandout = isStep || hash === '#razdatka' || hash === '#instrukciya';
+        overview.hidden = showHandout;
+        handout.hidden = !showHandout;
+        handoutLink.setAttribute('aria-expanded', String(showHandout));
+        handoutLink.querySelector('.tooltip').textContent = showHandout ? 'Закрыть раздатку' : 'Раздатка';
+        if (showHandout) handoutLink.setAttribute('aria-current', 'page');
+        else handoutLink.removeAttribute('aria-current');
+        if (isStep) {
+          chooseSheet('tasks');
+          requestAnimationFrame(() => {
+            const step = document.querySelector(hash);
+            if (scroll) step.querySelector('h2').focus({preventScroll:true});
+            step.scrollIntoView({block:'nearest'});
+          });
+        } else if (scroll) window.scrollTo({top:0,left:0});
+      }
+      document.addEventListener('click', event => {
+        const link = event.target.closest('a');
+        if (!link || (link !== home && !link.getAttribute('href').startsWith('#')) ||
+          event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
+        event.preventDefault();
+        const goHome = link === home || (link === handoutLink && !handout.hidden);
+        const target = goHome ? location.pathname + location.search : link.hash;
+        if (goHome ? Boolean(location.hash) : location.hash !== link.hash)
+          history.pushState(null, '', target);
+        update(true);
+      });
+      window.addEventListener('popstate', () => update(true));
+      window.addEventListener('hashchange', () => update(true));
+      update(false);
+    })();
+  </script>
+</body>
+</html>

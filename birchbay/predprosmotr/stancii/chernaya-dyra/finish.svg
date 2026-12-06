@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 156" role="img" aria-label="Пустая вершина, два её соседа и ещё три кружка ниже.">
+<style>
+.s-thin { fill: none; stroke: #72878c; stroke-width: 1.15; }
+.s-accent { fill: none; stroke: #2b666e; stroke-width: 2.6; }
+.s-node, .s-node-a, .s-node-r { fill: #fff; stroke: #244147; stroke-width: 1.25; }
+.s-node-a { stroke-width: 2.45; }
+.s-node-r { fill: #ccdee0; stroke-width: 2; }
+.owner { fill: none; stroke: #244147; stroke-width: 1.1; }
+text { fill: #183036; text-anchor: middle; font-family: Arial, sans-serif; font-weight: 700; }
+</style>
+<path class="s-accent" d="M 180.00 26.00 L 151.50 75.36"/>
+<path class="s-accent" d="M 180.00 26.00 L 208.50 75.36"/>
+<path class="s-thin" d="M 151.50 75.36 L 208.50 75.36"/>
+<path class="s-thin" d="M 151.50 75.36 L 123.00 124.73"/>
+<path class="s-thin" d="M 151.50 75.36 L 180.00 124.73"/>
+<path class="s-thin" d="M 208.50 75.36 L 180.00 124.73"/>
+<path class="s-thin" d="M 208.50 75.36 L 237.00 124.73"/>
+<path class="s-thin" d="M 123.00 124.73 L 180.00 124.73"/>
+<path class="s-thin" d="M 180.00 124.73 L 237.00 124.73"/>
+<circle class="s-node-r" cx="180.00" cy="26.00" r="15"/>
+<circle class="s-node" cx="151.50" cy="75.36" r="15"/>
+<circle class="owner" cx="151.50" cy="75.36" r="11.40"/>
+<text x="151.50" y="81.96" font-size="18.45">2</text>
+<circle class="s-node" cx="208.50" cy="75.36" r="15"/>
+<text x="208.50" y="81.96" font-size="18.45">5</text>
+<circle class="s-node" cx="123.00" cy="124.73" r="15"/>
+<circle class="owner" cx="123.00" cy="124.73" r="11.40"/>
+<text x="123.00" y="131.33" font-size="18.45">1</text>
+<circle class="s-node" cx="180.00" cy="124.73" r="15"/>
+<circle class="owner" cx="180.00" cy="124.73" r="11.40"/>
+<text x="180.00" y="131.33" font-size="18.45">3</text>
+<circle class="s-node" cx="237.00" cy="124.73" r="15"/>
+<text x="237.00" y="131.33" font-size="18.45">1</text>
+</svg>

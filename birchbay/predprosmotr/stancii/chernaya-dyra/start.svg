@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 156" role="img" aria-label="Чистое поле и то же поле после двух первых ходов.">
+<style>
+.s-thin { fill: none; stroke: #72878c; stroke-width: 1.15; }
+.s-node, .s-node-a, .s-node-r { fill: #fff; stroke: #244147; stroke-width: 1.25; }
+.s-node-a { stroke-width: 2.45; }
+.s-node-r { fill: #ccdee0; stroke-width: 2; }
+.owner { fill: none; stroke: #244147; stroke-width: 1.1; }
+text { fill: #183036; text-anchor: middle; font-family: Arial, sans-serif; font-weight: 700; }
+</style>
+<path class="s-thin" d="M 89.00 25.00 L 74.00 50.98"/>
+<path class="s-thin" d="M 89.00 25.00 L 104.00 50.98"/>
+<path class="s-thin" d="M 74.00 50.98 L 104.00 50.98"/>
+<path class="s-thin" d="M 74.00 50.98 L 59.00 76.96"/>
+<path class="s-thin" d="M 74.00 50.98 L 89.00 76.96"/>
+<path class="s-thin" d="M 104.00 50.98 L 89.00 76.96"/>
+<path class="s-thin" d="M 104.00 50.98 L 119.00 76.96"/>
+<path class="s-thin" d="M 59.00 76.96 L 89.00 76.96"/>
+<path class="s-thin" d="M 59.00 76.96 L 44.00 102.94"/>
+<path class="s-thin" d="M 59.00 76.96 L 74.00 102.94"/>
+<path class="s-thin" d="M 89.00 76.96 L 119.00 76.96"/>
+<path class="s-thin" d="M 89.00 76.96 L 74.00 102.94"/>
+<path class="s-thin" d="M 89.00 76.96 L 104.00 102.94"/>
+<path class="s-thin" d="M 119.00 76.96 L 104.00 102.94"/>
+<path class="s-thin" d="M 119.00 76.96 L 134.00 102.94"/>
+<path class="s-thin" d="M 44.00 102.94 L 74.00 102.94"/>
+<path class="s-thin" d="M 44.00 102.94 L 29.00 128.92"/>
+<path class="s-thin" d="M 44.00 102.94 L 59.00 128.92"/>
+<path class="s-thin" d="M 74.00 102.94 L 104.00 102.94"/>
+<path class="s-thin" d="M 74.00 102.94 L 59.00 128.92"/>
+<path class="s-thin" d="M 74.00 102.94 L 89.00 128.92"/>
+<path class="s-thin" d="M 104.00 102.94 L 134.00 102.94"/>
+<path class="s-thin" d="M 104.00 102.94 L 89.00 128.92"/>
+<path class="s-thin" d="M 104.00 102.94 L 119.00 128.92"/>
+<path class="s-thin" d="M 134.00 102.94 L 119.00 128.92"/>
+<path class="s-thin" d="M 134.00 102.94 L 149.00 128.92"/>
+<path class="s-thin" d="M 29.00 128.92 L 59.00 128.92"/>
+<path class="s-thin" d="M 59.00 128.92 L 89.00 128.92"/>
+<path class="s-thin" d="M 89.00 128.92 L 119.00 128.92"/>
+<path class="s-thin" d="M 119.00 128.92 L 149.00 128.92"/>
+<circle class="s-node" cx="89.00" cy="25.00" r="9"/>
+<circle class="s-node" cx="74.00" cy="50.98" r="9"/>
+<circle class="s-node" cx="104.00" cy="50.98" r="9"/>
+<circle class="s-node" cx="59.00" cy="76.96" r="9"/>
+<circle class="s-node" cx="89.00" cy="76.96" r="9"/>
+<circle class="s-node" cx="119.00" cy="76.96" r="9"/>
+<circle class="s-node" cx="44.00" cy="102.94" r="9"/>
+<circle class="s-node" cx="74.00" cy="102.94" r="9"/>
+<circle class="s-node" cx="104.00" cy="102.94" r="9"/>
+<circle class="s-node" cx="134.00" cy="102.94" r="9"/>
+<circle class="s-node" cx="29.00" cy="128.92" r="9"/>
+<circle class="s-node" cx="59.00" cy="128.92" r="9"/>
+<circle class="s-node" cx="89.00" cy="128.92" r="9"/>
+<circle class="s-node" cx="119.00" cy="128.92" r="9"/>
+<circle class="s-node" cx="149.00" cy="128.92" r="9"/>
+<path class="s-thin" d="M 271.00 25.00 L 256.00 50.98"/>
+<path class="s-thin" d="M 271.00 25.00 L 286.00 50.98"/>
+<path class="s-thin" d="M 256.00 50.98 L 286.00 50.98"/>
+<path class="s-thin" d="M 256.00 50.98 L 241.00 76.96"/>
+<path class="s-thin" d="M 256.00 50.98 L 271.00 76.96"/>
+<path class="s-thin" d="M 286.00 50.98 L 271.00 76.96"/>
+<path class="s-thin" d="M 286.00 50.98 L 301.00 76.96"/>
+<path class="s-thin" d="M 241.00 76.96 L 271.00 76.96"/>
+<path class="s-thin" d="M 241.00 76.96 L 226.00 102.94"/>
+<path class="s-thin" d="M 241.00 76.96 L 256.00 102.94"/>
+<path class="s-thin" d="M 271.00 76.96 L 301.00 76.96"/>
+<path class="s-thin" d="M 271.00 76.96 L 256.00 102.94"/>
+<path class="s-thin" d="M 271.00 76.96 L 286.00 102.94"/>
+<path class="s-thin" d="M 301.00 76.96 L 286.00 102.94"/>
+<path class="s-thin" d="M 301.00 76.96 L 316.00 102.94"/>
+<path class="s-thin" d="M 226.00 102.94 L 256.00 102.94"/>
+<path class="s-thin" d="M 226.00 102.94 L 211.00 128.92"/>
+<path class="s-thin" d="M 226.00 102.94 L 241.00 128.92"/>
+<path class="s-thin" d="M 256.00 102.94 L 286.00 102.94"/>
+<path class="s-thin" d="M 256.00 102.94 L 241.00 128.92"/>
+<path class="s-thin" d="M 256.00 102.94 L 271.00 128.92"/>
+<path class="s-thin" d="M 286.00 102.94 L 316.00 102.94"/>
+<path class="s-thin" d="M 286.00 102.94 L 271.00 128.92"/>
+<path class="s-thin" d="M 286.00 102.94 L 301.00 128.92"/>
+<path class="s-thin" d="M 316.00 102.94 L 301.00 128.92"/>
+<path class="s-thin" d="M 316.00 102.94 L 331.00 128.92"/>
+<path class="s-thin" d="M 211.00 128.92 L 241.00 128.92"/>
+<path class="s-thin" d="M 241.00 128.92 L 271.00 128.92"/>
+<path class="s-thin" d="M 271.00 128.92 L 301.00 128.92"/>
+<path class="s-thin" d="M 301.00 128.92 L 331.00 128.92"/>
+<circle class="s-node" cx="271.00" cy="25.00" r="9"/>
+<circle class="s-node" cx="256.00" cy="50.98" r="9"/>
+<circle class="s-node" cx="286.00" cy="50.98" r="9"/>
+<circle class="s-node" cx="241.00" cy="76.96" r="9"/>
+<circle class="s-node" cx="271.00" cy="76.96" r="9"/>
+<circle class="s-node" cx="301.00" cy="76.96" r="9"/>
+<circle class="s-node" cx="226.00" cy="102.94" r="9"/>
+<circle class="s-node" cx="256.00" cy="102.94" r="9"/>
+<circle class="s-node" cx="286.00" cy="102.94" r="9"/>
+<circle class="s-node" cx="316.00" cy="102.94" r="9"/>
+<circle class="s-node" cx="211.00" cy="128.92" r="9"/>
+<circle class="owner" cx="211.00" cy="128.92" r="6.84"/>
+<text x="211.00" y="132.88" font-size="11.07">1</text>
+<circle class="s-node" cx="241.00" cy="128.92" r="9"/>
+<circle class="s-node" cx="271.00" cy="128.92" r="9"/>
+<circle class="s-node" cx="301.00" cy="128.92" r="9"/>
+<circle class="s-node" cx="331.00" cy="128.92" r="9"/>
+<text x="331.00" y="132.88" font-size="11.07">1</text>
+</svg>

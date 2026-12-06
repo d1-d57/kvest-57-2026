@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 85"  role="img" aria-label="Две длины с общим началом">
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M41 11V76" fill="none" stroke="#26313c" stroke-width="0.8" stroke-dasharray="3 3"/>
+<path d="M41 27H169 M41 59H105" fill="none" stroke="#50446f" stroke-width="2"/>
+<circle cx="169" cy="27" r="2.8" fill="#50446f"/>
+<circle cx="105" cy="59" r="2.8" fill="#50446f"/>
+</g>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" role="img" aria-label="Два ряда по три точки с четырьмя горизонтальными сторонами">
+<style>
+.s-node { fill: #242321 }
+.s-line, .s-dash { stroke: #242321; fill: none; stroke-linecap: round }
+.s-dash { stroke: #5f5b52 }
+.board-label { fill: #242321; font: 5px Arial, sans-serif }
+</style>
+<line class="s-line" x1="136" y1="48" x2="300" y2="48" stroke-width="6.0" />
+<line class="s-line" x1="300" y1="48" x2="464" y2="48" stroke-width="6.0" />
+<line class="s-line" x1="136" y1="212" x2="300" y2="212" stroke-width="6.0" />
+<line class="s-line" x1="300" y1="212" x2="464" y2="212" stroke-width="6.0" />
+<circle class="s-node" cx="136" cy="48" r="8"/>
+<circle class="s-node" cx="300" cy="48" r="8"/>
+<circle class="s-node" cx="464" cy="48" r="8"/>
+<circle class="s-node" cx="136" cy="212" r="8"/>
+<circle class="s-node" cx="300" cy="212" r="8"/>
+<circle class="s-node" cx="464" cy="212" r="8"/>
+</svg>

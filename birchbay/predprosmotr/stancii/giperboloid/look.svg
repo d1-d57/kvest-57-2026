@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 156" width="360" role="img" aria-label="Прямая палочка и три метки высоты">
+<style>
+svg { --ink: hsl(191 31% 27%); --muted: hsl(190 17% 49%); --accent: hsl(20 78% 39%); --paper: hsl(180 25% 97%) }
+.s-line, .s-thin, .s-accent, .s-node, .s-node-a { fill: none; stroke-linecap: round; stroke-linejoin: round }
+.s-line { stroke: var(--ink); stroke-width: 4 }
+.s-thin { stroke: var(--muted); stroke-width: 2.7 }
+.s-accent { stroke: var(--accent); stroke-width: 4.7 }
+.s-node { stroke: var(--ink); stroke-width: 2; fill: var(--paper) }
+.s-node-a { stroke: var(--accent); stroke-width: 2.7; fill: var(--paper) }
+</style>
+<line class="s-accent" x1="119.0" y1="124.0" x2="184.0" y2="32.0"/>
+<line class="s-thin" x1="211.0" y1="32.0" x2="247.0" y2="32.0"/>
+<line class="s-thin" x1="211.0" y1="78.0" x2="247.0" y2="78.0"/>
+<line class="s-thin" x1="211.0" y1="124.0" x2="247.0" y2="124.0"/>
+</svg>
