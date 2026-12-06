@@ -196,12 +196,13 @@
   #ekran .tile > .rule-frame { flex-grow: 1; }
 }
   </style>
+<link rel="stylesheet" href="../../station-menu.css">
 </head>
 <body>
   <header class="masthead">
     <div class="shell header-row">
+      <a class="station-menu-toggle" href="../../index.html" aria-label="Список станций"><span class="station-menu-bars" aria-hidden="true"></span></a>
       <h1><a id="home" href="./">Акари</a></h1><p class="task-line">Освети все белые клетки</p>
-      <span class="quarter">Ярмарка</span>
     </div>
   </header>
   <main class="shell">
@@ -241,5 +242,21 @@
     </section>
     <footer class="station-downloads"><ul><li><a href="akari-a4.pdf">Инструкция А4</a></li><li><a href="polya-a4.pdf">Восемь задач · двусторонний А4</a></li></ul><p>Учебное поле: Bultel, Dreier, Dumas, Lafourcade, FUN 2016, рис. 1 · doi.org/10.4230/LIPIcs.FUN.2016.8 · CC BY 3.0 · сетка перерисована. Задачи на раздатке: банк станции и AZTest Light Up.</p></footer>
   </main>
+
+<!-- station-menu:start -->
+<dialog id="station-menu" class="station-menu" aria-labelledby="station-menu-title">
+  <div class="station-menu-panel">
+    <div class="station-menu-heading">
+      <h2 id="station-menu-title">Станции</h2>
+      <button type="button" class="station-menu-close" aria-label="Закрыть список станций">×</button>
+    </div>
+    <nav aria-label="Станции по видам занятий">
+      <details open><summary>Головоломки</summary><ul><li><a href="../shikaku/index.html">Сикаку</a></li><li><a href="index.html" aria-current="page">Акари</a></li><li><a href="../zamknutye-marshruty/index.html">Замкнутые маршруты</a></li></ul></details><details><summary>Игры</summary><ul><li><a href="../krestiki-noliki/index.html">Крестики-нолики 9×9</a></li><li><a href="../chernaya-dyra/index.html">Чёрная дыра</a></li><li><a href="../tochki-i-kvadraty/index.html">Точки и квадраты</a></li></ul></details><details><summary>Задачи на переправу</summary><ul><li><a href="../perepravy/index.html">Переправы</a></li></ul></details><details><summary>Конструкции</summary><ul><li><a href="../most-leonardo/index.html">Мост Леонардо</a></li><li><a href="../giperboloid/index.html">Гиперболоид</a></li></ul></details><details><summary>Сгибы и разрезы</summary><ul><li><a href="../../../../moebius/index.html">Лента Мёбиуса</a></li><li><a href="../snezhinki/index.html">Снежинки</a></li><li><a href="../odin-razrez/index.html">Один прямой разрез</a></li></ul></details><details><summary>Бумажные модели</summary><ul><li><a href="../miura/index.html">Миура</a></li><li><a href="../fraktalnaya-otkrytka/index.html">Фрактальная открытка</a></li><li><a href="../balansiruyushchaya-ptica/index.html">Балансирующая птица</a></li></ul></details>
+      <a class="station-menu-all" href="../../index.html">Все станции</a>
+    </nav>
+  </div>
+</dialog>
+<script src="../../station-menu.js" defer></script>
+<!-- station-menu:end -->
 </body>
 </html>
