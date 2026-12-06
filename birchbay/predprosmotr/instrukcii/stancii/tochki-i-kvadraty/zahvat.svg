@@ -1,49 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 664 172" role="img" aria-label="Слева три стороны верхней левой клетки, посередине Б закрывает её правой стороной, справа Б проводит ещё одну линию внизу">
-<style>
-.s-node { fill: #242321 }
-.s-line, .s-dash { stroke: #242321; fill: none; stroke-linecap: round }
-.s-dash { stroke: #5f5b52 }
-.board-label { fill: #242321; font: 5px Arial, sans-serif }
-.s-accent { stroke: #855724; stroke-linecap: round; fill: none; stroke-width: 6px }
-.owner { fill: #242321; font: 700 31px Arial, sans-serif; text-anchor: middle }
-</style>
-<g transform="translate(0,0)"><line class="s-line" x1="18" y1="18" x2="86" y2="18" stroke-width="3.75" />
-<line class="s-line" x1="18" y1="18" x2="18" y2="86" stroke-width="3.75" />
-<line class="s-line" x1="18" y1="86" x2="86" y2="86" stroke-width="3.75" />
-<circle class="s-node" cx="18" cy="18" r="5"/>
-<circle class="s-node" cx="86" cy="18" r="5"/>
-<circle class="s-node" cx="154" cy="18" r="5"/>
-<circle class="s-node" cx="18" cy="86" r="5"/>
-<circle class="s-node" cx="86" cy="86" r="5"/>
-<circle class="s-node" cx="154" cy="86" r="5"/>
-<circle class="s-node" cx="18" cy="154" r="5"/>
-<circle class="s-node" cx="86" cy="154" r="5"/>
-<circle class="s-node" cx="154" cy="154" r="5"/></g>
-<g transform="translate(246,0)"><line class="s-line" x1="18" y1="18" x2="86" y2="18" stroke-width="3.75" />
-<line class="s-line" x1="18" y1="18" x2="18" y2="86" stroke-width="3.75" />
-<line class="s-line" x1="18" y1="86" x2="86" y2="86" stroke-width="3.75" />
-<line class="s-accent" x1="86" y1="18" x2="86" y2="86" stroke-width="3.75" />
-<circle class="s-node" cx="18" cy="18" r="5"/>
-<circle class="s-node" cx="86" cy="18" r="5"/>
-<circle class="s-node" cx="154" cy="18" r="5"/>
-<circle class="s-node" cx="18" cy="86" r="5"/>
-<circle class="s-node" cx="86" cy="86" r="5"/>
-<circle class="s-node" cx="154" cy="86" r="5"/>
-<circle class="s-node" cx="18" cy="154" r="5"/>
-<circle class="s-node" cx="86" cy="154" r="5"/>
-<circle class="s-node" cx="154" cy="154" r="5"/><text class="owner" x="52" y="62">Б</text></g>
-<g transform="translate(492,0)"><line class="s-line" x1="18" y1="18" x2="86" y2="18" stroke-width="3.75" />
-<line class="s-line" x1="18" y1="18" x2="18" y2="86" stroke-width="3.75" />
-<line class="s-line" x1="18" y1="86" x2="86" y2="86" stroke-width="3.75" />
-<line class="s-line" x1="86" y1="18" x2="86" y2="86" stroke-width="3.75" />
-<line class="s-accent" x1="86" y1="154" x2="154" y2="154" stroke-width="3.75" />
-<circle class="s-node" cx="18" cy="18" r="5"/>
-<circle class="s-node" cx="86" cy="18" r="5"/>
-<circle class="s-node" cx="154" cy="18" r="5"/>
-<circle class="s-node" cx="18" cy="86" r="5"/>
-<circle class="s-node" cx="86" cy="86" r="5"/>
-<circle class="s-node" cx="154" cy="86" r="5"/>
-<circle class="s-node" cx="18" cy="154" r="5"/>
-<circle class="s-node" cx="86" cy="154" r="5"/>
-<circle class="s-node" cx="154" cy="154" r="5"/><text class="owner" x="52" y="62">Б</text></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 438 196" role="img">
+<title>Розовый игрок закрывает квадрат и проводит ещё одну линию</title>
+<defs><pattern id="rose-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#efd8d8"/><path d="M0 0v8" stroke="#ac5866" stroke-width="2"/></pattern></defs>
+<g transform="translate(8 0)">
+<rect x="30" y="30" width="68" height="68" fill="url(#rose-hatch)"/>
+<line x1="30" y1="30" x2="98" y2="30" stroke="#20554b" stroke-width="6" stroke-linecap="round"/>
+<line x1="30" y1="98" x2="98" y2="98" stroke="#ac5866" stroke-width="6" stroke-linecap="round"/>
+<line x1="30" y1="30" x2="30" y2="98" stroke="#20554b" stroke-width="6" stroke-linecap="round"/>
+<line x1="98" y1="30" x2="98" y2="98" stroke="#ac5866" stroke-width="6" stroke-linecap="round"/>
+<circle cx="30" cy="30" r="4.8" fill="#202b2a"/>
+<circle cx="98" cy="30" r="4.8" fill="#202b2a"/>
+<circle cx="166" cy="30" r="4.8" fill="#202b2a"/>
+<circle cx="30" cy="98" r="4.8" fill="#202b2a"/>
+<circle cx="98" cy="98" r="4.8" fill="#202b2a"/>
+<circle cx="166" cy="98" r="4.8" fill="#202b2a"/>
+<circle cx="30" cy="166" r="4.8" fill="#202b2a"/>
+<circle cx="98" cy="166" r="4.8" fill="#202b2a"/>
+<circle cx="166" cy="166" r="4.8" fill="#202b2a"/>
+</g>
+<path d="M219 24V172" stroke="#cbd6ce" stroke-width="2.4" stroke-linecap="round"/>
+<g transform="translate(234 0)">
+<rect x="30" y="30" width="68" height="68" fill="url(#rose-hatch)"/>
+<line x1="30" y1="30" x2="98" y2="30" stroke="#20554b" stroke-width="6" stroke-linecap="round"/>
+<line x1="30" y1="98" x2="98" y2="98" stroke="#ac5866" stroke-width="6" stroke-linecap="round"/>
+<line x1="30" y1="30" x2="30" y2="98" stroke="#20554b" stroke-width="6" stroke-linecap="round"/>
+<line x1="98" y1="30" x2="98" y2="98" stroke="#ac5866" stroke-width="6" stroke-linecap="round"/>
+<line x1="98" y1="166" x2="166" y2="166" stroke="#ac5866" stroke-width="6" stroke-linecap="round"/>
+<circle cx="30" cy="30" r="4.8" fill="#202b2a"/>
+<circle cx="98" cy="30" r="4.8" fill="#202b2a"/>
+<circle cx="166" cy="30" r="4.8" fill="#202b2a"/>
+<circle cx="30" cy="98" r="4.8" fill="#202b2a"/>
+<circle cx="98" cy="98" r="4.8" fill="#202b2a"/>
+<circle cx="166" cy="98" r="4.8" fill="#202b2a"/>
+<circle cx="30" cy="166" r="4.8" fill="#202b2a"/>
+<circle cx="98" cy="166" r="4.8" fill="#202b2a"/>
+<circle cx="166" cy="166" r="4.8" fill="#202b2a"/>
+</g>
 </svg>

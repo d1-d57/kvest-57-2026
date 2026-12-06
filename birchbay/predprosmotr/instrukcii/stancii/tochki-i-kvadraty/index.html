@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Правила игры на бумаге и чистые поля.">
+  <meta name="description" content="Бумажная игра для двоих. Четыре шага, правила и чистые поля.">
   <title>Точки и квадраты · Караван-сарай</title>
   <style>
     :root {
@@ -111,12 +111,103 @@
       .step .body { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr); }
       .step .body .drawing { height: min(100%, 12rem); min-height: 0; margin: 0; aspect-ratio: auto; }
     }
-    :root { --accent: #855724; --wash: #f7efe2; }
+.header-row { align-items: baseline; }
+.header-row .task-line { margin: 0 0 0 .65rem; color: var(--muted); font-size: .96rem; }
+.header-row .quarter { padding-block: .7rem; }
+#ekran .tile { display: flex; flex-direction: column; min-height: 100%; }
+#ekran .drawing { height: auto; max-height: none; flex: none; aspect-ratio: 16 / 9; }
+#ekran .caption {
+  font-size: clamp(1.15rem, 1.67vw, 1.5rem);
+  line-height: 1.15;
+  margin-top: .13rem;
+}
+@media (min-width: 761px) {
+  .header-row h1 { padding-top: .75rem; }
+}
+@media (min-width: 1000px) and (min-height: 640px) {
+  #ekran .grid { --drawing-height: calc((var(--work-height) - .9rem) / 2 - 6.1rem); }
+  #ekran .drawing { height: var(--drawing-height); }
+}
+@media (min-width: 1200px) and (min-height: 700px) {
+  #ekran .grid {
+    --drawing-height: calc((var(--work-height) - .9rem) / 2 - 4.7rem);
+  }
+}
+@media (min-width: 761px) and (max-width: 999px), (min-width: 761px) and (max-height: 639px) {
+  #ekran .grid { height: auto; grid-auto-rows: 1fr; }
+  #ekran .drawing { min-height: 11rem; }
+}
+
+@media (max-width: 760px) {
+  .header-row:has(.task-line) { flex-wrap: wrap; row-gap: 0; padding-block-end: 4px; }
+  .header-row .task-line { order: 2; width: 100%; margin: 0; font-size: .86rem; padding-bottom: .28rem; }
+}
+.rule-frame {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
+  align-items: center;
+  gap: .6rem;
+  margin: .45rem 0;
+  background: var(--wash);
+}
+#ekran .rule-frame .drawing { margin: 0; aspect-ratio: 1; background: none; }
+.rule-copy {
+  padding: .4rem .85rem .4rem .45rem;
+  font-size: clamp(1.04rem, 1.5vw, 1.35rem);
+  line-height: 1.16;
+}
+.rule-intro { margin-bottom: .62rem; }
+.rules {
+  display: grid;
+  gap: .3rem;
+  padding-inline-start: 1.05rem;
+  margin: 0;
+}
+@media (min-width: 1000px) and (max-width: 1199px), (min-width: 1000px) and (max-height: 699px) {
+  #ekran .grid { height: auto; grid-template-rows: repeat(2, auto); }
+  #ekran .drawing { height: clamp(12rem, 28vh, 17rem); }
+}
+@media (min-width: 1200px) and (min-height: 700px) {
+  #ekran .grid {
+    --drawing-height: calc((var(--work-height) - .9rem) / 2 - 4.5rem);
+    height: auto;
+    min-height: var(--work-height);
+    grid-template-rows: repeat(2, minmax(min-content, 1fr));
+  }
+  #ekran .rule-frame { min-height: var(--drawing-height); }
+  .rule-frame {
+    grid-template-columns: minmax(0, calc(var(--drawing-height) - .5rem)) minmax(0, 1fr);
+    padding-inline-start: .45rem;
+  }
+}
+@media (max-width: 760px) {
+  .rule-frame { grid-template-columns: 1fr; gap: .25rem; }
+  #ekran .rule-frame .drawing,
+  #ekran .glance:nth-child(n+3) .drawing { height: min(68vw, 16rem); aspect-ratio: auto; }
+  .rule-copy { padding: .55rem 1rem .75rem; }
+}
+/* Keep the quarter label in the same header column as the other stations. */
+.tile:hover h2 { color: inherit; }
+.station-downloads { padding-block: 1rem 1.4rem; color: var(--muted); font-size: .9rem; }
+.station-downloads ul { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; list-style: none; padding: 0; margin: 0 0 .45rem; }
+@media (min-width: 761px) {
+  .header-row .quarter { margin-inline-end: calc(44px + clamp(.42rem, 1.7vw, 1.2rem)); }
+  #ekran .tile > .drawing,
+  #ekran .tile > .rule-frame { flex-grow: 1; }
+}
+#razdatka .spread { display: block; height: auto; }
+#razdatka .tasks { display: grid; grid-template-rows: auto; gap: 1.2rem; }
+#razdatka .step { margin: 0; padding: 0; scroll-margin-top: calc(var(--header-height) + 1rem); }
+#razdatka .body { display: block; }
+#razdatka .body .drawing { height: auto; max-height: 12rem; margin-block: .4rem; }
+#razdatka .body .copy { font-size: 1rem; }
+#razdatka .actions li + li { margin-top: .35rem; }
+.spread-back { display: inline-block; margin-bottom: .65rem; color: var(--accent); }
+.header-row:has(.tools) .quarter { margin-inline-end: 0; }
+@media (min-width: 761px) {
+  #razdatka .tasks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; }
+}
   </style>
-<style>
-.preview-footer { margin-block: 1.5rem 1rem; font-size: .9rem; color: var(--muted); }
-.preview-footer p { margin-block-start: .4rem; }
-</style>
 <link rel="stylesheet" href="../../station-tokens.css">
 <link rel="stylesheet" href="../../station-menu.css">
 </head>
@@ -124,11 +215,12 @@
   <header class="masthead">
     <div class="shell header-row">
       <a class="station-menu-toggle" href="../../index.html" aria-label="Список станций"><span class="station-menu-bars" aria-hidden="true"></span></a>
-      <h1><a id="home" href="./">Точки и квадраты</a></h1>
+      <h1><a id="home" href="./">Точки и квадраты</a></h1><p class="task-line">Забери больше квадратов</p>
+      <span class="quarter">Караван-сарай</span>
       <nav class="tools" aria-label="Виды станции">
-        <a id="handout-link" class="icon-button" href="#razdatka" aria-label="Раздатка" aria-controls="razdatka">
+        <a id="handout-link" class="icon-button" href="#razdatka" aria-label="Подробные шаги" aria-controls="razdatka">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.8C9.6 4.2 6.1 3.9 3.4 4.7v13.8c2.8-.8 6.3-.5 8.6 1.1 2.3-1.6 5.8-1.9 8.6-1.1V4.7c-2.7-.8-6.2-.5-8.6 1.1Zm0 0v13.7"/></svg>
-          <span class="tooltip" aria-hidden="true">Раздатка</span>
+          <span class="tooltip" aria-hidden="true">Подробные шаги</span>
         </a>
 
       </nav>
@@ -138,78 +230,79 @@
     <section class="panel" id="ekran" aria-label="Обзор">
       <div class="grid"><article class="glance">
       <a class="tile" href="#shag-1">
-        <h2><span class="num">1</span>Возьмите чистое поле</h2>
-        <img class="drawing" src="uchit.svg" alt="">
-        <p class="action-cue">Возьмите одно поле 3 × 3 точки. Выберите разные буквы.</p>
-
+        <h2><span class="num">1</span>Нарисуй поле из девяти точек</h2>
+        <img class="drawing" src="start.svg" alt="Три ряда по три точки, между точками пока нет линий.">
+        
+        <p class="prompt caption">В каждом ряду по три точки</p>
       </a>
     </article>
 <article class="glance">
       <a class="tile" href="#shag-2">
-        <h2><span class="num">2</span>Проведите линию</h2>
-        <img class="drawing" src="odin-hod.svg" alt="">
-        <p class="action-cue">Соедините две соседние точки по горизонтали или вертикали там, где линии ещё нет. Если квадрат не закрыт, то ходит соперник.</p>
-
+        <h2><span class="num">2</span>Соедини две соседние точки</h2>
+        <img class="drawing" src="linia.svg" alt="Ход 1: зелёная линия вверху. Ход 2: розовая линия в среднем ряду, отдельно от первой. Ход 3: зелёная линия слева.">
+        
+        <p class="prompt caption">Если квадрат не закрылся, ходит соперник</p>
       </a>
     </article>
 <article class="glance">
       <a class="tile" href="#shag-3">
-        <h2><span class="num">3</span>Закройте квадрат</h2>
-        <img class="drawing" src="zahvat.svg" alt="">
-        <p class="action-cue">Если закрыли один или два квадрата, то впишите букву в каждый и ходите ещё, пока есть свободные линии. Б закрывает клетку, проводит линию внизу справа и передаёт ход А.</p>
-
+        <h2><span class="num">3</span>Закрой квадрат и ходи ещё</h2>
+        <img class="drawing" src="zahvat.svg" alt="Слева розовая линия закрывает верхний левый квадрат, который игрок закрашивает. Справа тот же игрок проводит ещё одну розовую линию внизу.">
+        
+        <p class="prompt caption">Закрась квадрат своим цветом</p>
       </a>
     </article>
 <article class="glance">
       <a class="tile" href="#shag-4">
-        <h2><span class="num">4</span>Посчитайте квадраты</h2>
-        <img class="drawing" src="itog.svg" alt="">
-        <p class="action-cue">Если все горизонтали и вертикали между соседними точками проведены, то посчитайте квадраты. Побеждает тот, у кого их больше. Если поровну, то ничья. Здесь А выиграл 3:1.</p>
-
+        <h2><span class="num">4</span>Посчитай квадраты</h2>
+        <img class="drawing" src="schet.svg" alt="Все места для линий заняты. Три маленьких квадрата зелёные и один розовый.">
+        
+        <p class="prompt caption">Кто набрал больше квадратов, тот и победил</p>
       </a>
     </article></div>
     </section>
-    <section class="panel" id="razdatka" aria-label="Раздатка">
-      <div class="sheet-picker" role="group" aria-label="Листы раздатки">
+    <section class="panel" id="razdatka" aria-label="Подробные шаги">
+      <a class="spread-back" href="#ekran">← К карточке</a>
+      <div class="sheet-picker" hidden role="group" aria-label="Листы раздатки">
         <button type="button" data-sheet="tasks" aria-controls="task-sheet" aria-pressed="true">Задания</button>
-        <button type="button" data-sheet="strips" aria-controls="strip-sheet" aria-pressed="false">Поля</button>
+        <button type="button" data-sheet="strips" aria-controls="strip-sheet" aria-pressed="false">Выкройка</button>
       </div>
       <div class="spread">
         <section class="sheet tasks" id="task-sheet" aria-label="Задания"><article class="step" id="shag-1">
-      <h2 tabindex="-1"><span class="num">1</span>Возьмите чистое поле</h2>
+      <h2 tabindex="-1"><span class="num">1</span>Нарисуй поле из девяти точек</h2>
       <div class="body">
-        <img class="drawing" src="uchit.svg" alt="Чистое поле из трёх рядов по три точки" loading="lazy">
-        <div class="copy"><ul class="actions"><li>Возьмите одно поле 3 × 3 точки. Выберите разные буквы и решите, кто начнёт.</li></ul></div>
+        <img class="drawing" src="start.svg" alt="Три ряда по три точки, между точками пока нет линий." loading="lazy">
+        <div class="copy"><ul class="actions"><li>Для первой партии нарисуйте три ряда по три точки, как на рисунке.</li><li>Играйте вдвоём на одном поле. Возьмите карандаши разных цветов и решите, кто начнёт.</li></ul></div>
       </div>
     </article>
 <article class="step" id="shag-2">
-      <h2 tabindex="-1"><span class="num">2</span>Проведите линию</h2>
+      <h2 tabindex="-1"><span class="num">2</span>Соедини две соседние точки</h2>
       <div class="body">
-        <img class="drawing" src="odin-hod.svg" alt="А соединяет верхнюю левую и верхнюю среднюю точки. Квадрат не закрыт, ходит Б" loading="lazy">
-        <div class="copy"><ul class="actions"><li>Соедините две соседние точки по горизонтали или вертикали там, где линии ещё нет. Если квадрат не закрыт, то ходит соперник.</li></ul></div>
+        <img class="drawing" src="linia.svg" alt="Ход 1: зелёная линия вверху. Ход 2: розовая линия в среднем ряду, отдельно от первой. Ход 3: зелёная линия слева." loading="lazy">
+        <div class="copy"><ul class="actions"><li>За ход проведи одну линию между соседними точками по горизонтали или вертикали там, где ещё нет линии.</li><li>Начать линию можно в любом месте поля. На рисунке вторая линия не касается первой.</li><li>Линиями обоих цветов пользуются оба игрока. Если квадрат не закрылся, ходит соперник.</li></ul></div>
       </div>
     </article>
 <article class="step" id="shag-3">
-      <h2 tabindex="-1"><span class="num">3</span>Закройте квадрат</h2>
+      <h2 tabindex="-1"><span class="num">3</span>Закрой квадрат и ходи ещё</h2>
       <div class="body">
-        <img class="drawing" src="zahvat.svg" alt="Слева три стороны верхней левой клетки, посередине Б закрывает её правой стороной, справа Б проводит ещё одну линию внизу" loading="lazy">
-        <div class="copy"><ul class="actions"><li>Если закрыли один или два маленьких квадрата, то впишите букву в каждый и, пока есть свободные линии, ходите ещё.</li><li>Б закрывает верхнюю левую клетку и ходит снова. После линии внизу справа ходит А.</li></ul></div>
+        <img class="drawing" src="zahvat.svg" alt="Слева розовая линия закрывает верхний левый квадрат, который игрок закрашивает. Справа тот же игрок проводит ещё одну розовую линию внизу." loading="lazy">
+        <div class="copy"><ul class="actions"><li>Если твоя линия стала четвёртой стороной маленького квадрата, закрась его своим цветом. Затем сам проведи ещё одну линию, если осталось свободное место.</li><li>Розовый игрок закрывает верхний левый квадрат и ходит снова. После линии внизу справа ход переходит сопернику.</li><li>Одной линией можно закрыть сразу два соседних квадрата. Закрась оба и проведи одну следующую линию, если осталось свободное место.</li></ul></div>
       </div>
     </article>
 <article class="step" id="shag-4">
-      <h2 tabindex="-1"><span class="num">4</span>Посчитайте квадраты</h2>
+      <h2 tabindex="-1"><span class="num">4</span>Посчитай квадраты</h2>
       <div class="body">
-        <img class="drawing" src="itog.svg" alt="Все линии проведены. Три квадрата с буквой А, один с буквой Б" loading="lazy">
-        <div class="copy"><ul class="actions"><li>Если все горизонтали и вертикали между соседними точками проведены, то посчитайте квадраты с каждой буквой.</li><li>Выигрывает тот, у кого больше. Если поровну, то ничья. Здесь А выиграл 3:1.</li></ul></div>
+        <img class="drawing" src="schet.svg" alt="Все места для линий заняты. Три маленьких квадрата зелёные и один розовый." loading="lazy">
+        <div class="copy"><ul class="actions"><li>Когда между соседними точками не осталось свободных мест для линий, посчитайте квадраты каждого цвета.</li><li>Кто набрал больше квадратов, тот и победил. Если поровну, ничья.</li><li>В примере зелёный игрок выиграл 3:1.</li></ul></div>
       </div>
     </article></section>
-        <section class="sheet strip-sheet" id="strip-sheet" aria-label="Поля">
-          <img class="strips" src="razvertka.svg" alt="По два чистых поля 3 × 3 и 4 × 4 точки">
+        <section class="sheet strip-sheet" hidden id="strip-sheet" aria-label="Полосы для вырезания">
+          
         </section>
       </div>
     </section>
+    <footer class="station-downloads"><ul><li><a href="instruction-a4.pdf">Инструкция А4</a></li><li><a href="polya-a4.pdf">Чистые поля А4</a></li><li><a href="proba-a4.pdf">Проверь свой ход</a></li></ul><p>Правила: Dan Finkel · Math for Love, Dots and Boxes (2016), с. 1. Партия и рисунки подготовлены для станции.</p></footer>
   </main>
-<footer class="shell preview-footer"><a href="../../index.html">Все инструкции</a></footer>
   <script>
     (() => {
       const overview = document.querySelector('#ekran');
@@ -227,6 +320,7 @@
       }
       sheetButtons.forEach(button => button.addEventListener('click', () => chooseSheet(button.dataset.sheet, true)));
       spread.addEventListener('touchstart', event => {
+        return;
         touchStart = mobile.matches && event.touches.length === 1 && (window.visualViewport?.scale ?? 1) < 1.05
           ? event.touches[0] : null;
       }, {passive:true});
@@ -249,7 +343,7 @@
         overview.hidden = showHandout;
         handout.hidden = !showHandout;
         handoutLink.setAttribute('aria-expanded', String(showHandout));
-        handoutLink.querySelector('.tooltip').textContent = showHandout ? 'Закрыть раздатку' : 'Раздатка';
+        handoutLink.querySelector('.tooltip').textContent = showHandout ? 'Вернуться к карточке' : 'Подробные шаги';
         if (showHandout) handoutLink.setAttribute('aria-current', 'page');
         else handoutLink.removeAttribute('aria-current');
         if (isStep) {
@@ -277,7 +371,6 @@
       update(false);
     })();
   </script>
-
 <!-- station-menu:start -->
 <dialog id="station-menu" class="station-menu" aria-labelledby="station-menu-title">
   <div class="station-menu-panel">

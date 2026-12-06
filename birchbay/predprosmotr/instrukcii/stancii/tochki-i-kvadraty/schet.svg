@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 276 196" role="img">
+<title>Все линии проведены. Три зелёных квадрата и один розовый</title>
+<defs><pattern id="rose-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#efd8d8"/><path d="M0 0v8" stroke="#ac5866" stroke-width="2"/></pattern></defs>
+<g transform="translate(40 0)">
+<rect x="30" y="30" width="68" height="68" fill="url(#rose-hatch)"/>
+<rect x="98" y="30" width="68" height="68" fill="#9fc2b4"/>
+<rect x="30" y="98" width="68" height="68" fill="#9fc2b4"/>
+<rect x="98" y="98" width="68" height="68" fill="#9fc2b4"/>
+<line x1="30" y1="30" x2="98" y2="30" stroke="#20554b" stroke-width="6" stroke-linecap="round"/>
+<line x1="30" y1="98" x2="98" y2="98" stroke="#ac5866" stroke-width="6" stroke-linecap="round"/>
+<line x1="30" y1="30" x2="30" y2="98" stroke="#20554b" stroke-width="6" stroke-linecap="round"/>
+<line x1="98" y1="30" x2="98" y2="98" stroke="#ac5866" stroke-width="6" stroke-linecap="round"/>
+<line x1="98" y1="166" x2="166" y2="166" stroke="#ac5866" stroke-width="6" stroke-linecap="round"/>
+<line x1="98" y1="30" x2="166" y2="30" stroke="#20554b" stroke-width="6" stroke-linecap="round"/>
+<line x1="98" y1="98" x2="166" y2="98" stroke="#ac5866" stroke-width="6" stroke-linecap="round"/>
+<line x1="166" y1="30" x2="166" y2="98" stroke="#20554b" stroke-width="6" stroke-linecap="round"/>
+<line x1="30" y1="166" x2="98" y2="166" stroke="#20554b" stroke-width="6" stroke-linecap="round"/>
+<line x1="30" y1="98" x2="30" y2="166" stroke="#ac5866" stroke-width="6" stroke-linecap="round"/>
+<line x1="98" y1="98" x2="98" y2="166" stroke="#20554b" stroke-width="6" stroke-linecap="round"/>
+<line x1="166" y1="98" x2="166" y2="166" stroke="#20554b" stroke-width="6" stroke-linecap="round"/>
+<circle cx="30" cy="30" r="4.8" fill="#202b2a"/>
+<circle cx="98" cy="30" r="4.8" fill="#202b2a"/>
+<circle cx="166" cy="30" r="4.8" fill="#202b2a"/>
+<circle cx="30" cy="98" r="4.8" fill="#202b2a"/>
+<circle cx="98" cy="98" r="4.8" fill="#202b2a"/>
+<circle cx="166" cy="98" r="4.8" fill="#202b2a"/>
+<circle cx="30" cy="166" r="4.8" fill="#202b2a"/>
+<circle cx="98" cy="166" r="4.8" fill="#202b2a"/>
+<circle cx="166" cy="166" r="4.8" fill="#202b2a"/>
+</g>
+</svg>
