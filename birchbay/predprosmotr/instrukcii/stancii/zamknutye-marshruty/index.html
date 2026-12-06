@@ -4,305 +4,100 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Собери одну петлю по сторонам клеток.">
   <title>Замкнутые маршруты · Ярмарка</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --paper: #fcfcf8;
-      --ink: #202b2a;
-      --muted: #4a605b;
-      --accent: #20554b;
-      --rule: #cbd6ce;
-      --wash: #eff3ee;
-      --sans: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-      --serif: Georgia, "Times New Roman", serif;
-      --header-height: 3.65rem;
-    }
-    * { box-sizing: border-box }
-    html { scroll-padding-top: 4.3rem }
-    body { margin: 0; color: var(--ink); background: var(--paper); font: 1.06rem/1.44 var(--sans) }
-    [hidden] { display: none !important }
-    a { color: inherit }
-    button { font: inherit }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
-    h1, h2, p { margin: 0 }
-    .shell { margin-inline: auto; padding-inline: clamp(.65rem, 2vw, 1.65rem) }
-    .masthead { z-index: 2; position: sticky; top: 0; background: var(--paper) }
-    .header-row { min-height: var(--header-height); display: flex; align-items: center; gap: clamp(.42rem, 1.7vw, 1.2rem) }
-    .quarter { margin-left: auto; color: var(--muted); font-size: clamp(.64rem, 1.2vw, .89rem); white-space: nowrap }
-    h1 { font-size: clamp(1.05rem, 2.4vw, 1.65rem); line-height: 1.15; letter-spacing: -.042em; white-space: nowrap }
-    h1 a { text-decoration: none }
-    h1 a:hover, h1 a:focus-visible { color: var(--accent); text-decoration: underline; text-underline-offset: .22em }
-    .tools { display: flex; gap: .1rem; align-items: center }
-    .icon-button { position: relative; display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
-      appearance: none; background: transparent; border: 0; text-decoration: none; color: var(--muted); cursor: pointer; border-radius: .3rem }
-    .icon-button:hover, .icon-button:focus-visible, .icon-button[aria-current="page"] { color: var(--accent); background: var(--wash) }
-    .icon-button svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round }
-    .tooltip { pointer-events: none; visibility: hidden; opacity: 0; border-radius: .2rem; position: absolute;
-      right: 0; top: calc(100% + .26rem); white-space: nowrap; padding: .29rem .46rem; background: var(--ink);
-      color: white; font: 400 .76rem/1.2 var(--sans) }
-    .icon-button:focus-visible .tooltip { visibility: visible; opacity: 1 }
-    @media (hover: hover) { .icon-button:hover .tooltip { visibility: visible; opacity: 1 } }
-    .panel { padding-block: .9rem 1.4rem }
-    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem clamp(.8rem, 2.55vw, 2.15rem) }
-    .glance { min-width: 0 }
-    .tile { display: block; min-height: 100%; color: var(--ink); text-decoration: none }
-    .tile:hover h2 { color: var(--accent) }
-    .tile h2, .step h2 { display: flex; align-items: baseline; gap: .53rem;
-      font-size: clamp(1.12rem, 1.9vw, 1.52rem); font-weight: 650; letter-spacing: -.025em; line-height: 1.2 }
-    .num { color: var(--accent); min-width: 1em; font-weight: 650; font-variant-numeric: tabular-nums }
-    .drawing { display: block; width: 100%; height: auto; aspect-ratio: 30 / 13; background: var(--wash);
-      object-fit: contain; margin: .45rem 0 }
-    .glance .drawing { max-height: clamp(8rem, 24vh, 17rem) }
-    .prompt { font: italic 1.09em/1.28 var(--serif); color: var(--accent) }
-    .caption { margin-top: .12rem }
-    .action-cue { font: 400 1em/1.34 var(--sans); color: var(--ink) }
-    .spread { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(.65rem, 2vw, 1.25rem);
-      width: 100%; margin-inline: auto; align-items: stretch }
-    .sheet { padding: clamp(.6rem, 2vw, 1.25rem); background: white; border: 1px solid var(--rule); min-width: 0; }
-    .strip-sheet { position: relative; padding: 0; }
-    .strips { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
-    .step + .step { margin-top: .52rem; padding-top: .42rem }
-    .step { scroll-margin-top: 4.25rem; }
-    .step h2 { font-size: clamp(1rem, 1.3vw, 1.24rem) }
-    .body { display: grid; grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr); gap: .36rem .62rem; align-items: center }
-    .body .drawing { margin: .3rem 0 }
-    .body .copy { font-size: clamp(.8rem, 1vw, 1rem); line-height: 1.34 }
-    .step .prompt { margin-bottom: .28rem }
-    .step .observe { margin-top: .3rem; margin-bottom: 0 }
-    .actions { margin: 0; padding: 0; list-style: none }
-    .actions li + li { margin-top: .2rem }
-    .sheet-picker { display: none; }
-    @media (max-width: 760px) {
-      .spread, .grid { grid-template-columns: 1fr; }
-      .spread { max-width: 36rem }
-      .sheet-picker { display: flex; position: sticky; z-index: 1;
-        top: calc(var(--header-height) + 1px); gap: 1rem; margin: -.9rem 0 .58rem;
-        padding-inline: .14rem; background: var(--paper); }
-      .sheet-picker button { padding: .15rem .03rem; min-height: 44px; border: 0;
-        border-bottom: 2px solid transparent; background: none; color: var(--muted); cursor: pointer; }
-      .sheet-picker button[aria-pressed="true"] { border-color: var(--accent); color: var(--ink); font-weight: 650; }
-      .spread[data-sheet="tasks"] .strip-sheet, .spread[data-sheet="strips"] .tasks { display: none }
-      .step { scroll-margin-top: 6.5rem }
-      .glance .drawing { max-height: none }
-      .body .copy { font-size: .99rem }
-      .body { grid-template-columns: 1fr; }
-      .strips { position: static; height: auto; aspect-ratio: 210 / 297 }
-    }
-    @media (max-width: 370px) {
-      .header-row { gap: .32rem }
-      .header-row.shell { padding-inline: .5rem }
-      .quarter { max-width: 4.65rem; font-size: .59rem; line-height: 1.15; white-space: normal }
-      .tools { gap: 0 }
-    }
-    @media (min-width: 761px) and (min-height: 600px) {
-      main { --work-height: calc(100svh - var(--header-height) - 1px - 1.5rem); }
-      .panel { padding-block: .7rem .8rem; }
-      .grid, .spread { height: var(--work-height); }
-      .grid { grid-template-rows: repeat(2, minmax(0, 1fr)); }
-      .glance { min-height: 0; }
-      .tile { display: flex; flex-direction: column; height: 100%; min-height: 0; }
-      .glance .drawing { flex: 1 1 0; min-height: 0; height: 0; max-height: none; aspect-ratio: auto; }
-      .sheet { min-height: 0; padding: clamp(.56rem, 1.5vh, 1.05rem); }
-      .strip-sheet { padding: 0; }
-      .tasks { display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); }
-      .step { display: flex; flex-direction: column; min-height: 0; }
-      .step .body { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr); }
-      .step .body .drawing { height: min(100%, 12rem); min-height: 0; margin: 0; aspect-ratio: auto; }
-    }
-    .task-line { margin-bottom: .9rem; }
-    :root { --accent: #795025; --wash: #f8f2e7; }
-    .overview-row { display: contents; }
-    @media (min-width: 761px) {
-      .grid.overview-rows { grid-template-columns: minmax(0, 1fr); }
-      .overview-row {
-        display: grid;
-        grid-template-columns: repeat(var(--row-size), minmax(0, 1fr));
-        column-gap: inherit;
-      }
-    }
-    @media (min-width: 761px) and (min-height: 600px) {
-      #ekran:has(> .overview-rows) {
-        display: flex;
-        flex-direction: column;
-        min-height: calc(100svh - var(--header-height) - 1px);
-      }
-      .grid.overview-rows {
-        flex: 1;
-        height: auto;
-        grid-template-rows: repeat(2, minmax(min-content, 1fr));
-      }
-    }
-    .drawing { background: transparent }
-  </style>
-<style>
-.preview-footer { margin-block: 1.5rem 1rem; font-size: .9rem; color: var(--muted); }
-.preview-footer p { margin-block-start: .4rem; }
-</style>
-<link rel="stylesheet" href="../../station-tokens.css">
+  <link rel="stylesheet" href="screen.css">
+  <script src="walkthrough.js" defer></script>
 </head>
 <body>
   <header class="masthead">
-    <div class="shell header-row">
-      <h1><a id="home" href="./">Замкнутые маршруты</a></h1>
-      <span class="quarter">Ярмарка</span>
-      <nav class="tools" aria-label="Виды станции">
-        <a id="handout-link" class="icon-button" href="#razdatka" aria-label="Раздатка" aria-controls="razdatka">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.8C9.6 4.2 6.1 3.9 3.4 4.7v13.8c2.8-.8 6.3-.5 8.6 1.1 2.3-1.6 5.8-1.9 8.6-1.1V4.7c-2.7-.8-6.2-.5-8.6 1.1Zm0 0v13.7"/></svg>
-          <span class="tooltip" aria-hidden="true">Раздатка</span>
-        </a>
-
+    <div class="shell header">
+      <h1><a href="#obzor">Замкнутые маршруты</a></h1>
+      <p class="task">Проведи петлю по линиям сетки</p>
+      <nav aria-label="Виды инструкции">
+        <a href="#pokaz-1">Разбор</a>
+        <a href="#polya">Поля</a>
       </nav>
     </div>
   </header>
+
   <main class="shell">
-    <section class="panel" id="ekran" aria-label="Обзор">
-      <p class="task-line">Проведи по сетке точек одну замкнутую петлю.</p>
-      <div class="grid overview-rows"><div class="overview-row" style="--row-size: 2">
-<article class="glance">
-      <a class="tile" href="#shag-1">
-        <h2><span class="num">1</span>Поставь крестики по сторонам клетки с нулём</h2>
-        <img class="drawing" src="nul.png" alt="">
-        <p class="action-cue">Зачеркни четыре стороны нуля. Линии проводи между соседними точками по горизонтали или вертикали.</p>
-
-      </a>
-    </article>
-<article class="glance">
-      <a class="tile" href="#shag-2">
-        <h2><span class="num">2</span>Посчитай стороны клетки в петле</h2>
-        <img class="drawing" src="kletka.png" alt="">
-        <p class="action-cue">Число показывает, сколько сторон клетки обвести. У тройки их три. Веди палец по левой стороне. В углу две линии.</p>
-
-      </a>
-    </article>
-</div>
-<div class="overview-row" style="--row-size: 2">
-<article class="glance">
-      <a class="tile" href="#shag-3">
-        <h2><span class="num">3</span>Обойди линию до исходной точки</h2>
-        <img class="drawing" src="obhod.png" alt="">
-        <p class="action-cue">Обойди от отмеченной точки. Если остались линии, обойди их отдельно.</p>
-
-      </a>
-    </article>
-<article class="glance">
-      <a class="tile" href="#shag-4">
-        <h2><span class="num">4</span>Проверь один контур</h2>
-        <img class="drawing" src="itog.png" alt="">
-        <p class="action-cue">Сравни схемы. Обойди все линии за один круг и сверь числа.</p>
-
-      </a>
-    </article>
-</div></div>
+    <section id="obzor" class="overview" aria-label="Обзор">
+      <article>
+        <a class="tile" href="#pokaz-1">
+          <h2 tabindex="-1"><span>1</span> Поле и правила</h2>
+          <div class="drawing rules-board">
+            <div class="board" id="start-board"></div>
+            <ul class="rules">
+              <li>Соединяй соседние точки по горизонтали или вертикали</li>
+              <li>Собери одну петлю без тупиков, развилок и пересечений</li>
+              <li>Цифра показывает, сколько сторон её клетки входит в петлю</li>
+              <li>Если клетка пустая, условия на число сторон нет</li>
+            </ul>
+          </div>
+          <p class="caption">Как провести линию по этим правилам?</p>
+        </a>
+      </article>
+      <article>
+        <a class="tile" href="#pokaz-1">
+          <h2><span>2</span> Нули и тупики</h2>
+          <div class="drawing" id="zero-board"></div>
+          <p class="caption">Пунктир отмечает стороны клеток с нулями и тупики</p>
+        </a>
+      </article>
+      <article>
+        <a class="tile" href="#pokaz-2">
+          <h2><span>3</span> Первые линии петли</h2>
+          <div class="drawing" id="pieces-board"></div>
+          <p class="caption">Жёлтые клетки задают три участка петли</p>
+        </a>
+      </article>
+      <article>
+        <a class="tile" href="#pokaz-6">
+          <h2><span>4</span> Готовая петля</h2>
+          <div class="drawing" id="finish-board"></div>
+          <p class="caption">Соединим три участка в замкнутую линию</p>
+        </a>
+      </article>
     </section>
-    <section class="panel" id="razdatka" aria-label="Раздатка">
-      <div class="sheet-picker" role="group" aria-label="Листы раздатки">
-        <button type="button" data-sheet="tasks" aria-controls="task-sheet" aria-pressed="true">Задания</button>
-        <button type="button" data-sheet="strips" aria-controls="strip-sheet" aria-pressed="false">Поле</button>
+
+    <section class="view" id="pokaz" aria-label="Разбор" hidden>
+      <a class="back" href="#obzor">← Весь обзор</a>
+      <div class="lesson">
+        <div class="drawing detail-board" id="detail-board"></div>
+        <div class="explanation">
+          <p class="progress" id="step-progress"></p>
+          <h2 id="step-title" tabindex="-1"></h2>
+          <div id="step-copy"></div>
+          <nav class="step-nav" aria-label="Кадры разбора">
+            <a id="previous-step">Назад</a>
+            <a id="next-step">Дальше</a>
+          </nav>
+        </div>
       </div>
-      <div class="spread">
-        <section class="sheet tasks" id="task-sheet" aria-label="Задания"><article class="step" id="shag-1">
-      <h2 tabindex="-1"><span class="num">1</span>Поставь крестики по сторонам клетки с нулём</h2>
-      <div class="body">
-        <img class="drawing" src="nul.png" alt="Целое исходное поле, рядом крупный план: на четырёх сторонах клетки с нулём стоят крестики." loading="lazy">
-        <div class="copy"><ul class="actions"><li>Соединяй соседние точки по горизонтали или вертикали. Собери одну петлю без тупиков, развилок и пересечений.</li><li>У нуля зачеркни четыре стороны.</li></ul></div>
-      </div>
-    </article>
-<article class="step" id="shag-2">
-      <h2 tabindex="-1"><span class="num">2</span>Посчитай стороны клетки в петле</h2>
-      <div class="body">
-        <img class="drawing" src="kletka.png" alt="Клетка с тройкой выделена фоном, одна угловая точка обведена. Петля проходит по трём сторонам клетки." loading="lazy">
-        <div class="copy"><ul class="actions"><li>Число показывает, сколько сторон клетки входит в петлю. У тройки посчитай три стороны клетки.</li><li>Проведи пальцем по левой стороне клетки между двумя точками.</li><li>В угловой точке посчитай две линии петли. У пустых клеток число сторон свободное.</li></ul></div>
-      </div>
-    </article>
-<article class="step" id="shag-3">
-      <h2 tabindex="-1"><span class="num">3</span>Обойди линию до исходной точки</h2>
-      <div class="body">
-        <img class="drawing" src="obhod.png" alt="Разметка поля. Отмечена верхняя левая точка большого контура." loading="lazy">
-        <div class="copy"><ul class="actions"><li>Начни с отмеченной точки. Веди палец по линии до возвращения к ней.</li><li>Если остались линии, обойди их отдельно. Сверь числа у клеток.</li></ul></div>
-      </div>
-    </article>
-<article class="step" id="shag-4">
-      <h2 tabindex="-1"><span class="num">4</span>Проверь один контур</h2>
-      <div class="body">
-        <img class="drawing" src="itog.png" alt="На той же сетке все линии теперь составляют одну петлю." loading="lazy">
-        <div class="copy"><ul class="actions"><li>Сравни с предыдущим рисунком: две боковые стороны клетки под малым квадратом соединили контуры.</li><li>Обойди все линии за один круг и сверь числа. Повтори проверку на своём поле.</li></ul></div>
-      </div>
-    </article></section>
-        <section class="sheet strip-sheet" id="strip-sheet" aria-label="Поле">
-          <img class="strips" src="razvertka.png" alt="Поле для проверки обходом. Отмечена верхняя левая точка большого контура.">
-        </section>
-      </div>
+      <details class="example">
+        <summary>Зачем проверять, что петля одна</summary>
+        <div class="example-body">
+          <img src="obhod.png" alt="Несмотря на соблюдение чисел, справа от большого контура остался отдельный квадрат." width="290" height="290" loading="lazy">
+          <div>
+            <p>Палец возвращается к отмеченной точке, пройдя большой контур. Справа остаётся отдельный квадрат. Все цифры на рисунке сходятся. Для решения все линии должны входить в один обход.</p>
+            <p class="credits">GLmathgrant, ред. Axenicely. Добавлена учебная разметка. <a href="https://commons.wikimedia.org/wiki/File:Slitherlink-example.png">Исходное поле</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p>
+          </div>
+        </div>
+      </details>
+      <p class="credits"><a href="https://hkmo.com.hk/hkmgo/intro/eg_013.pdf">Источник учебного поля и ключа, задача № 4</a></p>
+    </section>
+
+    <section class="view" id="polya" aria-label="Поля" hidden>
+      <a class="back" href="#obzor">← Весь обзор</a>
+      <h2 tabindex="-1">Поле для самостоятельной пробы</h2>
+      <p>Соедини точки. В конце сверь числа и обойди все проведённые линии за один круг.</p>
+      <div class="drawing practice-board" id="practice-board"></div>
+      <details class="practice-key">
+        <summary>Посмотреть решение</summary>
+        <div class="drawing practice-board" id="practice-solution"></div>
+      </details>
+      <p class="credits"><a href="../../../stancii/zamknutye-marshruty/materialy/list.pdf">Лист с задачами и ссылками, PDF</a></p>
     </section>
   </main>
-<footer class="shell preview-footer"><a href="../../index.html">Все инструкции</a><p>Фрагменты и учебная разметка по материалам GLmathgrant и Axenicely. <a href="https://commons.wikimedia.org/wiki/File:Slitherlink-example.png">Исходное поле</a> · <a href="https://commons.wikimedia.org/wiki/File:Slitherlink-answer.png">Оригинал решения</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p></footer>
-  <script>
-    (() => {
-      const overview = document.querySelector('#ekran');
-      const handout = document.querySelector('#razdatka');
-      const handoutLink = document.querySelector('#handout-link');
-      const home = document.querySelector('#home');
-      const spread = document.querySelector('.spread');
-      const sheetButtons = [...document.querySelectorAll('.sheet-picker button')];
-      const mobile = matchMedia('(max-width: 760px)');
-      let touchStart;
-      function chooseSheet(sheet, resetScroll = false) {
-        spread.dataset.sheet = sheet;
-        sheetButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.sheet === sheet)));
-        if (resetScroll) window.scrollTo({top:0,left:0});
-      }
-      sheetButtons.forEach(button => button.addEventListener('click', () => chooseSheet(button.dataset.sheet, true)));
-      spread.addEventListener('touchstart', event => {
-        touchStart = mobile.matches && event.touches.length === 1 && (window.visualViewport?.scale ?? 1) < 1.05
-          ? event.touches[0] : null;
-      }, {passive:true});
-      spread.addEventListener('touchcancel', () => { touchStart = null; });
-      spread.addEventListener('touchend', event => {
-        const start = touchStart;
-        touchStart = null;
-        if (!start || event.touches.length || event.changedTouches.length !== 1) return;
-        const end = event.changedTouches[0];
-        const horizontal = end.clientX - start.clientX;
-        const vertical = end.clientY - start.clientY;
-        if (Math.abs(horizontal) > 60 && Math.abs(horizontal) > Math.abs(vertical) * 1.7)
-          chooseSheet(horizontal < 0 ? 'strips' : 'tasks', true);
-      }, {passive:true});
-      chooseSheet('tasks');
-      function update(scroll) {
-        const hash = location.hash;
-        const isStep = /^#shag-[1-4]$/.test(hash);
-        const showHandout = isStep || hash === '#razdatka' || hash === '#instrukciya';
-        overview.hidden = showHandout;
-        handout.hidden = !showHandout;
-        handoutLink.setAttribute('aria-expanded', String(showHandout));
-        handoutLink.querySelector('.tooltip').textContent = showHandout ? 'Закрыть раздатку' : 'Раздатка';
-        if (showHandout) handoutLink.setAttribute('aria-current', 'page');
-        else handoutLink.removeAttribute('aria-current');
-        if (isStep) {
-          chooseSheet('tasks');
-          requestAnimationFrame(() => {
-            const step = document.querySelector(hash);
-            if (scroll) step.querySelector('h2').focus({preventScroll:true});
-            step.scrollIntoView({block:'nearest'});
-          });
-        } else if (scroll) window.scrollTo({top:0,left:0});
-      }
-      document.addEventListener('click', event => {
-        const link = event.target.closest('a');
-        if (!link || (link !== home && !link.getAttribute('href').startsWith('#')) ||
-          event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
-        event.preventDefault();
-        const goHome = link === home || (link === handoutLink && !handout.hidden);
-        const target = goHome ? location.pathname + location.search : link.hash;
-        if (goHome ? Boolean(location.hash) : location.hash !== link.hash)
-          history.pushState(null, '', target);
-        update(true);
-      });
-      window.addEventListener('popstate', () => update(true));
-      window.addEventListener('hashchange', () => update(true));
-      update(false);
-    })();
-  </script>
 </body>
 </html>
