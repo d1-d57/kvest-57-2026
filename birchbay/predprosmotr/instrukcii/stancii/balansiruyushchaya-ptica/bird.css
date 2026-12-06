@@ -27,16 +27,18 @@
 #ekran .wing-states svg { object-fit: contain; }
 #ekran .beak-figure {
   position: relative;
+  container-type: inline-size;
   grid-template-rows: minmax(0, 1fr);
   padding: 0;
 }
 .bend-inset {
   position: absolute;
-  top: .2rem;
+  top: .3rem;
+  /* The beak tip sits 24% of the drawn width above the bottom of the 3:1 image. */
+  bottom: calc(min(24cqw, 72%) + .45rem);
   left: 51%;
   translate: -50% 0;
-  width: min(13%, 5.5rem);
-  aspect-ratio: 300 / 181;
+  width: min(24%, 8.6rem);
   mix-blend-mode: multiply;
 }
 #ekran .beak-figure > img { object-position: center bottom; }
