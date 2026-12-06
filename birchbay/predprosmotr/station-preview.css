@@ -1,0 +1,16 @@
+.quarter { text-decoration: none; }
+.quarter:hover, .quarter:focus-visible { text-decoration: underline; }
+
+@media (min-width: 761px) and (max-height: 700px) {
+  .spread {
+    height: auto;
+    min-height: var(--work-height, 0);
+  }
+  .tasks { display: block; }
+  .step .body { grid-template-rows: auto; }
+  .step .body .drawing {
+    aspect-ratio: 30 / 13;
+    height: auto;
+    max-height: 9rem;
+  }
+}
