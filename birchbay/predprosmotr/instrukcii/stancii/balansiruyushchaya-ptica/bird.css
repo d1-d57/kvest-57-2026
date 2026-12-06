@@ -31,12 +31,12 @@
   padding: 0;
   overflow: hidden;
 }
-#ekran .beak-figure > svg { object-fit: cover; }
+#ekran .beak-figure > svg { max-width: 50%; justify-self: center; }
 .bend-inset {
   position: absolute;
-  top: .7rem;
-  right: 7%;
-  width: 23%;
+  top: .25rem;
+  right: 5.5%;
+  width: 18%;
   aspect-ratio: 300 / 181;
 }
 #ekran .result-figure { padding: .28rem 1rem; }
@@ -59,7 +59,8 @@
   #ekran .wings-figure { grid-template-rows: auto; }
   .wing-states { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
   .wing-states > div { grid-template-rows: 6rem; }
-  #ekran .beak-figure { grid-template-rows: 12.5rem; }
-  .bend-inset { width: 29%; right: 3%; }
+  #ekran .beak-figure { grid-template-rows: clamp(9.4rem, 51vw, 12.5rem); }
+  #ekran .beak-figure > svg { max-width: none; }
+  .bend-inset { width: 15%; right: 2.5%; }
   .strip-sheet .strips { height: auto; }
 }
