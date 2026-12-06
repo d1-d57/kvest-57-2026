@@ -6,6 +6,6 @@
 <path d="M137.00 180.85L144.04 161.33" fill="none" stroke="#50446f" stroke-width="3.4"/>
 <path d="M80.04 158.13L144.04 161.33" fill="none" stroke="#202b2a" stroke-width="1.7" stroke-dasharray="4 3"/><path d="M143 196L133 187L137 180.85L148 194Z" fill="#e6e9e3" stroke="#4a605b" stroke-width="1.15"/>
 <path d="M141 192C133 176 129 195 136 202C140 207 145 200 141 192Z" fill="#fcfcf8" stroke="#4a605b" stroke-width="2.8"/>
-<path d="M150 190C157 175 164 190 158 199C154 206 148 201 150 190Z" fill="#fcfcf8" stroke="#4a605b" stroke-width="2.8"/></g>
+<path d="M150 190C157 175 164 190 158 199C154 206 148 201 150 190Z" fill="#fcfcf8" stroke="#4a605b" stroke-width="2.8"/><text x="113" y="153" fill="#223a30" stroke="none" font-family="sans-serif" font-size="12" text-anchor="middle">1</text></g>
 </g>
 </svg>

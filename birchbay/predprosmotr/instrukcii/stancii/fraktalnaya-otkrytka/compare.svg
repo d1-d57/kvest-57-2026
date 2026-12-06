@@ -1,9 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-38.5 0 491 77"  role="img" aria-label="Стрелки разводят свободные края двух створок, вид снаружи">
-<g stroke-linecap="round" stroke-linejoin="round">
-<path d="M77 36L113 56L321 64L285 44Z" fill="#f0edf5" stroke="#202b2a" stroke-width="1.1"/>
-<path d="M77 36L111 13L319 21L285 44Z" fill="#fcfcf8" stroke="#202b2a" stroke-width="1.1"/>
-<path d="M262 19L294 20 M264 62L296 63" fill="none" stroke="#50446f" stroke-width="2.8"/>
-<path d="M326 35Q335 26 333 13M328 18L333 13L338 18" fill="none" stroke="#50446f" stroke-width="2"/>
-<path d="M326 44Q335 53 333 68M328 63L333 68L338 63" fill="none" stroke="#50446f" stroke-width="2"/>
-</g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 436 180" role="img" aria-label="Раскрытие открытки и результат: большая ступенька и две маленькие">
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(22 -4) scale(.88)">
+      <path d="M5 56L25 17L120 38L101 77Z" fill="#fcfcf8" stroke="#202b2a" stroke-width="1.25"/>
+      <path d="M5 56L25 65L120 86L101 77Z" fill="#f0edf5" stroke="#202b2a" stroke-width="1.25"/>
+      <path d="M36 63L41 53 M63 69L68 59 M36 63L42 66 M63 69L69 72" fill="none" stroke="#202b2a" stroke-width="2.1"/>
+      <path d="M36 63L63 69" fill="none" stroke="#50446f" stroke-width="3.3"/>
+      <path d="M29 90L49 66 M40 70L49 66L47 76" fill="none" stroke="#fcfcf8" stroke-width="5.4"/>
+      <path d="M29 90L49 66 M40 70L49 66L47 76" fill="none" stroke="#223a30" stroke-width="2.8"/>
+    </g>
+    <path d="M74 82V96 M69 91L74 96L79 91" fill="none" stroke="#202b2a" stroke-width="1.7"/>
+    <g transform="translate(-32 94) scale(.55)">
+      <path d="M77 36L113 56L321 64L285 44Z" fill="#f0edf5" stroke="#202b2a" stroke-width="1.1"/>
+      <path d="M77 36L111 13L319 21L285 44Z" fill="#fcfcf8" stroke="#202b2a" stroke-width="1.1"/>
+      <path d="M262 19L294 20 M264 62L296 63" fill="none" stroke="#50446f" stroke-width="2.8"/>
+      <path d="M326 35Q335 26 333 13M328 18L333 13L338 18" fill="none" stroke="#223a30" stroke-width="2.6"/>
+      <path d="M326 44Q335 53 333 68M328 63L333 68L338 63" fill="none" stroke="#223a30" stroke-width="2.6"/>
+    </g>
+    <path d="M151 89H177 M170 82L177 89L170 96" fill="none" stroke="#202b2a" stroke-width="1.8"/>
+    <g transform="translate(187 -20) scale(1.31)">
+      <path d="M28.05 21.84L181.95 59.84L181.95 116.00L130.92 103.40L130.92 78.44L117.96 75.24L117.96 62.76L92.04 56.36L92.04 68.84L79.08 65.64L79.08 90.60L28.05 78.00Z" fill="#efedf4" stroke="#26313c" stroke-width="1.1"/>
+      <path d="M-2.19 103.92L151.71 141.92L181.95 116.00L130.92 103.40L117.48 114.92L104.52 111.72L97.80 117.48L71.88 111.08L78.60 105.32L65.64 102.12L79.08 90.60L28.05 78.00Z" fill="#faf9fc" stroke="#26313c" stroke-width="1.1"/>
+      <path d="M65.64 77.16L117.48 89.96L130.92 78.44L117.96 75.24L111.24 81.00L85.32 74.60L92.04 68.84L79.08 65.64Z" fill="#dcd5ec" stroke="#26313c" stroke-width="1.1"/>
+      <path d="M65.64 77.16L117.48 89.96L117.48 114.92L104.52 111.72L104.52 99.24L78.60 92.84L78.60 105.32L65.64 102.12Z" fill="#afa0cc" stroke="#26313c" stroke-width="1.1"/>
+      <path d="M92.04 56.36L117.96 62.76L111.24 68.52L85.32 62.12Z" fill="#ded1ed" stroke="#26313c" stroke-width="1.1"/>
+      <path d="M85.32 62.12L111.24 68.52L111.24 81.00L85.32 74.60Z" fill="#8d79b3" stroke="#26313c" stroke-width="1.1"/>
+      <path d="M78.60 92.84L104.52 99.24L97.80 105.00L71.88 98.60Z" fill="#ded1ed" stroke="#26313c" stroke-width="1.1"/>
+      <path d="M71.88 98.60L97.80 105.00L97.80 117.48L71.88 111.08Z" fill="#8d79b3" stroke="#26313c" stroke-width="1.1"/>
+    </g>
+  </g>
 </svg>
