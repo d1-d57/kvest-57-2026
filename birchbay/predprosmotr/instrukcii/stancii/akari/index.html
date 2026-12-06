@@ -139,7 +139,7 @@
     }
     .drawing { background: transparent }
     @media (min-width: 761px) { #ekran .drawing { object-position: center top } }
-    #ekran .tile[href="#shag-4"] .drawing { flex: none; height: auto; max-height: none; aspect-ratio: auto }
+    #ekran .tile[href="#shag-1"] .drawing, #ekran .tile[href="#shag-2"] .drawing, #ekran .tile[href="#shag-3"] .drawing, #ekran .tile[href="#shag-4"] .drawing { flex: none; height: auto; max-height: none; aspect-ratio: auto }
     @media (min-width: 1024px) {
       #ekran .overview-row:is(:nth-child(2)) .tile:has(.drawing) {
         display: grid;
@@ -163,6 +163,7 @@
 .preview-footer { margin-block: 1.5rem 1rem; font-size: .9rem; color: var(--muted); }
 .preview-footer p { margin-block-start: .4rem; }
 </style>
+<link rel="stylesheet" href="../../station-tokens.css">
 </head>
 <body>
   <header class="masthead">

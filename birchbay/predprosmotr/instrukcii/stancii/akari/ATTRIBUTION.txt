@@ -1,2 +1,2 @@
 X. Bultel, J. Dreier, J.-G. Dumas, P. Lafourcade. Physical Zero-Knowledge Proofs for Akari, Takuzu, Kakuro and KenKen. FUN 2016, с. 8:4, рис. 1 слева. https://doi.org/10.4230/LIPIcs.FUN.2016.8. CC BY 3.0: https://creativecommons.org/licenses/by/3.0/.
-На странице использованы левая часть рисунка, обрезки, перекраска и учебные отметки.
+Сетка перерисована квадратными клетками по левой части рисунка, добавлены учебные отметки.

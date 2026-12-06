@@ -1,0 +1,12 @@
+    :root {
+      color-scheme: light;
+      --paper: #fcfcf8;
+      --ink: #202b2a;
+      --muted: #4a605b;
+      --accent: #20554b;
+      --rule: #cbd6ce;
+      --wash: #eff3ee;
+      --sans: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      --serif: Georgia, "Times New Roman", serif;
+      --header-height: 3.65rem;
+    }
