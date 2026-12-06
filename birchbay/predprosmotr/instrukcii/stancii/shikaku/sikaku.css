@@ -1,0 +1,44 @@
+.rule-frame {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
+  align-items: center;
+  gap: .6rem;
+  margin: .45rem 0;
+  background: var(--wash);
+}
+#ekran .rule-frame .drawing { margin: 0; aspect-ratio: 1; background: none; }
+.rule-copy {
+  padding: .4rem .85rem .4rem .45rem;
+  font-size: clamp(1.04rem, 1.5vw, 1.35rem);
+  line-height: 1.16;
+}
+.rule-intro { margin-bottom: .62rem; }
+.rules {
+  display: grid;
+  gap: .3rem;
+  padding-inline-start: 1.05rem;
+  margin: 0;
+}
+@media (min-width: 1000px) and (max-width: 1199px), (min-width: 1000px) and (max-height: 699px) {
+  #ekran .grid { height: auto; grid-auto-rows: 1fr; }
+  #ekran .drawing { height: clamp(12rem, 28vh, 17rem); }
+}
+@media (min-width: 1200px) and (min-height: 700px) {
+  #ekran .grid {
+    --drawing-height: calc((var(--work-height) - .9rem) / 2 - 4.5rem);
+    height: auto;
+    min-height: var(--work-height);
+    grid-template-rows: repeat(2, minmax(min-content, 1fr));
+  }
+  #ekran .rule-frame { min-height: var(--drawing-height); }
+  .rule-frame {
+    grid-template-columns: minmax(0, calc(var(--drawing-height) - .5rem)) minmax(0, 1fr);
+    padding-inline-start: .45rem;
+  }
+}
+@media (max-width: 760px) {
+  .rule-frame { grid-template-columns: 1fr; gap: .25rem; }
+  #ekran .rule-frame .drawing,
+  #ekran .glance:nth-child(n+3) .drawing { height: min(68vw, 16rem); aspect-ratio: auto; }
+  .rule-copy { padding: .55rem 1rem .75rem; }
+}

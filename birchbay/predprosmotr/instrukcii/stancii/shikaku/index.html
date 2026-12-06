@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Сикаку на Ярмарке. Найди прямоугольники по числам.">
+  <meta name="description" content="Сикаку">
   <title>Сикаку · Ярмарка</title>
   <style>
     :root {
@@ -111,59 +111,21 @@
       .step .body { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr); }
       .step .body .drawing { height: min(100%, 12rem); min-height: 0; margin: 0; aspect-ratio: auto; }
     }
-    .task-line { margin-bottom: .9rem; }
-    :root { --accent: #1f6269; --wash: #eef5f4; }
-    .overview-row { display: contents; }
+    .spread, .spread .tasks { height: auto; }
+    .spread .step .body { grid-template-rows: auto; }
+    .spread .step .drawing { height: auto; max-height: 11rem; }
     @media (min-width: 761px) {
-      .grid.overview-rows { grid-template-columns: minmax(0, 1fr); }
-      .overview-row {
-        display: grid;
-        grid-template-columns: repeat(var(--row-size), minmax(0, 1fr));
-        column-gap: inherit;
-      }
-    }
-    @media (min-width: 761px) and (min-height: 600px) {
-      #ekran:has(> .overview-rows) {
-        display: flex;
-        flex-direction: column;
-        min-height: calc(100svh - var(--header-height) - 1px);
-      }
-      .grid.overview-rows {
-        flex: 1;
-        height: auto;
-        grid-template-rows: repeat(2, minmax(min-content, 1fr));
-      }
-    }
-    @media (min-width: 1024px) {
-      #ekran .overview-row:is(:nth-child(2)) .tile:has(.drawing) {
-        display: grid;
-        grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
-        grid-template-rows: auto auto 1fr;
-        align-items: start;
-        column-gap: 1rem;
-        row-gap: .5rem;
-      }
-      #ekran .overview-row:is(:nth-child(2)) .tile:has(.drawing) :is(h2, .action-cue, .caption) { grid-column: 2; }
-      #ekran .overview-row:is(:nth-child(2)) .tile .drawing {
-        grid-area: 1 / 1 / span 3;
-        height: clamp(10rem, 34vh, 18rem);
-        max-height: none;
-        object-position: center top;
-        margin: 0;
-      }
+      .spread .tasks { display: block; }
     }
   </style>
-<style>
-.preview-footer { margin-block: 1.5rem 1rem; font-size: .9rem; color: var(--muted); }
-.preview-footer p { margin-block-start: .4rem; }
-</style>
-<link rel="stylesheet" href="../../station-tokens.css">
+<link rel="stylesheet" href="../../station-screen.css">
+<link rel="stylesheet" href="sikaku.css">
 </head>
 <body>
   <header class="masthead">
     <div class="shell header-row">
-      <h1><a id="home" href="./">Сикаку</a></h1>
-      <span class="quarter">Ярмарка</span>
+      <h1><a id="home" href="./">Сикаку</a></h1><p class="task-line">Раздели поле на прямоугольники</p>
+      <a class="quarter" href="../../#yarmarka" aria-label="Ярмарка, список станций">Ярмарка</a>
       <nav class="tools" aria-label="Виды станции">
         <a id="handout-link" class="icon-button" href="#razdatka" aria-label="Раздатка" aria-controls="razdatka">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.8C9.6 4.2 6.1 3.9 3.4 4.7v13.8c2.8-.8 6.3-.5 8.6 1.1 2.3-1.6 5.8-1.9 8.6-1.1V4.7c-2.7-.8-6.2-.5-8.6 1.1Zm0 0v13.7"/></svg>
@@ -175,43 +137,38 @@
   </header>
   <main class="shell">
     <section class="panel" id="ekran" aria-label="Обзор">
-      <p class="task-line">Раздели поле на прямоугольники по числам.</p>
-      <div class="grid overview-rows"><div class="overview-row" style="--row-size: 2">
-<article class="glance">
+      <div class="grid"><article class="glance">
       <a class="tile" href="#shag-1">
-        <h2><span class="num">1</span>Раздели поле</h2>
-        <img class="drawing" src="primer.svg" alt="">
-        <p class="action-cue">Покрой всё поле прямоугольниками по линиям сетки. В каждом одно число, равное количеству клеток.</p>
-
+        <h2><span class="num">1</span>Посмотри на поле</h2>
+        <div class="rule-frame"><img class="drawing" src="pole.svg" alt=""><div class="rule-copy"><p class="rule-intro">Разрежь квадрат на прямоугольники так, чтобы выполнялись условия:</p><ul class="rules" aria-label="Правила Сикаку"><li>Границы по линиям сетки</li><li>Каждая клетка ровно в одном прямоугольнике</li><li>В каждом прямоугольнике ровно одна цифра</li><li>Цифра равна числу клеток внутри</li></ul></div></div>
+        
+        <p class="prompt caption">Как провести границы по этим правилам?</p>
       </a>
     </article>
 <article class="glance">
       <a class="tile" href="#shag-2">
-        <h2><span class="num">2</span>Сравни полоски для 5</h2>
-        <img class="drawing" src="vybor.svg" alt="">
-        <p class="action-cue">Сосчитай числа в каждой полоске из пяти клеток. Если внутри два числа, то отбрось полоску.</p>
-
+        <h2><span class="num">2</span>Подбери стороны</h2>
+        <img class="drawing" src="storony.svg" alt="">
+        
+        <p class="prompt caption">Подбери прямоугольник для каждой цифры</p>
       </a>
     </article>
-</div>
-<div class="overview-row" style="--row-size: 2">
 <article class="glance">
       <a class="tile" href="#shag-3">
-        <h2><span class="num">3</span>Проведи границу</h2>
-        <img class="drawing" src="hod.svg" alt="">
-        <p class="action-cue">В верхней полоске только 5. Проведи линию под верхним рядом от края до края.</p>
-
+        <h2><span class="num">3</span>Обведи первые фигуры</h2>
+        <img class="drawing" src="pervye.svg" alt="">
+        
+        <p class="prompt caption">Начни с фигур, для которых есть одно место</p>
       </a>
     </article>
 <article class="glance">
       <a class="tile" href="#shag-4">
-        <h2><span class="num">4</span>Найди прямоугольник</h2>
-        <img class="drawing" src="start.svg" alt="">
-        <p class="action-cue">На чистом поле № 1 выбери число или пустую клетку. Обоснуй и обведи прямоугольник больше одной клетки. Проверь, что каждая клетка покрыта ровно раз.</p>
-
+        <h2><span class="num">4</span>Заполни всё поле</h2>
+        <img class="drawing" src="gotovo.svg" alt="">
+        
+        <p class="prompt caption">Положи оставшиеся плитки</p>
       </a>
-    </article>
-</div></div>
+    </article></div>
     </section>
     <section class="panel" id="razdatka" aria-label="Раздатка">
       <div class="sheet-picker" role="group" aria-label="Листы раздатки">
@@ -220,40 +177,39 @@
       </div>
       <div class="spread">
         <section class="sheet tasks" id="task-sheet" aria-label="Задания"><article class="step" id="shag-1">
-      <h2 tabindex="-1"><span class="num">1</span>Раздели поле</h2>
+      <h2 tabindex="-1"><span class="num">1</span>Посмотри на поле</h2>
       <div class="body">
-        <img class="drawing" src="primer.svg" alt="Чистая сетка Tatami 5×5 с пятёркой в правом верхнем углу." loading="lazy">
-        <div class="copy"><ul class="actions"><li>Покрой всё поле прямоугольниками по линиям сетки. В каждом одно число, равное количеству клеток.</li></ul></div>
+        <img class="drawing" src="pole.svg" alt="Исходное поле 5 на 5. Пятёрка в верхнем правом углу, восьмёрка в нижнем правом." loading="lazy">
+        <div class="copy"><ul class="actions"><li>Перед тобой поле 5 × 5. Проводи границы по линиям сетки. Каждая клетка входит ровно в один прямоугольник.</li><li>В каждом прямоугольнике ровно одно число. Оно показывает, сколько клеток внутри.</li></ul><p class="prompt observe">Как провести границы по этим правилам?</p></div>
       </div>
     </article>
 <article class="step" id="shag-2">
-      <h2 tabindex="-1"><span class="num">2</span>Сравни полоски для 5</h2>
+      <h2 tabindex="-1"><span class="num">2</span>Подбери стороны</h2>
       <div class="body">
-        <img class="drawing" src="vybor.svg" alt="Две примерки на Tatami. Слева отмечена верхняя строка с 5. Справа отмечен правый столбец с 5 и 8." loading="lazy">
-        <div class="copy"><ul class="actions"><li>Сосчитай числа в каждой полоске из пяти клеток. Если внутри два числа, то отбрось полоску.</li></ul></div>
+        <img class="drawing" src="storony.svg" alt="Девять цветных плиток: три по одной клетке, три по две, по одной из трёх, пяти и восьми клеток." loading="lazy">
+        <div class="copy"><ul class="actions"><li>Подбери две длины, произведение которых равно числу клеток. Каждый прямоугольник можно повернуть.</li><li>Восьмёрке нужна пара 2 и 4: полоска 1 × 8 в поле 5 × 5 не поместится.</li></ul><p class="prompt observe">Подбери прямоугольник для каждой цифры</p></div>
       </div>
     </article>
 <article class="step" id="shag-3">
-      <h2 tabindex="-1"><span class="num">3</span>Проведи границу</h2>
+      <h2 tabindex="-1"><span class="num">3</span>Обведи первые фигуры</h2>
       <div class="body">
-        <img class="drawing" src="hod.svg" alt="В поле Tatami проведена граница под верхним рядом. В этом ряду только пятёрка." loading="lazy">
-        <div class="copy"><ul class="actions"><li>В верхней полоске только 5. Проведи линию под верхним рядом от края до края.</li></ul></div>
+        <img class="drawing" src="pervye.svg" alt="На поле обведены три единицы, нижняя двойка у левого края, пятёрка и восьмёрка." loading="lazy">
+        <div class="copy"><ul class="actions"><li>Обведи три единицы, каждую своей клеткой. Если от пятёрки провести полоску вниз, в неё попадёт восьмёрка. Остаётся верхний ряд.</li><li>Восьмёрку накрой прямоугольником 2 × 4 у правого края. У нижней двойки слева остаётся только горизонтальная пара: сверху другая двойка, снизу единица.</li></ul><p class="prompt observe">Начни с фигур, для которых есть одно место</p></div>
       </div>
     </article>
 <article class="step" id="shag-4">
-      <h2 tabindex="-1"><span class="num">4</span>Найди прямоугольник</h2>
+      <h2 tabindex="-1"><span class="num">4</span>Заполни всё поле</h2>
       <div class="body">
-        <img class="drawing" src="start.svg" alt="Чистое поле № 1 Shoji, сетка 6×6 с одиннадцатью числами." loading="lazy">
-        <div class="copy"><ul class="actions"><li>На чистом поле № 1 выбери число или пустую клетку. Обоснуй и обведи прямоугольник больше одной клетки. Проверь, что каждая клетка покрыта ровно раз.</li></ul></div>
+        <img class="drawing" src="gotovo.svg" alt="То же поле целиком разделено на девять прямоугольников, без зазоров и наложений." loading="lazy">
+        <div class="copy"><ul class="actions"><li>У верхней двойки слева остаётся горизонтальная пара, а у тройки — вертикальная полоса. Последняя двойка занимает две клетки, оставшиеся одна под другой.</li><li>Проверь, что пустых клеток нет и что в каждом прямоугольнике ровно одно число, равное количеству клеток.</li></ul><p class="prompt observe">Положи оставшиеся плитки</p></div>
       </div>
     </article></section>
         <section class="sheet strip-sheet" id="strip-sheet" aria-label="Поля">
-          <img class="strips" src="razvertka.svg" alt="Семь полей Сикаку по порядку, без проведённых границ.">
+          <img class="strips" src="razvertka.svg" alt="Семь самостоятельных задач Сикаку с чистыми полями.">
         </section>
       </div>
     </section>
   </main>
-<footer class="shell preview-footer"><a href="../../index.html">Все инструкции</a><p>Поля Tatami и Shoji — SEN LLC, <a href="SEN-LICENSE.txt">лицензия MIT</a>.</p></footer>
   <script>
     (() => {
       const overview = document.querySelector('#ekran');
@@ -303,6 +259,8 @@
             if (scroll) step.querySelector('h2').focus({preventScroll:true});
             step.scrollIntoView({block:'nearest'});
           });
+        } else if (hash === '#razdatka') {
+          chooseSheet('strips', scroll);
         } else if (scroll) window.scrollTo({top:0,left:0});
       }
       document.addEventListener('click', event => {

@@ -1,0 +1,7 @@
+# Источники полей «Сикаку»
+
+- Учебное поле Tatami и поля 1, 2, 5–7 — © 2026 SEN LLC. [Поля и ключи](https://github.com/sen-ltd/shikaku/blob/e16e7165e5f9f0b8615351b97412a9b57b554c1d/src/puzzles.ts#L107-L194) · [лицензия MIT](SEN-LICENSE.txt).
+- Поле 3 — [Sikaku1.png](https://commons.wikimedia.org/wiki/File:Sikaku1.png), Schlurcher, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- Поле 4 — [Ruangwises и Itoh, FUN 2022, рисунок 1](https://doi.org/10.4230/LIPIcs.FUN.2022.24), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+Поля перерисованы для карточки и раздатки.

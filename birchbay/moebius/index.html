@@ -112,12 +112,13 @@
       .step .body .drawing { height: min(100%, 12rem); min-height: 0; margin: 0; aspect-ratio: auto; }
     }
   </style>
+<link rel="stylesheet" href="../predprosmotr/instrukcii/station-screen.css">
 </head>
 <body>
   <header class="masthead">
     <div class="shell header-row">
-      <h1><a id="home" href="./">Лента Мёбиуса</a></h1>
-      <span class="quarter">Магические мастерские</span>
+      <h1><a id="home" href="./">Лента Мёбиуса</a></h1><p class="task-line">Перекрути, склей и разрежь</p>
+      <a class="quarter" href="../predprosmotr/instrukcii/#masterskie">Магические мастерские</a>
       <nav class="tools" aria-label="Виды станции">
         <a id="handout-link" class="icon-button" href="#razdatka" aria-label="Раздатка" aria-controls="razdatka">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.8C9.6 4.2 6.1 3.9 3.4 4.7v13.8c2.8-.8 6.3-.5 8.6 1.1 2.3-1.6 5.8-1.9 8.6-1.1V4.7c-2.7-.8-6.2-.5-8.6 1.1Zm0 0v13.7"/></svg>
@@ -133,32 +134,32 @@
       <a class="tile" href="#shag-1">
         <h2><span class="num">1</span>Склей ленту</h2>
         <img class="drawing" src="join.svg" alt="">
-        <p class="action-cue">Поверни конец и склей по меткам</p>
-        <p class="prompt caption">Сколько сторон? Сколько краёв?</p>
+        
+        <p class="prompt caption">Переверни конец и склей. Сколько сторон? Сколько краёв?</p>
       </a>
     </article>
 <article class="glance">
       <a class="tile" href="#shag-2">
         <h2><span class="num">2</span>Разрежь по середине</h2>
         <img class="drawing" src="middle.svg" alt="">
-        <p class="action-cue">Режь по линии карандаша</p>
-        <p class="prompt caption">Сколько частей получится?</p>
+        
+        <p class="prompt caption">Разрежь ленту по линии. Сколько частей получится?</p>
       </a>
     </article>
 <article class="glance">
       <a class="tile" href="#shag-3">
         <h2><span class="num">3</span>Разрез на трети</h2>
         <img class="drawing" src="third.svg" alt="">
-        <p class="action-cue">Режь по линии, продолжай у стыка</p>
-        <p class="prompt caption">Сколько частей? Их можно разнять?</p>
+        
+        <p class="prompt caption">А сколько сейчас частей получилось?</p>
       </a>
     </article>
 <article class="glance">
       <a class="tile" href="#shag-4">
         <h2><span class="num">4</span>Три полуповорота</h2>
         <img class="drawing" src="three.svg" alt="">
-        <p class="action-cue">Держи левый конец. Правый поверни трижды. Склей и разрежь по середине</p>
-        <p class="prompt caption">Сравни с результатом задания 2</p>
+        
+        <p class="prompt caption">Что изменится, если добавить два полуповорота?</p>
       </a>
     </article></div>
     </section>
@@ -186,14 +187,14 @@
       <h2 tabindex="-1"><span class="num">3</span>Разрез на трети</h2>
       <div class="body">
         <img class="drawing" src="third.svg" alt="Две линии на плоской полоске, крупный план стыка и путь на склеенной ленте." loading="lazy">
-        <div class="copy"><p class="prompt prediction">Сколько частей? Их можно разнять?</p><ul class="actions"><li>Склей полоску с двумя линиями, как в задании 1.</li><li>Режь по любой линии. У стыка найди продолжение. Остановись у первого надреза.</li></ul><p class="prompt observe">Покажи переход через стык</p></div>
+        <div class="copy"><ul class="actions"><li>Склей полоску с двумя линиями, как в задании 1.</li><li>Режь по любой линии. У стыка найди продолжение. Остановись у первого надреза.</li></ul><p class="prompt observe">А сколько сейчас частей получилось?</p></div>
       </div>
     </article>
 <article class="step" id="shag-4">
       <h2 tabindex="-1"><span class="num">4</span>Три полуповорота</h2>
       <div class="body">
         <img class="drawing" src="three.svg" alt="Четыре состояния одной полоски. Левый конец сохраняет положение, правый поворачивается трижды по пол-оборота." loading="lazy">
-        <div class="copy"><ul class="actions"><li>Поверни один конец новой полоски трижды на пол-оборота в одну сторону.</li><li>Склей. Разрежь по середине.</li></ul><p class="prompt observe">Сравни с результатом задания 2</p></div>
+        <div class="copy"><ul class="actions"><li>Поверни один конец новой полоски трижды на пол-оборота в одну сторону.</li><li>Склей. Разрежь по середине.</li></ul><p class="prompt observe">Что изменится, если добавить два полуповорота?</p></div>
       </div>
     </article></section>
         <section class="sheet strip-sheet" id="strip-sheet" aria-label="Полосы для вырезания">
