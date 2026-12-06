@@ -112,6 +112,11 @@
       .step .body .drawing { height: min(100%, 12rem); min-height: 0; margin: 0; aspect-ratio: auto; }
     }
     :root { --accent: #855724; --wash: #f7efe2; }
+    .body.text-only { grid-template-columns: minmax(0, 1fr); }
+    @media (min-width: 761px) and (min-height: 600px) {
+      .tasks { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) auto minmax(0, 1fr); }
+      .step .body.text-only { flex: none; grid-template-rows: auto; }
+    }
   </style>
   <link rel="stylesheet" href="../../station-preview.css">
   <link rel="stylesheet" href="../../catalog.css">
@@ -180,8 +185,8 @@
 <article class="glance">
       <a class="tile" href="#shag-3">
         <h2><span class="num">3</span>Сыграйте вдвоём</h2>
-        <img class="drawing" src="partiya.svg" alt="">
-        <p class="action-cue">Проверьте прогноз в вашей партии.</p>
+        
+        <p class="action-cue">Продолжите начатую партию на поле 3 × 3 точки.</p>
         
       </a>
     </article>
@@ -216,9 +221,9 @@
     </article>
 <article class="step" id="shag-3">
       <h2 tabindex="-1"><span class="num">3</span>Сыграйте вдвоём</h2>
-      <div class="body">
-        <img class="drawing" src="partiya.svg" alt="Чистое поле из четырёх рядов по четыре точки." loading="lazy">
-        <div class="copy"><ul class="actions"><li>Вернитесь к начатой партии. Для следующей можно взять 4 × 4 точки.</li><li>Предскажите, кто ходит дальше и может ли соперник сразу взять квадрат.</li><li>Когда свободных линий нет, выигрывает тот, у кого больше квадратов. Поровну — ничья.</li></ul></div>
+      <div class="body text-only">
+        
+        <div class="copy"><ul class="actions"><li>Продолжите партию на поле из <a href="#shag-1">задания 1</a>. На нём 3 × 3 точки и уже проведена одна линия.</li><li>Предскажите, кто ходит дальше и может ли соперник сразу взять квадрат.</li><li>Когда свободных линий нет, выигрывает тот, у кого больше квадратов. Поровну — ничья.</li></ul></div>
       </div>
     </article>
 <article class="step" id="shag-4">
