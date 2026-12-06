@@ -119,12 +119,96 @@
 .preview-footer p { margin-block-start: .4rem; }
 </style>
 <link rel="stylesheet" href="../../station-tokens.css">
-<link rel="stylesheet" href="../../station-menu.css">
+<style id="station-menu-style">
+.station-menu-toggle {
+  display: inline-grid;
+  flex: 0 0 2.75rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  align-self: center;
+  color: var(--accent, #235c53);
+  border-radius: .45rem;
+  text-decoration: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.header-row:has(.station-menu-toggle) > .tools { margin-inline-start: auto; }
+.header-row:not(:has(> .tools)) > .station-menu-toggle { margin-inline-start: auto; }
+@media (max-width: 760px) {
+  .header-row:has(.station-menu-toggle) { flex-wrap: wrap; row-gap: 0; }
+  .header-row:has(.station-menu-toggle) .task-line { order: 2; width: 100%; margin-inline: 0; }
+  .header-row:has(.station-menu-toggle) h1 { min-width: 0; white-space: normal; }
+}
+.station-menu-bars {
+  display: block;
+  width: 1.2rem;
+  height: 2px;
+  background: currentColor;
+  box-shadow: 0 -.36rem currentColor, 0 .36rem currentColor;
+}
+.station-menu {
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: 0;
+  width: min(25rem, calc(100vw - 2.25rem));
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  box-sizing: border-box;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-inline-start: 1px solid #d5dad3;
+  padding: 0;
+  color: #202b28;
+  background: #fafaf6;
+  box-shadow: -.25rem 0 2rem rgb(28 43 39 / .18);
+  font: 1rem/1.35 system-ui, sans-serif;
+}
+.station-menu:popover-open { animation: station-menu-enter 160ms ease-out; }
+.station-menu::backdrop { background: rgb(26 39 35 / .24); }
+@keyframes station-menu-enter {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+.station-menu-panel { min-height: 100%; padding: 1rem 1.15rem 1.25rem; box-sizing: border-box; }
+.station-menu-heading { display: flex; justify-content: space-between; align-items: center; gap: .75rem; }
+.station-menu-heading h2 { margin: 0; font: 650 1.45rem/1.15 system-ui, sans-serif; }
+.station-menu-close {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: .45rem;
+  color: #235c53;
+  background: transparent;
+  font: 1.6rem/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+.station-menu-heading { margin-bottom: .65rem; }
+.station-menu details { border-bottom: 1px solid #d5dad3; }
+.station-menu summary { padding: .65rem .35rem; cursor: pointer; font-weight: 650; color: #235c53; }
+.station-menu ul { margin: 0 0 .45rem; padding: 0; list-style: none; }
+.station-menu li a {
+  display: block;
+  padding: .58rem .65rem;
+  border-radius: .35rem;
+  color: inherit;
+  text-decoration: none;
+}
+.station-menu a[aria-current="page"] { color: #235c53; background: #e6eee8; font-weight: 650; }
+.station-menu a:hover, .station-menu summary:hover, .station-menu-close:hover,
+.station-menu-toggle:hover { background: #e6eee8; }
+.station-menu :focus-visible, .station-menu-toggle:focus-visible { outline: 2px solid #235c53; outline-offset: -2px; }
+@media (prefers-reduced-motion: reduce) { .station-menu:popover-open { animation: none; } }
+@media print { .station-menu-toggle, .station-menu { display: none !important; } }
+</style>
 </head>
 <body>
   <header class="masthead">
     <div class="shell header-row">
-      <a class="station-menu-toggle" href="../../index.html" aria-label="Список станций"><span class="station-menu-bars" aria-hidden="true"></span></a>
       <h1><a id="home" href="./">Крестики-нолики 9×9</a></h1>
       <nav class="tools" aria-label="Виды станции">
         <a id="handout-link" class="icon-button" href="#razdatka" aria-label="Раздатка" aria-controls="razdatka">
@@ -133,6 +217,7 @@
         </a>
 
       </nav>
+      <button type="button" class="station-menu-toggle" popovertarget="station-menu" aria-label="Список станций"><span class="station-menu-bars" aria-hidden="true"></span></button>
     </div>
   </header>
   <main class="shell">
@@ -278,21 +363,42 @@
       update(false);
     })();
   </script>
-
 <!-- station-menu:start -->
-<dialog id="station-menu" class="station-menu" aria-labelledby="station-menu-title">
+<nav id="station-menu" class="station-menu" popover aria-labelledby="station-menu-title">
   <div class="station-menu-panel">
     <div class="station-menu-heading">
       <h2 id="station-menu-title">Станции</h2>
-      <button type="button" class="station-menu-close" aria-label="Закрыть список станций">×</button>
+      <button type="button" class="station-menu-close" popovertarget="station-menu"
+              popovertargetaction="hide" aria-label="Закрыть список станций">×</button>
     </div>
-    <nav aria-label="Станции по видам занятий">
-      <details><summary>Головоломки</summary><ul><li><a href="../shikaku/index.html">Сикаку</a></li><li><a href="../akari/index.html">Акари</a></li><li><a href="../zamknutye-marshruty/index.html">Замкнутые маршруты</a></li></ul></details><details open><summary>Игры</summary><ul><li><a href="index.html" aria-current="page">Крестики-нолики 9×9</a></li><li><a href="../chernaya-dyra/index.html">Чёрная дыра</a></li><li><a href="../tochki-i-kvadraty/index.html">Точки и квадраты</a></li></ul></details><details><summary>Задачи на переправу</summary><ul><li><a href="../perepravy/index.html">Переправы</a></li></ul></details><details><summary>Конструкции</summary><ul><li><a href="../most-leonardo/index.html">Мост Леонардо</a></li><li><a href="../giperboloid/index.html">Гиперболоид</a></li></ul></details><details><summary>Сгибы и разрезы</summary><ul><li><a href="../../../../moebius/index.html">Лента Мёбиуса</a></li><li><a href="../snezhinki/index.html">Снежинки</a></li><li><a href="../odin-razrez/index.html">Один прямой разрез</a></li></ul></details><details><summary>Бумажные модели</summary><ul><li><a href="../miura/index.html">Миура</a></li><li><a href="../fraktalnaya-otkrytka/index.html">Фрактальная открытка</a></li><li><a href="../balansiruyushchaya-ptica/index.html">Балансирующая птица</a></li></ul></details>
-      <a class="station-menu-all" href="../../index.html">Все станции</a>
-    </nav>
+    <details name="station-quarter"><summary>Головоломки</summary><ul><li><a href="../shikaku/index.html">Сикаку</a></li><li><a href="../akari/index.html">Акари</a></li><li><a href="../zamknutye-marshruty/index.html">Замкнутые маршруты</a></li></ul></details><details name="station-quarter" open><summary>Игры</summary><ul><li><a href="index.html" aria-current="page">Крестики-нолики 9×9</a></li><li><a href="../chernaya-dyra/index.html">Чёрная дыра</a></li><li><a href="../tochki-i-kvadraty/index.html">Точки и квадраты</a></li></ul></details><details name="station-quarter"><summary>Задачи на переправу</summary><ul><li><a href="../perepravy/index.html">Переправы</a></li></ul></details><details name="station-quarter"><summary>Конструкции</summary><ul><li><a href="../most-leonardo/index.html">Мост Леонардо</a></li><li><a href="../giperboloid/index.html">Гиперболоид</a></li></ul></details><details name="station-quarter"><summary>Сгибы и разрезы</summary><ul><li><a href="../../../../moebius/index.html">Лента Мёбиуса</a></li><li><a href="../snezhinki/index.html">Снежинки</a></li><li><a href="../odin-razrez/index.html">Один прямой разрез</a></li></ul></details><details name="station-quarter"><summary>Бумажные модели</summary><ul><li><a href="../miura/index.html">Миура</a></li><li><a href="../fraktalnaya-otkrytka/index.html">Фрактальная открытка</a></li><li><a href="../balansiruyushchaya-ptica/index.html">Балансирующая птица</a></li></ul></details>
   </div>
-</dialog>
-<script src="../../station-menu.js" defer></script>
+</nav>
+<script>
+(() => {
+  const panel = document.getElementById("station-menu");
+  const trigger = document.querySelector(".station-menu-toggle");
+  const currentGroup = panel.querySelector('[aria-current="page"]')?.closest("details");
+  const close = panel.querySelector(".station-menu-close");
+
+  // As in the lenta table of contents, reopen on the current group.
+  panel.addEventListener("beforetoggle", event => {
+    if (event.newState === "open" && currentGroup) currentGroup.open = true;
+  });
+  panel.addEventListener("toggle", event => {
+    if (event.newState === "open") close.focus({ preventScroll: true });
+  });
+  panel.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+    event.preventDefault();
+    panel.hidePopover();
+    trigger.focus({ preventScroll: true });
+  });
+  panel.addEventListener("click", event => {
+    if (event.target.closest('a[aria-current="page"]')) panel.hidePopover();
+  });
+})();
+</script>
 <!-- station-menu:end -->
 </body>
 </html>
