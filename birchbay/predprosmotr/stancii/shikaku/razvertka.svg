@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" role="img"
-     viewBox="0 0 595.28 841.89" aria-label="Восемь полей Сикаку по порядку, без проведённых границ.">
+     viewBox="0 0 595.28 841.89" aria-label="Семь полей Сикаку по порядку, без проведённых границ.">
 <style>
   text {font-family:Arial,sans-serif;font-weight:700;fill:#14292d}
   .grid,.edge {fill:none;stroke:#768488;stroke-width:.7}
@@ -7,110 +7,136 @@
 </style>
 <text x="48" y="48" text-anchor="start" font-size="30">Сикаку · поля</text>
 <text x="48" y="89" text-anchor="start" font-size="15">1 · Начало</text>
-<path class="grid" d="M83.75 100v143.0 M119.5 100v143.0 M155.25 100v143.0 M48 135.75h143.0 M48 171.5h143.0 M48 207.25h143.0"/>
+<path class="grid" d="M71.83333333333333 100v143.0 M95.66666666666666 100v143.0 M119.5 100v143.0 M143.33333333333331 100v143.0 M167.16666666666666 100v143.0 M48 123.83333333333333h143.0 M48 147.66666666666666h143.0 M48 171.5h143.0 M48 195.33333333333331h143.0 M48 219.16666666666666h143.0"/>
 <rect class="edge" x="48" y="100" width="143.0" height="143.0"/>
-<text x="65.875" y="124.31" text-anchor="middle" font-size="20.377499999999998">2</text>
-<text x="173.125" y="124.31" text-anchor="middle" font-size="20.377499999999998">2</text>
-<text x="65.875" y="160.06" text-anchor="middle" font-size="20.377499999999998">4</text>
-<text x="65.875" y="195.81" text-anchor="middle" font-size="20.377499999999998">2</text>
-<text x="173.125" y="195.81" text-anchor="middle" font-size="20.377499999999998">2</text>
-<text x="65.875" y="231.56" text-anchor="middle" font-size="20.377499999999998">2</text>
-<text x="173.125" y="231.56" text-anchor="middle" font-size="20.377499999999998">2</text>
-<text x="308" y="89" text-anchor="start" font-size="15">2 · Начало</text>
-<path class="grid" d="M336.6 100v143.0 M365.2 100v143.0 M393.8 100v143.0 M422.4 100v143.0 M308 128.6h143.0 M308 157.2h143.0 M308 185.8h143.0 M308 214.4h143.0"/>
+<text x="59.916666666666664" y="116.20666666666666" text-anchor="middle" font-size="13.584999999999997">1</text>
+<text x="83.75" y="116.20666666666666" text-anchor="middle" font-size="13.584999999999997">2</text>
+<text x="59.916666666666664" y="140.04" text-anchor="middle" font-size="13.584999999999997">3</text>
+<text x="155.25" y="140.04" text-anchor="middle" font-size="13.584999999999997">8</text>
+<text x="83.75" y="187.70666666666665" text-anchor="middle" font-size="13.584999999999997">3</text>
+<text x="107.58333333333333" y="187.70666666666665" text-anchor="middle" font-size="13.584999999999997">3</text>
+<text x="131.41666666666666" y="187.70666666666665" text-anchor="middle" font-size="13.584999999999997">6</text>
+<text x="83.75" y="211.54" text-anchor="middle" font-size="13.584999999999997">2</text>
+<text x="83.75" y="235.3733333333333" text-anchor="middle" font-size="13.584999999999997">2</text>
+<text x="107.58333333333333" y="235.3733333333333" text-anchor="middle" font-size="13.584999999999997">2</text>
+<text x="155.25" y="235.3733333333333" text-anchor="middle" font-size="13.584999999999997">4</text>
+<text x="308" y="89" text-anchor="start" font-size="15">2 · Убери лишние варианты</text>
+<path class="grid" d="M328.42857142857144 100v143.0 M348.85714285714283 100v143.0 M369.2857142857143 100v143.0 M389.7142857142857 100v143.0 M410.1428571428571 100v143.0 M430.57142857142856 100v143.0 M308 120.42857142857143h143.0 M308 140.85714285714286h143.0 M308 161.28571428571428h143.0 M308 181.71428571428572h143.0 M308 202.14285714285714h143.0 M308 222.57142857142856h143.0"/>
 <rect class="edge" x="308" y="100" width="143.0" height="143.0"/>
-<text x="436.70000000000005" y="119.44800000000001" text-anchor="middle" font-size="16.302">5</text>
-<text x="322.3" y="148.048" text-anchor="middle" font-size="16.302">2</text>
-<text x="379.5" y="148.048" text-anchor="middle" font-size="16.302">3</text>
-<text x="322.3" y="176.64800000000002" text-anchor="middle" font-size="16.302">2</text>
-<text x="322.3" y="205.248" text-anchor="middle" font-size="16.302">1</text>
-<text x="350.9" y="205.248" text-anchor="middle" font-size="16.302">2</text>
-<text x="322.3" y="233.84799999999998" text-anchor="middle" font-size="16.302">1</text>
-<text x="379.5" y="233.84799999999998" text-anchor="middle" font-size="16.302">1</text>
-<text x="436.70000000000005" y="233.84799999999998" text-anchor="middle" font-size="16.302">8</text>
+<text x="399.92857142857144" y="113.89142857142858" text-anchor="middle" font-size="11.644285714285713">2</text>
+<text x="338.6428571428571" y="134.32" text-anchor="middle" font-size="11.644285714285713">9</text>
+<text x="399.92857142857144" y="134.32" text-anchor="middle" font-size="11.644285714285713">2</text>
+<text x="420.35714285714283" y="134.32" text-anchor="middle" font-size="11.644285714285713">6</text>
+<text x="359.07142857142856" y="175.17714285714285" text-anchor="middle" font-size="11.644285714285713">6</text>
+<text x="379.5" y="175.17714285714285" text-anchor="middle" font-size="11.644285714285713">8</text>
+<text x="420.35714285714283" y="195.60571428571427" text-anchor="middle" font-size="11.644285714285713">3</text>
+<text x="440.7857142857143" y="195.60571428571427" text-anchor="middle" font-size="11.644285714285713">2</text>
+<text x="338.6428571428571" y="216.03428571428572" text-anchor="middle" font-size="11.644285714285713">3</text>
+<text x="318.2142857142857" y="236.46285714285713" text-anchor="middle" font-size="11.644285714285713">2</text>
+<text x="359.07142857142856" y="236.46285714285713" text-anchor="middle" font-size="11.644285714285713">1</text>
+<text x="399.92857142857144" y="236.46285714285713" text-anchor="middle" font-size="11.644285714285713">3</text>
+<text x="440.7857142857143" y="236.46285714285713" text-anchor="middle" font-size="11.644285714285713">2</text>
 <text x="48" y="267" text-anchor="start" font-size="15">3 · Убери лишние варианты</text>
-<path class="grid" d="M83.75 278v143.0 M119.5 278v143.0 M155.25 278v143.0 M48 313.75h143.0 M48 349.5h143.0 M48 385.25h143.0"/>
+<path class="grid" d="M71.83333333333333 278v143.0 M95.66666666666666 278v143.0 M119.5 278v143.0 M143.33333333333331 278v143.0 M167.16666666666666 278v143.0 M48 301.8333333333333h143.0 M48 325.6666666666667h143.0 M48 349.5h143.0 M48 373.3333333333333h143.0 M48 397.16666666666663h143.0"/>
 <rect class="edge" x="48" y="278" width="143.0" height="143.0"/>
-<text x="65.875" y="302.31" text-anchor="middle" font-size="20.377499999999998">4</text>
-<text x="65.875" y="338.06" text-anchor="middle" font-size="20.377499999999998">2</text>
-<text x="137.375" y="338.06" text-anchor="middle" font-size="20.377499999999998">6</text>
-<text x="173.125" y="409.56" text-anchor="middle" font-size="20.377499999999998">4</text>
-<text x="308" y="267" text-anchor="start" font-size="15">4 · Убери лишние варианты</text>
-<path class="grid" d="M331.8333333333333 278v143.0 M355.6666666666667 278v143.0 M379.5 278v143.0 M403.3333333333333 278v143.0 M427.16666666666663 278v143.0 M308 301.8333333333333h143.0 M308 325.6666666666667h143.0 M308 349.5h143.0 M308 373.3333333333333h143.0 M308 397.16666666666663h143.0"/>
+<text x="59.916666666666664" y="294.20666666666665" text-anchor="middle" font-size="13.584999999999997">9</text>
+<text x="131.41666666666666" y="294.20666666666665" text-anchor="middle" font-size="13.584999999999997">2</text>
+<text x="131.41666666666666" y="318.04" text-anchor="middle" font-size="13.584999999999997">4</text>
+<text x="155.25" y="318.04" text-anchor="middle" font-size="13.584999999999997">3</text>
+<text x="179.08333333333331" y="318.04" text-anchor="middle" font-size="13.584999999999997">3</text>
+<text x="59.916666666666664" y="365.70666666666665" text-anchor="middle" font-size="13.584999999999997">3</text>
+<text x="83.75" y="365.70666666666665" text-anchor="middle" font-size="13.584999999999997">2</text>
+<text x="179.08333333333331" y="365.70666666666665" text-anchor="middle" font-size="13.584999999999997">3</text>
+<text x="155.25" y="389.53999999999996" text-anchor="middle" font-size="13.584999999999997">1</text>
+<text x="83.75" y="413.37333333333333" text-anchor="middle" font-size="13.584999999999997">4</text>
+<text x="131.41666666666666" y="413.37333333333333" text-anchor="middle" font-size="13.584999999999997">2</text>
+<text x="308" y="267" text-anchor="start" font-size="15">4 · Начни с верхнего левого угла</text>
+<path class="grid" d="M328.42857142857144 278v143.0 M348.85714285714283 278v143.0 M369.2857142857143 278v143.0 M389.7142857142857 278v143.0 M410.1428571428571 278v143.0 M430.57142857142856 278v143.0 M308 298.42857142857144h143.0 M308 318.85714285714283h143.0 M308 339.2857142857143h143.0 M308 359.7142857142857h143.0 M308 380.1428571428571h143.0 M308 400.57142857142856h143.0"/>
 <rect class="edge" x="308" y="278" width="143.0" height="143.0"/>
-<text x="319.9166666666667" y="294.20666666666665" text-anchor="middle" font-size="13.584999999999997">9</text>
-<text x="391.41666666666663" y="294.20666666666665" text-anchor="middle" font-size="13.584999999999997">2</text>
-<text x="391.41666666666663" y="318.04" text-anchor="middle" font-size="13.584999999999997">4</text>
-<text x="415.25" y="318.04" text-anchor="middle" font-size="13.584999999999997">3</text>
-<text x="439.0833333333333" y="318.04" text-anchor="middle" font-size="13.584999999999997">3</text>
-<text x="319.9166666666667" y="365.70666666666665" text-anchor="middle" font-size="13.584999999999997">3</text>
-<text x="343.75" y="365.70666666666665" text-anchor="middle" font-size="13.584999999999997">2</text>
-<text x="439.0833333333333" y="365.70666666666665" text-anchor="middle" font-size="13.584999999999997">3</text>
-<text x="415.25" y="389.53999999999996" text-anchor="middle" font-size="13.584999999999997">1</text>
-<text x="343.75" y="413.37333333333333" text-anchor="middle" font-size="13.584999999999997">4</text>
-<text x="391.41666666666663" y="413.37333333333333" text-anchor="middle" font-size="13.584999999999997">2</text>
-<text x="48" y="445" text-anchor="start" font-size="15">5 · Начни с пустой клетки</text>
-<path class="grid" d="M76.6 456v143.0 M105.2 456v143.0 M133.8 456v143.0 M162.4 456v143.0 M48 484.6h143.0 M48 513.2h143.0 M48 541.8h143.0 M48 570.4h143.0"/>
+<text x="399.92857142857144" y="291.89142857142855" text-anchor="middle" font-size="11.644285714285713">4</text>
+<text x="420.35714285714283" y="291.89142857142855" text-anchor="middle" font-size="11.644285714285713">2</text>
+<text x="440.7857142857143" y="291.89142857142855" text-anchor="middle" font-size="11.644285714285713">2</text>
+<text x="318.2142857142857" y="312.32" text-anchor="middle" font-size="11.644285714285713">2</text>
+<text x="359.07142857142856" y="312.32" text-anchor="middle" font-size="11.644285714285713">8</text>
+<text x="318.2142857142857" y="332.74857142857144" text-anchor="middle" font-size="11.644285714285713">2</text>
+<text x="440.7857142857143" y="332.74857142857144" text-anchor="middle" font-size="11.644285714285713">2</text>
+<text x="359.07142857142856" y="353.1771428571428" text-anchor="middle" font-size="11.644285714285713">2</text>
+<text x="440.7857142857143" y="353.1771428571428" text-anchor="middle" font-size="11.644285714285713">4</text>
+<text x="420.35714285714283" y="373.60571428571427" text-anchor="middle" font-size="11.644285714285713">3</text>
+<text x="379.5" y="394.0342857142857" text-anchor="middle" font-size="11.644285714285713">3</text>
+<text x="399.92857142857144" y="394.0342857142857" text-anchor="middle" font-size="11.644285714285713">2</text>
+<text x="318.2142857142857" y="414.46285714285716" text-anchor="middle" font-size="11.644285714285713">3</text>
+<text x="359.07142857142856" y="414.46285714285716" text-anchor="middle" font-size="11.644285714285713">6</text>
+<text x="420.35714285714283" y="414.46285714285716" text-anchor="middle" font-size="11.644285714285713">4</text>
+<text x="48" y="445" text-anchor="start" font-size="15">5 · Начни с верхнего левого угла</text>
+<path class="grid" d="M63.888888888888886 456v143.0 M79.77777777777777 456v143.0 M95.66666666666667 456v143.0 M111.55555555555556 456v143.0 M127.44444444444444 456v143.0 M143.33333333333334 456v143.0 M159.22222222222223 456v143.0 M175.11111111111111 456v143.0 M48 471.8888888888889h143.0 M48 487.77777777777777h143.0 M48 503.6666666666667h143.0 M48 519.5555555555555h143.0 M48 535.4444444444445h143.0 M48 551.3333333333334h143.0 M48 567.2222222222222h143.0 M48 583.1111111111111h143.0"/>
 <rect class="edge" x="48" y="456" width="143.0" height="143.0"/>
-<text x="62.3" y="475.448" text-anchor="middle" font-size="16.302">2</text>
-<text x="148.10000000000002" y="504.048" text-anchor="middle" font-size="16.302">8</text>
-<text x="176.70000000000002" y="532.648" text-anchor="middle" font-size="16.302">3</text>
-<text x="90.9" y="561.248" text-anchor="middle" font-size="16.302">9</text>
-<text x="148.10000000000002" y="589.848" text-anchor="middle" font-size="16.302">3</text>
-<text x="308" y="445" text-anchor="start" font-size="15">6 · Начни с пустой клетки</text>
-<path class="grid" d="M328.42857142857144 456v143.0 M348.85714285714283 456v143.0 M369.2857142857143 456v143.0 M389.7142857142857 456v143.0 M410.1428571428571 456v143.0 M430.57142857142856 456v143.0 M308 476.42857142857144h143.0 M308 496.85714285714283h143.0 M308 517.2857142857142h143.0 M308 537.7142857142857h143.0 M308 558.1428571428571h143.0 M308 578.5714285714286h143.0"/>
+<text x="167.16666666666669" y="466.80444444444447" text-anchor="middle" font-size="9.056666666666667">6</text>
+<text x="103.61111111111111" y="482.6933333333333" text-anchor="middle" font-size="9.056666666666667">3</text>
+<text x="135.38888888888889" y="482.6933333333333" text-anchor="middle" font-size="9.056666666666667">4</text>
+<text x="71.83333333333334" y="498.58222222222224" text-anchor="middle" font-size="9.056666666666667">5</text>
+<text x="87.72222222222223" y="498.58222222222224" text-anchor="middle" font-size="9.056666666666667">6</text>
+<text x="119.5" y="498.58222222222224" text-anchor="middle" font-size="9.056666666666667">4</text>
+<text x="151.27777777777777" y="498.58222222222224" text-anchor="middle" font-size="9.056666666666667">5</text>
+<text x="55.94444444444444" y="514.4711111111111" text-anchor="middle" font-size="9.056666666666667">4</text>
+<text x="167.16666666666669" y="514.4711111111111" text-anchor="middle" font-size="9.056666666666667">5</text>
+<text x="103.61111111111111" y="530.36" text-anchor="middle" font-size="9.056666666666667">4</text>
+<text x="119.5" y="530.36" text-anchor="middle" font-size="9.056666666666667">4</text>
+<text x="183.05555555555557" y="530.36" text-anchor="middle" font-size="9.056666666666667">6</text>
+<text x="71.83333333333334" y="546.2488888888889" text-anchor="middle" font-size="9.056666666666667">1</text>
+<text x="55.94444444444444" y="578.0266666666666" text-anchor="middle" font-size="9.056666666666667">5</text>
+<text x="71.83333333333334" y="578.0266666666666" text-anchor="middle" font-size="9.056666666666667">2</text>
+<text x="135.38888888888889" y="578.0266666666666" text-anchor="middle" font-size="9.056666666666667">3</text>
+<text x="151.27777777777777" y="578.0266666666666" text-anchor="middle" font-size="9.056666666666667">9</text>
+<text x="71.83333333333334" y="593.9155555555556" text-anchor="middle" font-size="9.056666666666667">2</text>
+<text x="103.61111111111111" y="593.9155555555556" text-anchor="middle" font-size="9.056666666666667">3</text>
+<text x="308" y="445" text-anchor="start" font-size="15">6 · Проверь два варианта</text>
+<path class="grid" d="M325.875 456v143.0 M343.75 456v143.0 M361.625 456v143.0 M379.5 456v143.0 M397.375 456v143.0 M415.25 456v143.0 M433.125 456v143.0 M308 473.875h143.0 M308 491.75h143.0 M308 509.625h143.0 M308 527.5h143.0 M308 545.375h143.0 M308 563.25h143.0 M308 581.125h143.0"/>
 <rect class="edge" x="308" y="456" width="143.0" height="143.0"/>
-<text x="399.92857142857144" y="469.89142857142855" text-anchor="middle" font-size="11.644285714285713">4</text>
-<text x="420.35714285714283" y="469.89142857142855" text-anchor="middle" font-size="11.644285714285713">2</text>
-<text x="440.7857142857143" y="469.89142857142855" text-anchor="middle" font-size="11.644285714285713">2</text>
-<text x="318.2142857142857" y="490.32" text-anchor="middle" font-size="11.644285714285713">2</text>
-<text x="359.07142857142856" y="490.32" text-anchor="middle" font-size="11.644285714285713">8</text>
-<text x="318.2142857142857" y="510.74857142857144" text-anchor="middle" font-size="11.644285714285713">2</text>
-<text x="440.7857142857143" y="510.74857142857144" text-anchor="middle" font-size="11.644285714285713">2</text>
-<text x="359.07142857142856" y="531.1771428571428" text-anchor="middle" font-size="11.644285714285713">2</text>
-<text x="440.7857142857143" y="531.1771428571428" text-anchor="middle" font-size="11.644285714285713">4</text>
-<text x="420.35714285714283" y="551.6057142857143" text-anchor="middle" font-size="11.644285714285713">3</text>
-<text x="379.5" y="572.0342857142857" text-anchor="middle" font-size="11.644285714285713">3</text>
-<text x="399.92857142857144" y="572.0342857142857" text-anchor="middle" font-size="11.644285714285713">2</text>
-<text x="318.2142857142857" y="592.4628571428572" text-anchor="middle" font-size="11.644285714285713">3</text>
-<text x="359.07142857142856" y="592.4628571428572" text-anchor="middle" font-size="11.644285714285713">6</text>
-<text x="420.35714285714283" y="592.4628571428572" text-anchor="middle" font-size="11.644285714285713">4</text>
-<text x="48" y="623" text-anchor="start" font-size="15">7 · Проверь два варианта</text>
-<path class="grid" d="M68.42857142857143 634v143.0 M88.85714285714286 634v143.0 M109.28571428571428 634v143.0 M129.71428571428572 634v143.0 M150.14285714285714 634v143.0 M170.57142857142856 634v143.0 M48 654.4285714285714h143.0 M48 674.8571428571429h143.0 M48 695.2857142857142h143.0 M48 715.7142857142857h143.0 M48 736.1428571428571h143.0 M48 756.5714285714286h143.0"/>
+<text x="334.8125" y="468.155" text-anchor="middle" font-size="10.188749999999999">4</text>
+<text x="424.1875" y="468.155" text-anchor="middle" font-size="10.188749999999999">4</text>
+<text x="442.0625" y="468.155" text-anchor="middle" font-size="10.188749999999999">4</text>
+<text x="352.6875" y="486.03" text-anchor="middle" font-size="10.188749999999999">6</text>
+<text x="334.8125" y="503.905" text-anchor="middle" font-size="10.188749999999999">4</text>
+<text x="406.3125" y="503.905" text-anchor="middle" font-size="10.188749999999999">4</text>
+<text x="424.1875" y="503.905" text-anchor="middle" font-size="10.188749999999999">4</text>
+<text x="370.5625" y="521.78" text-anchor="middle" font-size="10.188749999999999">5</text>
+<text x="316.9375" y="539.655" text-anchor="middle" font-size="10.188749999999999">4</text>
+<text x="352.6875" y="539.655" text-anchor="middle" font-size="10.188749999999999">5</text>
+<text x="334.8125" y="557.53" text-anchor="middle" font-size="10.188749999999999">2</text>
+<text x="406.3125" y="557.53" text-anchor="middle" font-size="10.188749999999999">4</text>
+<text x="442.0625" y="557.53" text-anchor="middle" font-size="10.188749999999999">3</text>
+<text x="388.4375" y="575.405" text-anchor="middle" font-size="10.188749999999999">2</text>
+<text x="334.8125" y="593.28" text-anchor="middle" font-size="10.188749999999999">2</text>
+<text x="352.6875" y="593.28" text-anchor="middle" font-size="10.188749999999999">2</text>
+<text x="388.4375" y="593.28" text-anchor="middle" font-size="10.188749999999999">2</text>
+<text x="424.1875" y="593.28" text-anchor="middle" font-size="10.188749999999999">2</text>
+<text x="442.0625" y="593.28" text-anchor="middle" font-size="10.188749999999999">1</text>
+<text x="48" y="623" text-anchor="start" font-size="15">7 · Задача со звёздочкой</text>
+<path class="grid" d="M62.3 634v143.0 M76.6 634v143.0 M90.9 634v143.0 M105.2 634v143.0 M119.5 634v143.0 M133.8 634v143.0 M148.10000000000002 634v143.0 M162.4 634v143.0 M176.70000000000002 634v143.0 M48 648.3h143.0 M48 662.6h143.0 M48 676.9h143.0 M48 691.2h143.0 M48 705.5h143.0 M48 719.8h143.0 M48 734.1h143.0 M48 748.4h143.0 M48 762.7h143.0"/>
 <rect class="edge" x="48" y="634" width="143.0" height="143.0"/>
-<text x="119.5" y="647.8914285714286" text-anchor="middle" font-size="11.644285714285713">2</text>
-<text x="160.35714285714283" y="647.8914285714286" text-anchor="middle" font-size="11.644285714285713">3</text>
-<text x="180.78571428571428" y="647.8914285714286" text-anchor="middle" font-size="11.644285714285713">5</text>
-<text x="99.07142857142857" y="668.32" text-anchor="middle" font-size="11.644285714285713">9</text>
-<text x="119.5" y="668.32" text-anchor="middle" font-size="11.644285714285713">2</text>
-<text x="58.214285714285715" y="709.1771428571428" text-anchor="middle" font-size="11.644285714285713">3</text>
-<text x="119.5" y="709.1771428571428" text-anchor="middle" font-size="11.644285714285713">6</text>
-<text x="160.35714285714283" y="709.1771428571428" text-anchor="middle" font-size="11.644285714285713">2</text>
-<text x="58.214285714285715" y="750.0342857142857" text-anchor="middle" font-size="11.644285714285713">6</text>
-<text x="78.64285714285714" y="770.4628571428572" text-anchor="middle" font-size="11.644285714285713">3</text>
-<text x="139.92857142857142" y="770.4628571428572" text-anchor="middle" font-size="11.644285714285713">6</text>
-<text x="180.78571428571428" y="770.4628571428572" text-anchor="middle" font-size="11.644285714285713">2</text>
-<text x="308" y="623" text-anchor="start" font-size="15">8 · Задача со звёздочкой</text>
-<path class="grid" d="M325.875 634v143.0 M343.75 634v143.0 M361.625 634v143.0 M379.5 634v143.0 M397.375 634v143.0 M415.25 634v143.0 M433.125 634v143.0 M308 651.875h143.0 M308 669.75h143.0 M308 687.625h143.0 M308 705.5h143.0 M308 723.375h143.0 M308 741.25h143.0 M308 759.125h143.0"/>
-<rect class="edge" x="308" y="634" width="143.0" height="143.0"/>
-<text x="334.8125" y="646.155" text-anchor="middle" font-size="10.188749999999999">4</text>
-<text x="424.1875" y="646.155" text-anchor="middle" font-size="10.188749999999999">4</text>
-<text x="442.0625" y="646.155" text-anchor="middle" font-size="10.188749999999999">4</text>
-<text x="352.6875" y="664.03" text-anchor="middle" font-size="10.188749999999999">6</text>
-<text x="334.8125" y="681.905" text-anchor="middle" font-size="10.188749999999999">4</text>
-<text x="406.3125" y="681.905" text-anchor="middle" font-size="10.188749999999999">4</text>
-<text x="424.1875" y="681.905" text-anchor="middle" font-size="10.188749999999999">4</text>
-<text x="370.5625" y="699.78" text-anchor="middle" font-size="10.188749999999999">5</text>
-<text x="316.9375" y="717.655" text-anchor="middle" font-size="10.188749999999999">4</text>
-<text x="352.6875" y="717.655" text-anchor="middle" font-size="10.188749999999999">5</text>
-<text x="334.8125" y="735.53" text-anchor="middle" font-size="10.188749999999999">2</text>
-<text x="406.3125" y="735.53" text-anchor="middle" font-size="10.188749999999999">4</text>
-<text x="442.0625" y="735.53" text-anchor="middle" font-size="10.188749999999999">3</text>
-<text x="388.4375" y="753.405" text-anchor="middle" font-size="10.188749999999999">2</text>
-<text x="334.8125" y="771.28" text-anchor="middle" font-size="10.188749999999999">2</text>
-<text x="352.6875" y="771.28" text-anchor="middle" font-size="10.188749999999999">2</text>
-<text x="388.4375" y="771.28" text-anchor="middle" font-size="10.188749999999999">2</text>
-<text x="424.1875" y="771.28" text-anchor="middle" font-size="10.188749999999999">2</text>
-<text x="442.0625" y="771.28" text-anchor="middle" font-size="10.188749999999999">1</text>
-<text x="48" y="819" text-anchor="start" font-size="11">2, 8 · SEN LLC (MIT)   4 · Schlurcher   6 · Ruangwises, Itoh (CC BY 4.0)</text>
+<text x="69.45" y="643.724" text-anchor="middle" font-size="8.151">6</text>
+<text x="169.55" y="643.724" text-anchor="middle" font-size="8.151">3</text>
+<text x="55.15" y="658.024" text-anchor="middle" font-size="8.151">6</text>
+<text x="169.55" y="658.024" text-anchor="middle" font-size="8.151">2</text>
+<text x="98.05000000000001" y="672.324" text-anchor="middle" font-size="8.151">5</text>
+<text x="112.35000000000001" y="672.324" text-anchor="middle" font-size="8.151">4</text>
+<text x="169.55" y="686.624" text-anchor="middle" font-size="8.151">5</text>
+<text x="83.75" y="700.924" text-anchor="middle" font-size="8.151">8</text>
+<text x="140.95" y="700.924" text-anchor="middle" font-size="8.151">7</text>
+<text x="155.25" y="700.924" text-anchor="middle" font-size="8.151">8</text>
+<text x="69.45" y="715.224" text-anchor="middle" font-size="8.151">4</text>
+<text x="126.65" y="715.224" text-anchor="middle" font-size="8.151">8</text>
+<text x="183.85" y="729.524" text-anchor="middle" font-size="8.151">6</text>
+<text x="55.15" y="743.824" text-anchor="middle" font-size="8.151">2</text>
+<text x="83.75" y="743.824" text-anchor="middle" font-size="8.151">3</text>
+<text x="98.05000000000001" y="743.824" text-anchor="middle" font-size="8.151">4</text>
+<text x="69.45" y="758.124" text-anchor="middle" font-size="8.151">3</text>
+<text x="112.35000000000001" y="758.124" text-anchor="middle" font-size="8.151">2</text>
+<text x="140.95" y="758.124" text-anchor="middle" font-size="8.151">4</text>
+<text x="169.55" y="758.124" text-anchor="middle" font-size="8.151">2</text>
+<text x="183.85" y="758.124" text-anchor="middle" font-size="8.151">3</text>
+<text x="55.15" y="772.424" text-anchor="middle" font-size="8.151">1</text>
+<text x="126.65" y="772.424" text-anchor="middle" font-size="8.151">4</text>
+<text x="48" y="819" text-anchor="start" font-size="11">1, 2, 5–7 · SEN LLC (MIT)   3 · Schlurcher   4 · Ruangwises, Itoh (CC BY 4.0)</text>
 </svg>

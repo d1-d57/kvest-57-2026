@@ -30,3 +30,9 @@
     aspect-ratio: 30 / 13;
   }
 }
+
+.source-credit {
+  margin: .4rem 0 1rem;
+  color: var(--muted);
+  font-size: .85rem;
+}
