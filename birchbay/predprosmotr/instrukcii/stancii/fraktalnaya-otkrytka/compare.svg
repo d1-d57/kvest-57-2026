@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-38.5 0 491 77"  role="img" aria-label="Стрелки разводят свободные края двух створок, вид снаружи">
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M77 36L113 56L321 64L285 44Z" fill="#f0edf5" stroke="#202b2a" stroke-width="1.1"/>
+<path d="M77 36L111 13L319 21L285 44Z" fill="#fcfcf8" stroke="#202b2a" stroke-width="1.1"/>
+<path d="M262 19L294 20 M264 62L296 63" fill="none" stroke="#50446f" stroke-width="2.8"/>
+<path d="M326 35Q335 26 333 13M328 18L333 13L338 18" fill="none" stroke="#50446f" stroke-width="2"/>
+<path d="M326 44Q335 53 333 68M328 63L333 68L338 63" fill="none" stroke="#50446f" stroke-width="2"/>
+</g>
+</svg>

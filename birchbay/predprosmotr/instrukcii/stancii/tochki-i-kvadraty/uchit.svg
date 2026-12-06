@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 172 172" role="img" aria-label="Чистое поле из трёх рядов по три точки">
+<style>
+.s-node { fill: #242321 }
+.s-line, .s-dash { stroke: #242321; fill: none; stroke-linecap: round }
+.s-dash { stroke: #5f5b52 }
+.board-label { fill: #242321; font: 5px Arial, sans-serif }
+.s-accent { stroke: #855724; stroke-linecap: round; fill: none; stroke-width: 6px }
+.owner { fill: #242321; font: 700 31px Arial, sans-serif; text-anchor: middle }
+</style>
+<g transform="translate(0,0)"><circle class="s-node" cx="18" cy="18" r="5"/>
+<circle class="s-node" cx="86" cy="18" r="5"/>
+<circle class="s-node" cx="154" cy="18" r="5"/>
+<circle class="s-node" cx="18" cy="86" r="5"/>
+<circle class="s-node" cx="86" cy="86" r="5"/>
+<circle class="s-node" cx="154" cy="86" r="5"/>
+<circle class="s-node" cx="18" cy="154" r="5"/>
+<circle class="s-node" cx="86" cy="154" r="5"/>
+<circle class="s-node" cx="154" cy="154" r="5"/></g>
+</svg>

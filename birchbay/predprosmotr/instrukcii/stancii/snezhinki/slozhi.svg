@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 208" role="img" aria-label="Два сгиба. Метка на левом сгибе обозначает место опоры. Стрелка показывает подъём верхнего слоя справа.">
+  <title>Два сгиба квадрата</title>
+  <style>
+    svg { --paper: #fff; --moving: #dcebe5; --ink: #3c5550; --accent: #20554b; --guide: #637d76; }
+    .paper { fill: #fff; fill: var(--paper); stroke: #3c5550; stroke: var(--ink); stroke-width: 1.6; }
+    .moving { fill: #dcebe5; fill: var(--moving); }
+    .frame { fill: none; stroke: #3c5550; stroke: var(--ink); stroke-width: 1.6; }
+    .guide { fill: none; stroke: #637d76; stroke: var(--guide); stroke-width: 1.5; stroke-dasharray: 4 4; }
+    .fold, .arrow { fill: none; stroke: #20554b; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .fold { stroke-width: 4; }
+    .layer { fill: none; stroke: #637d76; stroke-width: 1.2; }
+    .lift { fill: #dcebe5; stroke: #20554b; stroke-width: 1.6; }
+  </style>
+  <path class="paper" d="M22 28h152v152H22z M220 28h76v152h-76z"/>
+  <path class="moving" d="M22 28h76v152H22z M220 104h76v76h-76z"/>
+  <path class="frame" d="M22 28h152v152H22z M220 28h76v152h-76z"/>
+  <path class="guide" d="M98 28v152 M220 104h76"/>
+  <path class="fold" d="M220 28v152"/>
+  <path class="arrow" d="M53 106q45-58 90 0m-16-2 16 2-3-16 M258 151q43-43 0-88m0 15V63h15"/>
+  <g stroke="#38564d" stroke-width="1.5" stroke-linejoin="round">
+    <path d="M323 62l107-14 33 63-4 4-33-63-104 14z" fill="#cadbd4"/>
+    <path d="M322 65l105-14 33 63-4 4-33-63-102 14z" fill="#f3f7f5"/>
+    <path d="M321 68l103-14 33 63-4 4-33-63-100 14z" fill="#e2ece7"/>
+    <path d="M320 71l69-9q25-4 40-28q8 17 2 37l23 48-104 13z" fill="#fff"/>
+    <path d="M389 62q23-7 40-28q8 17 2 37q-17-12-42-9z" fill="#c6dcd1" stroke="#20554b"/>
+    <path d="M320 71l30 61 104-13" fill="none" stroke="#20554b" stroke-width="3.3" stroke-linecap="round"/>
+    <circle cx="331" cy="93" r="9" fill="#c77d45" fill-opacity=".26" stroke="#975423" stroke-width="1.5"/>
+    <path d="M444 59q8-17-2-36m-4 9 4-9 10 3" fill="none" stroke="#20554b" stroke-width="2.7" stroke-linecap="round"/>
+  </g>
+</svg>

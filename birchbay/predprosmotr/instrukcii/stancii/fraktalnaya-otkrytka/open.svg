@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 324 94"  role="img" aria-label="Перегиб по короткому пунктиру, нажим на длинный сгиб и первая раскрытая ступенька">
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M7 17H98V70H69V48H36V70H7Z" fill="#f0edf5" stroke="none" stroke-width="1.1"/>
+<path d="M36 48V70H7V17H98V70H69V48" fill="none" stroke="#202b2a" stroke-width="1.1"/>
+<path d="M36 48L42 61H75L69 48Z" fill="#dcd5ec" stroke="none" stroke-width="1.1"/>
+<path d="M36 48L42 61H75L69 48" fill="none" stroke="#202b2a" stroke-width="1.1"/>
+<path d="M36 48H69" fill="none" stroke="#202b2a" stroke-width="1.1" stroke-dasharray="3 2"/>
+<path d="M42 61H75" fill="none" stroke="#50446f" stroke-width="2.4"/><g transform="translate(106 0)"><path d="M17 56L48 18L106 32L75 70Z" fill="#fcfcf8" stroke="#202b2a" stroke-width="1.1"/>
+<path d="M17 56L48 70L106 84L75 70Z" fill="#f0edf5" stroke="#202b2a" stroke-width="1.1"/>
+<path d="M34 60L41 51 M55 65L62 56 M34 60L43 64 M55 65L64 69" fill="none" stroke="#202b2a" stroke-width="1.65"/>
+<path d="M34 60L55 65" fill="none" stroke="#50446f" stroke-width="2.8"/>
+<path d="M23 81L44 62.4" fill="none" stroke="#fcfcf8" stroke-width="4.8"/>
+<path d="M23 81L44 62.4 M35 64L44 62.4L41 71" fill="none" stroke="#50446f" stroke-width="2.2"/></g><g transform="translate(224 6) scale(.5)"><path d="M28.05 21.84L181.95 59.84L181.95 116.00L130.92 103.40L130.92 78.44L79.08 65.64L79.08 90.60L28.05 78.00Z" fill="#f0edf5" stroke="#202b2a" stroke-width="1.1"/>
+<path d="M-2.19 103.92L151.71 141.92L181.95 116.00L130.92 103.40L117.48 114.92L65.64 102.12L79.08 90.60L28.05 78.00Z" fill="#fcfcf8" stroke="#202b2a" stroke-width="1.1"/>
+<path d="M65.64 77.16L117.48 89.96L130.92 78.44L79.08 65.64Z" fill="#dcd5ec" stroke="#202b2a" stroke-width="1.1"/>
+<path d="M65.64 77.16L117.48 89.96L117.48 114.92L65.64 102.12Z" fill="#afa0cc" stroke="#202b2a" stroke-width="1.1"/></g>
+</g>
+</svg>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 254" role="img" aria-label="Два поля 3 × 3 точки, два поля 4 × 4 точки">
+<style>
+.s-node { fill: #242321 }
+.s-line, .s-dash { stroke: #242321; fill: none; stroke-linecap: round }
+.s-dash { stroke: #5f5b52 }
+.board-label { fill: #242321; font: 5px Arial, sans-serif }
+</style>
+<text class="board-label" x="35" y="33">3 × 3 точки</text>
+<circle class="s-node" cx="35" cy="44" r="1.15"/>
+<circle class="s-node" cx="53" cy="44" r="1.15"/>
+<circle class="s-node" cx="71" cy="44" r="1.15"/>
+<circle class="s-node" cx="35" cy="62" r="1.15"/>
+<circle class="s-node" cx="53" cy="62" r="1.15"/>
+<circle class="s-node" cx="71" cy="62" r="1.15"/>
+<circle class="s-node" cx="35" cy="80" r="1.15"/>
+<circle class="s-node" cx="53" cy="80" r="1.15"/>
+<circle class="s-node" cx="71" cy="80" r="1.15"/>
+<text class="board-label" x="121" y="33">3 × 3 точки</text>
+<circle class="s-node" cx="121" cy="44" r="1.15"/>
+<circle class="s-node" cx="139" cy="44" r="1.15"/>
+<circle class="s-node" cx="157" cy="44" r="1.15"/>
+<circle class="s-node" cx="121" cy="62" r="1.15"/>
+<circle class="s-node" cx="139" cy="62" r="1.15"/>
+<circle class="s-node" cx="157" cy="62" r="1.15"/>
+<circle class="s-node" cx="121" cy="80" r="1.15"/>
+<circle class="s-node" cx="139" cy="80" r="1.15"/>
+<circle class="s-node" cx="157" cy="80" r="1.15"/>
+<text class="board-label" x="29" y="140">4 × 4 точки</text>
+<circle class="s-node" cx="29" cy="151" r="1.15"/>
+<circle class="s-node" cx="51" cy="151" r="1.15"/>
+<circle class="s-node" cx="73" cy="151" r="1.15"/>
+<circle class="s-node" cx="95" cy="151" r="1.15"/>
+<circle class="s-node" cx="29" cy="173" r="1.15"/>
+<circle class="s-node" cx="51" cy="173" r="1.15"/>
+<circle class="s-node" cx="73" cy="173" r="1.15"/>
+<circle class="s-node" cx="95" cy="173" r="1.15"/>
+<circle class="s-node" cx="29" cy="195" r="1.15"/>
+<circle class="s-node" cx="51" cy="195" r="1.15"/>
+<circle class="s-node" cx="73" cy="195" r="1.15"/>
+<circle class="s-node" cx="95" cy="195" r="1.15"/>
+<circle class="s-node" cx="29" cy="217" r="1.15"/>
+<circle class="s-node" cx="51" cy="217" r="1.15"/>
+<circle class="s-node" cx="73" cy="217" r="1.15"/>
+<circle class="s-node" cx="95" cy="217" r="1.15"/>
+<text class="board-label" x="117" y="140">4 × 4 точки</text>
+<circle class="s-node" cx="117" cy="151" r="1.15"/>
+<circle class="s-node" cx="139" cy="151" r="1.15"/>
+<circle class="s-node" cx="161" cy="151" r="1.15"/>
+<circle class="s-node" cx="183" cy="151" r="1.15"/>
+<circle class="s-node" cx="117" cy="173" r="1.15"/>
+<circle class="s-node" cx="139" cy="173" r="1.15"/>
+<circle class="s-node" cx="161" cy="173" r="1.15"/>
+<circle class="s-node" cx="183" cy="173" r="1.15"/>
+<circle class="s-node" cx="117" cy="195" r="1.15"/>
+<circle class="s-node" cx="139" cy="195" r="1.15"/>
+<circle class="s-node" cx="161" cy="195" r="1.15"/>
+<circle class="s-node" cx="183" cy="195" r="1.15"/>
+<circle class="s-node" cx="117" cy="217" r="1.15"/>
+<circle class="s-node" cx="139" cy="217" r="1.15"/>
+<circle class="s-node" cx="161" cy="217" r="1.15"/>
+<circle class="s-node" cx="183" cy="217" r="1.15"/>
+</svg>

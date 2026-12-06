@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 0 605 224"  role="img" aria-label="Лист на столе, затем сложенный лист с двумя надрезами от ближнего ребра сгиба">
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M0.00 201.00L210.00 211.50L275.34 30.33L65.34 19.83Z" fill="#fcfcf8" stroke="#202b2a" stroke-width="1.5"/><path d="M32.67 110.42L242.67 120.92" fill="none" stroke="#50446f" stroke-width="2.7" stroke-dasharray="6 4"/><path d="M283 119H312M304 111L312 119L304 127" fill="none" stroke="#202b2a" stroke-width="2"/><g transform="translate(327 0)"><path d="M0.00 177.00L210.00 187.50L242.67 96.92L32.67 86.42Z" fill="#c6bdcf" stroke="#202b2a" stroke-width="1.5"/>
+<path d="M0.00 174.00L210.00 184.50L242.67 93.92L32.67 83.42Z" fill="#fcfcf8" stroke="#202b2a" stroke-width="1.5"/>
+<path d="M73.00 177.65L80.04 158.13" fill="none" stroke="#50446f" stroke-width="3.4"/>
+<path d="M137.00 180.85L144.04 161.33" fill="none" stroke="#50446f" stroke-width="3.4"/>
+<path d="M80.04 158.13L144.04 161.33" fill="none" stroke="#202b2a" stroke-width="1.7" stroke-dasharray="4 3"/><path d="M143 196L133 187L137 180.85L148 194Z" fill="#e6e9e3" stroke="#4a605b" stroke-width="1.15"/>
+<path d="M141 192C133 176 129 195 136 202C140 207 145 200 141 192Z" fill="#fcfcf8" stroke="#4a605b" stroke-width="2.8"/>
+<path d="M150 190C157 175 164 190 158 199C154 206 148 201 150 190Z" fill="#fcfcf8" stroke="#4a605b" stroke-width="2.8"/></g>
+</g>
+</svg>

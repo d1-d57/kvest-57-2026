@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 190"><style>
+.sheet,.layer,.paper-lift,.face {stroke:#202b2a;stroke-width:1.2;stroke-linejoin:round}
+.sheet,.light,.paper-lift {fill:#fcfcf8}
+.layer,.shade {fill:#dce5dc}
+.mountain,.valley,.long-edge {stroke:#4a605b;stroke-width:1.1;fill:none}
+.valley {stroke-dasharray:4 2.5}
+.edge-choice,.crease-example,.long-edge {stroke-width:2.6;stroke:#20554b}
+.silhouette,.fold-profile {fill:none;stroke:#202b2a;stroke-width:2.1;stroke-linejoin:round}
+.cut {fill:#fcfcf8;stroke:#202b2a;stroke-width:1.05;stroke-linejoin:round}
+.handle,.grip {fill:#20554b;stroke:#fcfcf8;stroke-width:.7}
+.corner-mark {fill:#4a605b;stroke:#fcfcf8;stroke-width:.7}
+.arrow {fill:none;stroke:#20554b;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.paper-shadow {fill:#cbd6ce;opacity:.65}
+</style><svg x="18" y="8" width="217" height="171" viewBox="72 11 168 106">
+
+<g transform="translate(82 14) scale(.83)"><polygon class="cut" points="0,0 9.6,24 0,48 9.6,72 0,96 9.6,120 177.6,120 168,96 177.6,72 168,48 177.6,24 168,0"/>
+<path class="mountain" d="M 9.6,24 L 33.6,24"/>
+<path class="valley" d="M 33.6,24 L 57.6,24"/>
+<path class="mountain" d="M 57.6,24 L 81.6,24"/>
+<path class="valley" d="M 81.6,24 L 105.6,24"/>
+<path class="mountain" d="M 105.6,24 L 129.6,24"/>
+<path class="valley" d="M 129.6,24 L 153.6,24"/>
+<path class="mountain" d="M 153.6,24 L 177.6,24"/>
+<path class="valley" d="M 0,48 L 24,48"/>
+<path class="mountain" d="M 24,48 L 48,48"/>
+<path class="valley" d="M 48,48 L 72,48"/>
+<path class="mountain" d="M 72,48 L 96,48"/>
+<path class="valley" d="M 96,48 L 120,48"/>
+<path class="mountain" d="M 120,48 L 144,48"/>
+<path class="valley" d="M 144,48 L 168,48"/>
+<path class="mountain" d="M 9.6,72 L 33.6,72"/>
+<path class="valley" d="M 33.6,72 L 57.6,72"/>
+<path class="mountain" d="M 57.6,72 L 81.6,72"/>
+<path class="valley" d="M 81.6,72 L 105.6,72"/>
+<path class="mountain" d="M 105.6,72 L 129.6,72"/>
+<path class="valley" d="M 129.6,72 L 153.6,72"/>
+<path class="mountain" d="M 153.6,72 L 177.6,72"/>
+<path class="valley" d="M 0,96 L 24,96"/>
+<path class="mountain" d="M 24,96 L 48,96"/>
+<path class="valley" d="M 48,96 L 72,96"/>
+<path class="mountain" d="M 72,96 L 96,96"/>
+<path class="valley" d="M 96,96 L 120,96"/>
+<path class="mountain" d="M 120,96 L 144,96"/>
+<path class="valley" d="M 144,96 L 168,96"/>
+<path class="valley" d="M 24,0 L 33.6,24"/>
+<path class="valley" d="M 33.6,24 L 24,48"/>
+<path class="valley" d="M 24,48 L 33.6,72"/>
+<path class="valley" d="M 33.6,72 L 24,96"/>
+<path class="valley" d="M 24,96 L 33.6,120"/>
+<path class="mountain" d="M 48,0 L 57.6,24"/>
+<path class="mountain" d="M 57.6,24 L 48,48"/>
+<path class="mountain" d="M 48,48 L 57.6,72"/>
+<path class="mountain" d="M 57.6,72 L 48,96"/>
+<path class="mountain" d="M 48,96 L 57.6,120"/>
+<path class="valley" d="M 72,0 L 81.6,24"/>
+<path class="valley" d="M 81.6,24 L 72,48"/>
+<path class="valley" d="M 72,48 L 81.6,72"/>
+<path class="valley" d="M 81.6,72 L 72,96"/>
+<path class="valley" d="M 72,96 L 81.6,120"/>
+<path class="mountain" d="M 96,0 L 105.6,24"/>
+<path class="mountain" d="M 105.6,24 L 96,48"/>
+<path class="mountain" d="M 96,48 L 105.6,72"/>
+<path class="mountain" d="M 105.6,72 L 96,96"/>
+<path class="mountain" d="M 96,96 L 105.6,120"/>
+<path class="valley" d="M 120,0 L 129.6,24"/>
+<path class="valley" d="M 129.6,24 L 120,48"/>
+<path class="valley" d="M 120,48 L 129.6,72"/>
+<path class="valley" d="M 129.6,72 L 120,96"/>
+<path class="valley" d="M 120,96 L 129.6,120"/>
+<path class="mountain" d="M 144,0 L 153.6,24"/>
+<path class="mountain" d="M 153.6,24 L 144,48"/>
+<path class="mountain" d="M 144,48 L 153.6,72"/>
+<path class="mountain" d="M 153.6,72 L 144,96"/>
+<path class="mountain" d="M 144,96 L 153.6,120"/>
+<circle class="grip" cx="164.5" cy="4" r="1.25"/>
+<circle class="grip" cx="13.8" cy="116" r="1.25"/><path class="long-edge" d="M 9.6,24 L 33.6,24"/><path class="long-edge" d="M 33.6,24 L 57.6,24"/><path class="long-edge" d="M 57.6,24 L 81.6,24"/><path class="long-edge" d="M 81.6,24 L 105.6,24"/><path class="long-edge" d="M 105.6,24 L 129.6,24"/><path class="long-edge" d="M 129.6,24 L 153.6,24"/><path class="long-edge" d="M 153.6,24 L 177.6,24"/></g>
+</svg><path class="arrow" d="M 234,93 L 264,93"/><path class="arrow" d="M 255,88 L 264,93"/><path class="arrow" d="M 264,93 L 255,98"/><svg x="273" y="36" width="212" height="125" viewBox="24 42 264 51"><polygon class="layer" points="34,56.8 254.08,56.8 266.656,88.24 46.576,88.24"/><polygon class="layer" points="34,54.6 254.08,54.6 266.656,86.04 46.576,86.04"/><polygon class="layer" points="34,52.4 254.08,52.4 266.656,83.84 46.576,83.84"/><polygon class="layer" points="34,50.2 254.08,50.2 266.656,81.64 46.576,81.64"/><polygon class="sheet" points="34,48 254.08,48 266.656,79.44 46.576,79.44"/><path class="valley" d="M 65.44,48 L 78.016,79.44"/><path class="mountain" d="M 96.88,48 L 109.456,79.44"/><path class="valley" d="M 128.32,48 L 140.896,79.44"/><path class="mountain" d="M 159.76,48 L 172.336,79.44"/><path class="valley" d="M 191.2,48 L 203.776,79.44"/><path class="mountain" d="M 222.64,48 L 235.216,79.44"/></svg></svg>

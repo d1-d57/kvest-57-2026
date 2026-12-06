@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 297" width="210mm" height="297mm" role="img" aria-label="Выкройка фрактальной открытки">
+<g stroke-linecap="round" stroke-linejoin="round">
+<g font-family="sans-serif" font-size="4.3" fill="#141414">
+<rect width="210" height="297" fill="white"/>
+<text x="14" y="21" font-size="7" font-weight="700">Фрактальная открытка</text>
+<path d="M14 33H32" fill="none" stroke="#141414" stroke-width="0.52"/>
+<text x="36" y="34.4">надрез</text>
+<path d="M78 33H96" fill="none" stroke="#26313c" stroke-width="0.36" stroke-dasharray="2.1 1.6"/>
+<text x="100" y="34.4">сгиб</text>
+<text x="14" y="45">Сначала линии 1, потом линии 2.</text>
+<path d="M12 148.5H198" fill="none" stroke="#26313c" stroke-width="0.36" stroke-dasharray="2.1 1.6"/>
+<path d="M73 116.5H137 M73 180.5H137" fill="none" stroke="#26313c" stroke-width="0.36" stroke-dasharray="2.1 1.6"/>
+<path d="M73 116.5V180.5 M137 116.5V180.5" fill="none" stroke="#141414" stroke-width="0.52"/>
+<text x="68" y="142.5" text-anchor="end">1</text>
+<text x="142" y="142.5">1</text>
+<path d="M89 100.5V132.5 M121 100.5V132.5" fill="none" stroke="#141414" stroke-width="0.52"/>
+<path d="M89 100.5H121 M89 132.5H121" fill="none" stroke="#26313c" stroke-width="0.36" stroke-dasharray="2.1 1.6"/>
+<text x="105" y="109.5" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="1.5">2</text>
+<path d="M89 164.5V196.5 M121 164.5V196.5" fill="none" stroke="#141414" stroke-width="0.52"/>
+<path d="M89 164.5H121 M89 196.5H121" fill="none" stroke="#26313c" stroke-width="0.36" stroke-dasharray="2.1 1.6"/>
+<text x="105" y="190.5" text-anchor="middle" paint-order="stroke" stroke="white" stroke-width="1.5">2</text>
+<path d="M146 269H196 M146 267V271 M196 267V271" fill="none" stroke="#141414" stroke-width="0.35"/>
+<text x="171" y="277" text-anchor="middle">50 мм</text>
+<text x="14" y="277">Печать на A4 · 100%</text>
+</g>
+</g>
+</svg>
