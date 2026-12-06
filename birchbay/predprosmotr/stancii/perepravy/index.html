@@ -115,6 +115,7 @@
     .spread { grid-template-columns: minmax(0, 1fr); max-width: 57rem; }
       .body > .copy:only-child { grid-column: 1 / -1 }
     .tile > h2 + .action-cue { margin-top: .55rem }
+    .field-link { padding-inline: .25rem; font-size: .8rem; white-space: nowrap }
   </style>
   <link rel="stylesheet" href="../../station-preview.css">
   <link rel="stylesheet" href="../../catalog.css">
@@ -125,7 +126,7 @@
       <summary>Станции</summary>
       <div class="review-pane">
         <nav class="review-groups" aria-label="Станции по локациям"><div class="review-district" role="group" aria-label="Ярмарка"><p class="review-district-title">Ярмарка<small>Головоломки</small></p><a href="../shikaku/index.html">Сикаку</a><a href="../akari/index.html">Акари</a><a href="../zamknutye-marshruty/index.html">Замкнутые маршруты</a></div><div class="review-district" role="group" aria-label="Караван-сарай"><p class="review-district-title">Караван-сарай<small>Игры</small></p><a href="../krestiki-noliki/index.html">Крестики-нолики 9×9</a><a href="../chernaya-dyra/index.html">Чёрная дыра</a><a href="../tochki-i-kvadraty/index.html">Точки и квадраты</a></div><div class="review-district" role="group" aria-label="Старый город"><p class="review-district-title">Старый город<small>Задачи</small></p><a href="../perepravy/index.html" aria-current="page">Переправы</a></div><div class="review-district" role="group" aria-label="Фабричный двор"><p class="review-district-title">Фабричный двор<small>Конструкции</small></p><a href="../most-leonardo/index.html">Мост Леонардо</a><a href="../giperboloid/index.html">Гиперболоид</a></div><div class="review-district" role="group" aria-label="Магические мастерские"><p class="review-district-title">Магические мастерские<small>Сгибы и разрезы</small></p><a href="../snezhinki/index.html">Снежинки</a><a href="../odin-razrez/index.html">Одним прямым разрезом</a></div><div class="review-district" role="group" aria-label="Чердаки дворца"><p class="review-district-title">Чердаки дворца<small>Бумажные модели</small></p><a href="../miura/index.html">Инженерное оригами</a><a href="../fraktalnaya-otkrytka/index.html">Фрактальная открытка</a><a href="../balansiruyushchaya-ptica/index.html">Балансирующая птица</a></div></nav>
-        <nav class="review-materials" aria-label="Материалы текущей станции"><a href="materialy/list.pdf">Лист А4</a><a href="materialy/doska.pdf">Доска</a><a href="materialy/pole.pdf">Поле и фишки</a></nav>
+        <nav class="review-materials" aria-label="Материалы текущей станции"><a href="materialy/list.pdf">Лист А4</a><a href="materialy/doska.pdf">Доска</a><a href="materialy/pole.pdf">Поле и фишки</a><a href="sources-public.html">Источники задач</a></nav>
       </div>
     </details>
   </aside>
@@ -156,6 +157,7 @@
           <span class="tooltip" aria-hidden="true">Раздатка</span>
         </a>
 
+      <a class="field-link" href="pole-a4.pdf" aria-label="Рабочее поле, PDF">Поле PDF</a>
       </nav>
     </div>
   </header>
@@ -163,9 +165,9 @@
     <section class="panel" id="ekran" aria-label="Обзор">
       <div class="grid"><article class="glance">
       <a class="tile" href="#shag-1">
-        <h2><span class="num">1</span>Трое и два места</h2>
+        <h2><span class="num">1</span>Два путника и одна лодка</h2>
         
-        <p class="action-cue">Прикиньте, сколько рейсов нужно для переправы.</p>
+        <p class="action-cue">Проверьте, где могли начать путники.</p>
         
       </a>
     </article>
@@ -201,31 +203,31 @@
       </div>
       <div class="spread">
         <section class="sheet tasks" id="task-sheet" aria-label="Задания"><article class="step" id="shag-1">
-      <h2 tabindex="-1"><span class="num">1</span>Трое и два места</h2>
+      <h2 tabindex="-1"><span class="num">1</span>Два путника и одна лодка</h2>
       <div class="body">
         
-        <div class="copy"><ul class="actions"><li>Начните слева. Аня, Боря и Вера стоят у двухместной лодки. Все умеют грести.</li><li>Пустая лодка не плывёт. Записывайте, кто плывёт и куда.</li><li>Какое наименьшее число рейсов нужно, чтобы переправить всех? Запишите догадку. Для пробы отправьте одного. Начните заново и найдите кратчайший маршрут.</li></ul></div>
+        <div class="copy"><ul class="actions"><li>Двое путников подошли к реке. У берега одна лодка, в ней помещается только один человек. Оба путника смогли перебраться каждый на другой берег.</li><li>Пустая лодка не плывёт. Записывайте, кто плывёт и куда.</li><li>Как это удалось? Поставьте фишки и разыграйте переправу.</li></ul></div>
       </div>
     </article>
 <article class="step" id="shag-2">
       <h2 tabindex="-1"><span class="num">2</span>Кто поместится в лодку?</h2>
       <div class="body">
         
-        <div class="copy"><ul class="actions"><li>Начните слева. Трое весят 35, 40 и 50 кг. Лодка выдерживает не больше 80 кг. Грести умеют все.</li><li>Выпишите три возможные пары пассажиров и проверьте суммы. Переправьте всех. Объясните, хватит ли трёх рейсов.</li></ul></div>
+        <div class="copy"><ul class="actions"><li>Кристофер Робин и двое его друзей хотят перебраться с левого берега на правый. Они весят 35, 40 и 50 кг. Лодка выдерживает не больше 80 кг.</li><li>Выпишите три возможные пары пассажиров и проверьте суммы. Переправьте всех. Объясните, хватит ли трёх рейсов.</li></ul></div>
       </div>
     </article>
 <article class="step" id="shag-3">
       <h2 tabindex="-1"><span class="num">3</span>Волк, коза и капуста</h2>
       <div class="body">
         <img class="drawing" src="volk-koza-kapusta.svg" alt="Волк, коза и капуста на левом берегу. Лодочник в деревянной лодке у того же берега." loading="lazy">
-        <div class="copy"><ul class="actions"><li>Начните слева. Лодочник перевозит волка, козу и капусту. Он может плыть один или взять один груз. На берегу, где нет лодочника, волк съест козу, а коза — капусту.</li><li>Выберите первый груз. Проверьте, кто останется слева. Переправьте всех. Объясните, хватит ли пяти рейсов.</li></ul></div>
+        <div class="copy"><ul class="actions"><li>Лодка стоит у левого берега. Там лодочник, волк, коза и капуста. Лодочник может плыть один или взять один груз. На берегу, где нет лодочника, волк съест козу, а коза — капусту.</li><li>Выберите первый груз. Проверьте, кто останется слева. Переправьте всех. Объясните, хватит ли пяти рейсов.</li></ul></div>
       </div>
     </article>
 <article class="step" id="shag-4">
       <h2 tabindex="-1"><span class="num">6</span>Кто гребёт?</h2>
       <div class="body">
         
-        <div class="copy"><ul class="actions"><li>Начните слева. Шесть гномов весят 1, 2, 3, 4, 5 и 6 кг. Лодка выдерживает не больше 6 кг. В каждом рейсе гребёт один из тех, кто в лодке. Каждый гном может грести не больше двух рейсов.</li><li>Переправьте всех. В каждом рейсе отмечайте, кто гребёт.</li></ul></div>
+        <div class="copy"><ul class="actions"><li>Шесть лямзиков стоят на левом берегу. Они весят 1, 2, 3, 4, 5 и 6 кг. Лодка выдерживает не больше 6 кг. В рейсе гребёт один из тех, кто в лодке. Каждый лямзик может грести не больше двух рейсов. После каждого рейса все выходят на берег. Между рейсами участники ждут у причалов.</li><li>Переправьте всех. В каждом рейсе отмечайте, кто гребёт.</li></ul></div>
       </div>
     </article></section>
         <section class="sheet strip-sheet" hidden id="strip-sheet" aria-label="Полосы для вырезания">

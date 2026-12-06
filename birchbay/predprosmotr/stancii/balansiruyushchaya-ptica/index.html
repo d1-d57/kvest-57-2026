@@ -111,6 +111,7 @@
       .step .body { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr); }
       .step .body .drawing { height: min(100%, 12rem); min-height: 0; margin: 0; aspect-ratio: auto; }
     }
+    .spread { grid-template-columns: minmax(0, 1fr); max-width: 57rem; }
   </style>
 <style>
     .body:not(:has(> .drawing)) {grid-template-columns: minmax(0, 1fr);}
@@ -199,9 +200,9 @@
     </article></div>
     </section>
     <section class="panel" id="razdatka" aria-label="Раздатка">
-      <div class="sheet-picker" role="group" aria-label="Листы раздатки">
+      <div class="sheet-picker" hidden role="group" aria-label="Листы раздатки">
         <button type="button" data-sheet="tasks" aria-controls="task-sheet" aria-pressed="true">Задания</button>
-        <button type="button" data-sheet="strips" aria-controls="strip-sheet" aria-pressed="false">Фото сборки</button>
+        <button type="button" data-sheet="strips" aria-controls="strip-sheet" aria-pressed="false">Выкройка</button>
       </div>
       <div class="spread">
         <section class="sheet tasks" id="task-sheet" aria-label="Задания"><article class="step" id="shag-1">
@@ -229,11 +230,11 @@
       <h2 tabindex="-1"><span class="num">4</span>Своя птица</h2>
       <div class="body">
         
-        <div class="copy"><ul class="actions"><li>Возьми у ведущего заготовку и фото. Если птица ещё на листе, вырежи её. Сложи крылья, сформируй клюв по фото и загни вниз под прямым углом. Слегка прогни оба крыла вниз.</li><li>Проверь, держится ли птица клювом на пальце пять секунд и возвращается ли после лёгкого наклона.</li></ul></div>
+        <div class="copy"><ul class="actions"><li>Возьми у ведущего заготовку и фото. Если птица ещё на листе, вырежи её. Сложи крылья, сформируй клюв по фото и загни вниз под прямым углом. Слегка прогни оба крыла вниз.</li><li>Проверь, держится ли птица клювом на пальце пять секунд и возвращается ли после лёгкого наклона.</li><li><a href="https://kvantik.com/issue/pdf/2025-10.pdf#page=19">Сборка в «Квантике», с. 17, рис. 3–5</a></li></ul></div>
       </div>
     </article></section>
-        <section class="sheet strip-sheet" id="strip-sheet" aria-label="Фото сборки">
-          <img class="strips" src="razvertka.png" alt="Шаги сборки Полины Романовой по модели Сергея Полозкова: вырезание, сгибы, заправка выступов и формирование клюва.">
+        <section class="sheet strip-sheet" hidden id="strip-sheet" aria-label="Полосы для вырезания">
+          
         </section>
       </div>
     </section>
@@ -255,6 +256,7 @@
       }
       sheetButtons.forEach(button => button.addEventListener('click', () => chooseSheet(button.dataset.sheet, true)));
       spread.addEventListener('touchstart', event => {
+        return;
         touchStart = mobile.matches && event.touches.length === 1 && (window.visualViewport?.scale ?? 1) < 1.05
           ? event.touches[0] : null;
       }, {passive:true});

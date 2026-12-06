@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Расставь лампы на поле Акари.">
+  <meta name="description" content="Расставь лампы, чтобы осветить все белые клетки.">
   <title>Акари · Ярмарка</title>
   <style>
     :root {
@@ -112,18 +112,17 @@
       .step .body .drawing { height: min(100%, 12rem); min-height: 0; margin: 0; aspect-ratio: auto; }
     }
     :root { --accent: #8E4632; --wash: #FCF2EC; }
-    .first-move summary, .more-fields summary { cursor: pointer; color: var(--accent); margin: .55rem 0; }
-    .first-move:not([open]) > .body { display: none; }
-    .more-fields ul { margin: .35rem 0; padding-left: 1.3rem; }
-    .more-fields a { text-underline-offset: .15em; }
-    @media (min-width: 761px) and (min-height: 600px) {
-      .spread { height: auto; min-height: var(--work-height); }
-      .tasks { display: block; }
-      .step .body { grid-template-rows: auto; }
-      .step .body .drawing { height: 8rem; }
-    }
-    @media (max-width: 760px) {
-      .strips { aspect-ratio: auto; }
+    .spread { grid-template-columns: minmax(0, 1fr); max-width: 57rem; }
+    .publisher { font-size: .9rem; margin-top: .3rem; }
+    .publisher a { color: var(--accent); text-underline-offset: .15em; }
+    #shag-2 .body, #shag-3 .body, #shag-4 .body { display: block; }
+    @media (min-width: 761px) {
+      #ekran .grid { grid-template-columns: 1.25fr 1fr; grid-template-rows: repeat(3, minmax(0, 1fr)); }
+      #ekran .glance:first-child { grid-row: span 3; }
+      #ekran .glance:not(:first-child) .tile { justify-content: center; }
+      #razdatka .tasks { display: block; }
+      #shag-1 .body .drawing { height: 11rem; }
+      #shag-1 .body { grid-template-rows: auto; }
     }
   </style>
   <link rel="stylesheet" href="../../station-preview.css">
@@ -135,7 +134,7 @@
       <summary>Станции</summary>
       <div class="review-pane">
         <nav class="review-groups" aria-label="Станции по локациям"><div class="review-district" role="group" aria-label="Ярмарка"><p class="review-district-title">Ярмарка<small>Головоломки</small></p><a href="../shikaku/index.html">Сикаку</a><a href="../akari/index.html" aria-current="page">Акари</a><a href="../zamknutye-marshruty/index.html">Замкнутые маршруты</a></div><div class="review-district" role="group" aria-label="Караван-сарай"><p class="review-district-title">Караван-сарай<small>Игры</small></p><a href="../krestiki-noliki/index.html">Крестики-нолики 9×9</a><a href="../chernaya-dyra/index.html">Чёрная дыра</a><a href="../tochki-i-kvadraty/index.html">Точки и квадраты</a></div><div class="review-district" role="group" aria-label="Старый город"><p class="review-district-title">Старый город<small>Задачи</small></p><a href="../perepravy/index.html">Переправы</a></div><div class="review-district" role="group" aria-label="Фабричный двор"><p class="review-district-title">Фабричный двор<small>Конструкции</small></p><a href="../most-leonardo/index.html">Мост Леонардо</a><a href="../giperboloid/index.html">Гиперболоид</a></div><div class="review-district" role="group" aria-label="Магические мастерские"><p class="review-district-title">Магические мастерские<small>Сгибы и разрезы</small></p><a href="../snezhinki/index.html">Снежинки</a><a href="../odin-razrez/index.html">Одним прямым разрезом</a></div><div class="review-district" role="group" aria-label="Чердаки дворца"><p class="review-district-title">Чердаки дворца<small>Бумажные модели</small></p><a href="../miura/index.html">Инженерное оригами</a><a href="../fraktalnaya-otkrytka/index.html">Фрактальная открытка</a><a href="../balansiruyushchaya-ptica/index.html">Балансирующая птица</a></div></nav>
-        <nav class="review-materials" aria-label="Материалы текущей станции"><a href="materialy/list.pdf">Лист А4</a><a href="materialy/doska.pdf">Доска</a><a href="materialy/pole.pdf">Поля</a></nav>
+        <nav class="review-materials" aria-label="Материалы текущей станции"><a href="materialy/list.pdf">Лист А4</a><a href="materialy/doska.pdf">Доска</a><a href="https://files.krazydad.com/akari/sfiles/AKARI_8x8_v1_b001.pdf#page=1">Первое поле</a></nav>
       </div>
     </details>
   </aside>
@@ -173,76 +172,73 @@
     <section class="panel" id="ekran" aria-label="Обзор">
       <div class="grid"><article class="glance">
       <a class="tile" href="#shag-1">
-        <h2><span class="num">1</span>Откуда придёт свет?</h2>
-        <img class="drawing" src="first.svg" alt="">
-        <p class="action-cue">Поставь крестики у нулей.</p>
+        <h2><span class="num">1</span>А. Первый ход</h2>
+        <img class="drawing" src="show.png" alt="">
+        <p class="action-cue">Найди четвёрку и предскажи положения ламп.</p>
         
       </a>
     </article>
 <article class="glance">
       <a class="tile" href="#shag-2">
-        <h2><span class="num">2</span>Вторая лампа</h2>
+        <h2><span class="num">2</span>Б. Самостоятельный старт</h2>
         
-        <p class="action-cue">Сверь свой ответ перед вторым ходом.</p>
+        <p class="action-cue">Задача № 1 в верхнем левом углу. Найди число, у которого все белые соседи нужны для ламп.</p>
         
       </a>
     </article>
 <article class="glance">
       <a class="tile" href="#shag-3">
-        <h2><span class="num">3</span>Ход на новом поле</h2>
-        <img class="drawing" src="transfer.svg" alt="">
-        <p class="action-cue">Поле № 3. Выбери белую клетку без света.</p>
+        <h2><span class="num">3</span>В. Связь подсказок</h2>
+        
+        <p class="action-cue">Задача № 3 в нижнем левом углу. После первых ламп отмечай, какие места у других чисел стали недоступны.</p>
         
       </a>
     </article>
 <article class="glance">
       <a class="tile" href="#shag-4">
-        <h2><span class="num">4</span>Две двойки</h2>
-        <img class="drawing" src="clues.svg" alt="">
-        <p class="action-cue">Поле № 5. Начни с угловой двойки.</p>
+        <h2><span class="num">4</span>Г. Вызов</h2>
+        
+        <p class="action-cue">Задача № 3 в нижнем левом углу. Ищи клетку, которая получит свет при любом допустимом выборе ламп у числа.</p>
         
       </a>
     </article></div>
     </section>
     <section class="panel" id="razdatka" aria-label="Раздатка">
-      <div class="sheet-picker" role="group" aria-label="Листы раздатки">
+      <div class="sheet-picker" hidden role="group" aria-label="Листы раздатки">
         <button type="button" data-sheet="tasks" aria-controls="task-sheet" aria-pressed="true">Задания</button>
-        <button type="button" data-sheet="strips" aria-controls="strip-sheet" aria-pressed="false">Поля</button>
+        <button type="button" data-sheet="strips" aria-controls="strip-sheet" aria-pressed="false">Выкройка</button>
       </div>
       <div class="spread">
         <section class="sheet tasks" id="task-sheet" aria-label="Задания"><article class="step" id="shag-1">
-      <h2 tabindex="-1"><span class="num">1</span>Откуда придёт свет?</h2>
+      <h2 tabindex="-1"><span class="num">1</span>А. Первый ход</h2>
       <div class="body">
-        <img class="drawing" src="first.svg" alt="Чистое поле 3 на 3. Нули сверху слева и в центре. Рамка выделяет верхнюю среднюю клетку." loading="lazy">
-        <div class="copy"><ul class="actions"><li>Рисуй лампы кружками в белых клетках. Лампа освещает свою клетку и светит влево, вправо, вверх и вниз до чёрной клетки или края.</li><li>Освети все белые клетки. Лампы не должны освещать друг друга.</li><li>Число на чёрной клетке показывает, сколько ламп стоит в соседних по стороне клетках.</li><li>Поставь крестики в белых клетках, соседних с нулями по стороне.</li><li>Назови все места, откуда лампа осветит клетку в рамке. Проверь и саму клетку в рамке.</li><li>Где можно поставить лампу?</li></ul></div>
+        <img class="drawing" src="show.png" alt="Чистая сетка 5×5 из рисунка 1 статьи FUN 2016." loading="lazy">
+        <div class="copy"><ul class="actions"><li>Рисуй лампы кружками в белых клетках. Лампа освещает свою клетку и светит влево, вправо, вверх и вниз до тёмной клетки или края.</li><li>Освети все белые клетки. Лампы не должны освещать друг друга.</li><li>Число на тёмной клетке показывает, сколько ламп стоит в соседних по стороне клетках.</li><li>Найди четвёрку. Покажи клетки, которые граничат с ней по сторонам. Где обязаны стоять лампы?</li><li>Поставь эти лампы и проведи пальцем по лучам. Отметь крестиком белого соседа двойки, до которого уже дошёл свет. Крестик запрещает новую лампу, свет через него проходит. Найди места для двух следующих ламп.</li><li>Найди белую клетку без света под нулём. Проверь саму клетку, затем все места, откуда в неё может дойти свет. Где ещё можно поставить лампу?</li></ul></div>
       </div>
-    </article>
+    <p class="publisher">X. Bultel, J. Dreier, J.-G. Dumas, P. Lafourcade · FUN 2016, рис. 1 · левая часть<br><a href="https://doi.org/10.4230/LIPIcs.FUN.2016.8">Physical Zero-Knowledge Proofs for Akari, Takuzu, Kakuro and KenKen</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p></article>
 <article class="step" id="shag-2">
-      <h2 tabindex="-1"><span class="num">2</span>Вторая лампа</h2>
-      <details class="first-move">
-        <summary>Сверить первый ход</summary>
-        <div class="body">
-          <img class="drawing" src="next.svg" alt="Первая лампа справа сверху. Жёлтым показаны освещённые клетки. Пунктир вокруг средней левой клетки, где света пока нет.">
-          <div class="copy"><ul class="actions"><li>Верхняя средняя клетка получает свет от лампы справа.</li><li>Проведи пальцем от лампы по жёлтым клеткам. Свет проходит через крестик.</li><li>Теперь освети клетку в рамке. Где поставишь вторую лампу?</li><li>Проверь, что все белые клетки освещены, числа соблюдены и лампы не освещают друг друга.</li></ul></div>
-        </div>
-      </details>
-    </article>
+      <h2 tabindex="-1"><span class="num">2</span>Б. Самостоятельный старт</h2>
+      <div class="body">
+        
+        <div class="copy"><ul class="actions"><li>Задача № 1 в верхнем левом углу. Найди число, у которого все белые соседи нужны для ламп.</li><li>Проверь, что свет дошёл до всех белых клеток, числа выполнены и лампы друг друга не освещают.</li></ul></div>
+      </div>
+    <p class="publisher"><a href="https://files.krazydad.com/akari/sfiles/AKARI_8x8_v1_b001.pdf#page=1">Открыть издательский лист</a></p></article>
 <article class="step" id="shag-3">
-      <h2 tabindex="-1"><span class="num">3</span>Ход на новом поле</h2>
+      <h2 tabindex="-1"><span class="num">3</span>В. Связь подсказок</h2>
       <div class="body">
-        <img class="drawing" src="transfer.svg" alt="Чистое поле № 3 размером 4 на 4. Нули во второй клетке верхней строки и в правом нижнем углу." loading="lazy">
-        <div class="copy"><ul class="actions"><li>Поле № 3. Поставь крестики у нулей. Выбери белую клетку без света. Если её может осветить лампа из одного места, поставь там лампу.</li><li>Если трудно начать, возьми поле № 2.</li></ul></div>
+        
+        <div class="copy"><ul class="actions"><li>Задача № 3 в нижнем левом углу. После первых ламп отмечай, какие места у других чисел стали недоступны.</li><li>Проверь, что свет дошёл до всех белых клеток, числа выполнены и лампы друг друга не освещают.</li></ul></div>
       </div>
-    </article>
+    <p class="publisher"><a href="https://files.krazydad.com/akari/sfiles/AKARI_8x8_v1_b050.pdf#page=1">Открыть издательский лист</a></p></article>
 <article class="step" id="shag-4">
-      <h2 tabindex="-1"><span class="num">4</span>Две двойки</h2>
+      <h2 tabindex="-1"><span class="num">4</span>Г. Вызов</h2>
       <div class="body">
-        <img class="drawing" src="clues.svg" alt="Чистое поле № 5 размером 5 на 5. Двойки в верхнем левом углу и во второй клетке четвёртой строки." loading="lazy">
-        <div class="copy"><ul class="actions"><li>Поле № 5. Поставь две лампы рядом с угловой двойкой и проследи их свет.</li><li>Отметь освещённых соседей второй двойки. Где теперь можно поставить лампы?</li></ul></div>
+        
+        <div class="copy"><ul class="actions"><li>Задача № 3 в нижнем левом углу. Ищи клетку, которая получит свет при любом допустимом выборе ламп у числа.</li><li>Проверь, что свет дошёл до всех белых клеток, числа выполнены и лампы друг друга не освещают.</li></ul></div>
       </div>
-    <details class="more-fields"><summary>Поля для продолжения</summary><p>В поле № 8 делай вынужденные ходы. Когда они закончатся, проверь одну догадку на копии поля. При противоречии исключи её.</p><ul><li><a href="https://logic-masters.de/Raetselportal/Raetsel/zeigen.php?chlang=en&amp;id=0002PN">Очень лёгкое по шкале портала · JonaS2010</a></li><li><a href="https://logic-masters.de/LM/2022/dokumente/LM2022_Quali_Anleitungen.pdf#page=13">Средняя ступень · Roland Voigt, пример 6×6</a></li><li><a href="https://www.janko.at/Raetsel/Akari/876.a.htm">Сложное продолжение · Sakuhina, 16×16</a></li></ul></details></article></section>
-        <section class="sheet strip-sheet" id="strip-sheet" aria-label="Поля">
-          <picture><source media="(max-width: 760px)" srcset="fields-phone.svg"><img class="strips" src="razvertka.svg" alt="Поля № 2–8 для самостоятельной работы. Рядом с номером каждого поля указана ступень."></picture>
+    <p class="publisher"><a href="https://files.krazydad.com/akari/sfiles/AKARI_8x8_v1_b100.pdf#page=1">Открыть издательский лист</a></p></article></section>
+        <section class="sheet strip-sheet" hidden id="strip-sheet" aria-label="Полосы для вырезания">
+          
         </section>
       </div>
     </section>
@@ -264,6 +260,7 @@
       }
       sheetButtons.forEach(button => button.addEventListener('click', () => chooseSheet(button.dataset.sheet, true)));
       spread.addEventListener('touchstart', event => {
+        return;
         touchStart = mobile.matches && event.touches.length === 1 && (window.visualViewport?.scale ?? 1) < 1.05
           ? event.touches[0] : null;
       }, {passive:true});
@@ -313,18 +310,6 @@
       window.addEventListener('hashchange', () => update(true));
       update(false);
     })();
-  </script>
-<script>
-    const overviewPanel = document.querySelector('#ekran');
-    const firstMove = document.querySelector('.first-move');
-    firstMove.addEventListener('toggle', () => {
-      if (firstMove.open && matchMedia('(max-width: 760px)').matches) {
-        firstMove.closest('.step').scrollIntoView({block: 'start'});
-      }
-    });
-    new MutationObserver(() => {
-      if (!overviewPanel.hidden) firstMove.open = false;
-    }).observe(overviewPanel, {attributes: true, attributeFilter: ['hidden']});
   </script>
 </body>
 </html>

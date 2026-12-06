@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Проведи одну петлю по дорожкам Ярмарки.">
+  <meta name="description" content="Собери одну петлю и проверь весь маршрут пальцем.">
   <title>Замкнутые маршруты · Ярмарка</title>
   <style>
     :root {
@@ -112,8 +112,19 @@
       .step .body .drawing { height: min(100%, 12rem); min-height: 0; margin: 0; aspect-ratio: auto; }
     }
     :root { --accent: #795025; --wash: #f8f2e7; }
+    @media (min-width: 761px) and (min-height: 600px) {
+      .grid { grid-template-rows: repeat(1, minmax(0, 1fr)); }
+      .tasks { grid-template-rows: repeat(1, minmax(0, 1fr)); }
+    }
+    .grid { grid-template-columns: 1fr; }
     .spread { grid-template-columns: minmax(0, 1fr); max-width: 57rem; }
-  </style>
+  
+    .glance { display: flex; flex-direction: column; }
+    .glance .tile { height: auto; min-height: 0; flex: 1 1 auto; }
+    .drawing-credit { margin: .25rem 0 0; font: 400 .76rem/1.35 var(--sans); color: var(--muted); }
+    .drawing-credit a { color: var(--accent); text-decoration: underline; text-underline-offset: .12em; }
+    .credited-drawing { min-width: 0; margin: 0; }
+</style>
   <link rel="stylesheet" href="../../station-preview.css">
   <link rel="stylesheet" href="../../catalog.css">
 </head>
@@ -161,35 +172,12 @@
     <section class="panel" id="ekran" aria-label="Обзор">
       <div class="grid"><article class="glance">
       <a class="tile" href="#shag-1">
-        <h2><span class="num">1</span>Угол</h2>
-        <img class="drawing" src="ugol.svg" alt="">
-        <p class="action-cue">Рассмотри две стороны у отмеченной точки.</p>
-        
-      </a>
-    </article>
-<article class="glance">
-      <a class="tile" href="#shag-2">
-        <h2><span class="num">2</span>Первый ход</h2>
-        <img class="drawing" src="probnoe.svg" alt="">
-        <p class="action-cue">Начни с одной отметки.</p>
-        
-      </a>
-    </article>
-<article class="glance">
-      <a class="tile" href="#shag-3">
-        <h2><span class="num">3</span>Проба обходом</h2>
-        <img class="drawing" src="proba.svg" alt="">
+        <h2><span class="num">1</span>Проверь чужой ход</h2>
+        <img class="drawing" src="proba.png" alt="">
         <p class="action-cue">Выбери точку для обхода.</p>
         
       </a>
-    </article>
-<article class="glance">
-      <a class="tile" href="#shag-4">
-        <h2><span class="num">4</span>Новый ход</h2>
-        <img class="drawing" src="perenos.svg" alt="">
-        <p class="action-cue">Покажи, что подсказала первая отметка.</p>
-        
-      </a>
+      <p class="drawing-credit">Источник: <a href="https://commons.wikimedia.org/wiki/File:Slitherlink-example.png">GLmathgrant, ред. Axenicely / Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · добавлена разметка</p>
     </article></div>
     </section>
     <section class="panel" id="razdatka" aria-label="Раздатка">
@@ -199,31 +187,10 @@
       </div>
       <div class="spread">
         <section class="sheet tasks" id="task-sheet" aria-label="Задания"><article class="step" id="shag-1">
-      <h2 tabindex="-1"><span class="num">1</span>Угол</h2>
+      <h2 tabindex="-1"><span class="num">1</span>Проверь чужой ход</h2>
       <div class="body">
-        <img class="drawing" src="ugol.svg" alt="Два ряда клеток. Вверху 1 и 1, внизу 3 и 3. Обведена нижняя левая точка." loading="lazy">
-        <div class="copy"><ul class="actions"><li>Соедини соседние точки в одну петлю. Веди линии по горизонтали или по вертикали, без пересечений и ответвлений.</li><li>Число в клетке показывает, сколько её сторон входит в петлю. У пустых клеток число сторон свободное.</li><li>Сколько сторон у отмеченной точки войдёт в петлю? Объясни.</li></ul></div>
-      </div>
-    </article>
-<article class="step" id="shag-2">
-      <h2 tabindex="-1"><span class="num">2</span>Первый ход</h2>
-      <div class="body">
-        <img class="drawing" src="probnoe.svg" alt="Поле из трёх рядов по три клетки. Ноль в середине верхнего ряда, тройка в центре." loading="lazy">
-        <div class="copy"><ul class="actions"><li>Проведи сторону или поставь крестик там, где петля не пройдёт.</li><li>Покажи следующий ход и объясни, как помогла первая отметка.</li></ul></div>
-      </div>
-    </article>
-<article class="step" id="shag-3">
-      <h2 tabindex="-1"><span class="num">3</span>Проба обходом</h2>
-      <div class="body">
-        <img class="drawing" src="proba.svg" alt="Поле четыре на четыре с проведёнными толстыми линиями. Выделена пустая клетка во втором ряду и третьем столбце." loading="lazy">
-        <div class="copy"><ul class="actions"><li>Сверь числа. Веди пальцем по толстой линии до возврата к старту. Все линии вошли в обход?</li><li>Сколько обходов будет, если заменить две толстые стороны выделенной клетки двумя другими?</li><li>Перечеркни толстые стороны этой клетки, проведи две другие. Обойди маршрут без перечёркнутых сторон. Снова сверь числа.</li></ul></div>
-      </div>
-    </article>
-<article class="step" id="shag-4">
-      <h2 tabindex="-1"><span class="num">4</span>Новый ход</h2>
-      <div class="body">
-        <img class="drawing" src="perenos.svg" alt="Чистое поле 3 на 3. Верхний ряд: 0, 2, пустая клетка. Средний: 1, пустая клетка, 1. Нижний: 0, пустая клетка, 3." loading="lazy">
-        <div class="copy"><ul class="actions"><li>Объясни первый ход. Покажи, какую ещё сторону теперь можно провести или вычеркнуть.</li><li>Когда закончишь, сверь числа и обойди все проведённые линии за один круг.</li></ul></div>
+        <figure class="credited-drawing"><img class="drawing" src="proba.png" alt="Поле GLmathgrant с проведёнными толстыми линиями и выделенной клеткой у правого края." loading="lazy"><figcaption class="drawing-credit">Источник: <a href="https://commons.wikimedia.org/wiki/File:Slitherlink-example.png">GLmathgrant, ред. Axenicely / Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> · добавлена разметка</figcaption></figure>
+        <div class="copy"><ul class="actions"><li>Вернись к рисунку после печатного поля № 2. Покажи клетку с цифрой и пересчитай её толстые стороны.</li><li>Выбери точку на линии. Веди палец до возврата в неё. Есть линии, по которым ты не прошёл?</li><li>Предскажи результат замены верха и низа выделенной клетки боковыми сторонами.</li><li>Перечеркни верх и низ, проведи боковые. Пропуская перечёркнутые стороны, пройди все линии одним обходом. Сверь цифры.</li><li>Чистый перенос — поле № 4 на бумаге.</li></ul></div>
       </div>
     </article></section>
         <section class="sheet strip-sheet" hidden id="strip-sheet" aria-label="Полосы для вырезания">
@@ -267,7 +234,7 @@
       chooseSheet('tasks');
       function update(scroll) {
         const hash = location.hash;
-        const isStep = /^#shag-[1-4]$/.test(hash);
+        const isStep = /^#shag-[1-1]$/.test(hash);
         const showHandout = isStep || hash === '#razdatka' || hash === '#instrukciya';
         overview.hidden = showHandout;
         handout.hidden = !showHandout;
