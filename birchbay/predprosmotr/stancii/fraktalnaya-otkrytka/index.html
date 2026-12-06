@@ -112,10 +112,13 @@
       .step .body .drawing { height: min(100%, 12rem); min-height: 0; margin: 0; aspect-ratio: auto; }
     }
     :root { --accent: #50446f; --wash: #f0edf5; }
+    .body.text-only { grid-template-columns: minmax(0, 1fr); }
+    @media (min-width: 761px) and (min-height: 600px) {
+      .tasks { grid-template-rows: auto auto minmax(0, 1fr) auto; }
+      .step .body.text-only { flex: none; grid-template-rows: auto; }
+    }
   </style>
 <style>
-.step .body:not(:has(.drawing)) { grid-template-columns: 1fr; }
-.tile:not(:has(.drawing)) { justify-content: center; }
 @media (min-width: 761px) and (min-height: 600px) {
   .spread { height: auto; min-height: var(--work-height); }
   .tasks { grid-template-rows: none; }
@@ -212,14 +215,14 @@
       <div class="spread">
         <section class="sheet tasks" id="task-sheet" aria-label="Задания"><article class="step" id="shag-1">
       <h2 tabindex="-1"><span class="num">1</span>Надрежь сложенный лист</h2>
-      <div class="body">
+      <div class="body text-only">
         
         <div class="copy"><ul class="actions"><li>Сложи лист по самому длинному пунктиру метками наружу.</li><li>Режь от сгиба по двум линиям 1 через оба слоя. Каждый надрез доведи до пересечения с коротким пунктиром.</li></ul></div>
       </div>
     </article>
 <article class="step" id="shag-2">
       <h2 tabindex="-1"><span class="num">2</span>Сделай ступеньку</h2>
-      <div class="body">
+      <div class="body text-only">
         
         <div class="copy"><ul class="actions"><li>Перегни бумагу между надрезами по пунктиру и верни на место.</li><li>Приоткрой лист. Вдави внутрь участок длинного сгиба между надрезами.</li><li>Сомкни открытку, прогладь сгибы и снова открой. Покажи первую ступеньку.</li></ul></div>
       </div>
@@ -233,7 +236,7 @@
     </article>
 <article class="step" id="shag-4">
       <h2 tabindex="-1"><span class="num">4</span>Раскрой и сравни</h2>
-      <div class="body">
+      <div class="body text-only">
         
         <div class="copy"><ul class="actions"><li>Приоткрой лист. В каждом месте с короткими надрезами выверни бумагу между ними внутрь.</li><li>Раскрой открытку и проверь прогноз.</li><li>Медленно сомкни открытку и проследи за сгибами у коротких надрезов.</li><li>На закрытой открытке сравни длины надрезов. На открытой измерь ступеньки поперёк, от одного бокового края до другого.</li></ul><p class="prompt observe">Где начать следующий повтор и сколько ступенек он добавит?</p></div>
       </div>

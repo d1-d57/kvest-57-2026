@@ -111,10 +111,12 @@
       .step .body { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr); }
       .step .body .drawing { height: min(100%, 12rem); min-height: 0; margin: 0; aspect-ratio: auto; }
     }
-  
-    .body:has(> .copy:only-child) { grid-template-columns: minmax(0, 1fr); }
-    .tile:not(:has(> .drawing)) { justify-content: center; }
-</style>
+    .body.text-only { grid-template-columns: minmax(0, 1fr); }
+    @media (min-width: 761px) and (min-height: 600px) {
+      .tasks { grid-template-rows: auto minmax(0, 1fr) auto minmax(0, 1fr); }
+      .step .body.text-only { flex: none; grid-template-rows: auto; }
+    }
+  </style>
   <link rel="stylesheet" href="../../station-preview.css">
   <link rel="stylesheet" href="../../catalog.css">
 </head>
@@ -166,6 +168,7 @@
       <div class="grid"><article class="glance">
       <a class="tile" href="#shag-1">
         <h2><span class="num">1</span>Сложи два квадрата</h2>
+        
         <p class="action-cue">Левый край к правому, затем нижний к верхнему.</p>
         <p class="prompt caption">На двух листах будет поровну следов выреза?</p>
       </a>
@@ -181,6 +184,7 @@
 <article class="glance">
       <a class="tile" href="#shag-3">
         <h2><span class="num">3</span>Новый угол</h2>
+        
         <p class="action-cue">После сравнения А и Б выбери задание 3 или 4.</p>
         <p class="prompt caption">Сколько вырезов увидишь на целом листе и где?</p>
       </a>
@@ -202,7 +206,8 @@
       <div class="spread">
         <section class="sheet tasks" id="task-sheet" aria-label="Задания"><article class="step" id="shag-1">
       <h2 tabindex="-1"><span class="num">1</span>Сложи два квадрата</h2>
-      <div class="body">
+      <div class="body text-only">
+        
         <div class="copy"><p class="prompt prediction">На двух листах будет поровну следов выреза?</p><ul class="actions"><li>Возьми два квадрата 16 × 16 см с двусторонней сеткой. На каждом приложи левый край к правому, затем нижний к верхнему.</li></ul><p class="prompt observe">Сгибы слева и снизу. Сверху и справа слои расходятся</p></div>
       </div>
     </article>
@@ -215,7 +220,8 @@
     </article>
 <article class="step" id="shag-3">
       <h2 tabindex="-1"><span class="num">3</span>Новый угол</h2>
-      <div class="body">
+      <div class="body text-only">
+        
         <div class="copy"><p class="prompt prediction">Сколько вырезов увидишь на целом листе и где?</p><ul class="actions"><li>Сложи новый квадрат так же. Отметь В справа вверху.</li><li>Нарисуй прогноз. Прорежь все слои по двум сторонам клетки внутри стопки.</li></ul><p class="prompt observe">Разверни и сверь с прогнозом</p></div>
       </div>
     </article>

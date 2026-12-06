@@ -117,9 +117,12 @@
       .tasks { grid-template-rows: repeat(5, minmax(0, 1fr)); }
     }
     .spread { grid-template-columns: minmax(0, 1fr); max-width: 57rem; }
-  
-    .body:not(:has(.drawing)) { grid-template-columns: 1fr; }
-    </style>
+    .body.text-only { grid-template-columns: minmax(0, 1fr); }
+    @media (min-width: 761px) and (min-height: 600px) {
+      .tasks { grid-template-rows: auto minmax(0, 1fr) auto minmax(0, 1fr) auto; }
+      .step .body.text-only { flex: none; grid-template-rows: auto; }
+    }
+  </style>
   <link rel="stylesheet" href="../../station-preview.css">
   <link rel="stylesheet" href="../../catalog.css">
 </head>
@@ -217,7 +220,7 @@
       <div class="spread">
         <section class="sheet tasks" id="task-sheet" aria-label="Задания"><article class="step" id="shag-1">
       <h2 tabindex="-1"><span class="num">1</span>Начни с прогноза</h2>
-      <div class="body">
+      <div class="body text-only">
         
         <div class="copy"><ul class="actions"><li>Найди палочку с меткой и проведи по ней пальцем. Запиши догадку: какой будет ширина башни сверху, посередине и снизу?</li></ul></div>
       </div>
@@ -231,7 +234,7 @@
     </article>
 <article class="step" id="shag-3">
       <h2 tabindex="-1"><span class="num">3</span>Проверь догадку</h2>
-      <div class="body">
+      <div class="body text-only">
         
         <div class="copy"><ul class="actions"><li>Сбоку сравни расстояние между краями сверху, посередине и снизу. Медленно поворачивай башню и следи за шириной. Проверь пальцем, осталась ли палочка с меткой прямой.</li></ul></div>
       </div>
@@ -245,7 +248,7 @@
     </article>
 <article class="step" id="shag-5">
       <h2 tabindex="-1"><span class="num">5</span>Верни ряд на поднос</h2>
-      <div class="body">
+      <div class="body text-only">
         
         <div class="copy"><ul class="actions"><li>Попроси ведущего придержать края. Сними две резинки, которыми ты замкнул ряд. Разложи его на подносе и проверь, что остальные резинки держат палочки на своих местах.</li></ul></div>
       </div>

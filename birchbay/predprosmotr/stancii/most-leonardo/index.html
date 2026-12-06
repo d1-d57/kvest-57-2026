@@ -113,6 +113,11 @@
     }
     :root { --accent: #8f431d; --wash: #f8f0e5; }
     .spread { grid-template-columns: minmax(0, 1fr); max-width: 57rem; }
+    .body.text-only { grid-template-columns: minmax(0, 1fr); }
+    @media (min-width: 761px) and (min-height: 600px) {
+      .tasks { grid-template-rows: auto auto minmax(0, 1fr) auto; }
+      .step .body.text-only { flex: none; grid-template-rows: auto; }
+    }
   </style>
 <style>@media screen and (min-width: 761px) {
   #razdatka .spread { height: auto; }
@@ -212,14 +217,14 @@
       <div class="spread">
         <section class="sheet tasks" id="task-sheet" aria-label="Задания"><article class="step" id="shag-1">
       <h2 tabindex="-1"><span class="num">1</span>Найдите открытый край</h2>
-      <div class="body">
+      <div class="body text-only">
         
         <div class="copy"><ul class="actions"><li>Посмотрите на мост сбоку. Где он касается подноса?</li><li>Мост будем достраивать справа. Найдите крайнюю поперечину на этом конце. Покажите два конца, которые выходят из-под неё.</li></ul></div>
       </div>
     </article>
 <article class="step" id="shag-2">
       <h2 tabindex="-1"><span class="num">2</span>Сделайте прогноз</h2>
-      <div class="body">
+      <div class="body text-only">
         
         <div class="copy"><ul class="actions"><li>Ведущий придерживает правый край готового моста у старой крайней поперечины. Положите по новой палочке снаружи от каждого выступающего конца, параллельно старым палочкам. Ближние концы новых палочек положите поверх старой крайней поперечины.</li><li>Оставьте третью палочку на подносе. Представьте её поверх всех четырёх концов. Сможет ли она подпереть старые концы снизу?</li></ul></div>
       </div>
@@ -233,7 +238,7 @@
     </article>
 <article class="step" id="shag-4">
       <h2 tabindex="-1"><span class="num">4</span>Объясните результат</h2>
-      <div class="body">
+      <div class="body text-only">
         
         <div class="copy"><ul class="actions"><li>У каждого конца новой поперечины покажите на ближайших пересечениях, какая палочка на какую опирается. Сравните с прогнозом.</li><li>Если успеете, выберите один конец новой поперечины. Начните со старой крайней поперечины и переходите к палочке, которая лежит на предыдущей. Куда приведёт эта цепочка?</li></ul></div>
       </div>

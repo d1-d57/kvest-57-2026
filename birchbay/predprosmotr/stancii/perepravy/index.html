@@ -113,9 +113,14 @@
     }
     :root { --accent: #604623; --wash: #f5f0e2; }
     .spread { grid-template-columns: minmax(0, 1fr); max-width: 57rem; }
-      .body > .copy:only-child { grid-column: 1 / -1 }
-    .tile > h2 + .action-cue { margin-top: .55rem }
+    .body.text-only { grid-template-columns: minmax(0, 1fr); }
+    @media (min-width: 761px) and (min-height: 600px) {
+      .tasks { grid-template-rows: auto auto minmax(0, 1fr) auto; }
+      .step .body.text-only { flex: none; grid-template-rows: auto; }
+    }
+      .tile > h2 + .action-cue { margin-top: .55rem }
     .field-link { padding-inline: .25rem; font-size: .8rem; white-space: nowrap }
+    .station-sources { margin: .5rem 0 1rem; font-size: .85rem }
   </style>
   <link rel="stylesheet" href="../../station-preview.css">
   <link rel="stylesheet" href="../../catalog.css">
@@ -207,16 +212,16 @@
       <div class="spread">
         <section class="sheet tasks" id="task-sheet" aria-label="Задания"><article class="step" id="shag-1">
       <h2 tabindex="-1"><span class="num">1</span>Два путника и одна лодка</h2>
-      <div class="body">
+      <div class="body text-only">
         
         <div class="copy"><ul class="actions"><li>Двое путников подошли к реке. У берега одна лодка, в ней помещается только один человек. Оба путника смогли перебраться каждый на другой берег.</li><li>Пустая лодка не плывёт. Записывайте, кто плывёт и куда.</li><li>Как это удалось? Поставьте фишки и разыграйте переправу.</li></ul></div>
       </div>
     </article>
 <article class="step" id="shag-2">
       <h2 tabindex="-1"><span class="num">2</span>Кто поместится в лодку?</h2>
-      <div class="body">
+      <div class="body text-only">
         
-        <div class="copy"><ul class="actions"><li>Кристофер Робин и двое его друзей хотят перебраться с левого берега на правый. Они весят 35, 40 и 50 кг. Лодка выдерживает не больше 80 кг.</li><li>Выпишите три возможные пары пассажиров и проверьте суммы. Переправьте всех. Объясните, хватит ли трёх рейсов.</li></ul></div>
+        <div class="copy"><ul class="actions"><li>Кристофер Робин и двое его друзей хотят перебраться с левого берега на правый. Они весят 35, 40 и 50 кг. Лодка выдерживает не больше 80 кг.</li><li>Пустая лодка не плывёт. Считайте рейсы в обе стороны.</li><li>Выпишите три возможные пары пассажиров и проверьте суммы. Переправьте всех. Объясните, хватит ли трёх рейсов.</li></ul></div>
       </div>
     </article>
 <article class="step" id="shag-3">
@@ -228,7 +233,7 @@
     </article>
 <article class="step" id="shag-4">
       <h2 tabindex="-1"><span class="num">6</span>Кто гребёт?</h2>
-      <div class="body">
+      <div class="body text-only">
         
         <div class="copy"><ul class="actions"><li>Шесть лямзиков стоят на левом берегу. Они весят 1, 2, 3, 4, 5 и 6 кг. Лодка выдерживает не больше 6 кг. В рейсе гребёт один из тех, кто в лодке. Каждый лямзик может грести не больше двух рейсов. После каждого рейса все выходят на берег. Между рейсами участники ждут у причалов.</li><li>Переправьте всех. В каждом рейсе отмечайте, кто гребёт.</li></ul></div>
       </div>
@@ -238,6 +243,7 @@
         </section>
       </div>
     </section>
+  <p class="station-sources"><a href="sources-public.html">Источники задач</a></p>
   </main>
   <script>
     (() => {
