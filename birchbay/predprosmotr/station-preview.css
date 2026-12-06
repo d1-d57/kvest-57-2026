@@ -1,7 +1,7 @@
 .quarter { text-decoration: none; }
 .quarter:hover, .quarter:focus-visible { text-decoration: underline; }
 
-@media (min-width: 761px) and (max-height: 700px) {
+@media (min-width: 761px) and (max-height: 700px), (min-width: 1100px) {
   .spread {
     height: auto;
     min-height: var(--work-height, 0);
@@ -11,6 +11,10 @@
   .step .body .drawing {
     aspect-ratio: 30 / 13;
     height: auto;
-    max-height: 9rem;
+    max-height: 12rem;
   }
+}
+
+@media (min-width: 761px) and (max-height: 700px) {
+  .step .body .drawing { max-height: 9rem; }
 }

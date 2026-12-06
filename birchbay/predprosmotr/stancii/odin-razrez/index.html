@@ -114,8 +114,35 @@
     :root { --accent: #20616b; --wash: #eff6f6; }
   </style>
   <link rel="stylesheet" href="../../station-preview.css">
+  <link rel="stylesheet" href="../../catalog.css">
 </head>
 <body>
+  <aside class="review-menu">
+    <details class="review-disclosure" open>
+      <summary>Станции</summary>
+      <div class="review-pane">
+        <nav class="review-groups" aria-label="Станции по локациям"><div class="review-district" role="group" aria-label="Ярмарка"><p class="review-district-title">Ярмарка<small>Головоломки</small></p><a href="../shikaku/index.html">Сикаку</a><a href="../akari/index.html">Акари</a><a href="../zamknutye-marshruty/index.html">Замкнутые маршруты</a></div><div class="review-district" role="group" aria-label="Караван-сарай"><p class="review-district-title">Караван-сарай<small>Игры</small></p><a href="../krestiki-noliki/index.html">Крестики-нолики 9×9</a><a href="../chernaya-dyra/index.html">Чёрная дыра</a><a href="../tochki-i-kvadraty/index.html">Точки и квадраты</a></div><div class="review-district" role="group" aria-label="Старый город"><p class="review-district-title">Старый город<small>Задачи</small></p><a href="../perepravy/index.html">Переправы</a></div><div class="review-district" role="group" aria-label="Фабричный двор"><p class="review-district-title">Фабричный двор<small>Конструкции</small></p><a href="../most-leonardo/index.html">Мост Леонардо</a><a href="../giperboloid/index.html">Гиперболоид</a></div><div class="review-district" role="group" aria-label="Магические мастерские"><p class="review-district-title">Магические мастерские<small>Сгибы и разрезы</small></p><a href="../snezhinki/index.html">Снежинки</a><a href="../odin-razrez/index.html" aria-current="page">Одним прямым разрезом</a></div><div class="review-district" role="group" aria-label="Чердаки дворца"><p class="review-district-title">Чердаки дворца<small>Бумажные модели</small></p><a href="../miura/index.html">Инженерное оригами</a><a href="../fraktalnaya-otkrytka/index.html">Фрактальная открытка</a><a href="../balansiruyushchaya-ptica/index.html">Балансирующая птица</a></div></nav>
+        <nav class="review-materials" aria-label="Материалы текущей станции"><a href="materialy/list.pdf">Лист А4</a><a href="materialy/doska.pdf">Доска</a><a href="materialy/pole.pdf">Выкройка</a></nav>
+      </div>
+    </details>
+  </aside>
+  <script>
+    (() => {
+      const menu = document.querySelector(".review-disclosure");
+      const desktop = matchMedia("(min-width: 1100px)");
+      const fit = () => { menu.open = desktop.matches; };
+      fit();
+      desktop.addEventListener("change", fit);
+      addEventListener("pagehide", fit);
+      menu.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !desktop.matches && menu.open) {
+          menu.open = false;
+          menu.querySelector("summary").focus();
+        }
+      });
+    })();
+  </script>
+
   <header class="masthead">
     <div class="shell header-row">
       <h1><a id="home" href="./">Одним прямым разрезом</a></h1>
