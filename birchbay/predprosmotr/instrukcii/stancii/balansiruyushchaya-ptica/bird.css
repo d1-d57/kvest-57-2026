@@ -33,12 +33,13 @@
 .bend-inset {
   position: absolute;
   top: .2rem;
-  left: 56%;
+  left: 51%;
   translate: -50% 0;
   width: min(13%, 5.5rem);
   aspect-ratio: 300 / 181;
   mix-blend-mode: multiply;
 }
+#ekran .beak-figure > img { object-position: center bottom; }
 #ekran .bend-inset svg { mix-blend-mode: normal; }
 #ekran .result-figure { padding: .28rem 1rem; }
 .fold-arrow, .fold-line { fill: none; stroke-width: 5; stroke-linecap: round; }
@@ -60,6 +61,6 @@
   #ekran .wings-figure { grid-template-rows: auto; }
   .wing-states { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
   .wing-states > div { grid-template-rows: 6rem; }
-  #ekran .beak-figure { grid-template-rows: clamp(10rem, 53vw, 12.75rem); }
+  #ekran .beak-figure { grid-template-rows: clamp(8.5rem, 44vw, 11rem); }
   .strip-sheet .strips { height: auto; }
 }
