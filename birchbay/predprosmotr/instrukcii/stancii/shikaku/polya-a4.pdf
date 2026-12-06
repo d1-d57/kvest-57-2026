@@ -17,7 +17,7 @@ endobj
 endobj
 4 0 obj
 <<
-/Contents 8 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 7 0 R /Resources <<
+/Contents 9 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 8 0 R /Resources <<
 /Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >> /Rotate 0 /Trans <<
 
@@ -27,21 +27,31 @@ endobj
 endobj
 5 0 obj
 <<
-/PageMode /UseNone /Pages 7 0 R /Type /Catalog
+/Contents 10 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 8 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 /Trans <<
+
+>> 
+  /Type /Page
 >>
 endobj
 6 0 obj
 <<
-/Author (AZTest \(puzzles\); School No. 57 \(layout\)) /CreationDate (D:20000101000000+00'00') /Creator (anonymous) /Keywords () /ModDate (D:20000101000000+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
-  /Subject (Educational handout. Source: https://aztest.org/static/main/logic/booklets/shikaku-sample-booklet.pdf; puzzle nos. 1, 6, 8, 25.) /Title (Shikaku - AZTest - School 57 A4) /Trapped /False
+/PageMode /UseNone /Pages 8 0 R /Type /Catalog
 >>
 endobj
 7 0 obj
 <<
-/Count 1 /Kids [ 4 0 R ] /Type /Pages
+/Author (AZTest \(puzzles\); School No. 57 \(layout\)) /CreationDate (D:20000101000000+00'00') /Creator (anonymous) /Keywords () /ModDate (D:20000101000000+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (Educational handout. Source: https://aztest.org/static/main/logic/booklets/shikaku-sample-booklet.pdf; puzzle nos. 1, 6, 8, 25, 3, 11, 20, 28.) /Title (Shikaku - AZTest - School 57 A4) /Trapped /False
 >>
 endobj
 8 0 obj
+<<
+/Count 2 /Kids [ 4 0 R 5 0 R ] /Type /Pages
+>>
+endobj
+9 0 obj
 <<
 /Length 4135
 >>
@@ -160,27 +170,163 @@ BT 1 0 0 1 514.6465 157.6025 Tm (2) Tj T* ET
  
 endstream
 endobj
+10 0 obj
+<<
+/Length 4808
+>>
+stream
+1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
+.57 .57 .57 RG
+.510236 w
+n 79.37008 694.4882 m 79.37008 439.3701 l S
+n 28.34646 643.4646 m 283.4646 643.4646 l S
+n 130.3937 694.4882 m 130.3937 439.3701 l S
+n 28.34646 592.4409 m 283.4646 592.4409 l S
+n 181.4173 694.4882 m 181.4173 439.3701 l S
+n 28.34646 541.4173 m 283.4646 541.4173 l S
+n 232.4409 694.4882 m 232.4409 439.3701 l S
+n 28.34646 490.3937 m 283.4646 490.3937 l S
+0 0 0 RG
+.96378 w
+n 28.34646 439.3701 255.1181 255.1181 re S
+0 0 0 rg
+BT /F2 16 Tf 19.2 TL ET
+BT 1 0 0 1 202.4811 663.2324 Tm (3) Tj T* ET
+BT 1 0 0 1 49.41027 612.2088 Tm (4) Tj T* ET
+BT 1 0 0 1 100.4339 612.2088 Tm (4) Tj T* ET
+BT 1 0 0 1 151.4575 612.2088 Tm (3) Tj T* ET
+BT 1 0 0 1 253.5048 510.1615 Tm (4) Tj T* ET
+BT 1 0 0 1 100.4339 459.1379 Tm (2) Tj T* ET
+BT 1 0 0 1 151.4575 459.1379 Tm (4) Tj T* ET
+BT 1 0 0 1 253.5048 459.1379 Tm (1) Tj T* ET
+.57 .57 .57 RG
+.510236 w
+n 354.3307 694.4882 m 354.3307 439.3701 l S
+n 311.811 651.9685 m 566.9291 651.9685 l S
+n 396.8504 694.4882 m 396.8504 439.3701 l S
+n 311.811 609.4488 m 566.9291 609.4488 l S
+n 439.3701 694.4882 m 439.3701 439.3701 l S
+n 311.811 566.9291 m 566.9291 566.9291 l S
+n 481.8898 694.4882 m 481.8898 439.3701 l S
+n 311.811 524.4094 m 566.9291 524.4094 l S
+n 524.4094 694.4882 m 524.4094 439.3701 l S
+n 311.811 481.8898 m 566.9291 481.8898 l S
+0 0 0 RG
+.96378 w
+n 311.811 439.3701 255.1181 255.1181 re S
+0 0 0 rg
+BT /F2 16 Tf 19.2 TL ET
+BT 1 0 0 1 456.1819 667.4843 Tm (3) Tj T* ET
+BT 1 0 0 1 328.6229 624.9647 Tm (4) Tj T* ET
+BT 1 0 0 1 541.2213 624.9647 Tm (4) Tj T* ET
+BT 1 0 0 1 413.6622 582.445 Tm (6) Tj T* ET
+BT 1 0 0 1 456.1819 582.445 Tm (5) Tj T* ET
+BT 1 0 0 1 413.6622 539.9253 Tm (6) Tj T* ET
+BT 1 0 0 1 498.7016 539.9253 Tm (3) Tj T* ET
+BT 1 0 0 1 328.6229 497.4056 Tm (2) Tj T* ET
+BT 1 0 0 1 541.2213 497.4056 Tm (3) Tj T* ET
+.57 .57 .57 RG
+.510236 w
+n 60.23622 402.5197 m 60.23622 147.4016 l S
+n 28.34646 370.6299 m 283.4646 370.6299 l S
+n 92.12598 402.5197 m 92.12598 147.4016 l S
+n 28.34646 338.7402 m 283.4646 338.7402 l S
+n 124.0157 402.5197 m 124.0157 147.4016 l S
+n 28.34646 306.8504 m 283.4646 306.8504 l S
+n 155.9055 402.5197 m 155.9055 147.4016 l S
+n 28.34646 274.9606 m 283.4646 274.9606 l S
+n 187.7953 402.5197 m 187.7953 147.4016 l S
+n 28.34646 243.0709 m 283.4646 243.0709 l S
+n 219.685 402.5197 m 219.685 147.4016 l S
+n 28.34646 211.1811 m 283.4646 211.1811 l S
+n 251.5748 402.5197 m 251.5748 147.4016 l S
+n 28.34646 179.2913 m 283.4646 179.2913 l S
+0 0 0 RG
+.96378 w
+n 28.34646 147.4016 255.1181 255.1181 re S
+0 0 0 rg
+BT /F2 16 Tf 19.2 TL ET
+BT 1 0 0 1 103.6229 380.8308 Tm (6) Tj T* ET
+BT 1 0 0 1 71.7331 348.941 Tm (5) Tj T* ET
+BT 1 0 0 1 258.6237 348.941 Tm (12) Tj T* ET
+BT 1 0 0 1 103.6229 317.0513 Tm (6) Tj T* ET
+BT 1 0 0 1 167.4024 317.0513 Tm (6) Tj T* ET
+BT 1 0 0 1 135.5126 253.2717 Tm (3) Tj T* ET
+BT 1 0 0 1 199.2922 253.2717 Tm (2) Tj T* ET
+BT 1 0 0 1 199.2922 221.382 Tm (4) Tj T* ET
+BT 1 0 0 1 39.84334 189.4922 Tm (7) Tj T* ET
+BT 1 0 0 1 71.7331 189.4922 Tm (4) Tj T* ET
+BT 1 0 0 1 231.1819 189.4922 Tm (4) Tj T* ET
+BT 1 0 0 1 199.2922 157.6025 Tm (5) Tj T* ET
+.57 .57 .57 RG
+.510236 w
+n 337.3228 402.5197 m 337.3228 147.4016 l S
+n 311.811 377.0079 m 566.9291 377.0079 l S
+n 362.8346 402.5197 m 362.8346 147.4016 l S
+n 311.811 351.4961 m 566.9291 351.4961 l S
+n 388.3465 402.5197 m 388.3465 147.4016 l S
+n 311.811 325.9843 m 566.9291 325.9843 l S
+n 413.8583 402.5197 m 413.8583 147.4016 l S
+n 311.811 300.4724 m 566.9291 300.4724 l S
+n 439.3701 402.5197 m 439.3701 147.4016 l S
+n 311.811 274.9606 m 566.9291 274.9606 l S
+n 464.8819 402.5197 m 464.8819 147.4016 l S
+n 311.811 249.4488 m 566.9291 249.4488 l S
+n 490.3937 402.5197 m 490.3937 147.4016 l S
+n 311.811 223.937 m 566.9291 223.937 l S
+n 515.9055 402.5197 m 515.9055 147.4016 l S
+n 311.811 198.4252 m 566.9291 198.4252 l S
+n 541.4173 402.5197 m 541.4173 147.4016 l S
+n 311.811 172.9134 m 566.9291 172.9134 l S
+0 0 0 RG
+.96378 w
+n 311.811 147.4016 255.1181 255.1181 re S
+0 0 0 rg
+BT /F2 16 Tf 19.2 TL ET
+BT 1 0 0 1 320.1189 384.0198 Tm (4) Tj T* ET
+BT 1 0 0 1 371.1426 358.508 Tm (6) Tj T* ET
+BT 1 0 0 1 320.1189 332.9962 Tm (4) Tj T* ET
+BT 1 0 0 1 443.23 332.9962 Tm (12) Tj T* ET
+BT 1 0 0 1 422.1662 307.4843 Tm (5) Tj T* ET
+BT 1 0 0 1 371.1426 281.9725 Tm (2) Tj T* ET
+BT 1 0 0 1 545.2772 281.9725 Tm (10) Tj T* ET
+BT 1 0 0 1 422.1662 256.4607 Tm (2) Tj T* ET
+BT 1 0 0 1 396.6544 230.9489 Tm (4) Tj T* ET
+BT 1 0 0 1 545.2772 230.9489 Tm (10) Tj T* ET
+BT 1 0 0 1 371.1426 205.4371 Tm (3) Tj T* ET
+BT 1 0 0 1 422.1662 205.4371 Tm (3) Tj T* ET
+BT 1 0 0 1 494.2536 205.4371 Tm (10) Tj T* ET
+BT 1 0 0 1 396.6544 179.9253 Tm (2) Tj T* ET
+BT 1 0 0 1 447.678 179.9253 Tm (4) Tj T* ET
+BT 1 0 0 1 315.6709 154.4135 Tm (14) Tj T* ET
+BT 1 0 0 1 371.1426 154.4135 Tm (1) Tj T* ET
+BT 1 0 0 1 473.1898 154.4135 Tm (4) Tj T* ET
+ 
+endstream
+endobj
 xref
-0 9
+0 11
 0000000000 65535 f 
 0000000061 00000 n 
 0000000102 00000 n 
 0000000209 00000 n 
 0000000321 00000 n 
 0000000524 00000 n 
-0000000592 00000 n 
-0000001027 00000 n 
-0000001086 00000 n 
+0000000728 00000 n 
+0000000796 00000 n 
+0000001246 00000 n 
+0000001311 00000 n 
+0000005497 00000 n 
 trailer
 <<
 /ID 
-[<acf1cc49640d089c6526c721bb0f7736><acf1cc49640d089c6526c721bb0f7736>]
+[<2503f06966eef7690c0a5c88d7bb897c><2503f06966eef7690c0a5c88d7bb897c>]
 % ReportLab generated PDF document -- digest (opensource)
 
-/Info 6 0 R
-/Root 5 0 R
-/Size 9
+/Info 7 0 R
+/Root 6 0 R
+/Size 11
 >>
 startxref
-5272
+10357
 %%EOF
