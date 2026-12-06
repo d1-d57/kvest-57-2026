@@ -1,0 +1,24 @@
+@page {size:A4; margin:11mm}
+@media print {
+ .masthead {position:static;background:#fff}
+ .masthead .tools,.masthead .quarter,.sheet-picker {display:none!important}
+ .shell {padding:0!important}
+ .header-row {min-height:12mm!important}
+ h1 {font-size:20pt}
+ .panel {padding:0}
+ .spread {display:block!important;height:auto!important;max-width:none}
+ .sheet {padding:2mm}
+ .tasks {display:block}
+ .step {display:block;break-inside:avoid}
+ .step+.step {border-top:1px solid #d5ded8;margin-top:1mm;padding-top:1.6mm}
+ .step h2 {font-size:12pt}
+ .step .body {display:grid;grid-template-columns:85mm minmax(0,1fr);align-items:center;margin-top:1mm}
+ .step .body .drawing {width:100%;height:28mm;aspect-ratio:auto}
+ .step .copy {font-size:9.5pt;line-height:1.25}
+ .strip-sheet {display:none!important}
+ .strips {position:static;height:auto}
+}
+@media print {
+  body { background: white; }
+  .print-source { display: block; margin-top: 3mm; font-size: 8pt; color: var(--muted); }
+}
