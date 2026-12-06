@@ -135,6 +135,9 @@
       fit();
       desktop.addEventListener("change", fit);
       addEventListener("pagehide", fit);
+      document.addEventListener("focusin", (event) => {
+        if (!desktop.matches && menu.open && !menu.contains(event.target)) menu.open = false;
+      });
       menu.addEventListener("keydown", (event) => {
         if (event.key === "Escape" && !desktop.matches && menu.open) {
           menu.open = false;
