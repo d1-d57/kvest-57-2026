@@ -111,7 +111,10 @@
       .step .body { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr); }
       .step .body .drawing { height: min(100%, 12rem); min-height: 0; margin: 0; aspect-ratio: auto; }
     }
-  </style>
+  
+    .body:has(> .copy:only-child) { grid-template-columns: minmax(0, 1fr); }
+    .tile:not(:has(> .drawing)) { justify-content: center; }
+</style>
   <link rel="stylesheet" href="../../station-preview.css">
   <link rel="stylesheet" href="../../catalog.css">
 </head>
@@ -145,7 +148,7 @@
   <header class="masthead">
     <div class="shell header-row">
       <h1><a id="home" href="./">Снежинки</a></h1>
-      <a class="quarter" href="../../lokacii/magicheskie-masterskie/index.html" aria-label="К локации «Магические мастерские»">Магические мастерские</a>
+      <span class="quarter">Магические мастерские</span>
       <nav class="tools" aria-label="Виды станции">
         <a id="handout-link" class="icon-button" href="#razdatka" aria-label="Раздатка" aria-controls="razdatka">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.8C9.6 4.2 6.1 3.9 3.4 4.7v13.8c2.8-.8 6.3-.5 8.6 1.1 2.3-1.6 5.8-1.9 8.6-1.1V4.7c-2.7-.8-6.2-.5-8.6 1.1Zm0 0v13.7"/></svg>
@@ -160,7 +163,6 @@
       <div class="grid"><article class="glance">
       <a class="tile" href="#shag-1">
         <h2><span class="num">1</span>Сложи два квадрата</h2>
-        <img class="drawing" src="slozhi.svg" alt="">
         <p class="action-cue">Левый край к правому, затем нижний к верхнему.</p>
         <p class="prompt caption">На двух листах будет поровну следов выреза?</p>
       </a>
@@ -169,23 +171,22 @@
       <a class="tile" href="#shag-2">
         <h2><span class="num">2</span>Предскажи и проверь</h2>
         <img class="drawing" src="sravni.svg" alt="">
-        <p class="action-cue">Отметь А слева внизу, Б справа внизу. Нарисуй прогноз, затем вырежи.</p>
-        <p class="prompt caption">Сколько следов будет на каждом листе и где?</p>
+        <p class="action-cue">Предскажи результат для двух вырезов.</p>
+        <p class="prompt caption">Сколько вырезов будет на целых листах?</p>
       </a>
     </article>
 <article class="glance">
       <a class="tile" href="#shag-3">
         <h2><span class="num">3</span>Новый угол</h2>
-        <img class="drawing" src="ugol.svg" alt="">
-        <p class="action-cue">На свежей стопке отметь клетку В в правом верхнем углу.</p>
-        <p class="prompt caption">Сколько следов выреза ждёшь на целом листе и где?</p>
+        <p class="action-cue">После сравнения А и Б выбери задание 3 или 4.</p>
+        <p class="prompt caption">Сколько вырезов увидишь на целом листе и где?</p>
       </a>
     </article>
 <article class="glance">
       <a class="tile" href="#shag-4">
         <h2><span class="num">4</span>Три одинаковых окна</h2>
         <img class="drawing" src="okna.svg" alt="">
-        <p class="action-cue">Придумай, где резать на сложенном листе, чтобы получить этот узор.</p>
+        <p class="action-cue">На рисунке узор, который нужно получить.</p>
         <p class="prompt caption">Хватит ли вырезать из стопки один кусок?</p>
       </a>
     </article></div>
@@ -199,29 +200,27 @@
         <section class="sheet tasks" id="task-sheet" aria-label="Задания"><article class="step" id="shag-1">
       <h2 tabindex="-1"><span class="num">1</span>Сложи два квадрата</h2>
       <div class="body">
-        <img class="drawing" src="slozhi.svg" alt="Левую половину квадрата загибают вправо, нижнюю половину прямоугольника вверх. Сгибы сложенного квадрата слева и снизу." loading="lazy">
-        <div class="copy"><p class="prompt prediction">На двух листах будет поровну следов выреза?</p><ul class="actions"><li>Возьми два квадрата 16 × 16 см с двусторонней сеткой. Сложи слева направо, затем снизу вверх.</li></ul><p class="prompt observe">Толстые кромки показывают сгибы</p></div>
+        <div class="copy"><p class="prompt prediction">На двух листах будет поровну следов выреза?</p><ul class="actions"><li>Возьми два квадрата 16 × 16 см с двусторонней сеткой. На каждом приложи левый край к правому, затем нижний к верхнему.</li></ul><p class="prompt observe">Сгибы слева и снизу. Сверху и справа слои расходятся</p></div>
       </div>
     </article>
 <article class="step" id="shag-2">
       <h2 tabindex="-1"><span class="num">2</span>Предскажи и проверь</h2>
       <div class="body">
         <img class="drawing" src="sravni.svg" alt="Две сложенные стопки. Клетка А в нижнем левом углу левой, Б в нижнем правом углу правой. Пунктиром отмечены две стороны клетки внутри каждой стопки." loading="lazy">
-        <div class="copy"><p class="prompt prediction">Сколько следов будет на каждом листе и где?</p><ul class="actions"><li>Отметь А слева внизу, Б справа внизу. Нарисуй прогноз.</li><li>Прорежь все слои по пунктирам. Раскрой листы.</li></ul><p class="prompt observe">Сложи обратно. Раскрой нижний сгиб, затем левый. Сравни А и Б</p></div>
+        <div class="copy"><p class="prompt prediction">Сколько вырезов будет на целых листах?</p><ul class="actions"><li>А слева, Б справа. Нарисуй прогноз.</li><li>Начни сбоку и прорежь оба пунктира через все слои.</li></ul><p class="prompt observe">Разверни и сверь. Сложи. Открой нижний сгиб, затем левый</p></div>
       </div>
     </article>
 <article class="step" id="shag-3">
       <h2 tabindex="-1"><span class="num">3</span>Новый угол</h2>
       <div class="body">
-        <img class="drawing" src="ugol.svg" alt="Одна стопка. В правом верхнем углу выделена клетка В с пунктиром вдоль двух внутренних сторон." loading="lazy">
-        <div class="copy"><p class="prompt prediction">Сколько следов выреза ждёшь на целом листе и где?</p><ul class="actions"><li>Отметь клетку В справа вверху. Нарисуй прогноз, вырежи и разверни.</li></ul><p class="prompt observe">Сравни с рисунком. Почему именно столько?</p></div>
+        <div class="copy"><p class="prompt prediction">Сколько вырезов увидишь на целом листе и где?</p><ul class="actions"><li>Сложи новый квадрат так же. Отметь В справа вверху.</li><li>Нарисуй прогноз. Прорежь все слои по двум сторонам клетки внутри стопки.</li></ul><p class="prompt observe">Разверни и сверь с прогнозом</p></div>
       </div>
     </article>
 <article class="step" id="shag-4">
       <h2 tabindex="-1"><span class="num">4</span>Три одинаковых окна</h2>
       <div class="body">
         <img class="drawing" src="okna.svg" alt="Целый квадрат 16 на 16 клеток. На средней горизонтальной линии три окна 2 на 2, одно посередине, между соседними окнами по пустой клетке." loading="lazy">
-        <div class="copy"><p class="prompt prediction">Хватит ли вырезать из стопки один кусок?</p><ul class="actions"><li>Наметь и проверь вырезы для трёх окон 2 × 2, как на рисунке.</li></ul></div>
+        <div class="copy"><p class="prompt prediction">Хватит ли вырезать из стопки один кусок?</p><ul class="actions"><li>Сложи новый квадрат. Наметь и проверь вырезы для трёх окон 2 × 2.</li></ul></div>
       </div>
     </article></section>
         <section class="sheet strip-sheet" id="strip-sheet" aria-label="Сетка">

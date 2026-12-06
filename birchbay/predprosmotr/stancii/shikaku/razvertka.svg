@@ -2,9 +2,8 @@
      viewBox="0 0 595.28 841.89" aria-label="Восемь полей Сикаку по порядку, без проведённых границ.">
 <style>
   text {font-family:Arial,sans-serif;font-weight:700;fill:#14292d}
-  .grid,.edge,.arrow {fill:none;stroke:#768488;stroke-width:.7}
+  .grid,.edge {fill:none;stroke:#768488;stroke-width:.7}
   .edge {stroke:#14292d;stroke-width:1.3}
-  .arrow {stroke:#1f6269;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 </style>
 <text x="48" y="48" text-anchor="start" font-size="30">Сикаку · поля</text>
 <text x="48" y="89" text-anchor="start" font-size="15">1 · Начало</text>

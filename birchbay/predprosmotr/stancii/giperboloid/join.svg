@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 156" width="360" role="img" aria-label="Две пары свободных концов ряда и стрелки сближения краёв">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 156" width="360" role="img" aria-label="Две пары свободных концов ряда">
 <style>
 svg { --ink: hsl(191 31% 27%); --muted: hsl(190 17% 49%); --accent: hsl(20 78% 39%); --paper: hsl(180 25% 97%) }
 .s-line, .s-thin, .s-accent, .s-node, .s-node-a { fill: none; stroke-linecap: round; stroke-linejoin: round }
@@ -30,6 +30,4 @@ svg { --ink: hsl(191 31% 27%); --muted: hsl(190 17% 49%); --accent: hsl(20 78% 3
 <polygon class="s-node-a" points="42,110 50,118 42,126 34,118"/>
 <ellipse class="s-node-a" cx="318.0" cy="38.0" rx="7" ry="7"/>
 <polygon class="s-node-a" points="318,110 326,118 318,126 310,118"/>
-<path class="s-accent" d="M22 18 Q43 9 63 18 M55 11 L63 18 L53 20"/>
-<path class="s-accent" d="M338 18 Q317 9 297 18 M305 11 L297 18 L307 20"/>
 </svg>

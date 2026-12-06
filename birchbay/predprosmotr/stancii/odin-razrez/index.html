@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Возьми квадратную заготовку. Вырежи намеченный квадрат одним прямым разрезом сложенного листа. Квадрат и рамка должны остаться целыми.">
+  <meta name="description" content="Вырежи маленький квадрат одним прямым разрезом сложенного листа. Сохрани квадрат и рамку целыми.">
   <title>Одним прямым разрезом · Магические мастерские</title>
   <style>
     :root {
@@ -112,7 +112,8 @@
       .step .body .drawing { height: min(100%, 12rem); min-height: 0; margin: 0; aspect-ratio: auto; }
     }
     :root { --accent: #20616b; --wash: #eff6f6; }
-  </style>
+  .body:not(:has(> .drawing)) { grid-template-columns: minmax(0, 1fr); }
+    </style>
   <link rel="stylesheet" href="../../station-preview.css">
   <link rel="stylesheet" href="../../catalog.css">
 </head>
@@ -146,7 +147,7 @@
   <header class="masthead">
     <div class="shell header-row">
       <h1><a id="home" href="./">Одним прямым разрезом</a></h1>
-      <a class="quarter" href="../../lokacii/magicheskie-masterskie/index.html" aria-label="К локации «Магические мастерские»">Магические мастерские</a>
+      <span class="quarter">Магические мастерские</span>
       <nav class="tools" aria-label="Виды станции">
         <a id="handout-link" class="icon-button" href="#razdatka" aria-label="Раздатка" aria-controls="razdatka">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.8C9.6 4.2 6.1 3.9 3.4 4.7v13.8c2.8-.8 6.3-.5 8.6 1.1 2.3-1.6 5.8-1.9 8.6-1.1V4.7c-2.7-.8-6.2-.5-8.6 1.1Zm0 0v13.7"/></svg>
@@ -162,31 +163,31 @@
       <a class="tile" href="#shag-1">
         <h2><span class="num">1</span>Сделай первый сгиб</h2>
         <img class="drawing" src="pervyi-sgib.svg" alt="">
-        <p class="action-cue">Вырежи намеченный квадрат одним прямым разрезом. Начни с одного сгиба.</p>
-        <p class="prompt caption">Удастся ли вырезать квадрат после одного сгиба?</p>
+        <p class="action-cue">Вырежи маленький квадрат одним прямым разрезом.</p>
+        <p class="prompt caption">Хватит ли сгиба для одного разреза?</p>
       </a>
     </article>
 <article class="glance">
       <a class="tile" href="#shag-2">
         <h2><span class="num">2</span>Наметь разрез</h2>
-        <img class="drawing" src="razrez.svg" alt="">
-        <p class="action-cue">Сложи лист ещё раз. Покажи, где ножницы войдут в стопку и где выйдут.</p>
+        
+        <p class="action-cue">Покажи оба конца будущего разреза.</p>
         
       </a>
     </article>
 <article class="glance">
       <a class="tile" href="#shag-3">
         <h2><span class="num">3</span>Раскрой сгибы по одному</h2>
-        <img class="drawing" src="razvorot.svg" alt="">
-        <p class="action-cue">Примерь квадрат к рамке. Снова сложи вырезанный квадрат.</p>
-        <p class="prompt caption">Сколько сторон даёт каждое раскрытие?</p>
+        
+        <p class="action-cue">Проследи, как раскрывается край разреза.</p>
+        <p class="prompt caption">Сколько сторон квадрата видно после каждого раскрытия?</p>
       </a>
     </article>
 <article class="glance">
       <a class="tile" href="#shag-4">
-        <h2><span class="num">4</span>Ромб без пунктира</h2>
+        <h2><span class="num">4</span>Ромб</h2>
         <img class="drawing" src="romb.svg" alt="">
-        <p class="action-cue">На новой заготовке сам найди два сгиба для ромба.</p>
+        <p class="action-cue">Найди сгибы на второй заготовке.</p>
         
       </a>
     </article></div>
@@ -201,28 +202,28 @@
       <h2 tabindex="-1"><span class="num">1</span>Сделай первый сгиб</h2>
       <div class="body">
         <img class="drawing" src="pervyi-sgib.svg" alt="Внешний квадрат, маленький квадрат по центру и две пунктирные диагонали." loading="lazy">
-        <div class="copy"><p class="prompt prediction">Удастся ли вырезать квадрат после одного сгиба?</p><ul class="actions"><li>Положи лист рисунком вверх.</li><li>По пунктиру подогни нижний левый угол под верхний правый.</li></ul><p class="prompt observe">Проверь стороны линейкой. Где поворот?</p></div>
+        <div class="copy"><p class="prompt prediction">Хватит ли сгиба для одного разреза?</p><ul class="actions"><li>Лист рисунком вверх. Покажи первый сгиб.</li><li>Подогни нижний левый угол листа под верхний правый.</li></ul><p class="prompt observe">Проверь линейкой: стороны на одной прямой?</p></div>
       </div>
     </article>
 <article class="step" id="shag-2">
       <h2 tabindex="-1"><span class="num">2</span>Наметь разрез</h2>
       <div class="body">
-        <img class="drawing" src="razrez.svg" alt="Контур сложенного листа: треугольник длинной стороной сверху." loading="lazy">
-        <div class="copy"><ul class="actions"><li>Возьми нижний правый угол стопки за оба слоя и подогни его под верхний левый по оставшемуся пунктиру.</li><li>Покажи ведущему, где начать и закончить разрез, чтобы вырезать маленький квадрат. Разрежь сразу все слои по этой прямой.</li></ul></div>
+        
+        <div class="copy"><ul class="actions"><li>Лист оставь на месте. Подогни оба слоя у нижнего правого угла листа под верхний левый.</li><li>Покажи концы разреза. Какие детали получатся? Разрежь все слои между точками по прямой.</li></ul></div>
       </div>
     </article>
 <article class="step" id="shag-3">
       <h2 tabindex="-1"><span class="num">3</span>Раскрой сгибы по одному</h2>
       <div class="body">
-        <img class="drawing" src="razvorot.svg" alt="Отдельный маленький квадрат со следами двух старых сгибов." loading="lazy">
-        <div class="copy"><ul class="actions"><li>Разверни обе части. Примерь квадрат к рамке.</li><li>Пунктир — старые сгибы. Сложи по ним квадрат и покажи край разреза.</li></ul><p class="prompt observe">Сколько сторон даёт каждое раскрытие?</p></div>
+        
+        <div class="copy"><ul class="actions"><li>Разверни обе части. Примерь квадрат к отверстию.</li><li>Сложи вырезанный квадрат по старым сгибам. Раскрой их по одному.</li></ul><p class="prompt observe">Сколько сторон квадрата видно после каждого раскрытия?</p></div>
       </div>
     </article>
 <article class="step" id="shag-4">
-      <h2 tabindex="-1"><span class="num">4</span>Ромб без пунктира</h2>
+      <h2 tabindex="-1"><span class="num">4</span>Ромб</h2>
       <div class="body">
         <img class="drawing" src="romb.svg" alt="Ромб в центре квадратной заготовки. Линии сгиба не отмечены." loading="lazy">
-        <div class="copy"><ul class="actions"><li>Покажи две линии сгиба, по которым стороны ромба лягут одна на другую.</li><li>Сложи лист и покажи, где начнёшь и закончишь разрез. Вырежи ромб одним прямым разрезом и примерь его к отверстию.</li></ul></div>
+        <div class="copy"><ul class="actions"><li>Возьми лист с ромбом. Найди два сгиба, чтобы совместить его стороны.</li><li>Сложи лист и покажи оба конца разреза. Разрежь все слои по прямой между этими точками. Примерь ромб к отверстию.</li></ul></div>
       </div>
     </article></section>
         <section class="sheet strip-sheet" id="strip-sheet" aria-label="Заготовка">

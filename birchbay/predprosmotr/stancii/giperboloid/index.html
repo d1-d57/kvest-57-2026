@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Перед тобой готовый ряд крестов. Из него можно собрать башню.">
+  <meta name="description" content="На подносе готовый ряд из скрещенных палочек.">
   <title>Гиперболоид · Фабричный двор</title>
   <style>
     :root {
@@ -117,7 +117,9 @@
       .tasks { grid-template-rows: repeat(5, minmax(0, 1fr)); }
     }
     .spread { grid-template-columns: minmax(0, 1fr); max-width: 57rem; }
-  </style>
+  
+    .body:not(:has(.drawing)) { grid-template-columns: 1fr; }
+    </style>
   <link rel="stylesheet" href="../../station-preview.css">
   <link rel="stylesheet" href="../../catalog.css">
 </head>
@@ -151,7 +153,7 @@
   <header class="masthead">
     <div class="shell header-row">
       <h1><a id="home" href="./">Гиперболоид</a></h1>
-      <a class="quarter" href="../../lokacii/fabrichnyj-dvor/index.html" aria-label="К локации «Фабричный двор»">Фабричный двор</a>
+      <span class="quarter">Фабричный двор</span>
       <nav class="tools" aria-label="Виды станции">
         <a id="handout-link" class="icon-button" href="#razdatka" aria-label="Раздатка" aria-controls="razdatka">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.8C9.6 4.2 6.1 3.9 3.4 4.7v13.8c2.8-.8 6.3-.5 8.6 1.1 2.3-1.6 5.8-1.9 8.6-1.1V4.7c-2.7-.8-6.2-.5-8.6 1.1Zm0 0v13.7"/></svg>
@@ -165,9 +167,9 @@
     <section class="panel" id="ekran" aria-label="Обзор">
       <div class="grid"><article class="glance">
       <a class="tile" href="#shag-1">
-        <h2><span class="num">1</span>Предскажи форму</h2>
-        <img class="drawing" src="cross.svg" alt="">
-        <p class="action-cue">Предскажи, как будет меняться ширина башни.</p>
+        <h2><span class="num">1</span>Начни с прогноза</h2>
+        
+        <p class="action-cue">Какой будет ширина башни на трёх высотах?</p>
         
       </a>
     </article>
@@ -175,15 +177,15 @@
       <a class="tile" href="#shag-2">
         <h2><span class="num">2</span>Замкни ряд</h2>
         <img class="drawing" src="join.svg" alt="">
-        <p class="action-cue">Соедини верхние концы отдельно от нижних.</p>
+        <p class="action-cue">Одна резинка для верхней пары, другая для нижней.</p>
         
       </a>
     </article>
 <article class="glance">
       <a class="tile" href="#shag-3">
         <h2><span class="num">3</span>Проверь догадку</h2>
-        <img class="drawing" src="look.svg" alt="">
-        <p class="action-cue">Сравни ширину. Слегка поверни башню и сравни снова.</p>
+        
+        <p class="action-cue">Сравни ширину с разных сторон.</p>
         
       </a>
     </article>
@@ -191,15 +193,15 @@
       <a class="tile" href="#shag-4">
         <h2><span class="num">4</span>Посмотри сверху</h2>
         <img class="drawing" src="plan.svg" alt="">
-        <p class="action-cue">Проведи отрезок между выделенными точками.</p>
+        <p class="action-cue">Один конец палочки вверху, другой внизу.</p>
         
       </a>
     </article>
 <article class="glance">
       <a class="tile" href="#shag-5">
         <h2><span class="num">5</span>Верни ряд на поднос</h2>
-        <img class="drawing" src="reset.svg" alt="">
-        <p class="action-cue">Сними две резинки и верни ряд на поднос.</p>
+        
+        <p class="action-cue">Две резинки остаются рядом с плоским рядом.</p>
         
       </a>
     </article></div>
@@ -211,38 +213,38 @@
       </div>
       <div class="spread">
         <section class="sheet tasks" id="task-sheet" aria-label="Задания"><article class="step" id="shag-1">
-      <h2 tabindex="-1"><span class="num">1</span>Предскажи форму</h2>
+      <h2 tabindex="-1"><span class="num">1</span>Начни с прогноза</h2>
       <div class="body">
-        <img class="drawing" src="cross.svg" alt="Готовый ряд из четырёх крестов. Одна прямая палочка выделена." loading="lazy">
-        <div class="copy"><ul class="actions"><li>Проведи пальцем вдоль одной палочки. До сборки запиши догадку о ширине башни вверху, посередине и внизу.</li></ul></div>
+        
+        <div class="copy"><ul class="actions"><li>Найди палочку с меткой и проведи по ней пальцем. Запиши догадку: какой будет ширина башни сверху, посередине и снизу?</li></ul></div>
       </div>
     </article>
 <article class="step" id="shag-2">
       <h2 tabindex="-1"><span class="num">2</span>Замкни ряд</h2>
       <div class="body">
-        <img class="drawing" src="join.svg" alt="Стрелки показывают сближение краёв. Кругами отмечена верхняя пара концов, ромбами нижняя." loading="lazy">
-        <div class="copy"><ul class="actions"><li>Сверни ряд кольцом вместе с ведущим. Соедини одной резинкой два верхних свободных кончика. Пока ведущий держит края, соедини второй резинкой два нижних. Проверь обе пары.</li></ul></div>
+        <img class="drawing" src="join.svg" alt="Кругами отмечена верхняя пара концов ряда, ромбами нижняя." loading="lazy">
+        <div class="copy"><ul class="actions"><li>Сверни ряд кольцом с ведущим. Пока он держит края, скрепи верхнюю пару одной резинкой, нижнюю другой. Каждая резинка должна охватить оба конца.</li></ul></div>
       </div>
     </article>
 <article class="step" id="shag-3">
       <h2 tabindex="-1"><span class="num">3</span>Проверь догадку</h2>
       <div class="body">
-        <img class="drawing" src="look.svg" alt="Одна прямая наклонная палочка и три одинаковые отметки высот для сравнения." loading="lazy">
-        <div class="copy"><ul class="actions"><li>Сравни ширину на трёх уровнях, отмеченных штрихами. Поверни башню и сравни снова. Проследи ту же палочку. Что изменилось после замыкания?</li></ul></div>
+        
+        <div class="copy"><ul class="actions"><li>Сбоку сравни расстояние между краями сверху, посередине и снизу. Медленно поворачивай башню и следи за шириной. Проверь пальцем, осталась ли палочка с меткой прямой.</li></ul></div>
       </div>
     </article>
 <article class="step" id="shag-4">
       <h2 tabindex="-1"><span class="num">4</span>Посмотри сверху</h2>
       <div class="body">
         <img class="drawing" src="plan.svg" alt="На виде сверху четыре точки отмечают углы квадрата, малая точка отмечает его центр. Два соседних угла выделены." loading="lazy">
-        <div class="copy"><ul class="actions"><li>Представь два одинаковых квадрата, один над другим. Сверху они совпадают. Соедини выделенные концы и отметь середину. Что ближе к центру (малая точка): середина отрезка или его конец? Как расположение концов палочек влияет на форму башни?</li></ul></div>
+        <div class="copy"><ul class="actions"><li>Сверху выделены верхний и нижний концы одной палочки. Соедини их и отметь середину. Что ближе к центру (точке посередине): середина или конец? Как это влияет на форму башни?</li></ul></div>
       </div>
     </article>
 <article class="step" id="shag-5">
       <h2 tabindex="-1"><span class="num">5</span>Верни ряд на поднос</h2>
       <div class="body">
-        <img class="drawing" src="reset.svg" alt="Четыре креста снова в плоском ряду, две снятые резинки лежат рядом." loading="lazy">
-        <div class="copy"><ul class="actions"><li>Попроси ведущего придержать края. Сними две замыкающие резинки. Разложи ряд на подносе и проверь остальные резинки.</li><li>Расскажи, что изменилось после замыкания и почему.</li></ul></div>
+        
+        <div class="copy"><ul class="actions"><li>Попроси ведущего придержать края. Сними две резинки, которыми ты замкнул ряд. Разложи его на подносе и проверь, что остальные резинки держат палочки на своих местах.</li></ul></div>
       </div>
     </article></section>
         <section class="sheet strip-sheet" hidden id="strip-sheet" aria-label="Полосы для вырезания">

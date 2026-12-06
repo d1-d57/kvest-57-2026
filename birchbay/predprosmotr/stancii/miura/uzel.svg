@@ -15,10 +15,10 @@
 .arrow { fill: none; stroke: #20554b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .label { font: 4px Arial, sans-serif; fill: #26332f; }
 </style>
-<rect class="wash" width="300" height="130"/><polygon class="face light" points="84,17 139,17 154,65 99,65"/>
-<polygon class="face shade" points="139,17 194,17 209,65 154,65"/>
-<polygon class="face shade" points="99,65 154,65 139,113 84,113"/>
-<polygon class="face light" points="154,65 209,65 194,113 139,113"/>
-<path class="long-edge" d="M 154,65 L 139,113"/>
-<circle class="handle" cx="154" cy="65" r="3"/>
+<rect class="wash" width="300" height="130"/><polygon class="face light" points="84,15 134.4,15 154.56,65.4 104.16,65.4"/>
+<polygon class="face shade" points="134.4,15 184.8,15 204.96,65.4 154.56,65.4"/>
+<polygon class="face shade" points="104.16,65.4 154.56,65.4 134.4,115.8 84,115.8"/>
+<polygon class="face light" points="154.56,65.4 204.96,65.4 184.8,115.8 134.4,115.8"/>
+<path class="long-edge" d="M 154.56,65.4 L 134.4,115.8"/>
+<circle class="handle" cx="154.56" cy="65.4" r="3"/>
 </svg>

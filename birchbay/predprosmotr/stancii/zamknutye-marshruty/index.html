@@ -147,7 +147,7 @@
   <header class="masthead">
     <div class="shell header-row">
       <h1><a id="home" href="./">Замкнутые маршруты</a></h1>
-      <a class="quarter" href="../../lokacii/yarmarka/index.html" aria-label="К локации «Ярмарка»">Ярмарка</a>
+      <span class="quarter">Ярмарка</span>
       <nav class="tools" aria-label="Виды станции">
         <a id="handout-link" class="icon-button" href="#razdatka" aria-label="Раздатка" aria-controls="razdatka">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.8C9.6 4.2 6.1 3.9 3.4 4.7v13.8c2.8-.8 6.3-.5 8.6 1.1 2.3-1.6 5.8-1.9 8.6-1.1V4.7c-2.7-.8-6.2-.5-8.6 1.1Zm0 0v13.7"/></svg>
@@ -163,7 +163,7 @@
       <a class="tile" href="#shag-1">
         <h2><span class="num">1</span>Угол</h2>
         <img class="drawing" src="ugol.svg" alt="">
-        <p class="action-cue">Сколько линий войдёт в отмеченную точку? Объясни.</p>
+        <p class="action-cue">Рассмотри две стороны у отмеченной точки.</p>
         
       </a>
     </article>
@@ -171,7 +171,7 @@
       <a class="tile" href="#shag-2">
         <h2><span class="num">2</span>Первый ход</h2>
         <img class="drawing" src="probnoe.svg" alt="">
-        <p class="action-cue">Сделай ход, в котором уверен.</p>
+        <p class="action-cue">Начни с одной отметки.</p>
         
       </a>
     </article>
@@ -179,15 +179,15 @@
       <a class="tile" href="#shag-3">
         <h2><span class="num">3</span>Проба обходом</h2>
         <img class="drawing" src="proba.svg" alt="">
-        <p class="action-cue">Обойди толстые линии пальцем. Покажи, что осталось вне обхода.</p>
+        <p class="action-cue">Выбери точку для обхода.</p>
         
       </a>
     </article>
 <article class="glance">
       <a class="tile" href="#shag-4">
-        <h2><span class="num">4</span>Проверь свой ход</h2>
+        <h2><span class="num">4</span>Новый ход</h2>
         <img class="drawing" src="perenos.svg" alt="">
-        <p class="action-cue">Начни чистое поле № 4. Объясни первый ход.</p>
+        <p class="action-cue">Покажи, что подсказала первая отметка.</p>
         
       </a>
     </article></div>
@@ -202,28 +202,28 @@
       <h2 tabindex="-1"><span class="num">1</span>Угол</h2>
       <div class="body">
         <img class="drawing" src="ugol.svg" alt="Два ряда клеток. Вверху 1 и 1, внизу 3 и 3. Обведена нижняя левая точка." loading="lazy">
-        <div class="copy"><ul class="actions"><li>Соединяй соседние точки по горизонтали или по вертикали. Петля не пересекается и не ветвится.</li><li>Число показывает, сколько сторон клетки входит в маршрут. У пустых клеток число сторон свободное.</li><li>Скажи, сколько линий войдёт в отмеченную точку. Проверь свой ответ по тройке у угла.</li></ul></div>
+        <div class="copy"><ul class="actions"><li>Соедини соседние точки в одну петлю. Веди линии по горизонтали или по вертикали, без пересечений и ответвлений.</li><li>Число в клетке показывает, сколько её сторон входит в петлю. У пустых клеток число сторон свободное.</li><li>Сколько сторон у отмеченной точки войдёт в петлю? Объясни.</li></ul></div>
       </div>
     </article>
 <article class="step" id="shag-2">
       <h2 tabindex="-1"><span class="num">2</span>Первый ход</h2>
       <div class="body">
         <img class="drawing" src="probnoe.svg" alt="Поле из трёх рядов по три клетки. Ноль в середине верхнего ряда, тройка в центре." loading="lazy">
-        <div class="copy"><ul class="actions"><li>Отметь первый ход, который можешь объяснить. Крестиком отмечай запрещённую сторону.</li><li>Покажи, какой следующий ход подсказала первая отметка.</li></ul></div>
+        <div class="copy"><ul class="actions"><li>Проведи сторону или поставь крестик там, где петля не пройдёт.</li><li>Покажи следующий ход и объясни, как помогла первая отметка.</li></ul></div>
       </div>
     </article>
 <article class="step" id="shag-3">
       <h2 tabindex="-1"><span class="num">3</span>Проба обходом</h2>
       <div class="body">
         <img class="drawing" src="proba.svg" alt="Поле четыре на четыре с проведёнными толстыми линиями. Выделена пустая клетка во втором ряду и третьем столбце." loading="lazy">
-        <div class="copy"><ul class="actions"><li>Проверь числа. Начни обход с любой точки на толстой линии и вернись к этой точке.</li><li>Предскажи, что получится, если заменить две толстые стороны выделенной клетки на две другие. Сделай замену на листе. При обходе пропускай перечёркнутые стороны.</li><li>Проверь весь обход пальцем и снова сверь числа.</li></ul></div>
+        <div class="copy"><ul class="actions"><li>Сверь числа. Веди пальцем по толстой линии до возврата к старту. Все линии вошли в обход?</li><li>Сколько обходов будет, если заменить две толстые стороны выделенной клетки двумя другими?</li><li>Перечеркни толстые стороны этой клетки, проведи две другие. Обойди маршрут без перечёркнутых сторон. Снова сверь числа.</li></ul></div>
       </div>
     </article>
 <article class="step" id="shag-4">
-      <h2 tabindex="-1"><span class="num">4</span>Проверь свой ход</h2>
+      <h2 tabindex="-1"><span class="num">4</span>Новый ход</h2>
       <div class="body">
         <img class="drawing" src="perenos.svg" alt="Чистое поле 3 на 3. Верхний ряд: 0, 2, пустая клетка. Средний: 1, пустая клетка, 1. Нижний: 0, пустая клетка, 3." loading="lazy">
-        <div class="copy"><ul class="actions"><li>Начни с хода, который можешь объяснить. Покажи, какое ребро в другой клетке он помог провести или вычеркнуть.</li><li>Когда закончишь, проверь цифры и пройди весь маршрут за один обход.</li></ul></div>
+        <div class="copy"><ul class="actions"><li>Объясни первый ход. Покажи, какую ещё сторону теперь можно провести или вычеркнуть.</li><li>Когда закончишь, сверь числа и обойди все проведённые линии за один круг.</li></ul></div>
       </div>
     </article></section>
         <section class="sheet strip-sheet" hidden id="strip-sheet" aria-label="Полосы для вырезания">

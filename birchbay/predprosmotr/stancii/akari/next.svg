@@ -30,11 +30,6 @@
 			<path d="M 69.86,23.86 L 78.14,32.14 Z" style="stroke: rgb(14%,13%,12%); stroke-linecap: butt; stroke-width: 1.5;"/>
 			<path d="M 69.86,32.14 L 78.14,23.86 Z" style="stroke: rgb(14%,13%,12%); stroke-linecap: butt; stroke-width: 1.5;"/>
 			<rect x="97" y="5" width="46" height="46" style="stroke: rgb(14%,13%,12%); stroke-linecap: butt; stroke-width: 0.75; fill: rgb(98%,89%,67%); fill-rule: evenodd;"/>
-			<path d="M 108.96,120 L 83.66,120 Z" style="stroke: rgb(55%,27%,19%); stroke-linecap: butt; stroke-width: 1.6;"/>
-			<polygon points="83.66 120, 88.72 122.99, 88.72 117.01" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(55%,27%,19%); fill-rule: evenodd;"/>
-			<path d="M 120,108.96 L 120,82.74 Z" style="stroke: rgb(55%,27%,19%); stroke-linecap: butt; stroke-width: 1.6;"/>
-			<path d="M 120,65.26 L 120,14.2 Z" style="stroke: rgb(55%,27%,19%); stroke-linecap: butt; stroke-width: 1.6;"/>
-			<polygon points="120 14.2, 117.01 19.26, 122.99 19.26" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(55%,27%,19%); fill-rule: evenodd;"/>
 			<rect x="9.600000000000001" y="55.6" width="36.8" height="36.800000000000004" style="stroke: rgb(55%,27%,19%); stroke-linecap: butt; stroke-width: 1.8; fill: none; fill-rule: evenodd; stroke-dasharray: 4, 3;"/>
 		</g>
 	</g>

@@ -146,7 +146,7 @@
   <header class="masthead">
     <div class="shell header-row">
       <h1><a id="home" href="./">Точки и квадраты</a></h1>
-      <a class="quarter" href="../../lokacii/karavan-saray/index.html" aria-label="К локации «Караван-сарай»">Караван-сарай</a>
+      <span class="quarter">Караван-сарай</span>
       <nav class="tools" aria-label="Виды станции">
         <a id="handout-link" class="icon-button" href="#razdatka" aria-label="Раздатка" aria-controls="razdatka">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.8C9.6 4.2 6.1 3.9 3.4 4.7v13.8c2.8-.8 6.3-.5 8.6 1.1 2.3-1.6 5.8-1.9 8.6-1.1V4.7c-2.7-.8-6.2-.5-8.6 1.1Zm0 0v13.7"/></svg>
@@ -162,7 +162,7 @@
       <a class="tile" href="#shag-1">
         <h2><span class="num">1</span>Закройте квадрат</h2>
         <img class="drawing" src="uchit.svg" alt="">
-        <p class="action-cue">Проведите недостающую сторону, впишите свою букву и ходите снова.</p>
+        <p class="action-cue">Проведите недостающую сторону.</p>
         
       </a>
     </article>
@@ -170,7 +170,7 @@
       <a class="tile" href="#shag-2">
         <h2><span class="num">2</span>Предскажите ответ</h2>
         <img class="drawing" src="prognoz.svg" alt="">
-        <p class="action-cue">Сравните два пунктира. После какого соперник может сразу закрыть квадрат?</p>
+        <p class="action-cue">Сравните два хода с одинакового начала.</p>
         
       </a>
     </article>
@@ -178,7 +178,7 @@
       <a class="tile" href="#shag-3">
         <h2><span class="num">3</span>Сыграйте вдвоём</h2>
         <img class="drawing" src="partiya.svg" alt="">
-        <p class="action-cue">Перед одним из ходов покажите свою линию и предскажите ответ соперника.</p>
+        <p class="action-cue">Проверьте прогноз в вашей партии.</p>
         
       </a>
     </article>
@@ -186,7 +186,7 @@
       <a class="tile" href="#shag-4">
         <h2><span class="num">4</span>Два соседних квадрата</h2>
         <img class="drawing" src="dva.svg" alt="">
-        <p class="action-cue">Проверьте по очереди левую, среднюю и правую вертикали.</p>
+        <p class="action-cue">Проверьте три разных начала.</p>
         <p class="prompt caption">Можно ли провести вертикаль и не отдать сопернику квадрат сразу?</p>
       </a>
     </article></div>
@@ -201,28 +201,28 @@
       <h2 tabindex="-1"><span class="num">1</span>Закройте квадрат</h2>
       <div class="body">
         <img class="drawing" src="uchit.svg" alt="Девять точек в три ряда. У верхней левой клетки проведены три стороны." loading="lazy">
-        <div class="copy"><ul class="actions"><li>Дорисуйте недостающую сторону. За ход соедините две соседние точки по горизонтали или вертикали там, где линии ещё нет.</li><li>Подпишите каждый маленький квадрат, который закрыла ваша линия, и ходите снова. Если ничего не закрыли, ходит соперник.</li></ul></div>
+        <div class="copy"><ul class="actions"><li>Соедините соседние точки новой линией по горизонтали или вертикали.</li><li>Подпишите только что закрытые клетки и ходите ещё. Без захвата ходит соперник.</li><li>Выберите буквы. Сделайте ход на чистом поле 3 × 3. Кто следующий? Отложите поле.</li></ul></div>
       </div>
     </article>
 <article class="step" id="shag-2">
       <h2 tabindex="-1"><span class="num">2</span>Предскажите ответ</h2>
       <div class="body">
-        <img class="drawing" src="prognoz.svg" alt="У верхней левой клетки проведены верхняя и левая стороны. Два пунктира отмечают разные свободные места для линии." loading="lazy">
-        <div class="copy"><ul class="actions"><li>Пунктир отмечает свободное место. Сможет ли соперник сразу закрыть квадрат после выбранной линии? Если сможет, покажите какой.</li><li>Проверьте каждый вариант на отдельной копии рисунка.</li></ul></div>
+        <img class="drawing" src="prognoz.svg" alt="На обоих полях сплошные верхняя и левая стороны верхней левой клетки. На первом пунктир под этой клеткой, на втором под нижней правой." loading="lazy">
+        <div class="copy"><ul class="actions"><li>Пунктир отмечает место для хода. Сначала на каждом поле предскажите, сможет ли соперник сразу закрыть квадрат.</li><li>Затем обведите пунктир на каждом поле и проверьте оба ответа.</li></ul></div>
       </div>
     </article>
 <article class="step" id="shag-3">
       <h2 tabindex="-1"><span class="num">3</span>Сыграйте вдвоём</h2>
       <div class="body">
         <img class="drawing" src="partiya.svg" alt="Чистое поле из четырёх рядов по четыре точки." loading="lazy">
-        <div class="copy"><ul class="actions"><li>Возьмите поле 4 × 4 точки или короткое 3 × 3. Выберите разные буквы и первого игрока.</li><li>Предскажите, кто ходит дальше и может ли соперник сразу взять квадрат.</li><li>После последней линии выиграет тот, у кого больше квадратов. Поровну — ничья.</li></ul></div>
+        <div class="copy"><ul class="actions"><li>Вернитесь к начатой партии. Для следующей можно взять 4 × 4 точки.</li><li>Предскажите, кто ходит дальше и может ли соперник сразу взять квадрат.</li><li>Когда свободных линий нет, выигрывает тот, у кого больше квадратов. Поровну — ничья.</li></ul></div>
       </div>
     </article>
 <article class="step" id="shag-4">
       <h2 tabindex="-1"><span class="num">4</span>Два соседних квадрата</h2>
       <div class="body">
         <img class="drawing" src="dva.svg" alt="Два ряда по три точки. Все четыре горизонтальные стороны проведены, три вертикальные отсутствуют." loading="lazy">
-        <div class="copy"><p class="prompt prediction">Можно ли провести вертикаль и не отдать сопернику квадрат сразу?</p><ul class="actions"><li>Проверьте все три начала на отдельных копиях.</li><li>Кому достанутся оба квадрата, если каждый проведёт по крайней линии?</li></ul></div>
+        <div class="copy"><p class="prompt prediction">Можно ли провести вертикаль и не отдать сопернику квадрат сразу?</p><ul class="actions"><li>Проверьте три начала на чистых копиях. Считайте стороны обеих клеток и называйте, чей ход.</li><li>После двух крайних линий кто может взять оба квадрата?</li></ul></div>
       </div>
     </article></section>
         <section class="sheet strip-sheet" id="strip-sheet" aria-label="Поля">

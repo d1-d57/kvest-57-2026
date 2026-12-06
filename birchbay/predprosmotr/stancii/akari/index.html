@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="На Ярмарке зажигают лампы. Найди, откуда свет дойдёт до каждой белой клетки.">
+  <meta name="description" content="Расставь лампы на поле Акари.">
   <title>Акари · Ярмарка</title>
   <style>
     :root {
@@ -124,7 +124,6 @@
     }
     @media (max-width: 760px) {
       .strips { aspect-ratio: auto; }
-      .first-move { scroll-margin-top: 3rem; }
     }
   </style>
   <link rel="stylesheet" href="../../station-preview.css">
@@ -160,7 +159,7 @@
   <header class="masthead">
     <div class="shell header-row">
       <h1><a id="home" href="./">Акари</a></h1>
-      <a class="quarter" href="../../lokacii/yarmarka/index.html" aria-label="К локации «Ярмарка»">Ярмарка</a>
+      <span class="quarter">Ярмарка</span>
       <nav class="tools" aria-label="Виды станции">
         <a id="handout-link" class="icon-button" href="#razdatka" aria-label="Раздатка" aria-controls="razdatka">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.8C9.6 4.2 6.1 3.9 3.4 4.7v13.8c2.8-.8 6.3-.5 8.6 1.1 2.3-1.6 5.8-1.9 8.6-1.1V4.7c-2.7-.8-6.2-.5-8.6 1.1Zm0 0v13.7"/></svg>
@@ -176,31 +175,31 @@
       <a class="tile" href="#shag-1">
         <h2><span class="num">1</span>Откуда придёт свет?</h2>
         <img class="drawing" src="first.svg" alt="">
-        <p class="action-cue">Отметь соседей нулей. Проверь, откуда свет дойдёт до клетки в рамке.</p>
+        <p class="action-cue">Поставь крестики у нулей.</p>
         
       </a>
     </article>
 <article class="glance">
       <a class="tile" href="#shag-2">
-        <h2><span class="num">2</span>Проверь первый ход</h2>
-        <img class="drawing" src="second.svg" alt="">
-        <p class="action-cue">После прогноза открой первый ход и найди место второй лампы.</p>
+        <h2><span class="num">2</span>Вторая лампа</h2>
+        
+        <p class="action-cue">Сверь свой ответ перед вторым ходом.</p>
         
       </a>
     </article>
 <article class="glance">
       <a class="tile" href="#shag-3">
-        <h2><span class="num">3</span>Найди вынужденную лампу</h2>
+        <h2><span class="num">3</span>Ход на новом поле</h2>
         <img class="drawing" src="transfer.svg" alt="">
-        <p class="action-cue">Поле № 3. Выбери тёмную клетку и найди для неё источник света.</p>
+        <p class="action-cue">Поле № 3. Выбери белую клетку без света.</p>
         
       </a>
     </article>
 <article class="glance">
       <a class="tile" href="#shag-4">
-        <h2><span class="num">4</span>Свяжи две подсказки</h2>
+        <h2><span class="num">4</span>Две двойки</h2>
         <img class="drawing" src="clues.svg" alt="">
-        <p class="action-cue">Поле № 5. Начни с угловой двойки и проследи свет.</p>
+        <p class="action-cue">Поле № 5. Начни с угловой двойки.</p>
         
       </a>
     </article></div>
@@ -215,31 +214,31 @@
       <h2 tabindex="-1"><span class="num">1</span>Откуда придёт свет?</h2>
       <div class="body">
         <img class="drawing" src="first.svg" alt="Чистое поле 3 на 3. Нули сверху слева и в центре. Рамка выделяет верхнюю среднюю клетку." loading="lazy">
-        <div class="copy"><ul class="actions"><li>Рисуй лампы кружками в белых клетках. Лампа освещает свою клетку и светит вдоль строки и столбца до чёрной клетки или края.</li><li>Освети все белые клетки. Лампы не должны освещать друг друга.</li><li>Число на чёрной клетке равно числу ламп в соседних по стороне клетках.</li><li>Поставь крестики в белых клетках, которые граничат с нулями по стороне.</li><li>Назови все клетки, откуда свет дойдёт до клетки в рамке.</li><li>В каких из этих клеток можно поставить лампу?</li></ul></div>
+        <div class="copy"><ul class="actions"><li>Рисуй лампы кружками в белых клетках. Лампа освещает свою клетку и светит влево, вправо, вверх и вниз до чёрной клетки или края.</li><li>Освети все белые клетки. Лампы не должны освещать друг друга.</li><li>Число на чёрной клетке показывает, сколько ламп стоит в соседних по стороне клетках.</li><li>Поставь крестики в белых клетках, соседних с нулями по стороне.</li><li>Назови все места, откуда лампа осветит клетку в рамке. Проверь и саму клетку в рамке.</li><li>Где можно поставить лампу?</li></ul></div>
       </div>
     </article>
 <article class="step" id="shag-2">
-      <h2 tabindex="-1"><span class="num">2</span>Проверь первый ход</h2>
+      <h2 tabindex="-1"><span class="num">2</span>Вторая лампа</h2>
       <details class="first-move">
-        <summary>Показать первый ход</summary>
+        <summary>Сверить первый ход</summary>
         <div class="body">
-          <img class="drawing" src="next.svg" alt="Первая лампа справа сверху. Стрелки идут влево и вниз. Пунктир вокруг средней левой клетки, где света пока нет.">
-          <div class="copy"><ul class="actions"><li>Слева и снизу стены, сверху край. Свет может прийти справа. Лампу в самой клетке запрещает ноль.</li><li>Проведи пальцем от лампы влево и вниз. Крестик пропускает свет.</li><li>Теперь откуда придёт свет в среднюю левую клетку? Поставь вторую лампу.</li><li>Проверь, что все белые клетки освещены, числа соблюдены и лампы не освещают друг друга.</li></ul></div>
+          <img class="drawing" src="next.svg" alt="Первая лампа справа сверху. Жёлтым показаны освещённые клетки. Пунктир вокруг средней левой клетки, где света пока нет.">
+          <div class="copy"><ul class="actions"><li>Верхняя средняя клетка получает свет от лампы справа.</li><li>Проведи пальцем от лампы по жёлтым клеткам. Свет проходит через крестик.</li><li>Теперь освети клетку в рамке. Где поставишь вторую лампу?</li><li>Проверь, что все белые клетки освещены, числа соблюдены и лампы не освещают друг друга.</li></ul></div>
         </div>
       </details>
     </article>
 <article class="step" id="shag-3">
-      <h2 tabindex="-1"><span class="num">3</span>Найди вынужденную лампу</h2>
+      <h2 tabindex="-1"><span class="num">3</span>Ход на новом поле</h2>
       <div class="body">
         <img class="drawing" src="transfer.svg" alt="Чистое поле № 3 размером 4 на 4. Нули во второй клетке верхней строки и в правом нижнем углу." loading="lazy">
-        <div class="copy"><ul class="actions"><li>На поле № 3 выбери тёмную клетку. Найди все места, откуда её можно осветить. Если осталось одно место, поставь лампу.</li><li>Если трудно начать, возьми поле № 2.</li></ul></div>
+        <div class="copy"><ul class="actions"><li>Поле № 3. Поставь крестики у нулей. Выбери белую клетку без света. Если её может осветить лампа из одного места, поставь там лампу.</li><li>Если трудно начать, возьми поле № 2.</li></ul></div>
       </div>
     </article>
 <article class="step" id="shag-4">
-      <h2 tabindex="-1"><span class="num">4</span>Свяжи две подсказки</h2>
+      <h2 tabindex="-1"><span class="num">4</span>Две двойки</h2>
       <div class="body">
         <img class="drawing" src="clues.svg" alt="Чистое поле № 5 размером 5 на 5. Двойки в верхнем левом углу и во второй клетке четвёртой строки." loading="lazy">
-        <div class="copy"><ul class="actions"><li>На поле № 5 начни с угловой двойки. Поставь две лампы и проведи пальцем по лучам.</li><li>Отметь клетки, куда уже дошёл свет. Какие места остались для ламп у второй двойки?</li></ul></div>
+        <div class="copy"><ul class="actions"><li>Поле № 5. Поставь две лампы рядом с угловой двойкой и проследи их свет.</li><li>Отметь освещённых соседей второй двойки. Где теперь можно поставить лампы?</li></ul></div>
       </div>
     <details class="more-fields"><summary>Поля для продолжения</summary><p>В поле № 8 делай вынужденные ходы. Когда они закончатся, проверь одну догадку на копии поля. При противоречии исключи её.</p><ul><li><a href="https://logic-masters.de/Raetselportal/Raetsel/zeigen.php?chlang=en&amp;id=0002PN">Очень лёгкое по шкале портала · JonaS2010</a></li><li><a href="https://logic-masters.de/LM/2022/dokumente/LM2022_Quali_Anleitungen.pdf#page=13">Средняя ступень · Roland Voigt, пример 6×6</a></li><li><a href="https://www.janko.at/Raetsel/Akari/876.a.htm">Сложное продолжение · Sakuhina, 16×16</a></li></ul></details></article></section>
         <section class="sheet strip-sheet" id="strip-sheet" aria-label="Поля">
@@ -320,7 +319,7 @@
     const firstMove = document.querySelector('.first-move');
     firstMove.addEventListener('toggle', () => {
       if (firstMove.open && matchMedia('(max-width: 760px)').matches) {
-        firstMove.scrollIntoView({block: 'start'});
+        firstMove.closest('.step').scrollIntoView({block: 'start'});
       }
     });
     new MutationObserver(() => {

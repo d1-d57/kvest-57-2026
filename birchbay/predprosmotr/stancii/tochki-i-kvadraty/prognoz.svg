@@ -1,21 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" role="img" aria-label="Две сплошные и две пунктирные линии на поле из девяти точек">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" role="img" aria-label="Два одинаковых начала, на каждом поле отмечен один вариант хода">
 <style>
 .s-node { fill: #242321 }
 .s-line, .s-dash { stroke: #242321; fill: none; stroke-linecap: round }
 .s-dash { stroke: #5f5b52 }
 .board-label { fill: #242321; font: 5px Arial, sans-serif }
 </style>
-<line class="s-line" x1="198" y1="28" x2="300" y2="28" stroke-width="5.25" />
-<line class="s-line" x1="198" y1="28" x2="198" y2="130" stroke-width="5.25" />
-<line class="s-dash" x1="198" y1="130" x2="300" y2="130" stroke-width="5.25" stroke-dasharray="9.27 10.20" />
-<line class="s-dash" x1="300" y1="232" x2="402" y2="232" stroke-width="5.25" stroke-dasharray="9.27 10.20" />
-<circle class="s-node" cx="198" cy="28" r="7"/>
-<circle class="s-node" cx="300" cy="28" r="7"/>
-<circle class="s-node" cx="402" cy="28" r="7"/>
-<circle class="s-node" cx="198" cy="130" r="7"/>
-<circle class="s-node" cx="300" cy="130" r="7"/>
-<circle class="s-node" cx="402" cy="130" r="7"/>
-<circle class="s-node" cx="198" cy="232" r="7"/>
-<circle class="s-node" cx="300" cy="232" r="7"/>
-<circle class="s-node" cx="402" cy="232" r="7"/>
+<g id="left-board"><line class="s-line" x1="42" y1="43" x2="129" y2="43" stroke-width="5.25" />
+<line class="s-line" x1="42" y1="43" x2="42" y2="130" stroke-width="5.25" />
+<line class="s-dash" x1="42" y1="130" x2="129" y2="130" stroke-width="5.25" stroke-dasharray="7.91 8.70" />
+<circle class="s-node" cx="42" cy="43" r="7"/>
+<circle class="s-node" cx="129" cy="43" r="7"/>
+<circle class="s-node" cx="216" cy="43" r="7"/>
+<circle class="s-node" cx="42" cy="130" r="7"/>
+<circle class="s-node" cx="129" cy="130" r="7"/>
+<circle class="s-node" cx="216" cy="130" r="7"/>
+<circle class="s-node" cx="42" cy="217" r="7"/>
+<circle class="s-node" cx="129" cy="217" r="7"/>
+<circle class="s-node" cx="216" cy="217" r="7"/></g>
+<g id="right-board"><line class="s-line" x1="384" y1="43" x2="471" y2="43" stroke-width="5.25" />
+<line class="s-line" x1="384" y1="43" x2="384" y2="130" stroke-width="5.25" />
+<line class="s-dash" x1="471" y1="217" x2="558" y2="217" stroke-width="5.25" stroke-dasharray="7.91 8.70" />
+<circle class="s-node" cx="384" cy="43" r="7"/>
+<circle class="s-node" cx="471" cy="43" r="7"/>
+<circle class="s-node" cx="558" cy="43" r="7"/>
+<circle class="s-node" cx="384" cy="130" r="7"/>
+<circle class="s-node" cx="471" cy="130" r="7"/>
+<circle class="s-node" cx="558" cy="130" r="7"/>
+<circle class="s-node" cx="384" cy="217" r="7"/>
+<circle class="s-node" cx="471" cy="217" r="7"/>
+<circle class="s-node" cx="558" cy="217" r="7"/></g>
 </svg>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Удержится ли бумажная птица на пальце? Сделай прогноз, испытай птицу и собери свою.">
+  <meta name="description" content="Проверь, удержится ли бумажная птица на пальце.">
   <title>Балансирующая птица · Чердаки дворца</title>
   <style>
     :root {
@@ -111,11 +111,15 @@
       .step .body { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr); }
       .step .body .drawing { height: min(100%, 12rem); min-height: 0; margin: 0; aspect-ratio: auto; }
     }
-    @media (min-width: 761px) and (min-height: 600px) {
-      .grid { grid-template-rows: repeat(3, minmax(0, 1fr)); }
-      .tasks { grid-template-rows: repeat(5, minmax(0, 1fr)); }
-    }
   </style>
+<style>
+    .body:not(:has(> .drawing)) {grid-template-columns: minmax(0, 1fr);}
+    @media (min-width: 761px) and (min-height: 600px) {
+      .grid {height: auto; grid-template-rows: auto auto;}
+      .glance .drawing {flex: none; height: clamp(8rem, 23vh, 13rem);}
+      .step .body:not(:has(> .drawing)) {align-items: start; padding-top: .35rem;}
+    }
+    </style>
   <link rel="stylesheet" href="../../station-preview.css">
   <link rel="stylesheet" href="../../catalog.css">
 </head>
@@ -149,7 +153,7 @@
   <header class="masthead">
     <div class="shell header-row">
       <h1><a id="home" href="./">Балансирующая птица</a></h1>
-      <a class="quarter" href="../../lokacii/cherdaki-dvorca/index.html" aria-label="К локации «Чердаки дворца»">Чердаки дворца</a>
+      <span class="quarter">Чердаки дворца</span>
       <nav class="tools" aria-label="Виды станции">
         <a id="handout-link" class="icon-button" href="#razdatka" aria-label="Раздатка" aria-controls="razdatka">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.8C9.6 4.2 6.1 3.9 3.4 4.7v13.8c2.8-.8 6.3-.5 8.6 1.1 2.3-1.6 5.8-1.9 8.6-1.1V4.7c-2.7-.8-6.2-.5-8.6 1.1Zm0 0v13.7"/></svg>
@@ -163,42 +167,34 @@
     <section class="panel" id="ekran" aria-label="Обзор">
       <div class="grid"><article class="glance">
       <a class="tile" href="#shag-1">
-        <h2><span class="num">1</span>Подставь палец</h2>
-        <img class="drawing" src="opora.svg" alt="">
-        <p class="action-cue">Подставь палец под кончик клюва.</p>
-        <p class="prompt caption">Когда отпустишь птицу, она упадёт или удержится на пальце?</p>
+        <h2><span class="num">1</span>Опора на клюв</h2>
+        
+        <p class="action-cue">Держи птицу за спинку.</p>
+        <p class="prompt caption">Птица удержится, если отпустить спинку?</p>
       </a>
     </article>
 <article class="glance">
       <a class="tile" href="#shag-2">
-        <h2><span class="num">2</span>Наклони и отпусти</h2>
+        <h2><span class="num">2</span>Лёгкий наклон</h2>
         <img class="drawing" src="naklon.svg" alt="">
-        <p class="action-cue">Сделай прогноз, затем чуть наклони птицу и отпусти.</p>
-        <p class="prompt caption">Она останется наклонённой, упадёт или качнётся обратно?</p>
+        <p class="action-cue">Оставь клюв на одном месте пальца.</p>
+        <p class="prompt caption">Что сделает птица после лёгкого наклона?</p>
       </a>
     </article>
 <article class="glance">
       <a class="tile" href="#shag-3">
-        <h2><span class="num">3</span>Испытай грузик</h2>
-        <img class="drawing" src="nitka.svg" alt="">
-        <p class="action-cue">Отведи грузик и сравни два положения.</p>
-        <p class="prompt caption">Где грузик выше: когда нитка висит прямо или под углом?</p>
+        <h2><span class="num">3</span>Грузик на нитке</h2>
+        
+        <p class="action-cue">Сначала отметь высоту свободно висящего грузика.</p>
+        <p class="prompt caption">Грузик станет выше, если отвести его вбок на натянутой нитке?</p>
       </a>
     </article>
 <article class="glance">
       <a class="tile" href="#shag-4">
-        <h2><span class="num">4</span>Собери свою птицу</h2>
-        <img class="drawing" src="sborka.jpg" alt="">
-        <p class="action-cue">Собери птицу по фотографиям и повтори опыты 1 и 2.</p>
+        <h2><span class="num">4</span>Своя птица</h2>
         
-      </a>
-    </article>
-<article class="glance">
-      <a class="tile" href="#shag-5">
-        <h2><span class="num">5</span>Сравни два изгиба</h2>
-        <img class="drawing" src="krylya.svg" alt="">
-        <p class="action-cue">Одинаково измени изгиб обоих крыльев и повтори опыт.</p>
-        <p class="prompt caption">При каком изгибе птица вернётся?</p>
+        <p class="action-cue">Проверь удержание на клюве и возврат после наклона.</p>
+        
       </a>
     </article></div>
     </section>
@@ -209,38 +205,31 @@
       </div>
       <div class="spread">
         <section class="sheet tasks" id="task-sheet" aria-label="Задания"><article class="step" id="shag-1">
-      <h2 tabindex="-1"><span class="num">1</span>Подставь палец</h2>
+      <h2 tabindex="-1"><span class="num">1</span>Опора на клюв</h2>
       <div class="body">
-        <img class="drawing" src="opora.svg" alt="Кончика клюва и пальца разделяет зазор. Стрелка указывает на палец." loading="lazy">
-        <div class="copy"><p class="prompt prediction">Когда отпустишь птицу, она упадёт или удержится на пальце?</p><ul class="actions"><li>Поставь готовую птицу кончиком клюва на палец и отпусти, оставив палец на месте.</li></ul></div>
+        
+        <div class="copy"><p class="prompt prediction">Птица удержится, если отпустить спинку?</p><ul class="actions"><li>Возьми готовую птицу за спинку. Поставь кончик клюва на подушечку пальца другой руки. Отпусти спинку, палец оставь на месте.</li></ul></div>
       </div>
     </article>
 <article class="step" id="shag-2">
-      <h2 tabindex="-1"><span class="num">2</span>Наклони и отпусти</h2>
+      <h2 tabindex="-1"><span class="num">2</span>Лёгкий наклон</h2>
       <div class="body">
-        <img class="drawing" src="naklon.svg" alt="Птица наклонена вправо, кончик клюва остаётся на пальце." loading="lazy">
-        <div class="copy"><p class="prompt prediction">Она останется наклонённой, упадёт или качнётся обратно?</p><ul class="actions"><li>Чуть наклони птицу вбок, удерживая кончик клюва на одном месте пальца. Отпусти.</li></ul></div>
+        <img class="drawing" src="naklon.svg" alt="Один палец поддерживает клюв, палец другой руки ещё нажимает сверху на крыло." loading="lazy">
+        <div class="copy"><p class="prompt prediction">Что сделает птица после лёгкого наклона?</p><ul class="actions"><li>Слегка нажми сверху на край крыла, чтобы наклонилась вся птица. Клюв оставь на том же месте. Убери руку. Клюв соскользнул? Попробуй с меньшим наклоном.</li></ul></div>
       </div>
     </article>
 <article class="step" id="shag-3">
-      <h2 tabindex="-1"><span class="num">3</span>Испытай грузик</h2>
+      <h2 tabindex="-1"><span class="num">3</span>Грузик на нитке</h2>
       <div class="body">
-        <img class="drawing" src="nitka.svg" alt="Натянутая нить с грузиком отведена вбок. Пунктир показывает вертикаль." loading="lazy">
-        <div class="copy"><p class="prompt prediction">Где грузик выше: когда нитка висит прямо или под углом?</p><ul class="actions"><li>Пусть ведущий держит верх нитки. Отведи грузик на натянутой нитке, сравни высоты и отпусти.</li></ul></div>
+        
+        <div class="copy"><p class="prompt prediction">Грузик станет выше, если отвести его вбок на натянутой нитке?</p><ul class="actions"><li>Пусть ведущий держит верх нитки неподвижно. Отметь пальцем сбоку высоту свободно висящего грузика. Сохрани отметку.</li><li>Сделай прогноз. Другой рукой отведи грузик вбок на натянутой нитке и сравни высоту с отметкой. Убери палец и отпусти грузик.</li></ul></div>
       </div>
     </article>
 <article class="step" id="shag-4">
-      <h2 tabindex="-1"><span class="num">4</span>Собери свою птицу</h2>
+      <h2 tabindex="-1"><span class="num">4</span>Своя птица</h2>
       <div class="body">
-        <img class="drawing" src="sborka.jpg" alt="Вырезанная заготовка, заправка выступа на крыле и складки клюва." loading="lazy">
-        <div class="copy"><ul class="actions"><li>По фотоинструкции вырежи заготовку, сложи крылья и клюв. Прогни оба крыла вниз и повтори опыты 1 и 2.</li></ul></div>
-      </div>
-    </article>
-<article class="step" id="shag-5">
-      <h2 tabindex="-1"><span class="num">5</span>Сравни два изгиба</h2>
-      <div class="body">
-        <img class="drawing" src="krylya.svg" alt="Одна птица с меньшим изгибом крыльев, другая с большим." loading="lazy">
-        <div class="copy"><p class="prompt prediction">При каком изгибе птица вернётся?</p><ul class="actions"><li>Одинаково измени изгиб обоих крыльев. Сохрани загиб клюва. Испытай обе настройки с одинаковым малым наклоном.</li></ul></div>
+        
+        <div class="copy"><ul class="actions"><li>Возьми у ведущего заготовку и фото. Если птица ещё на листе, вырежи её. Сложи крылья, сформируй клюв по фото и загни вниз под прямым углом. Слегка прогни оба крыла вниз.</li><li>Проверь, держится ли птица клювом на пальце пять секунд и возвращается ли после лёгкого наклона.</li></ul></div>
       </div>
     </article></section>
         <section class="sheet strip-sheet" id="strip-sheet" aria-label="Фото сборки">
@@ -283,7 +272,7 @@
       chooseSheet('tasks');
       function update(scroll) {
         const hash = location.hash;
-        const isStep = /^#shag-[1-5]$/.test(hash);
+        const isStep = /^#shag-[1-4]$/.test(hash);
         const showHandout = isStep || hash === '#razdatka' || hash === '#instrukciya';
         overview.hidden = showHandout;
         handout.hidden = !showHandout;

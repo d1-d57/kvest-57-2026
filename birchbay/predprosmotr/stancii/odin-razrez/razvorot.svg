@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 154 154" role="img" aria-label="Отдельный маленький квадрат для обратного опыта">
-  <style>
-    .s-accent { fill: #dcebed; stroke: #20616b; stroke-width: .9; }
-    .s-dash { fill: none; stroke: #536365; stroke-width: .7; stroke-dasharray: 3 2; }
-  </style>
-  <rect class="s-accent" x="40" y="40" width="74" height="74"/>
-  <path class="s-dash" d="M40 40L114 114M114 40L40 114"/>
-</svg>

@@ -113,8 +113,8 @@
     }
     :root { --accent: #1f6269; --wash: #eef5f4; }
     @media (min-width: 761px) and (min-height: 600px) {
-      .grid { grid-template-rows: repeat(2, minmax(0, 1fr)); }
-      .tasks { grid-template-rows: repeat(3, minmax(0, 1fr)); }
+      .grid { grid-template-rows: repeat(1, minmax(0, 1fr)); }
+      .tasks { grid-template-rows: repeat(2, minmax(0, 1fr)); }
     }
   </style>
   <link rel="stylesheet" href="../../station-preview.css">
@@ -150,7 +150,7 @@
   <header class="masthead">
     <div class="shell header-row">
       <h1><a id="home" href="./">Сикаку</a></h1>
-      <a class="quarter" href="../../lokacii/yarmarka/index.html" aria-label="К локации «Ярмарка»">Ярмарка</a>
+      <span class="quarter">Ярмарка</span>
       <nav class="tools" aria-label="Виды станции">
         <a id="handout-link" class="icon-button" href="#razdatka" aria-label="Раздатка" aria-controls="razdatka">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.8C9.6 4.2 6.1 3.9 3.4 4.7v13.8c2.8-.8 6.3-.5 8.6 1.1 2.3-1.6 5.8-1.9 8.6-1.1V4.7c-2.7-.8-6.2-.5-8.6 1.1Zm0 0v13.7"/></svg>
@@ -172,17 +172,9 @@
     </article>
 <article class="glance">
       <a class="tile" href="#shag-2">
-        <h2><span class="num">2</span>Проверь соседнее число</h2>
+        <h2><span class="num">2</span>Разбери поле 3</h2>
         <img class="drawing" src="pole-3.svg" alt="">
-        <p class="action-cue">Примерь те же формы к четвёрке на поле 3.</p>
-        
-      </a>
-    </article>
-<article class="glance">
-      <a class="tile" href="#shag-3">
-        <h2><span class="num">3</span>Начни с пустой клетки</h2>
-        <img class="drawing" src="kletka.svg" alt="">
-        <p class="action-cue">Найди число, которому достанется клетка со стрелкой.</p>
+        <p class="action-cue">Проверь, как соседние числа влияют на границу.</p>
         
       </a>
     </article></div>
@@ -196,22 +188,15 @@
         <section class="sheet tasks" id="task-sheet" aria-label="Задания"><article class="step" id="shag-1">
       <h2 tabindex="-1"><span class="num">1</span>Примерь форму</h2>
       <div class="body">
-        <img class="drawing" src="primer.svg" alt="Поле 3×3. В верхней левой клетке 4, в средней правой 3, в нижней средней 2. Справа отдельно лежат три формы из четырёх клеток." loading="lazy">
-        <div class="copy"><ul class="actions"><li>Раздели весь план по линиям сетки на прямоугольники без пропусков и наложений. В каждом должно быть ровно одно число. Оно показывает, сколько клеток внутри.</li><li>Примерь три формы из четырёх клеток к верхней левой четвёрке. Обведи её на сетке слева. Дорисуй границы для тройки и двойки.</li></ul></div>
+        <img class="drawing" src="primer.svg" alt="Поле 3×3. В верхней левой клетке 4, справа во второй строке 3, посередине нижней строки 2." loading="lazy">
+        <div class="copy"><ul class="actions"><li>Раздели весь план по линиям сетки на прямоугольники без пропусков и наложений. В каждом должно быть ровно одно число. Оно показывает, сколько клеток внутри.</li><li>Примерь к верхней левой 4 горизонтальную и вертикальную полоски из четырёх клеток и квадрат 2×2. Проведи границу фигуры, которая помещается. Дорисуй границы для 3 и 2.</li></ul></div>
       </div>
     </article>
 <article class="step" id="shag-2">
-      <h2 tabindex="-1"><span class="num">2</span>Проверь соседнее число</h2>
+      <h2 tabindex="-1"><span class="num">2</span>Разбери поле 3</h2>
       <div class="body">
         <img class="drawing" src="pole-3.svg" alt="Поле 3 размером 4×4. В первом ряду слева 4. Во втором ряду слева 2, в третьем столбце 6. В нижнем правом углу 4." loading="lazy">
-        <div class="copy"><ul class="actions"><li>Решай поле 3 на печатном листе. Примерь те же три формы к верхней левой четвёрке. Что мешает квадрату? Проверь, где оказалось бы второе число. Обведи оставшийся вариант.</li></ul></div>
-      </div>
-    </article>
-<article class="step" id="shag-3">
-      <h2 tabindex="-1"><span class="num">3</span>Начни с пустой клетки</h2>
-      <div class="body">
-        <img class="drawing" src="kletka.svg" alt="То же поле 3. Стрелка справа указывает на пустую крайнюю правую клетку второй строки." loading="lazy">
-        <div class="copy"><ul class="actions"><li>На поле 3 найди последнюю клетку второй строки, как на рисунке. Какое число может забрать её, если найденный прямоугольник уже занял свои клетки?</li><li>Проверь возможные размеры и закончи разбиение.</li><li>Выбери новое поле и объясни ход.</li></ul></div>
+        <div class="copy"><ul class="actions"><li>Решай поле 3 на печатном листе. Примерь две полоски и квадрат к верхней левой 4. Обведи подходящий прямоугольник и объясни свой выбор.</li><li>После первого хода найди на поле 3 последнюю клетку второй строки. Какой прямоугольник её закроет?</li><li>Проверь его размеры и закончи поле.</li><li>Выбери новое поле и объясни ход.</li></ul></div>
       </div>
     </article></section>
         <section class="sheet strip-sheet" id="strip-sheet" aria-label="Поля Сикаку">
@@ -254,8 +239,8 @@
       }, {passive:true});
       chooseSheet('tasks');
       function update(scroll) {
-        const hash = location.hash;
-        const isStep = /^#shag-[1-3]$/.test(hash);
+        const hash = location.hash === '#shag-3' ? '#shag-2' : location.hash;
+        const isStep = /^#shag-[1-2]$/.test(hash);
         const showHandout = isStep || hash === '#razdatka' || hash === '#instrukciya';
         overview.hidden = showHandout;
         handout.hidden = !showHandout;

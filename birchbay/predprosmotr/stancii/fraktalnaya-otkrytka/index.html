@@ -114,6 +114,8 @@
     :root { --accent: #50446f; --wash: #f0edf5; }
   </style>
 <style>
+.step .body:not(:has(.drawing)) { grid-template-columns: 1fr; }
+.tile:not(:has(.drawing)) { justify-content: center; }
 @media (min-width: 761px) and (min-height: 600px) {
   .spread { height: auto; min-height: var(--work-height); }
   .tasks { grid-template-rows: none; }
@@ -154,7 +156,7 @@
   <header class="masthead">
     <div class="shell header-row">
       <h1><a id="home" href="./">Фрактальная открытка</a></h1>
-      <a class="quarter" href="../../lokacii/cherdaki-dvorca/index.html" aria-label="К локации «Чердаки дворца»">Чердаки дворца</a>
+      <span class="quarter">Чердаки дворца</span>
       <nav class="tools" aria-label="Виды станции">
         <a id="handout-link" class="icon-button" href="#razdatka" aria-label="Раздатка" aria-controls="razdatka">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.8C9.6 4.2 6.1 3.9 3.4 4.7v13.8c2.8-.8 6.3-.5 8.6 1.1 2.3-1.6 5.8-1.9 8.6-1.1V4.7c-2.7-.8-6.2-.5-8.6 1.1Zm0 0v13.7"/></svg>
@@ -169,33 +171,33 @@
       <div class="grid"><article class="glance">
       <a class="tile" href="#shag-1">
         <h2><span class="num">1</span>Надрежь сложенный лист</h2>
-        <img class="drawing" src="cut.svg" alt="">
-        <p class="action-cue">Начни оба надреза от общего сгиба.</p>
+        
+        <p class="action-cue">Метки снаружи.</p>
         
       </a>
     </article>
 <article class="glance">
       <a class="tile" href="#shag-2">
         <h2><span class="num">2</span>Сделай ступеньку</h2>
-        <img class="drawing" src="open.svg" alt="">
-        <p class="action-cue">Перегни клапан и протолкни его внутрь.</p>
-        <p class="prompt caption">Покажи первую ступеньку</p>
+        
+        <p class="action-cue">Надави на сгиб снаружи.</p>
+        
       </a>
     </article>
 <article class="glance">
       <a class="tile" href="#shag-3">
         <h2><span class="num">3</span>Повтори от выемки</h2>
         <img class="drawing" src="repeat.svg" alt="">
-        <p class="action-cue">Найди край между первыми надрезами.</p>
-        <p class="prompt caption">Сомкни открытку и покажи дно выемки. Сколько ступенек добавят два коротких надреза от этого края?</p>
+        <p class="action-cue">Сначала сделай прогноз.</p>
+        <p class="prompt caption">Сомкни открытку. Сколько ступенек добавят два надреза от выемки? Запомни число</p>
       </a>
     </article>
 <article class="glance">
       <a class="tile" href="#shag-4">
         <h2><span class="num">4</span>Раскрой и сравни</h2>
-        <img class="drawing" src="compare.svg" alt="">
-        <p class="action-cue">Проверь свой прогноз и сравни размеры.</p>
-        <p class="prompt caption">Где начать следующий повтор? Сколько новых ступенек он добавит?</p>
+        
+        <p class="action-cue">Измерь надрезы и ширину ступенек.</p>
+        <p class="prompt caption">Где начать следующий повтор и сколько ступенек он добавит?</p>
       </a>
     </article></div>
     </section>
@@ -208,29 +210,29 @@
         <section class="sheet tasks" id="task-sheet" aria-label="Задания"><article class="step" id="shag-1">
       <h2 tabindex="-1"><span class="num">1</span>Надрежь сложенный лист</h2>
       <div class="body">
-        <img class="drawing" src="cut.svg" alt="Две линии идут от нижнего края сложенного листа до пунктира." loading="lazy">
-        <div class="copy"><ul class="actions"><li>Сложи выкройку по длинному пунктиру метками наружу.</li><li>Покажи начало надрезов у сгиба и их концы у пунктира.</li><li>Режь от сгиба по двум линиям 1 через оба слоя. Остановись у пунктира.</li></ul></div>
+        
+        <div class="copy"><ul class="actions"><li>Сложи лист по самому длинному пунктиру метками наружу.</li><li>Режь от сгиба по двум линиям 1 через оба слоя до пунктира.</li></ul></div>
       </div>
     </article>
 <article class="step" id="shag-2">
       <h2 tabindex="-1"><span class="num">2</span>Сделай ступеньку</h2>
       <div class="body">
-        <img class="drawing" src="open.svg" alt="Слева перегнутый клапан, справа первая ступенька на раскрытой открытке." loading="lazy">
-        <div class="copy"><ul class="actions"><li>Перегни бумагу между надрезами по пунктиру и верни на место.</li><li>Приоткрой лист. Нажми снаружи на сгиб между надрезами и протолкни его внутрь.</li><li>Сомкни открытку, прогладь сгибы и открой снова.</li></ul><p class="prompt observe">Покажи первую ступеньку</p></div>
+        
+        <div class="copy"><ul class="actions"><li>Перегни бумагу между надрезами по пунктиру и верни на место.</li><li>Приоткрой лист. Вдави внутрь участок длинного сгиба между надрезами.</li><li>Сомкни открытку, прогладь сгибы и снова открой. Покажи первую ступеньку.</li></ul></div>
       </div>
     </article>
 <article class="step" id="shag-3">
       <h2 tabindex="-1"><span class="num">3</span>Повтори от выемки</h2>
       <div class="body">
         <img class="drawing" src="repeat.svg" alt="На закрытой открытке две короткие линии идут от дна выемки до пунктира." loading="lazy">
-        <div class="copy"><p class="prompt prediction">Сомкни открытку и покажи дно выемки. Сколько ступенек добавят два коротких надреза от этого края?</p><ul class="actions"><li>Найди дно выемки между прежними надрезами. Оттуда режь по двум линиям 2 через все слои до пунктира.</li><li>Перегни бумагу между надрезами по пунктиру и верни на место.</li><li>Приоткрой лист. Найди, где прошли короткие надрезы.</li></ul></div>
+        <div class="copy"><p class="prompt prediction">Сомкни открытку. Сколько ступенек добавят два надреза от выемки? Запомни число</p><ul class="actions"><li>Покажи две точки, где линии 2 встречаются с краем в глубине выемки. Режь от этих точек через все слои до пунктира.</li><li>Перегни бумагу между надрезами по пунктиру и верни на место.</li></ul></div>
       </div>
     </article>
 <article class="step" id="shag-4">
       <h2 tabindex="-1"><span class="num">4</span>Раскрой и сравни</h2>
       <div class="body">
-        <img class="drawing" src="compare.svg" alt="Две длины от общего начала, как при измерении от нуля." loading="lazy">
-        <div class="copy"><ul class="actions"><li>Выверни внутрь бумагу между короткими надрезами. Проверь, сколько получилось. Сверь со своим прогнозом.</li><li>Медленно сомкни открытку. Покажи, где встретились сгибы.</li><li>На закрытой открытке сравни длины надрезов. На открытой сравни ширины ступенек.</li></ul><p class="prompt observe">Где начать следующий повтор? Сколько новых ступенек он добавит?</p></div>
+        
+        <div class="copy"><ul class="actions"><li>Приоткрой лист. В каждом месте с короткими надрезами выверни бумагу между ними внутрь.</li><li>Раскрой открытку и проверь прогноз.</li><li>Медленно сомкни открытку и проследи за сгибами у коротких надрезов.</li><li>На закрытой открытке сравни длины надрезов. На открытой измерь ступеньки поперёк, от одного бокового края до другого.</li></ul><p class="prompt observe">Где начать следующий повтор и сколько ступенек он добавит?</p></div>
       </div>
     </article></section>
         <section class="sheet strip-sheet" id="strip-sheet" aria-label="Выкройка">
