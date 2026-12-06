@@ -26,18 +26,15 @@
 }
 #ekran .wing-states svg { object-fit: contain; }
 #ekran .beak-figure {
-  position: relative;
-  grid-template-rows: minmax(0, 1fr);
-  padding: 0;
-  overflow: hidden;
+  grid-template-rows: clamp(2.6rem, 7.3vh, 4.1rem) minmax(0, 1fr);
+  gap: .38rem;
+  padding: .3rem 0 0;
 }
-#ekran .beak-figure > svg { max-width: 50%; justify-self: center; }
 .bend-inset {
-  position: absolute;
-  top: .25rem;
-  right: 5.5%;
-  width: 18%;
-  aspect-ratio: 300 / 181;
+  justify-self: center;
+  width: clamp(3.75rem, 16%, 6.7rem);
+  min-height: 0;
+  margin-left: .9rem;
 }
 #ekran .result-figure { padding: .28rem 1rem; }
 .fold-arrow, .fold-line { fill: none; stroke-width: 5; stroke-linecap: round; }
@@ -59,8 +56,6 @@
   #ekran .wings-figure { grid-template-rows: auto; }
   .wing-states { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
   .wing-states > div { grid-template-rows: 6rem; }
-  #ekran .beak-figure { grid-template-rows: clamp(9.4rem, 51vw, 12.5rem); }
-  #ekran .beak-figure > svg { max-width: none; }
-  .bend-inset { width: 15%; right: 2.5%; }
+  #ekran .beak-figure { grid-template-rows: 2.65rem clamp(7rem, 40vw, 10rem); }
   .strip-sheet .strips { height: auto; }
 }
