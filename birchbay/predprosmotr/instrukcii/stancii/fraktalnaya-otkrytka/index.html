@@ -234,6 +234,19 @@
 @media (min-width: 1100px) {
   #razdatka .spread:has(.strip-sheet:not([hidden])) .body { display: grid; align-items: start; }
 }
+
+#razdatka .print-sheet-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 210 / 297;
+  object-fit: contain;
+  background: white;
+}
+#razdatka .sheet:has(.print-sheet-image) { gap: .65rem; }
+#step-details { margin-top: 1.15rem; }
+@media (max-width: 760px) {
+  #razdatka .spread[data-sheet="strips"] + #step-details { display: none; }
+}
   </style>
 <link rel="stylesheet" href="../../station-tokens.css">
 <link rel="stylesheet" href="../../station-menu.css">
@@ -295,7 +308,12 @@
         <button type="button" data-sheet="strips" aria-controls="strip-sheet" aria-pressed="false">Выкройка</button>
       </div>
       <div class="spread">
-        <section class="sheet tasks" id="task-sheet" aria-label="Инструкция"><header class="handout-sheet-heading"><h2>Инструкция</h2><a href="instruction-a4.pdf">Инструкция с рисунками · ЧБ А4</a></header><article class="step" id="shag-1">
+        <section class="sheet tasks" id="task-sheet" aria-label="Инструкция"><header class="handout-sheet-heading"><h2>Инструкция</h2><a href="instruction-a4.pdf">Скачать инструкцию · ЧБ А4</a></header><img class="print-sheet-image" src="instruction-a4.png" alt="Печатная инструкция: четыре шага с рисунками"></section>
+        <section class="sheet strip-sheet" id="strip-sheet" aria-label="Выкройка">
+          <header class="handout-sheet-heading"><h2>Выкройка</h2><a href="vykroyka-a4-100.pdf">Скачать выкройку · А4, 100 %</a></header><img class="strips" src="razvertka.svg" alt="Лист А4. Сплошные линии 1 и 2 отмечают надрезы, пунктир отмечает сгибы. Внизу контрольный отрезок 50 мм.">
+        </section>
+      </div>
+      <section id="step-details" class="sheet tasks" hidden aria-label="Подробные шаги"><article class="step" id="shag-1">
       <h2 tabindex="-1"><span class="num">1</span>Первая пара надрезов</h2>
       <div class="body">
         <img class="drawing" src="cut.svg" alt="Плоский лист и тот же лист после сгиба. Два надреза начинаются на ближнем ребре и доходят до короткого пунктира." loading="lazy">
@@ -323,10 +341,6 @@
         <div class="copy"><ul class="actions"><li>Слегка разведи створки. Найди короткие надрезы и вдави внутрь сгиб между ними. Сделай так в каждом месте, где есть пара коротких надрезов.</li><li>Раскрой открытку и посчитай новые ступеньки. Найди одну над большой и другую перед ней.</li><li>Сравни длины надрезов на закрытой открытке, а ширины ступенек на открытой.</li><li>Где на каждой маленькой ступеньке можно повторить тот же приём?</li></ul></div>
       </div>
     </article></section>
-        <section class="sheet strip-sheet" id="strip-sheet" aria-label="Выкройка">
-          <header class="handout-sheet-heading"><h2>Выкройка</h2><a href="vykroyka-a4-100.pdf">Выкройка для сгибов и надрезов · А4, 100 %</a></header><img class="strips" src="razvertka.svg" alt="Лист А4. Сплошные линии 1 и 2 отмечают надрезы, пунктир отмечает сгибы. Внизу контрольный отрезок 50 мм.">
-        </section>
-      </div>
     </section>
   </main>
   <script>
@@ -371,6 +385,7 @@
         handoutLink.querySelector('.tooltip').textContent = showHandout ? 'Вернуться к карточке' : 'Раздатка';
         if (showHandout) handoutLink.setAttribute('aria-current', 'page');
         else handoutLink.removeAttribute('aria-current');
+        document.querySelector("#step-details").hidden = !isStep;
         if (isStep) {
           chooseSheet('tasks');
           requestAnimationFrame(() => {
