@@ -155,7 +155,7 @@ function drawLocation(place, anchor, list, groupName) {
     const card = stationCardsByPoint[station];
     const control = addText(row, card ? 'a' : 'span', name, 'location');
     if (card) {
-      control.href = '../index.html#festival-stations/station/' + card;
+      control.href = '../../birchbay-illustrated/#' + card;
       control.target = '_top';
       control.dataset.card = card;
     }
@@ -415,6 +415,6 @@ if (window.parent === window) {
     const room = event.target.closest('button.location');
     const code = pin?.textContent || room?.querySelector('.station-code')?.textContent;
     const card = stationCardsByPoint[code];
-    if (card) location.assign('../index.html#festival-stations/station/' + card);
+    if (card) location.assign('../../birchbay-illustrated/#' + card);
   });
 }

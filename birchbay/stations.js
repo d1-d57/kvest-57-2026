@@ -51,6 +51,8 @@
 
   function state() {
     const hash = location.hash;
+    const shortId = hash.slice(1);
+    if (cards.has(shortId)) return {id: shortId};
     if (hash.startsWith(stationsHash + '/station/')) {
       const [, , id, quarter, floor] = hash.slice(1).split('/');
       return {id, quarter, floor};
@@ -141,7 +143,7 @@
         close: readerClose,
         onClose: closeCard,
         openCard(id) {
-          history.replaceState(history.state, '', stationsHash + '/station/' + id);
+          history.replaceState(history.state, '', '#' + id);
           render();
         },
       });
@@ -155,11 +157,9 @@
   }
 
   function openCard(card, trigger) {
-    const quarter = card.dataset.quarter;
-    const floor = quarters.get(quarter).dataset.atlasFloor;
     const returnHash = returnTo || location.hash || stationsHash;
     returnTo = returnHash;
-    const hash = stationsHash + '/station/' + card.dataset.card + '/' + quarter + '/' + floor;
+    const hash = '#' + card.dataset.card;
     openedFrom = trigger;
     history.pushState({returnHash}, '', hash);
     render();

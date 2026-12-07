@@ -3,6 +3,8 @@
   const presentation = document.getElementById('cc');
   const nav = presentation.querySelector('.festival-nav');
   const links = [...nav.querySelectorAll('a')];
+  const stationIds = new Set([...presentation.querySelectorAll('#festival-stations [data-card]')]
+    .map(link => link.dataset.card));
   const pages = [...presentation.querySelectorAll('.festival-panel')];
   const slideHeader = presentation.querySelector('.festival-header');
   const editionLink = slideHeader.querySelector('[data-edition-switch]');
@@ -96,7 +98,7 @@
     }
     const [section, mapFloor] = location.hash.slice(1).split('/');
     const openExampleOnLocations = section === 'example' && exampleOnLocations;
-    const id = ['game', 'games', 'festival-atlas', 'example'].includes(section) || openExampleOnLocations
+    const id = stationIds.has(section) || ['game', 'games', 'festival-atlas', 'example'].includes(section) || openExampleOnLocations
       ? 'festival-stations'
       : section === 'fabula' ? 'city' : section;
     if (id === 'festival-atlas' && /^floor-[123]$/.test(mapFloor)) {
@@ -104,7 +106,7 @@
       url.hash = mapFloor;
       if (mapFrame.src !== url.href) mapFrame.src = url.href;
     }
-    const keepStationScroll = id === 'festival-stations' && location.hash.includes('/') && !document.getElementById(id).hidden;
+    const keepStationScroll = id === 'festival-stations' && (stationIds.has(section) || location.hash.includes('/')) && !document.getElementById(id).hidden;
     const target = document.getElementById(id);
     const zone = target?.matches('#festival-stations .school-place') ? target : null;
     const requested = target?.closest('.festival-panel')?.id;
