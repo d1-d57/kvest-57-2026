@@ -1,3 +1,5 @@
+if (new URLSearchParams(location.search).get('stations') === '1' && window.parent !== window) document.documentElement.dataset.stationsEmbed = '';
+const stationCardsByPoint = {"И1": "krestiki-noliki", "И2": "chernaya-dyra", "И3": "tochki-i-kvadraty", "Г1": "shikaku", "Г2": "akari", "Г3": "zamknutye-marshruty", "Л1": "rycari-i-lzhecy", "Л2": "perepravy", "Л3": "tri-kuvshina", "К1": "most-leonardo", "К2": "giperboloid", "К3": "vilki", "Р2": "moebius", "Р1": "snezhinki", "Р3": "odin-razrez", "Р4": "tangram", "С3": "miura", "С2": "fraktalnaya-otkrytka", "С1": "balansiruyushchaya-ptica"};
 'use strict';
 
 const assetVersion = new URL(document.currentScript.src).search;
@@ -142,11 +144,24 @@ function drawDistricts(data) {
 }
 
 function schoolAddress(place) {
+  if (document.documentElement.hasAttribute('data-stations-embed') && place.code.startsWith('α')) return place.station === 'Р4' ? place.place : '';
   return place.code.startsWith('α') ? place.place : 'каб. ' + place.code;
 }
 
 function drawLocation(place, anchor, list, groupName) {
   const {code, name, station, mapLabel, note, story} = place;
+  if (!anchor) {
+    const row = addText(list, 'li', '');
+    const card = stationCardsByPoint[station];
+    const control = addText(row, card ? 'a' : 'span', name, 'location');
+    if (card) {
+      control.href = '../index.html#festival-stations/station/' + card;
+      control.target = '_top';
+      control.dataset.card = card;
+    }
+    addText(control, 'small', 'Кабинет уточняется');
+    return;
+  }
   const mark = station || mapLabel;
   const marker = addText(mapStage, 'button', mark, 'pin');
   marker.dataset.code = code;
@@ -156,7 +171,9 @@ function drawLocation(place, anchor, list, groupName) {
 
   const displayName = mark + ' · ' + name;
   const detail = [schoolAddress(place), note].filter(Boolean).join(' · ');
-  const fullDetail = [story !== name ? story : '', detail].filter(Boolean).join(' · ');
+  const fullDetail = document.documentElement.hasAttribute('data-stations-embed')
+    ? [floorNames[floor], schoolAddress(place)].filter(Boolean).join(' · ')
+    : [story !== name ? story : '', detail].filter(Boolean).join(' · ');
   marker.setAttribute('aria-label', displayName + ' · ' + detail);
   marker.setAttribute('aria-pressed', 'false');
 
@@ -169,10 +186,10 @@ function drawLocation(place, anchor, list, groupName) {
   const label = addText(button, 'span', '', 'location-name');
   addText(label, 'span', mark, 'station-code');
   addText(label, 'strong', name);
-  if (story !== name) addText(label, 'span', story, 'story-name');
+  if (story !== name && !document.documentElement.hasAttribute('data-stations-embed')) addText(label, 'span', story, 'story-name');
   addText(button, 'small', schoolAddress(place));
 
-  const markerHint = mark + ' · ' + (station ? groupName : name);
+  const markerHint = [name, floorNames[floor], schoolAddress(place)].filter(Boolean).join(' · ');
   attachPreview(marker, markerHint);
   marker.addEventListener('click', () => select(marker, displayName, fullDetail, button));
   button.addEventListener('click', () => select(marker, displayName, fullDetail, button));
@@ -206,6 +223,7 @@ function fitList() {
 
 function fitMap() {
   if (!floor) return;
+  if (document.documentElement.hasAttribute('data-stations-embed')) return fitEmbeddedStationAtlas();
   const {width, height} = festivalAtlas[floor];
   if (desktopFit.matches) {
     fitList();
@@ -280,3 +298,122 @@ window.addEventListener('resize', scheduleFit);
 document.fonts.ready.then(scheduleFit);
 window.addEventListener('hashchange', floorFromUrl);
 floorFromUrl();
+
+const compactStationAtlas = matchMedia('(max-width:740px) and (pointer:coarse)');
+const atlasParentOrigin = location.protocol === 'file:' ? 'null' : location.origin;
+const atlasPostOrigin = location.protocol === 'file:' ? '*' : location.origin;
+
+function fitEmbeddedStationAtlas() {
+  const {width, height} = festivalAtlas[floor];
+  if (compactStationAtlas.matches) {
+    mapStage.style.setProperty('--map-max-width', '100%');
+    const page = document.querySelector('main.page');
+    const fullHeight = Math.ceil(page.getBoundingClientRect().height);
+    if (fullHeight > 0) window.parent.postMessage({type:'numervil-atlas-height', height:fullHeight}, atlasPostOrigin);
+  } else {
+    const styles = getComputedStyle(atlasLayout);
+    const available = atlasLayout.clientHeight - parseFloat(styles.rowGap) - parseFloat(styles.paddingBottom);
+    const planShare = floor === 1 ? .62 : innerHeight < 610 ? .44 : .50;
+    mapStage.style.setProperty('--map-max-width', Math.max(0, available * planShare) * width / height + 'px');
+  }
+  if (previewTarget) positionPreview(previewTarget);
+}
+
+if (document.documentElement.hasAttribute('data-stations-embed')) {
+  const menu = document.querySelector('#station-catalog');
+  const menuToggle = document.querySelector('.atlas-catalog-toggle');
+  const sizeObserver = new ResizeObserver(scheduleFit);
+  sizeObserver.observe(document.querySelector('main.page'));
+  sizeObserver.observe(locations);
+
+  window.addEventListener('message', event => {
+    if (event.source !== window.parent || event.origin !== atlasParentOrigin) return;
+    const data = event.data;
+    if (data?.type === 'numervil-viewport' && Number.isFinite(data.width) && Number.isFinite(data.height)) {
+      document.documentElement.style.setProperty('--screen-vw', data.width / 100 + 'px');
+      document.documentElement.style.setProperty('--screen-vh', data.height / 100 + 'px');
+      return;
+    }
+    if (data?.type !== 'numervil-select') return;
+    if ([1, 2, 3].includes(data.floor)) showFloor(data.floor);
+    const district = [...mapStage.querySelectorAll('.district')].find(item => item.getAttribute('aria-label') === data.district);
+    const pin = [...mapStage.querySelectorAll('.pin')].find(item => item.textContent === data.point);
+    const selected = pin || district;
+    if (selected) {
+      if (selected.getAttribute('aria-pressed') !== 'true') select(selected, selected.getAttribute('aria-label'));
+      if (selected === district) hidePreview(district);
+    } else if (data.district) {
+      dismissPreview();
+    }
+  });
+
+  function send(message) {
+    window.parent.postMessage(message, atlasPostOrigin);
+  }
+
+  function chooseDistrict(district) {
+    send({type:'numervil-choose-district', floor, district:district.getAttribute('aria-label')});
+  }
+
+  mapStage.addEventListener('keydown', event => {
+    const district = event.target.closest('.district');
+    if (district && (event.key === 'Enter' || event.key === ' ')) chooseDistrict(district);
+  });
+
+  window.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const floorLink = event.target.closest('.floors a[data-floor]');
+    if (floorLink) {
+      event.preventDefault();
+      const next = Number(floorLink.dataset.floor);
+      showFloor(next);
+      send({type:'numervil-choose-floor', floor:next});
+      return;
+    }
+    const district = event.target.closest('.district');
+    if (district) {
+      chooseDistrict(district);
+      return;
+    }
+    const menuLink = event.target.closest('#station-catalog a[data-card]');
+    const pin = event.target.closest('.pin');
+    const room = event.target.closest('.location');
+    const code = pin?.textContent || room?.querySelector('.station-code')?.textContent;
+    const unplacedLink = room?.matches('a[data-card]') ? room : null;
+    const card = menuLink?.dataset.card || unplacedLink?.dataset.card || stationCardsByPoint[code];
+    if (unplacedLink) event.preventDefault();
+    if (menuLink) {
+      event.preventDefault();
+      menu.hidePopover();
+      menuToggle.focus({preventScroll:true});
+    }
+    if (card) {
+      send({type:'numervil-open-station', id:card});
+    } else if (code) {
+      const place = festivalAtlas[floor].groups.flatMap(group => group.places)
+        .find(item => (item.station || item.mapLabel) === code);
+      if (place) {
+        hidePreview(previewTarget);
+        send({
+          type:'numervil-open-place',
+          name: place.name,
+          address: [floorNames[floor], schoolAddress(place)].filter(Boolean).join(' · '),
+          note: place.note,
+        });
+      }
+    }
+  });
+  scheduleFit();
+  window.parent.postMessage({type:'numervil-atlas-ready'}, atlasPostOrigin);
+}
+
+if (window.parent === window) {
+  document.addEventListener('click', event => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.defaultPrevented) return;
+    const pin = event.target.closest('.pin');
+    const room = event.target.closest('button.location');
+    const code = pin?.textContent || room?.querySelector('.station-code')?.textContent;
+    const card = stationCardsByPoint[code];
+    if (card) location.assign('../index.html#festival-stations/station/' + card);
+  });
+}

@@ -437,15 +437,15 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
     <section class="panel" id="ekran" aria-label="Обзор">
       <div class="grid"><article class="glance">
       <div class="tile">
-        <h2><span class="num">1</span>Сделай первый ход</h2>
-        <div class="rule-frame"><img class="drawing" src="step-1.svg" alt="Сделай первый ход"><div class="rule-copy"><ul class="rules"><li>Ходите по очереди: крестик, нолик</li><li>Ставьте знак только в пустую клетку</li><li>Первый игрок ставит крестик в любую клетку</li></ul></div></div>
+        <h2><span class="num">1</span>Начните партию</h2>
+        <div class="rule-frame"><img class="drawing" src="step-1.svg" alt="Сделай первый ход"><div class="rule-copy"><ul class="rules"><li>Первый игрок ставит крестик в любую клетку.</li><li>Дальше ходите по очереди и ставьте знак только в пустую клетку.</li><li>Соперник ищет на большой доске поле на том же месте, что и знак в малом поле.</li></ul></div></div>
         
         
       </div>
     </article>
 <article class="glance">
       <div class="tile">
-        <h2><span class="num">2</span>Место клетки указывает поле хода</h2>
+        <h2><span class="num">2</span>Найдите поле для хода соперника</h2>
         <img class="drawing" src="step-2.svg" alt="Найди поле для хода">
         
         
@@ -454,7 +454,7 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
 <article class="glance">
       <div class="tile">
         <h2><span class="num">3</span>Как закрываются поля</h2>
-        <div class="rule-frame"><img class="drawing" src="step-3.svg" alt="Стрелка от последнего крестика ведёт к закрытому полю с большим крестиком"><div class="rule-copy"><ul class="rules"><li>Три своих знака в ряду, столбце или по диагонали закрывают поле</li><li>Ставьте большой знак сразу, даже с пустыми клетками</li><li>Поле заполнено без победителя? Поставьте прочерк</li><li>Поле закрыто? Ходите в любое открытое</li></ul></div></div>
+        <div class="rule-frame"><img class="drawing" src="step-3.svg" alt="Стрелка от последнего крестика ведёт к закрытому полю с большим крестиком"><div class="rule-copy"><ul class="rules"><li>Три своих знака в ряду, столбце или по диагонали закрывают поле.</li><li>Поставьте большой знак, даже если остались пустые клетки.</li><li>Все клетки заняты, а тройки нет? Поставьте прочерк.</li><li>Вас отправили в закрытое поле? Ходите в любое открытое. Все поля закрыты без тройки? Ничья.</li></ul></div></div>
         
         
       </div>
@@ -586,5 +586,9 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
 })();
 </script>
 <!-- station-menu:end -->
+<template data-address="I этаж" data-card="krestiki-noliki" data-intro="Команда получает [игровое поле](https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/krestiki-noliki/rabochij-list-a4.pdf) и знакомится с [правилами на доске](#ekran). Место знака в малом поле определяет, в каком поле ходит соперник. Дети играют друг с другом, с другой командой или с ведущим и получают печать за законченную партию." data-title="Крестики-нолики 9×9" id="station-standalone"><button aria-label="Оглавление" class="atlas-catalog-toggle" popovertarget="station-catalog" title="Оглавление" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M8 5h12M8 12h12M8 19h12M4 5h.02M4 12h.02M4 19h.02"></path></svg>
+</button><nav aria-label="Оглавление" id="station-catalog" popover=""><details name="station-quarter"><summary>Караван-сарай</summary><ul><li><a data-card="krestiki-noliki" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/krestiki-noliki/index.html" target="_top">Крестики-нолики 9×9</a></li><li><a data-card="chernaya-dyra" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/chernaya-dyra/index.html" target="_top">Чёрная дыра</a></li><li><a data-card="tochki-i-kvadraty" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/tochki-i-kvadraty/index.html" target="_top">Точки и квадраты</a></li></ul></details><details name="station-quarter"><summary>Ярмарка</summary><ul><li><a data-card="shikaku" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/shikaku/index.html" target="_top">Сикаку</a></li><li><a data-card="akari" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/akari/index.html" target="_top">Акари</a></li><li><a data-card="zamknutye-marshruty" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/zamknutye-marshruty/index.html" target="_top">Замкнутые маршруты</a></li></ul></details><details name="station-quarter"><summary>Старый город</summary><ul><li><a data-card="rycari-i-lzhecy" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/rycari-i-lzhecy/index.html" target="_top">Принцесса или тигр?</a></li><li><a data-card="perepravy" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/perepravy/index.html" target="_top">Переправы</a></li><li><a data-card="tri-kuvshina" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/tri-kuvshina/index.html" target="_top">Три кувшина</a></li></ul></details><details name="station-quarter"><summary>Фабричный двор</summary><ul><li><a data-card="most-leonardo" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/most-leonardo/index.html" target="_top">Мост Леонардо</a></li><li><a data-card="giperboloid" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/giperboloid/index.html" target="_top">Гиперболоид</a></li><li><a data-card="vilki" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/vilki/index.html" target="_top">Вилки и опоры</a></li></ul></details><details name="station-quarter"><summary>Магические мастерские</summary><ul><li><a data-card="moebius" href="https://d1-d57.github.io/kvest-57-2026/birchbay/moebius/index.html" target="_top">Лента Мёбиуса</a></li><li><a data-card="snezhinki" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/snezhinki/index.html" target="_top">Снежинки</a></li><li><a data-card="odin-razrez" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/odin-razrez/index.html" target="_top">Одним прямым разрезом</a></li><li><a data-card="tangram" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/tangram/index.html" target="_top">Танграм</a></li></ul></details><details name="station-quarter"><summary>Чердаки дворца</summary><ul><li><a data-card="miura" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/miura/index.html" target="_top">Складка Миуры</a></li><li><a data-card="fraktalnaya-otkrytka" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/fraktalnaya-otkrytka/index.html" target="_top">Фрактальная открытка</a></li><li><a data-card="balansiruyushchaya-ptica" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/balansiruyushchaya-ptica/index.html" target="_top">Балансирующая птица</a></li></ul></details></nav></template>
+<script defer="" src="../../../../station-card.js?v=7aebea6a311c"></script>
 </body>
 </html>

@@ -1,47 +1,50 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#214642">
-  <meta name="description" content="Карта фестиваля на Знаменке. Этажи, кварталы и локации.">
-  <title>Атлас Знаменки · Нумервиль</title>
-  <script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#214642" name="theme-color"/>
+<meta content="Карта фестиваля на Знаменке. Этажи, кварталы и локации." name="description"/>
+<title>Атлас Знаменки · Нумервиль</title>
+<script>
     if (new URLSearchParams(location.search).get('embed') === '1') {
       document.documentElement.dataset.embedded = '';
     }
   </script>
-  <link rel="stylesheet" href="atlas.css?v=5366cff321a8">
-  <script src="atlas-data.js?v=b430b0e84318" defer></script>
-  <script src="atlas.js?v=2d9f0631bcc6" defer></script>
+<link href="atlas.css?v=c2716891c1c3" rel="stylesheet"/>
+<script defer="" src="atlas-data.js?v=28325ad92b29"></script>
+<script defer="" src="atlas.js?v=e73b95efa3b0"></script>
 </head>
 <body>
-  <header class="masthead">
-    <div class="page masthead-inner">
-      <a class="brand" href="../#festival-atlas">Нумервиль</a>
-    </div>
-  </header>
-  <main class="page">
-    <div class="intro">
-      <h1>Атлас Знаменки</h1>
-      <nav class="floors" aria-label="Этажи">
-        <a href="#floor-1" data-floor="1" aria-label="I этаж" aria-current="page">1</a>
-        <a href="#floor-2" data-floor="2" aria-label="II этаж">2</a>
-        <a href="#floor-3" data-floor="3" aria-label="III этаж">3</a>
-      </nav>
-    </div>
-    <div class="atlas">
-      <section class="plan-pane" aria-label="План этажа">
-        <div class="map-frame">
-          <div class="map-stage" id="map-stage">
-            <div class="map-preview" id="map-preview" role="tooltip" hidden></div>
-          </div>
-        </div>
-      </section>
-      <section class="places" aria-label="Список точек этажа">
-        <div id="locations"></div>
-      </section>
-    </div>
-  </main>
+<header class="masthead">
+<div class="page masthead-inner">
+<a class="brand" href="../#festival-atlas">Нумервиль</a>
+</div>
+</header>
+<main class="page">
+<div class="intro">
+<h1>Атлас Знаменки</h1>
+<nav aria-label="Этажи" class="floors">
+<a aria-current="page" aria-label="I этаж" data-floor="1" href="#floor-1">1</a>
+<a aria-label="II этаж" data-floor="2" href="#floor-2">2</a>
+<a aria-label="III этаж" data-floor="3" href="#floor-3">3</a>
+<button aria-label="Оглавление" class="atlas-catalog-toggle" popovertarget="station-catalog" title="Оглавление" type="button">
+<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M8 5h12M8 12h12M8 19h12M4 5h.02M4 12h.02M4 19h.02"></path></svg>
+</button></nav>
+<nav aria-label="Оглавление" id="station-catalog" popover=""><details name="station-quarter"><summary>Караван-сарай</summary><ul><li><a data-card="krestiki-noliki" href="../index.html#festival-stations/station/krestiki-noliki" target="_top">Крестики-нолики 9×9</a></li><li><a data-card="chernaya-dyra" href="../index.html#festival-stations/station/chernaya-dyra" target="_top">Чёрная дыра</a></li><li><a data-card="tochki-i-kvadraty" href="../index.html#festival-stations/station/tochki-i-kvadraty" target="_top">Точки и квадраты</a></li></ul></details><details name="station-quarter"><summary>Ярмарка</summary><ul><li><a data-card="shikaku" href="../index.html#festival-stations/station/shikaku" target="_top">Сикаку</a></li><li><a data-card="akari" href="../index.html#festival-stations/station/akari" target="_top">Акари</a></li><li><a data-card="zamknutye-marshruty" href="../index.html#festival-stations/station/zamknutye-marshruty" target="_top">Замкнутые маршруты</a></li></ul></details><details name="station-quarter"><summary>Старый город</summary><ul><li><a data-card="rycari-i-lzhecy" href="../index.html#festival-stations/station/rycari-i-lzhecy" target="_top">Принцесса или тигр?</a></li><li><a data-card="perepravy" href="../index.html#festival-stations/station/perepravy" target="_top">Переправы</a></li><li><a data-card="tri-kuvshina" href="../index.html#festival-stations/station/tri-kuvshina" target="_top">Три кувшина</a></li></ul></details><details name="station-quarter"><summary>Фабричный двор</summary><ul><li><a data-card="most-leonardo" href="../index.html#festival-stations/station/most-leonardo" target="_top">Мост Леонардо</a></li><li><a data-card="giperboloid" href="../index.html#festival-stations/station/giperboloid" target="_top">Гиперболоид</a></li><li><a data-card="vilki" href="../index.html#festival-stations/station/vilki" target="_top">Вилки и опоры</a></li></ul></details><details name="station-quarter"><summary>Магические мастерские</summary><ul><li><a data-card="moebius" href="../index.html#festival-stations/station/moebius" target="_top">Лента Мёбиуса</a></li><li><a data-card="snezhinki" href="../index.html#festival-stations/station/snezhinki" target="_top">Снежинки</a></li><li><a data-card="odin-razrez" href="../index.html#festival-stations/station/odin-razrez" target="_top">Одним прямым разрезом</a></li><li><a data-card="tangram" href="../index.html#festival-stations/station/tangram" target="_top">Танграм</a></li></ul></details><details name="station-quarter"><summary>Чердаки дворца</summary><ul><li><a data-card="miura" href="../index.html#festival-stations/station/miura" target="_top">Складка Миуры</a></li><li><a data-card="fraktalnaya-otkrytka" href="../index.html#festival-stations/station/fraktalnaya-otkrytka" target="_top">Фрактальная открытка</a></li><li><a data-card="balansiruyushchaya-ptica" href="../index.html#festival-stations/station/balansiruyushchaya-ptica" target="_top">Балансирующая птица</a></li></ul></details></nav></div>
+<div class="atlas">
+<section aria-label="План этажа" class="plan-pane">
+<div class="map-frame">
+<div class="map-stage" id="map-stage">
+<div class="map-preview" hidden="" id="map-preview" role="tooltip"></div>
+</div>
+</div>
+</section>
+<section aria-label="Залы и станции на этаже" class="places">
+<div id="locations"></div>
+</section>
+</div>
+</main>
 </body>
 </html>

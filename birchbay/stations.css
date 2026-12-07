@@ -1,0 +1,93 @@
+@media screen { html:has(#cc) { background:#171a1f } }
+html:root #cc #festival-stations[data-fit] {
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:minmax(min-content,1fr) auto;
+}
+html:root #cc #festival-stations[data-fit] > :is(.station-directory,.festival-locations-footer) { grid-column:1 / -1 }
+html:root #cc #festival-stations[data-fit] .station-rule { grid-template-columns:minmax(0,1fr); max-width:none }
+#cc #festival-stations .stations-copy { min-width:0; display:grid; grid-template-rows:auto minmax(min-content,1fr); gap:.5em }
+#cc #festival-stations .stations-copy .station-rule { display:block }
+#cc #festival-stations .stations-copy .station-rule p + p { margin-top:.4em }
+html:root #cc #festival-stations .station-directory {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(24px,4vw,72px);
+  align-items:stretch;
+}
+html:root #cc #festival-stations .station-list,
+html:root #cc #festival-stations[data-fit] .station-list {
+  grid-template-columns:minmax(0,1fr);
+  grid-auto-rows:auto;
+  align-content:start;
+}
+#cc #festival-stations .station-heading { position:relative }
+#cc #festival-stations .district-select::after { content:""; position:absolute; inset:0 }
+#cc #festival-stations .district-select {
+  display:inline; padding:0; border:0; background:none; color:inherit;
+  font:inherit; line-height:inherit; cursor:pointer; text-align:left;
+}
+#cc #festival-stations .district-select:hover,
+#cc #festival-stations .district-select[aria-pressed="true"] { text-decoration:underline; text-underline-offset:.2em }
+#cc #festival-stations .station-card-ref { color:var(--festival-green); text-underline-offset:.2em }
+#cc #festival-stations .atlas-column { display:grid; min-width:0; min-height:min(480px,65dvh) }
+#station-atlas-slot { min-width:0; min-height:0 }
+.station-atlas-frame {
+  position:absolute; display:block; margin:0; border:0; border-radius:6px; background:#182021;
+  color-scheme:dark;
+}
+.station-atlas-frame[hidden] { display:none }
+#station-description {
+  position:fixed; inset:0; padding:0; margin:0;
+  inline-size:100%; block-size:100dvh;
+  max-inline-size:none; max-block-size:none; border:0;
+  overflow:hidden; background:#fcfcf8; color:#202b2a;
+}
+#station-description iframe { display:block; width:100%; height:100%; border:0 }
+#station-description .description-close {
+  position:absolute; z-index:1; top:5px; inset-inline-end:123px;
+  width:44px; height:44px; display:grid; place-items:center;
+  padding:0; border:0; border-radius:4px;
+  background:transparent; color:#3e5653; cursor:pointer;
+}
+#station-description .description-close[hidden] { display:none }
+#station-description .description-close:hover { background:#e9efe9 }
+#station-description .description-close:focus-visible { outline:2px solid #20554b; outline-offset:-3px }
+#station-description .description-close svg { width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round }
+#cc #format .program-ruler span:is(:first-child,:last-child) { transform:translateX(-50%) }
+#cc #format .program-track { background-size:calc(100% / 7) 100%,calc(100% / 14) 100% }
+#cc #format .program-event:has(.team-assembly) { flex-direction:column; align-items:flex-start; justify-content:center }
+#cc #format .team-assembly { color:var(--festival-muted); font:500 .8em/1.2 var(--festival-sans) }
+@media (max-width:740px), (max-width:960px) and (pointer:coarse) {
+  html:root #cc #festival-stations .station-directory { grid-template-columns:minmax(0,1fr) }
+  #cc #festival-stations .atlas-column { min-height:0 }
+  #station-atlas-slot { height:var(--atlas-mobile-height,550px) }
+  #station-description .description-close { top:0; inset-inline-end:109px }
+}
+
+@media (max-width:350px) {
+  #station-description .description-close {
+    top:auto; bottom:max(10px,env(safe-area-inset-bottom)); inset-inline-end:10px;
+    background:#fcfcf8; border:1px solid #cbd6ce; border-radius:50%;
+  }
+}
+#cc #festival-stations .school-place {
+  scroll-margin-top:8rem;
+}
+#cc #festival-stations .school-place[data-atlas-active] {
+  background:color-mix(in srgb,var(--festival-green) 10%,transparent);
+  outline:1px solid color-mix(in srgb,var(--festival-green) 55%,transparent);
+  outline-offset:3px;
+}
+#atlas-location-info {
+  box-sizing:border-box; width:min(440px,calc(100% - 24px)); border:1px solid #536c64;
+  border-radius:6px; padding:16px; background:#20272b; color:#f0f0eb;
+  font:16px/1.35 "Source Sans 3",system-ui,sans-serif;
+}
+#atlas-location-info::backdrop { background:rgb(8 28 24/.55) }
+#atlas-location-info h2 { margin:0 40px .2em 0; font-size:1.28em; font-weight:600; line-height:1.2 }
+#atlas-location-info p { margin:.3em 0 0 }
+#atlas-location-info .atlas-location-room { color:#8fc9ae }
+#atlas-location-info button {
+  position:absolute; top:4px; right:4px; width:42px; height:42px; padding:0;
+  display:grid; place-items:center; background:none; color:inherit; border:0; cursor:pointer;
+}
+#atlas-location-info svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round }

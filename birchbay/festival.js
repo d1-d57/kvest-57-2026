@@ -8,12 +8,7 @@
   const editionLink = slideHeader.querySelector('[data-edition-switch]');
   const editionURL = editionLink ? new URL(editionLink.href) : null;
   const desktopSlides = window.matchMedia('(min-width: 901px), (min-width: 741px) and (orientation: landscape) and (hover: hover) and (pointer: fine)');
-  const exampleOnLocations = document.documentElement.hasAttribute('data-edition')
-    ? null
-    : presentation.querySelector('#example .day-timeline');
-  if (exampleOnLocations) {
-    presentation.querySelector('#festival-stations .festival-locations-footer').before(exampleOnLocations);
-  }
+  const exampleOnLocations = null;
   const screenOrder = [{hash:'#format', textContent:'Главная'}, ...links];
   for (const [index, screen] of screenOrder.entries()) {
     const next = screenOrder[index + 1];
@@ -101,7 +96,7 @@
     }
     const [section, mapFloor] = location.hash.slice(1).split('/');
     const openExampleOnLocations = section === 'example' && exampleOnLocations;
-    const id = ['game', 'games'].includes(section) || openExampleOnLocations
+    const id = ['game', 'games', 'festival-atlas', 'example'].includes(section) || openExampleOnLocations
       ? 'festival-stations'
       : section === 'fabula' ? 'city' : section;
     if (id === 'festival-atlas' && /^floor-[123]$/.test(mapFloor)) {
@@ -109,6 +104,7 @@
       url.hash = mapFloor;
       if (mapFrame.src !== url.href) mapFrame.src = url.href;
     }
+    const keepStationScroll = id === 'festival-stations' && location.hash.includes('/') && !document.getElementById(id).hidden;
     const target = document.getElementById(id);
     const zone = target?.matches('#festival-stations .school-place') ? target : null;
     const requested = target?.closest('.festival-panel')?.id;
@@ -131,7 +127,7 @@
       if (zone) zone.focus({preventScroll:true});
       if (!desktopSlides.matches && openExampleOnLocations) exampleOnLocations.scrollIntoView({block:'start'});
       else if (!desktopSlides.matches && (zone || (id === 'school' && target !== activePage))) target.scrollIntoView({block:'start'});
-      else window.scrollTo(0, 0);
+      else if (!keepStationScroll) window.scrollTo(0, 0);
     });
   }
 

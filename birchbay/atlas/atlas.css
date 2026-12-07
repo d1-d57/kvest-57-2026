@@ -313,3 +313,82 @@ h1 { margin: 0; font-size: clamp(1.7rem, 3.2vw, 2.4rem); font-weight: 600; line-
 :root[data-embedded] main.page { max-width: none }
 :root[data-embedded] .masthead { display: none }
 :root[data-embedded] h1 { font-size: clamp(1.2rem, 2.45vw, 2.4rem) }
+
+:root:not([data-stations-embed]) :is(.atlas-catalog-toggle,#station-catalog) { display:none }
+:root[data-stations-embed] .page { padding-inline:8px }
+:root[data-stations-embed] .intro { min-height:37px; padding-block:0 4px }
+:root[data-stations-embed] .intro h1 {
+  position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap;
+}
+:root[data-stations-embed] .floors { width:100%; align-items:center }
+:root[data-stations-embed] .floors a,
+:root[data-stations-embed] .atlas-catalog-toggle {
+  min-width:38px; min-height:34px; padding:0 7px;
+}
+:root[data-stations-embed] .atlas-catalog-toggle {
+  margin-inline-start:auto; display:grid; place-items:center;
+  border:1px solid var(--line); border-radius:5px; color:inherit; background:none; cursor:pointer;
+}
+:root[data-stations-embed] .atlas-catalog-toggle svg {
+  width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.55; stroke-linecap:round;
+}
+:root[data-stations-embed] .atlas[data-active-floor] {
+  grid-template-columns:minmax(0,1fr); grid-template-rows:auto minmax(0,1fr);
+  gap:clamp(8px,1.4vh,18px); padding-block-end:3px;
+}
+:root[data-stations-embed] .plan-pane,
+:root[data-stations-embed] .map-frame { display:block; min-height:0; background:none }
+:root[data-stations-embed] .places { min-height:0; overflow:auto }
+:root[data-stations-embed] .atlas[data-active-floor] #locations {
+  display:grid; height:100%; min-height:0;
+  grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:minmax(min-content,1fr);
+  gap:4px clamp(9px,1.3vw,20px);
+}
+:root[data-stations-embed] .location-group { display:flex; flex-direction:column; margin:0 }
+:root[data-stations-embed] .location-group h3 {
+  display:block; padding-block:clamp(2px,.4vh,6px);
+  font-size:clamp(.84rem,min(calc(var(--screen-vw,1vw) * 1.09),calc(var(--screen-vh,1vh) * 1.76)),1.18rem);
+}
+:root[data-stations-embed] .location-group ul,
+:root[data-stations-embed] .places li { display:flex; flex:1 0 auto; flex-direction:column }
+:root[data-stations-embed] .location {
+  display:flex; align-items:center; justify-content:space-between; gap:.25em .4em; flex:1 0 auto;
+  min-height:23px; white-space:normal;
+  font-size:clamp(.89rem,min(calc(var(--screen-vw,1vw) * 1.12),calc(var(--screen-vh,1vh) * 1.78)),1.2rem);
+}
+:root[data-stations-embed] .location-name { flex:1 1 auto; min-width:0; display:flex; flex-wrap:wrap; gap:.2em }
+:root[data-stations-embed] .location-name .station-code { min-width:1.35rem; margin:0 }
+:root[data-stations-embed] .location-name strong { min-width:0; overflow-wrap:anywhere }
+:root[data-stations-embed] :is(.location small,.story-name) {
+  display:inline; font-size:.92em; color:var(--secondary);
+}
+:root[data-stations-embed] .location small { flex:0 0 auto; max-width:37%; margin:0; text-align:end }
+:root[data-stations-embed] .story-name { display:none }
+:root[data-stations-embed] .atlas:not([data-active-floor="1"]) .location-name { flex-wrap:nowrap }
+:root[data-stations-embed] .location-group { min-width:0 }
+:root[data-stations-embed] .location-name .station-code { flex:none }
+
+:root[data-stations-embed] .district[aria-pressed="true"] { filter:brightness(1.45); stroke:#ffed9d; stroke-width:4px }
+#station-catalog {
+  position:fixed; inset:39px 8px auto auto; margin:0; width:min(540px,calc(100% - 16px));
+  max-height:calc(100dvh - 49px); overflow:auto; padding:.4rem;
+  background:var(--bg); color:var(--ink); border:1px solid var(--line);
+  border-radius:6px; box-shadow:0 6px 20px #0006; font-size:clamp(1.05rem,2.4vw,1.35rem);
+}
+#station-catalog details + details { border-top:1px solid var(--line) }
+#station-catalog summary { padding:.45em; font-weight:650; cursor:pointer }
+#station-catalog ul { list-style:none; margin:0 0 .3em; padding:0 }
+#station-catalog li a { display:block; padding:.37em .55em .37em 1.45em }
+@media (min-width:590px) and (pointer:fine) {
+  :root[data-stations-embed] .atlas:is([data-active-floor="2"],[data-active-floor="3"]) #locations { grid-template-columns:repeat(3,minmax(0,1fr)) }
+}
+@media (max-width:740px) and (pointer:coarse) {
+  :root[data-stations-embed], :root[data-stations-embed] body { height:auto }
+  :root[data-stations-embed] body { display:block }
+  :root[data-stations-embed] .page,
+  :root[data-stations-embed] .atlas[data-active-floor] { grid-template-rows:auto auto }
+  :root[data-stations-embed] .atlas[data-active-floor] #locations { height:auto; grid-auto-rows:auto }
+  :root[data-stations-embed] .places { overflow:visible }
+  :root[data-stations-embed] .location { min-height:34px; padding-inline:0; font-size:.82rem }
+  :root[data-stations-embed] .story-name { display:none }
+}

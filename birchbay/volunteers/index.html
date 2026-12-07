@@ -55,7 +55,7 @@
               <input name="telegram" maxlength="150" placeholder="@username" required>
             </label>
             <label class="contact-choice"><input type="checkbox" name="no_telegram"> У меня нет Telegram</label>
-            <p class="optional" id="contact-hint" hidden>Укажите хотя бы один способ <span class="required-mark" aria-hidden="true">*</span></p>
+            <p class="optional" id="contact-hint" hidden>Укажите хотя бы один способ связи <span class="required-mark" aria-hidden="true">*</span></p>
             <div class="columns contact-options">
               <label>Телефон
                 <input type="tel" name="phone" maxlength="40" autocomplete="tel">
@@ -93,7 +93,7 @@
           <h2 id="parking-title">Парковка</h2>
           <fieldset id="parking-fields" hidden disabled>
             <div class="choices compact">
-              <label><input type="checkbox" name="parking_already_sent" value="yes"> Данные уже сообщал(а)</label>
+              <label><input type="checkbox" name="parking_already_sent" value="yes"> Данные машины уже отправлены</label>
             </div>
             <fieldset id="car-fields" hidden disabled>
               <div class="columns">
@@ -128,13 +128,13 @@
           <fieldset class="step-panel">
             <legend>Помощь с оформлением</legend>
             <div class="choices compact">
-              <label><input type="checkbox" name="preparation" value="hang"> <span>Приду оформлять <small class="decoration-address">12.12 после 16:00 · у кабинета 17</small></span></label>
+              <label><input type="checkbox" name="preparation" value="hang"> <span>Приду помочь с оформлением <small class="decoration-address">12 декабря после 16:00, у кабинета 17</small></span></label>
             </div>
             <div class="poster-choice">
               <label class="inline-choice"><input type="checkbox" name="preparation" value="poster"> Оформлю постер</label>
               <div class="poster-links">
                 <a href="https://docs.google.com/spreadsheets/d/1Qfwab8v9CPZKB4LnARnECB7m-YyGk4jUlIhMrQYUjFs/edit#gid=1085822093" target="_blank" rel="noopener" aria-label="Таблица постеров">Таблица</a>
-                <a href="https://d1-d57.github.io/kvest-57-2026/numervil/posters/" target="_blank" rel="noopener">Референсы</a>
+                <a href="https://d1-d57.github.io/kvest-57-2026/numervil/posters/" target="_blank" rel="noopener">Примеры плакатов</a>
               </div>
             </div>
           </fieldset>
@@ -148,56 +148,56 @@
         </div>
         <fieldset id="festival-formats" aria-labelledby="formats-title">
           <div class="station-intro">
-            <p>Станции разбиты на семь цветных кварталов. Дети ходят в любом порядке. Для квеста нужно пройти хотя бы одну станцию в каждом квартале. Каждый цвет даёт подсказку. Все подсказки раскрывают сюжет. Семь печатей разных цветов дают право на приз. У каждого квартала свой формат, с ним можно разобраться на месте.</p>
-            <p>На любой станции дайте детям задание по силам, объясните все условия и, если нужно, помогите выполнить. Проверьте результат и поставьте печать.</p>
+            <p>Команда сама выбирает маршрут. Для квеста нужно пройти хотя бы одну станцию в каждом из семи кварталов. По подсказкам всех семи цветов команда узнаёт, что случилось в городе. За семь печатей разных цветов команда получает приз.</p>
+            <p>Дайте команде задание по силам. Объясните правила и при необходимости помогите. Когда команда справится, поставьте печать на карте.</p>
           </div>
           <div class="format-options">
             <div class="format-row" data-district="quantik">
               <label><input type="checkbox" name="preferences" value="Квантик" aria-label="Квантик" aria-describedby="info-quantik-desc"><span><strong>Квантик</strong><small>Портовый квартал</small></span></label>
               <div id="info-quantik-desc" class="format-details">
-                <p>Головоломки подготовлены коллективом журнала «Квантик»</p>
+                <p>Головоломки подготовила команда журнала «Квантик».</p>
               </div>
             </div>
             <div class="format-row" data-district="games">
               <label><input type="checkbox" name="preferences" value="Игры" aria-label="Игры" aria-describedby="info-games-desc"><span><strong>Игры</strong><small>Караван-сарай</small></span></label>
               <div id="info-games-desc" class="format-details">
-                <p>Дети играют вдвоём в простую игру, с товарищем по команде или с ведущим</p>
-                <p><b>Пример</b> Крестики-нолики 9×9</p>
+                <p>Ребёнок играет с товарищем по команде или с ведущим.</p>
+                <p>В «Крестиках-ноликах 9×9» место знака указывает, в каком малом поле ходит соперник.</p>
               </div>
             </div>
             <div class="format-row" data-district="puzzles">
               <label><input type="checkbox" name="preferences" value="Головоломки на раздатке" aria-label="Головоломки" aria-describedby="info-puzzles-desc"><span><strong>Головоломки</strong><small>Ярмарка</small></span></label>
               <div id="info-puzzles-desc" class="format-details">
-                <p>Дети разбираются в необычной головоломке и решают несколько примеров на листке</p>
-                <p><b>Примеры</b> Футошики, небоскрёбы, сикаку</p>
+                <p>На одном поле дети разбирают правила, затем решают задачу на новом поле.</p>
+                <p><b>Например,</b> футошики, небоскрёбы и сикаку.</p>
               </div>
             </div>
             <div class="format-row" data-district="logic">
               <label><input type="checkbox" name="preferences" value="Развивающие задачи по математике" aria-label="Задачки" aria-describedby="info-logic-desc"><span><strong>Задачки</strong><small>Старый город</small></span></label>
               <div id="info-logic-desc" class="format-details">
-                <p>Дети решают кружковые задачи в необычном формате</p>
-                <p><b>Примеры</b> Переправа с фишками, рыцари и лжецы</p>
+                <p>На «Переправах» дети двигают фишки по полю и показывают решение рейс за рейсом.</p>
+                <p>Ещё один пример — «Рыцари и лжецы».</p>
               </div>
             </div>
             <div class="format-row" data-district="build">
               <label><input type="checkbox" name="preferences" value="Испытание конструкций" aria-label="Конструкции" aria-describedby="info-build-desc"><span><strong>Конструкции</strong><small>Фабричный двор</small></span></label>
               <div id="info-build-desc" class="format-details">
-                <p>Дети собирают конструкции из деталей</p>
-                <p><b>Примеры</b> Мост Леонардо, модель гиперболоида, равновесие вилок, ТИКО</p>
+                <p>Дети собирают модели из деталей. Например, строят мост из палочек и проверяют, держится ли он сам.</p>
+                <p>Можно также собрать гиперболоид или проверить, как вилки держатся на зубочистке.</p>
               </div>
             </div>
             <div class="format-row" data-district="cuts">
               <label><input type="checkbox" name="preferences" value="Сгибы и разрезы" aria-label="Разрезы" aria-describedby="info-cuts-desc"><span><strong>Разрезы</strong><small>Магические мастерские</small></span></label>
               <div id="info-cuts-desc" class="format-details">
-                <p>Дети вырезают из бумаги узор или фигуру</p>
-                <p><b>Примеры</b> Снежинка, лента Мёбиуса, фигура одним разрезом</p>
+                <p>Дети вырезают из бумаги узор или фигуру. Например, делают квадратное окно одним прямым разрезом.</p>
+                <p>А ещё вырезают снежинки и режут ленту Мёбиуса.</p>
               </div>
             </div>
             <div class="format-row" data-district="fold">
               <label><input type="checkbox" name="preferences" value="Сборка объёмных вещей" aria-label="Сборка" aria-describedby="info-fold-desc"><span><strong>Сборка</strong><small>Чердаки дворца</small></span></label>
               <div id="info-fold-desc" class="format-details">
-                <p>Дети собирают объёмную модель из заготовок</p>
-                <p><b>Примеры</b> Оригами, фрактальная открытка, балансирующая птица, «Волшебные грани»</p>
+                <p>Дети собирают объёмные модели. Бумажную птицу можно поставить на кончик клюва и отпустить.</p>
+                <p>Другие примеры — оригами, фрактальная открытка и «Волшебные грани».</p>
               </div>
             </div>
             <div class="format-row" data-district="organization">
@@ -211,7 +211,7 @@
         <div class="station-details">
           <div class="own-station-tools">
             <label class="inline-choice"><input type="checkbox" name="own_station" value="yes"> Я веду свою станцию или хочу придумать новую</label>
-            <span>(<a href="https://d1-d57.github.io/kvest-57-2026/birchbay/examples/" target="_blank" rel="noopener">Референсы</a>)</span>
+            <span>(<a href="https://d1-d57.github.io/kvest-57-2026/birchbay/examples/" target="_blank" rel="noopener">Идеи для станций</a>)</span>
           </div>
           <div class="station-fields">
             <label id="station-field" hidden>Название станции <span class="required-mark" aria-hidden="true">*</span>

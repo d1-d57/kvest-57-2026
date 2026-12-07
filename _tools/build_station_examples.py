@@ -14,7 +14,7 @@ HEAD = """<!doctype html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Референсы для станций · Нумервиль</title>
+  <title>Идеи для станций · Нумервиль</title>
   <link rel="stylesheet" href="../volunteers/style.css">
   <link rel="stylesheet" href="examples.css">
 </head>
@@ -25,10 +25,10 @@ HEAD = """<!doctype html>
     </div>
   </header>
   <main class="examples">
-    <h1>Референсы для станций</h1>
-    <p>Откройте карточку, чтобы посмотреть задания и подготовку.</p>
+    <h1>Идеи для станций</h1>
+    <p>Откройте карточку. В ней задания и список того, что понадобится.</p>
     <p class="proposal"><a class="button" href="../volunteers/">Предложить свою станцию</a>
-      <span>Укажите название и коротко опишите идею в комментариях анкеты</span></p>
+      <span>Укажите название и коротко опишите идею в комментариях к анкете.</span></p>
     <div class="example-list">"""
 TAIL = """    </div>
   </main>
