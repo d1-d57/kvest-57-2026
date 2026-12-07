@@ -14,6 +14,7 @@
   const postOrigin = location.protocol === 'file:' ? '*' : location.origin;
   const stationsHash = '#festival-stations';
   let openedFrom;
+  let returnTo;
   let frameReady = false;
   let fitRequest = 0;
   let atlasViewport;
@@ -87,6 +88,7 @@
     scheduleFit();
     showMap(selection);
     if (!card) {
+      returnTo = undefined;
       pending?.remove();
       pending = undefined;
       reader.removeAttribute('aria-busy');
@@ -150,7 +152,8 @@
   function openCard(card, trigger) {
     const quarter = card.dataset.quarter;
     const floor = quarters.get(quarter).dataset.atlasFloor;
-    const returnHash = location.hash || stationsHash;
+    const returnHash = returnTo || location.hash || stationsHash;
+    returnTo = returnHash;
     const hash = stationsHash + '/station/' + card.dataset.card + '/' + quarter + '/' + floor;
     openedFrom = trigger;
     history.pushState({returnHash}, '', hash);
@@ -158,8 +161,9 @@
   }
 
   function closeCard() {
-    if (history.state?.returnHash) {
-      location.replace(history.state.returnHash);
+    const returnHash = returnTo || history.state?.returnHash;
+    if (returnHash) {
+      location.replace(returnHash);
     } else {
       const {id,quarter,floor} = state();
       const suffix = quarter || cards.get(id)?.dataset.quarter || (floor && 'floor-' + floor);
