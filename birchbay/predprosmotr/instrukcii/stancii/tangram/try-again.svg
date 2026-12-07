@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 172" role="img" aria-label="Два положения параллелограмма и незакрытый отрезок">
+<polygon class="s-line" points="41,42 129,42 129,130 41,130" fill="none" stroke="#263440" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon class="s-line" points="41,42 129,42 85,86" fill="#81aedd" stroke="#263440" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon class="s-line" points="129,42 129,130 85,86" fill="#81aedd" stroke="#263440" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon class="s-line" points="41,130 41,86 85,130" fill="#f0bf74" stroke="#263440" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon class="s-line" points="41,42 41,73.1127 72.1127,104.225 72.1127,73.1127" fill="#b8a7d2" stroke="#263440" stroke-width="1.8" stroke-linejoin="round"/>
+<line x1="41" y1="73.1127" x2="41" y2="86" stroke="#b33432" stroke-width="4" stroke-linecap="round"/>
+<polygon class="s-line" points="211,42 299,42 299,130 211,130" fill="none" stroke="#263440" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon class="s-line" points="211,42 299,42 255,86" fill="#81aedd" stroke="#263440" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon class="s-line" points="299,42 299,130 255,86" fill="#81aedd" stroke="#263440" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon class="s-line" points="211,130 211,86 255,130" fill="#f0bf74" stroke="#263440" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon class="s-line" points="233,64 211,42 211,86 233,108" fill="#b8a7d2" stroke="#263440" stroke-width="1.8" stroke-linejoin="round"/>
+</svg>

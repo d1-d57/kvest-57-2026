@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 172" role="img" aria-label="Два положения больших треугольников: в центре и в половине поля">
+<polygon class="s-line" points="41,42 129,42 129,130 41,130" fill="none" stroke="#263440" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon class="s-line" points="41,86 129,86 85,42" fill="#81aedd" stroke="#263440" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon class="s-line" points="41,86 129,86 85,130" fill="#81aedd" stroke="#263440" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon class="s-line" points="189,127 167,105 145,127 167,149" fill="#8dc5b1" stroke="#263440" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M 149,86 H 189 m -7,-6 7,6 -7,6" fill="none" stroke="#263440" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon class="s-line" points="211,42 299,42 299,130 211,130" fill="none" stroke="#263440" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon class="s-line" points="211,42 299,42 255,86" fill="#81aedd" stroke="#263440" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon class="s-line" points="299,42 299,130 255,86" fill="#81aedd" stroke="#263440" stroke-width="1.8" stroke-linejoin="round"/>
+</svg>

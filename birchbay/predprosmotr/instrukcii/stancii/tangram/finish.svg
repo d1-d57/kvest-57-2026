@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 172" role="img" aria-label="Готовый квадрат из всех семи деталей">
+<polygon class="s-line" points="104,20 236,20 170,86" fill="#81aedd" stroke="#263440" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon class="s-line" points="236,20 236,152 170,86" fill="#81aedd" stroke="#263440" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon class="s-line" points="104,152 104,86 170,152" fill="#f0bf74" stroke="#263440" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon class="s-line" points="236,152 203,119 170,152" fill="#e7a5a1" stroke="#263440" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon class="s-line" points="170,86 137,53 137,119" fill="#e7a5a1" stroke="#263440" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon class="s-line" points="203,119 170,86 137,119 170,152" fill="#8dc5b1" stroke="#263440" stroke-width="1.8" stroke-linejoin="round"/>
+<polygon class="s-line" points="137,53 104,20 104,86 137,119" fill="#b8a7d2" stroke="#263440" stroke-width="1.8" stroke-linejoin="round"/>
+</svg>
