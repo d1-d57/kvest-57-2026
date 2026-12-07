@@ -1,5 +1,6 @@
 if (new URLSearchParams(location.search).get('stations') === '1' && window.parent !== window) document.documentElement.dataset.stationsEmbed = '';
 const stationCardsByPoint = {"И1": "krestiki-noliki", "И2": "chernaya-dyra", "И3": "tochki-i-kvadraty", "Г1": "shikaku", "Г2": "akari", "Г3": "zamknutye-marshruty", "Л1": "rycari-i-lzhecy", "Л2": "perepravy", "Л3": "tri-kuvshina", "К1": "most-leonardo", "К2": "giperboloid", "К3": "vilki", "Р2": "moebius", "Р1": "snezhinki", "Р3": "odin-razrez", "Р4": "tangram", "С3": "miura", "С2": "fraktalnaya-otkrytka", "С1": "balansiruyushchaya-ptica"};
+const stationQuarterNames = {"Квантик": "Портовый квартал", "Игры": "Караван-сарай", "Головоломки": "Ярмарка", "Задачки": "Старый город", "Конструкции": "Фабричный двор", "Разрезы": "Магические мастерские", "Сборка": "Чердаки дворца"};
 'use strict';
 
 const assetVersion = new URL(document.currentScript.src).search;
@@ -60,16 +61,16 @@ function showPreview(target, name, pointer, detail) {
   positionPreview(target, pointer);
 }
 
-function attachPreview(target, name) {
+function attachPreview(target, name, detail, anchor = target) {
   target.addEventListener('pointerenter', event => {
-    if (!selectedTarget && event.pointerType === 'mouse') showPreview(target, name, event);
+    if ((!selectedTarget || detail) && event.pointerType === 'mouse') showPreview(anchor, name, anchor === target ? event : undefined, detail);
   });
   const hideUnselected = () => {
-    if (!selectedTarget) hidePreview(target);
+    if (!selectedTarget || detail) hidePreview(anchor);
   };
   target.addEventListener('pointerleave', hideUnselected);
   target.addEventListener('focus', () => {
-    if (!selectedTarget && target.matches(':focus-visible')) showPreview(target, name);
+    if ((!selectedTarget || detail) && target.matches(':focus-visible')) showPreview(anchor, name, undefined, detail);
   });
   target.addEventListener('blur', hideUnselected);
 }
@@ -171,9 +172,7 @@ function drawLocation(place, anchor, list, groupName) {
 
   const displayName = mark + ' · ' + name;
   const detail = [schoolAddress(place), note].filter(Boolean).join(' · ');
-  const fullDetail = document.documentElement.hasAttribute('data-stations-embed')
-    ? [floorNames[floor], schoolAddress(place)].filter(Boolean).join(' · ')
-    : [story !== name ? story : '', detail].filter(Boolean).join(' · ');
+  const fullDetail = [story !== name ? story : '', floorNames[floor], detail].filter(Boolean).join(' · ');
   marker.setAttribute('aria-label', displayName + ' · ' + detail);
   marker.setAttribute('aria-pressed', 'false');
 
@@ -182,15 +181,11 @@ function drawLocation(place, anchor, list, groupName) {
   button.type = 'button';
   button.setAttribute('aria-pressed', 'false');
   button.setAttribute('aria-label', displayName + ' · ' + fullDetail);
-  button.title = displayName + ' · ' + fullDetail;
   const label = addText(button, 'span', '', 'location-name');
   addText(label, 'span', mark, 'station-code');
   addText(label, 'strong', name);
-  if (story !== name && !document.documentElement.hasAttribute('data-stations-embed')) addText(label, 'span', story, 'story-name');
-  addText(button, 'small', schoolAddress(place));
-
-  const markerHint = [name, floorNames[floor], schoolAddress(place)].filter(Boolean).join(' · ');
-  attachPreview(marker, markerHint);
+  attachPreview(marker, name, fullDetail);
+  attachPreview(button, name, fullDetail, marker);
   marker.addEventListener('click', () => select(marker, displayName, fullDetail, button));
   button.addEventListener('click', () => select(marker, displayName, fullDetail, button));
 }
@@ -273,7 +268,8 @@ function showFloor(number) {
 
   for (const group of data.groups) {
     const section = addText(locations, 'section', '', 'location-group');
-    addText(section, 'h3', group.name);
+    const heading = addText(section, 'h3', group.name);
+    if (stationQuarterNames[group.name]) addText(heading, 'small', stationQuarterNames[group.name], 'group-story');
     const list = addText(section, 'ul', '');
     for (const place of group.places) drawLocation(place, data.anchors[place.code], list, group.name);
   }
@@ -397,6 +393,7 @@ if (document.documentElement.hasAttribute('data-stations-embed')) {
         send({
           type:'numervil-open-place',
           name: place.name,
+          story: place.story !== place.name ? place.story : '',
           address: [floorNames[floor], schoolAddress(place)].filter(Boolean).join(' · '),
           note: place.note,
         });

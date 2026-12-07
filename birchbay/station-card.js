@@ -16,6 +16,7 @@
         border-radius:8px; box-shadow:0 6px 25px #0004; font-size:clamp(1.05rem,2.4vw,1.35rem); }
       #station-catalog details + details { border-top:1px solid #becbc0; }
       #station-catalog summary { padding:.42em; font-weight:650; cursor:pointer; }
+      #station-catalog .group-story { display:inline-block; margin-inline-start:.55em; font-size:.82em; font-weight:400; color:#4a605b; }
       #station-catalog ul { list-style:none; margin:0 0 .4em; padding:0; }
       #station-catalog li a { display:block; padding:.32em .45em .32em 1.4em; color:inherit; }
       #station-teacher-info { margin:auto; box-sizing:border-box; width:min(560px,calc(100% - 2rem));

@@ -359,14 +359,9 @@ h1 { margin: 0; font-size: clamp(1.7rem, 3.2vw, 2.4rem); font-weight: 600; line-
 .location .station-code { display:none }
 :root[data-stations-embed] .location-name { flex:1 1 auto; min-width:0; display:block }
 :root[data-stations-embed] .location-name strong { overflow-wrap:normal; text-wrap:pretty }
-:root[data-stations-embed] :is(.location small,.story-name) {
-  display:inline; font-size:.92em; color:var(--secondary);
+.location-group h3 .group-story, #station-catalog .group-story {
+  display:inline-block; margin-inline-start:.5em; color:var(--secondary); font-size:.82em; font-weight:400;
 }
-:root[data-stations-embed] .location small {
-  flex:0 0 auto; max-width:37%; margin:0; text-align:end; font-size:.88em;
-}
-:root[data-stations-embed] .location small:empty { display:none }
-:root[data-stations-embed] .story-name { display:none }
 :root[data-stations-embed] .location-group { min-width:0 }
 
 :root[data-stations-embed] .district[aria-pressed="true"] { filter:brightness(1.45); stroke:#ffed9d; stroke-width:4px }
@@ -391,11 +386,4 @@ h1 { margin: 0; font-size: clamp(1.7rem, 3.2vw, 2.4rem); font-weight: 600; line-
   :root[data-stations-embed] .atlas[data-active-floor] #locations { height:auto; grid-auto-rows:auto }
   :root[data-stations-embed] .places { overflow:visible }
   :root[data-stations-embed] .location { min-height:34px; padding-inline:0; font-size:.82rem }
-  :root[data-stations-embed] .story-name { display:none }
-}
-@media (max-width:420px) and (pointer:coarse) {
-  :root[data-stations-embed] .location:has(small:not(:empty)) {
-    display:grid; grid-template-columns:minmax(0,1fr); align-content:center; row-gap:3px; line-height:1.18;
-  }
-  :root[data-stations-embed] .location small { max-width:none; text-align:start }
 }
