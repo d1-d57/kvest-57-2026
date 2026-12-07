@@ -1,0 +1,6 @@
+/* The station is the page, both on its own and inside the reader. */
+@media screen {
+  html { min-block-size:100%; background:var(--paper,#fcfcf8) }
+  body { min-inline-size:0; min-block-size:100vh; min-block-size:100dvh; margin:0; background:var(--paper,#fcfcf8) }
+  .masthead, .masthead > .shell, main.shell { inline-size:100%; max-inline-size:none }
+}

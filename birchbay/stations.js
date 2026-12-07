@@ -100,7 +100,9 @@
       }
       return;
     }
-    const source = card.dataset.description;
+    const address = new URL(card.dataset.description, location.href);
+    address.searchParams.set('view', 'viewport');
+    const source = address.href;
     if (pending?.getAttribute('src') === source) return;
     pending?.remove();
     pending = undefined;
@@ -113,6 +115,7 @@
     reader.setAttribute('aria-busy', 'true');
     frame.setAttribute('aria-hidden', 'true');
     frame.tabIndex = -1;
+    frame.inert = true;
     frame.title = card.getAttribute('aria-label');
     frame.addEventListener('load', () => {
       if (frame !== pending) return;
@@ -122,6 +125,7 @@
       content = frame;
       frame.removeAttribute('aria-hidden');
       frame.removeAttribute('tabindex');
+      frame.inert = false;
       readerClose.hidden = false;
       if (!reader.open) reader.showModal();
       const doc = frame.contentDocument;
