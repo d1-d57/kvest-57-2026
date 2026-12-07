@@ -228,6 +228,30 @@
 }
 .header-row:has(.station-menu-toggle) > .tools { margin-inline-start: auto; }
 .header-row:not(:has(> .tools)) > .station-menu-toggle { margin-inline-start: auto; }
+.header-row > .station-materials-link { margin-inline-start: auto; }
+.header-row:has(> .station-materials-link) > .station-menu-toggle { margin-inline-start: 0; }
+.station-materials-link {
+  display: inline-grid;
+  flex: 0 0 2.75rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  align-self: center;
+  color: var(--accent, #235c53);
+  border-radius: .45rem;
+}
+.station-materials-link svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.station-materials-link:hover { background: #e6eee8; }
+.masthead .header nav:has(.station-materials-link) { align-items: center; gap: .35rem; }
+.masthead .header nav .station-materials-link { display: inline-grid; padding: 0; }
 @media (max-width: 760px) {
   .header-row:has(.station-menu-toggle) { align-items: center; flex-wrap: wrap; row-gap: 0; }
   .header-row:has(.station-menu-toggle) .task-line { order: 2; width: 100%; margin-inline: 0; }
@@ -266,24 +290,34 @@
   to { transform: translateX(0); }
 }
 .station-menu-panel { min-height: 100%; padding: 1rem 1.15rem 1.25rem; box-sizing: border-box; }
-.station-menu-heading { display: flex; justify-content: space-between; align-items: center; gap: .75rem; }
-.station-menu-heading h2 { margin: 0; font: 650 1.45rem/1.15 system-ui, sans-serif; }
+.station-menu-heading { display: flex; justify-content: flex-end; }
 .station-menu-close {
+  display: grid;
+  place-items: center;
   width: 2.75rem;
   height: 2.75rem;
   border: 0;
   border-radius: .45rem;
   color: #235c53;
   background: transparent;
-  font: 1.6rem/1 system-ui, sans-serif;
   cursor: pointer;
+}
+.station-menu-close svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
 }
 .station-menu-heading { margin-bottom: .65rem; }
 .station-menu details { border-bottom: 1px solid #d5dad3; }
-.station-menu summary { padding: .65rem .35rem; cursor: pointer; font-weight: 650; color: #235c53; }
+.station-menu summary { min-height: 44px; padding: .65rem .35rem; cursor: pointer; font-weight: 650; color: #235c53; }
 .station-menu ul { margin: 0 0 .45rem; padding: 0; list-style: none; }
 .station-menu li a {
   display: block;
+  min-height: 44px;
+  align-content: center;
   padding: .58rem .65rem;
   border-radius: .35rem;
   color: inherit;
@@ -294,14 +328,13 @@
 .station-menu-toggle:hover { background: #e6eee8; }
 .station-menu :focus-visible, .station-menu-toggle:focus-visible { outline: 2px solid #235c53; outline-offset: -2px; }
 @media (prefers-reduced-motion: reduce) { .station-menu:popover-open { animation: none; } }
-@media print { .station-menu-toggle, .station-menu { display: none !important; } }
+@media print { .station-menu-toggle, .station-menu, .station-materials-link { display: none !important; } }
 </style>
 </head>
 <body>
   <header class="masthead">
     <div class="shell header-row">
       <h1><a id="home" href="./">Снежинки</a></h1><p class="task-line">Шесть лучей</p>
-      <span class="quarter">Магические мастерские</span>
       <nav class="tools" aria-label="Виды станции">
         <a id="handout-link" class="icon-button" href="#razdatka" aria-label="Подробные шаги" aria-controls="razdatka">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.8C9.6 4.2 6.1 3.9 3.4 4.7v13.8c2.8-.8 6.3-.5 8.6 1.1 2.3-1.6 5.8-1.9 8.6-1.1V4.7c-2.7-.8-6.2-.5-8.6 1.1Zm0 0v13.7"/></svg>
@@ -459,12 +492,13 @@
     })();
   </script>
 <!-- station-menu:start -->
-<nav id="station-menu" class="station-menu" popover aria-labelledby="station-menu-title">
+<nav id="station-menu" class="station-menu" popover aria-label="Оглавление">
   <div class="station-menu-panel">
     <div class="station-menu-heading">
-      <h2 id="station-menu-title">Станции</h2>
       <button type="button" class="station-menu-close" popovertarget="station-menu"
-              popovertargetaction="hide" aria-label="Закрыть список станций">×</button>
+              popovertargetaction="hide" aria-label="Закрыть список станций">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
     </div>
     <details name="station-quarter"><summary>Головоломки</summary><ul><li><a href="../shikaku/index.html">Сикаку</a></li><li><a href="../akari/index.html">Акари</a></li><li><a href="../zamknutye-marshruty/index.html">Замкнутые маршруты</a></li></ul></details><details name="station-quarter"><summary>Игры</summary><ul><li><a href="../krestiki-noliki/index.html">Крестики-нолики 9×9</a></li><li><a href="../chernaya-dyra/index.html">Чёрная дыра</a></li><li><a href="../tochki-i-kvadraty/index.html">Точки и квадраты</a></li></ul></details><details name="station-quarter"><summary>Задачи на переправу</summary><ul><li><a href="../perepravy/index.html">Переправы</a></li></ul></details><details name="station-quarter"><summary>Конструкции</summary><ul><li><a href="../most-leonardo/index.html">Мост Леонардо</a></li><li><a href="../giperboloid/index.html">Гиперболоид</a></li></ul></details><details name="station-quarter" open><summary>Сгибы и разрезы</summary><ul><li><a href="../../../../moebius/index.html">Лента Мёбиуса</a></li><li><a href="index.html" aria-current="page">Снежинки</a></li><li><a href="../odin-razrez/index.html">Один прямой разрез</a></li></ul></details><details name="station-quarter"><summary>Бумажные модели</summary><ul><li><a href="../miura/index.html">Миура</a></li><li><a href="../fraktalnaya-otkrytka/index.html">Фрактальная открытка</a></li><li><a href="../balansiruyushchaya-ptica/index.html">Балансирующая птица</a></li></ul></details>
   </div>
@@ -475,10 +509,14 @@
   const trigger = document.querySelector(".station-menu-toggle");
   const currentGroup = panel.querySelector('[aria-current="page"]')?.closest("details");
   const close = panel.querySelector(".station-menu-close");
+  const entry = new URLSearchParams(location.search).get("menu");
+  let firstOpen = entry === "1";
 
   // As in the lenta table of contents, reopen on the current group.
   panel.addEventListener("beforetoggle", event => {
-    if (event.newState === "open" && currentGroup) currentGroup.open = true;
+    if (event.newState !== "open" || !currentGroup) return;
+    currentGroup.open = !firstOpen;
+    firstOpen = false;
   });
   panel.addEventListener("toggle", event => {
     if (event.newState === "open") close.focus({ preventScroll: true });
@@ -492,6 +530,7 @@
   panel.addEventListener("click", event => {
     if (event.target.closest('a[aria-current="page"]')) panel.hidePopover();
   });
+  if (entry === "1" || entry === "quarter") trigger.click();
 })();
 </script>
 <!-- station-menu:end -->
