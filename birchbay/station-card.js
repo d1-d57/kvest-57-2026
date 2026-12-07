@@ -16,6 +16,7 @@
         border-radius:8px; box-shadow:0 6px 25px #0004; font-size:clamp(1.05rem,2.4vw,1.35rem); }
       #station-catalog:popover-open { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem 1.4rem; }
       #station-catalog h3 { margin:0 0 .24rem; padding:.38em 0; border-top:1px solid #becbc0; font-size:.8em; color:#4a605b; }
+      #station-catalog .catalog-group:nth-child(-n+2) h3 { border-top:0; }
       #station-catalog ul { list-style:none; margin:0; padding:0; }
       #station-catalog li a { display:block; padding:.28em 0; color:inherit; line-height:1.2; text-underline-offset:.18em; }
       #station-catalog li a[aria-current] { color:#236955; font-weight:700; }
@@ -61,7 +62,11 @@
         link.textContent = match[1];
         link.href = match[2];
         if (match[2] === '#ekran') {
-          link.addEventListener('click', event => { event.preventDefault(); intro.close(); });
+          link.addEventListener('click', event => {
+            event.preventDefault();
+            intro.close();
+            if (doc.defaultView.location.hash) doc.defaultView.location.hash = 'ekran';
+          });
         } else {
           link.target = '_blank';
           link.rel = 'noopener';
@@ -73,7 +78,17 @@
       intro.append(paragraph);
     }
     doc.body.append(intro);
-    info.addEventListener('click', () => intro.showModal());
+    const showInfo = () => { if (!intro.open) intro.showModal(); };
+    info.addEventListener('click', showInfo);
+    const title = toolbar.querySelector('h1 a');
+    if (options.intro && title) {
+      title.title = 'О станции';
+      title.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.defaultPrevented) return;
+        event.preventDefault();
+        showInfo();
+      });
+    }
     intro.addEventListener('click', event => {
       if (event.target !== intro) return;
       const rect = intro.getBoundingClientRect();
@@ -111,16 +126,8 @@
     toolbar.append(controls);
     if (options.startInCatalog) {
       catalog.showPopover();
-    } else if (options.intro) {
-      const key = 'numervil:intro:' + options.id;
-      try {
-        if (!doc.defaultView.sessionStorage.getItem(key)) {
-          doc.defaultView.sessionStorage.setItem(key, 'seen');
-          intro.showModal();
-        }
-      } catch {
-        intro.showModal();
-      }
+    } else if (options.intro && ['', '#ekran'].includes(doc.defaultView.location.hash)) {
+      showInfo();
     }
     return close;
   }

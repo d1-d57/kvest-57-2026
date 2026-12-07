@@ -100,3 +100,6 @@ html:root #cc #festival-stations[data-fit] .station-list {
 
 #station-description iframe[aria-hidden="true"] { opacity:0; pointer-events:none }
 body:has(#station-description[aria-busy="true"]) .station-card-ref { cursor:progress }
+
+#cc .festival-nav a { font-size:clamp(17px,1.3vw,22px) }
+@media (max-width:740px) { #cc .festival-nav a { font-size:16px } }

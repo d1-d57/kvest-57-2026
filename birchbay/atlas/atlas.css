@@ -429,3 +429,4 @@ h1 { margin: 0; font-size: clamp(1.7rem, 3.2vw, 2.4rem); font-weight: 600; line-
   :root[data-stations-embed] #locations .location { min-height:38px; font-size:.92rem }
   :root[data-stations-embed] #locations .atlas-landmarks .location { min-height:35px; font-size:.78rem }
 }
+#station-catalog .catalog-group:nth-child(-n+2) h3 { border-top:0 }
