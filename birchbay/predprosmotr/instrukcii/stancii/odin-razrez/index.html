@@ -375,6 +375,7 @@
 </style>
 <style id="station-print-book-style">
 .print-book {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
@@ -382,7 +383,14 @@
   max-width: calc((100svh - var(--header-height, 3.65rem) - 1.3rem) * 1.414 + 1rem);
   margin-inline: auto;
 }
-.print-book:has(.book-page:only-child) { grid-template-columns: minmax(0, 1fr); max-width: 30rem; }
+.print-book::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 50%;
+  border-inline-start: 1px solid #dce1dc;
+  pointer-events: none;
+}
+main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: none; }
 .book-page {
   display: block;
   position: relative;
@@ -464,10 +472,7 @@
 </section>
     <section class="panel" id="razdatka" aria-label="Раздатка">
       <div class="print-book"><a class="book-page landscape" href="instruction-a4.pdf" aria-label="Открыть PDF: Инструкция А4"><img src="book-instruction-a4-1.png" alt=""></a>
-<a class="book-page landscape" href="windows-a4.pdf#page=1" aria-label="Открыть PDF: Заготовки А4 · 1/3"><img src="book-windows-a4-1.png" alt=""></a>
-<a class="book-page landscape" href="windows-a4.pdf#page=2" aria-label="Открыть PDF: Заготовки А4 · 2/3"><img src="book-windows-a4-2.png" alt=""></a>
-<a class="book-page" href="windows-a4.pdf#page=3" aria-label="Открыть PDF: Заготовки А4 · 3/3"><img src="book-windows-a4-3.png" alt=""></a>
-<a class="book-page landscape" href="challenge-a4.pdf" aria-label="Открыть PDF: Задача про три окна"><img src="book-challenge-a4-1.png" alt=""></a></div>
+<a class="book-page landscape" href="book-materials.pdf#page=1" aria-label="Открыть PDF: Рабочие материалы · 1/4"><img src="book-book-materials-1.png" alt=""></a></div>
       <div class="spread" hidden></div>
     </section>
     <footer class="station-downloads"><p>Квадратное окно по статье Ксении Пахомовой «Одним разрезом», Квантик, 2016, № 2. Сгибы от центра по «Математическим этюдам».</p></footer>
