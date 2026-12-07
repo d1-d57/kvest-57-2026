@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 250" role="img">
+<title>Один клин до реза, без широкого края и без трёх серых участков</title>
+<style>
+.paper,.behind {fill:#fff;stroke:#25413c;stroke-width:2.2;stroke-linejoin:round}
+.behind {fill:#f4f8f6;stroke:#758b83;stroke-width:1.55}
+.flap {fill:#dcece5}
+.frame {fill:#fff;stroke:#25413c;stroke-width:3;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.guide,.fold,.cut,.motion,.next {fill:none;stroke-linecap:round;stroke-linejoin:round}
+.guide {stroke:#5a645e;stroke-width:1.5;stroke-dasharray:4 4}
+.fold {stroke:#255c50;stroke-width:2.5;stroke-dasharray:5 3}
+.cut {stroke:#192321;stroke-width:3}
+.motion,.next {stroke:#255c50;stroke-width:2.6;marker-end:url(#arrow)}
+.fold-actions .motion {stroke-width:5.1}
+.waste {fill:#7299b3}
+.badge {fill:#25413c}
+.num {fill:#fff;font:700 21px Arial,sans-serif;text-anchor:middle}
+.print-num {fill:#202321;font:700 20px Arial,sans-serif;text-anchor:middle}
+.paper,.behind,.fold,.guide,.cut {vector-effect:non-scaling-stroke}
+.tip-color {fill:#8fc9d3;stroke:#367e8b;stroke-width:1.9}
+.window-color {fill:none;stroke:#a64e43;stroke-width:4}
+</style>
+<defs>
+ <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+  <path d="M0 0L12 6L0 12Z" fill="#255c50"/>
+ </marker>
+ <g id="scissors" fill="none" stroke="#1b302c" stroke-width="2.1" stroke-linecap="round">
+  <circle cx="-10" cy="-5" r="4.3"/><circle cx="-10" cy="5" r="4.3"/>
+  <path d="M-6.3-3L11 7M-6.3 3L11-7"/>
+ </g>
+</defs>
+  <circle cx="28" cy="29" r="14" class="badge"/><text x="28" y="36" class="num">1</text>
+  <g transform="translate(-105 -89) scale(0.78)">
+<polygon points="330.00,220.19 384.90,234.90 330.00,266.62" class="paper"/>
+<polygon points="180.00,180.00 330.00,220.19 330.00,330.00" class="paper"/>
+<polygon points="276.59,205.88 281.82,281.82 330.00,330.00 330.00,220.19" class="waste"/>
+<polygon points="218.64,190.35 229.90,205.42 249.55,198.63" class="waste"/>
+<polygon points="236.57,236.57 258.64,235.06 259.20,259.20" class="waste"/>
+<polygon points="180.00,180.00 195.45,184.14 191.31,191.31" class="waste"/>
+<polyline points="276.59,205.88 281.82,281.82" class="cut"/>
+<use href="#scissors" transform="translate(277.5 225) rotate(85) scale(.92)"/>
+</g>
+  <path d="M145 164Q138 186 112 202" class="next"/>
+  <g transform="translate(-56 103) scale(0.43)">
+<polygon points="330.00,220.19 384.90,234.90 330.00,266.62" class="paper"/>
+<polygon points="276.59,205.88 281.82,281.82 330.00,330.00 330.00,220.19" class="paper"/>
+<polygon points="276.59,205.88 281.82,281.82 330.00,330.00 330.00,220.19" class="waste"/>
+</g>
+  <path d="M207 120H233" class="next"/>
+  <circle cx="253" cy="29" r="14" class="badge"/><text x="253" y="36" class="num">2</text>
+  <g transform="translate(79 -117) scale(1.03)">
+<polygon points="180.00,180.00 276.59,205.88 281.82,281.82" class="paper"/>
+<polygon points="218.64,190.35 229.90,205.42 249.55,198.63" class="waste"/>
+<polygon points="236.57,236.57 258.64,235.06 259.20,259.20" class="waste"/>
+<polygon points="180.00,180.00 195.45,184.14 191.31,191.31" class="waste"/>
+<polyline points="218.64,190.35 229.90,205.42 249.55,198.63" class="cut"/>
+<polyline points="236.57,236.57 258.64,235.06 259.20,259.20" class="cut"/>
+<polyline points="195.45,184.14 191.31,191.31" class="cut"/>
+<use href="#scissors" transform="translate(221 190) rotate(46) scale(.85)"/>
+</g>
+  <path d="M400 120H423" class="next"/>
+  <g transform="translate(257 -117) scale(1.03)">
+<polygon points="195.45,184.14 218.64,190.35 229.90,205.42 249.55,198.63 276.59,205.88 281.82,281.82 259.20,259.20 258.64,235.06 236.57,236.57 191.31,191.31" class="paper"/>
+</g>
+</svg>

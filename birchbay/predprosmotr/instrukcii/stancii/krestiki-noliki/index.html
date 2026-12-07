@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Правила игры для двоих в четырёх шагах.">
+  <meta name="description" content="Крестики-нолики 9×9">
   <title>Крестики-нолики 9×9 · Караван-сарай</title>
   <style>
     :root {
@@ -111,14 +111,148 @@
       .step .body { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr); }
       .step .body .drawing { height: min(100%, 12rem); min-height: 0; margin: 0; aspect-ratio: auto; }
     }
-    :root { --accent: #814523; --wash: #f8eee2; }
-    .drawing { background: transparent }
+.header-row { align-items: baseline; }
+.header-row .task-line { margin: 0 0 0 .65rem; color: var(--muted); font-size: .96rem; }
+.header-row .quarter { padding-block: .7rem; }
+#ekran .tile { display: flex; flex-direction: column; min-height: 100%; }
+#ekran .drawing { height: auto; max-height: none; flex: none; aspect-ratio: 16 / 9; }
+#ekran .caption {
+  font-size: clamp(1.15rem, 1.67vw, 1.5rem);
+  line-height: 1.15;
+  margin-top: .13rem;
+}
+@media (min-width: 761px) {
+  .header-row h1 { padding-top: .75rem; }
+}
+@media (min-width: 1000px) and (min-height: 640px) {
+  #ekran .grid { --drawing-height: calc((var(--work-height) - .9rem) / 2 - 6.1rem); }
+  #ekran .drawing { height: var(--drawing-height); }
+}
+@media (min-width: 1200px) and (min-height: 700px) {
+  #ekran .grid {
+    --drawing-height: calc((var(--work-height) - .9rem) / 2 - 4.7rem);
+  }
+}
+@media (min-width: 761px) and (max-width: 999px), (min-width: 761px) and (max-height: 639px) {
+  #ekran .grid { height: auto; grid-auto-rows: 1fr; }
+  #ekran .drawing { min-height: 11rem; }
+}
+
+@media (max-width: 760px) {
+  .header-row:has(.task-line) { flex-wrap: wrap; row-gap: 0; padding-block-end: 4px; }
+  .header-row .task-line { order: 2; width: 100%; margin: 0; font-size: .86rem; padding-bottom: .28rem; }
+}
+.rule-frame {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
+  align-items: center;
+  gap: .6rem;
+  margin: .45rem 0;
+  background: var(--wash);
+}
+#ekran .rule-frame .drawing { margin: 0; aspect-ratio: 1; background: none; }
+.rule-copy {
+  padding: .4rem .85rem .4rem .45rem;
+  font-size: clamp(1.04rem, 1.5vw, 1.35rem);
+  line-height: 1.16;
+}
+.rule-intro { margin-bottom: .62rem; }
+.rules {
+  display: grid;
+  gap: .3rem;
+  padding-inline-start: 1.05rem;
+  margin: 0;
+}
+@media (min-width: 1000px) and (max-width: 1199px), (min-width: 1000px) and (max-height: 699px) {
+  #ekran .grid { height: auto; grid-template-rows: repeat(2, auto); }
+  #ekran .drawing { height: clamp(12rem, 28vh, 17rem); }
+}
+@media (min-width: 1200px) and (min-height: 700px) {
+  #ekran .grid {
+    --drawing-height: calc((var(--work-height) - .9rem) / 2 - 4.5rem);
+    height: auto;
+    min-height: var(--work-height);
+    grid-template-rows: repeat(2, minmax(min-content, 1fr));
+  }
+  #ekran .rule-frame { min-height: var(--drawing-height); }
+  .rule-frame {
+    grid-template-columns: minmax(0, calc(var(--drawing-height) - .5rem)) minmax(0, 1fr);
+    padding-inline-start: .45rem;
+  }
+}
+@media (max-width: 760px) {
+  .rule-frame { grid-template-columns: 1fr; gap: .25rem; }
+  #ekran .rule-frame .drawing,
+  #ekran .glance:nth-child(n+3) .drawing { height: min(68vw, 16rem); aspect-ratio: auto; }
+  .rule-copy { padding: .55rem 1rem .75rem; }
+}
+/* Keep the quarter label in the same header column as the other stations. */
+.tile:hover h2 { color: inherit; }
+.station-downloads { padding-block: 1rem 1.4rem; color: var(--muted); font-size: .9rem; }
+.station-downloads ul { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; list-style: none; padding: 0; margin: 0 0 .45rem; }
+@media (min-width: 761px) {
+  .header-row .quarter { margin-inline-end: calc(44px + clamp(.42rem, 1.7vw, 1.2rem)); }
+  #ekran .tile > .drawing,
+  #ekran .tile > .rule-frame { flex-grow: 1; }
+}
+#razdatka .spread { display: block; height: auto; }
+#razdatka .tasks { display: grid; grid-template-rows: auto; gap: 1.2rem; }
+#razdatka .step { margin: 0; padding: 0; scroll-margin-top: calc(var(--header-height) + 1rem); }
+#razdatka .body { display: block; }
+#razdatka .body .drawing { height: auto; max-height: 12rem; margin-block: .4rem; }
+#razdatka .body .copy { font-size: 1rem; }
+#razdatka .actions li + li { margin-top: .35rem; }
+.spread-back { display: inline-block; margin-bottom: .65rem; color: var(--accent); }
+.header-row:has(.tools) .quarter { margin-inline-end: 0; }
+@media (min-width: 761px) {
+  #razdatka .tasks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; }
+}
+
+#razdatka .spread:has(.strip-sheet:not([hidden])) .tasks { grid-template-columns: 1fr; }
+#razdatka .spread:has(.strip-sheet:not([hidden])) .sheet { padding: clamp(.65rem, 1.5vw, 1.05rem); }
+#razdatka .strips { position: static; aspect-ratio: 210 / 297; height: auto; }
+.handout-sheet-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 1rem;
+  row-gap: .3rem;
+}
+.handout-sheet-heading h2 { font-size: 1.15rem; }
+.handout-sheet-heading a { color: var(--accent); font-size: .9rem; }
+.strip-sheet .handout-sheet-heading { margin-bottom: .65rem; }
+@media (min-width: 761px) {
+  #razdatka .spread:has(.strip-sheet:not([hidden])) { display: grid; align-items: start; }
+}
+@media (max-width: 760px) {
+  #razdatka .spread[data-sheet="strips"] .tasks { display: none; }
+  #razdatka .sheet-picker:not([hidden]) { top: calc(var(--header-height) + 1.6rem); margin: 0 0 .58rem; }
+  #razdatka:has(.sheet-picker:not([hidden])) .step { scroll-margin-top: calc(var(--header-height) + 5rem); }
+}
+
+@media (min-width: 1100px) {
+  #razdatka .spread:has(.strip-sheet:not([hidden])) .body { display: grid; align-items: start; }
+}
+
+#razdatka .print-sheet-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 210 / 297;
+  object-fit: contain;
+  background: white;
+}
+#razdatka .sheet:has(.print-sheet-image) { gap: .65rem; }
+#step-details { margin-top: 1.15rem; }
+@media (max-width: 760px) {
+  #razdatka .spread[data-sheet="strips"] + #step-details { display: none; }
+}
+
+#razdatka .print-sheet-image, #razdatka .strips { aspect-ratio: 297 / 210; }
+
+#razdatka .tasks { grid-template-columns: minmax(0, 1fr); }
   </style>
-<style>
-.preview-footer { margin-block: 1.5rem 1rem; font-size: .9rem; color: var(--muted); }
-.preview-footer p { margin-block-start: .4rem; }
-</style>
-<link rel="stylesheet" href="../../station-tokens.css">
+<link href="../../station-tokens.css" rel="stylesheet"/>
 <style id="station-menu-style">
 .station-menu-toggle {
   display: inline-grid;
@@ -251,80 +385,55 @@
         </a>
 
       </nav>
-      <button type="button" class="station-menu-toggle" popovertarget="station-menu" aria-label="Список станций"><span class="station-menu-bars" aria-hidden="true"></span></button>
+      <button aria-label="Список станций" class="station-menu-toggle" popovertarget="station-menu" type="button"><span aria-hidden="true" class="station-menu-bars"></span></button>
     </div>
   </header>
   <main class="shell">
     <section class="panel" id="ekran" aria-label="Обзор">
       <div class="grid"><article class="glance">
-      <a class="tile" href="#shag-1">
+      <div class="tile">
         <h2><span class="num">1</span>Поставь первый ×</h2>
-        <img class="drawing" src="start.svg" alt="">
-        <p class="action-cue">На доске девять малых полей 3×3. Поставь первый × в любую клетку. Дальше ходите по очереди.</p>
-
-      </a>
+        <img class="drawing" src="step-1.svg" alt="Поставь первый ×">
+        
+        <p class="prompt caption">На доске девять малых полей 3×3. Поставь первый × в любую клетку. Дальше ходите по очереди</p>
+      </div>
     </article>
 <article class="glance">
-      <a class="tile" href="#shag-2">
+      <div class="tile">
         <h2><span class="num">2</span>Найди поле для ответа</h2>
-        <img class="drawing" src="otprav.svg" alt="">
-        <p class="action-cue">Найди на всей доске поле на том же месте, где последний знак стоит внутри малого поля. Поставь свой знак в любую пустую клетку этого поля.</p>
-
-      </a>
+        <img class="drawing" src="step-2.svg" alt="Найди поле для ответа">
+        
+        <p class="prompt caption">Найди на всей доске поле на том же месте, где последний знак стоит внутри малого поля. Поставь свой знак в любую пустую клетку этого поля</p>
+      </div>
     </article>
 <article class="glance">
-      <a class="tile" href="#shag-3">
+      <div class="tile">
         <h2><span class="num">3</span>Выбери открытое поле</h2>
-        <img class="drawing" src="free.svg" alt="">
-        <p class="action-cue">Тройка — большой знак. Полное без тройки — прочерк. Если поле для ответа закрыто, то ходи в пустую клетку любого открытого.</p>
-
-      </a>
+        <img class="drawing" src="step-3.svg" alt="Выбери открытое поле">
+        
+        <p class="prompt caption">Тройка — большой знак. Полное без тройки — прочерк. Если поле для ответа закрыто, то ходи в пустую клетку любого открытого</p>
+      </div>
     </article>
 <article class="glance">
-      <a class="tile" href="#shag-4">
+      <div class="tile">
         <h2><span class="num">4</span>Собери большую тройку</h2>
-        <img class="drawing" src="finish.svg" alt="">
-        <p class="action-cue">Три выигранных поля в ряду, столбце или по диагонали — победа. Если все поля закрылись без большой тройки, то ничья.</p>
-
-      </a>
+        <img class="drawing" src="step-4.svg" alt="Собери большую тройку">
+        
+        <p class="prompt caption">Три выигранных поля в ряду, столбце или по диагонали — победа. Если все поля закрылись без большой тройки, то ничья</p>
+      </div>
     </article></div>
     </section>
     <section class="panel" id="razdatka" aria-label="Раздатка">
-      <div class="sheet-picker" role="group" aria-label="Листы раздатки">
-        <button type="button" data-sheet="tasks" aria-controls="task-sheet" aria-pressed="true">Задания</button>
-        <button type="button" data-sheet="strips" aria-controls="strip-sheet" aria-pressed="false">Поле</button>
+      <a class="spread-back" href="#ekran">← К карточке</a>
+      <div class="station-downloads"><ul><li><a href="rabochij-list-a4.pdf">Игровое поле</a></li></ul></div>
+      <div class="sheet-picker" hidden role="group" aria-label="Листы раздатки">
+        <button type="button" data-sheet="tasks" aria-controls="task-sheet" aria-pressed="true">Инструкция</button>
+        <button type="button" data-sheet="strips" aria-controls="strip-sheet" aria-pressed="false">Выкройка</button>
       </div>
       <div class="spread">
-        <section class="sheet tasks" id="task-sheet" aria-label="Задания"><article class="step" id="shag-1">
-      <h2 tabindex="-1"><span class="num">1</span>Поставь первый ×</h2>
-      <div class="body">
-        <img class="drawing" src="start.svg" alt="Толстые линии делят чистую доску на девять малых полей." loading="lazy">
-        <div class="copy"><ul class="actions"><li>На доске девять малых полей 3×3. Поставь первый × в любую клетку. Дальше ходите по очереди.</li></ul></div>
-      </div>
-    </article>
-<article class="step" id="shag-2">
-      <h2 tabindex="-1"><span class="num">2</span>Найди поле для ответа</h2>
-      <div class="body">
-        <img class="drawing" src="otprav.svg" alt="Слева ход крестика указывает на верхнее правое поле. Справа нолик из нижней левой клетки этого поля отправляет крестика в нижнее левое." loading="lazy">
-        <div class="copy"><ul class="actions"><li>Найди на всей доске поле на том же месте, где последний знак стоит внутри малого поля. Поставь свой знак в любую пустую клетку этого поля.</li></ul></div>
-      </div>
-    </article>
-<article class="step" id="shag-3">
-      <h2 tabindex="-1"><span class="num">3</span>Выбери открытое поле</h2>
-      <div class="body">
-        <img class="drawing" src="free.svg" alt="Последний маленький крестик отмечен рамкой. Стрелка ведёт к закрытому верхнему среднему полю." loading="lazy">
-        <div class="copy"><ul class="actions"><li>Тройка — большой знак. Полное без тройки — прочерк. Если поле для ответа закрыто, то ходи в пустую клетку любого открытого.</li></ul></div>
-      </div>
-    </article>
-<article class="step" id="shag-4">
-      <h2 tabindex="-1"><span class="num">4</span>Собери большую тройку</h2>
-      <div class="body">
-        <img class="drawing" src="finish.svg" alt="Слева нолик закрывает малое поле тройкой. Справа три больших нолика стоят в правом столбце." loading="lazy">
-        <div class="copy"><ul class="actions"><li>Три выигранных поля в ряду, столбце или по диагонали — победа. Если все поля закрылись без большой тройки, то ничья.</li></ul></div>
-      </div>
-    </article></section>
-        <section class="sheet strip-sheet" id="strip-sheet" aria-label="Поле">
-          <img class="strips" src="razvertka.svg" alt="Чистая игровая доска из девяти малых полей">
+        <section class="sheet tasks" id="task-sheet" aria-label="Инструкция"><header class="handout-sheet-heading"><h2>Инструкция</h2><a href="instruction-a4.pdf">Инструкция А4</a></header><img class="print-sheet-image" src="instruction-a4.png" alt="Печатная инструкция"></section>
+        <section class="sheet strip-sheet" hidden id="strip-sheet" aria-label="Полосы для вырезания">
+          
         </section>
       </div>
     </section>
@@ -346,6 +455,7 @@
       }
       sheetButtons.forEach(button => button.addEventListener('click', () => chooseSheet(button.dataset.sheet, true)));
       spread.addEventListener('touchstart', event => {
+        return;
         touchStart = mobile.matches && event.touches.length === 1 && (window.visualViewport?.scale ?? 1) < 1.05
           ? event.touches[0] : null;
       }, {passive:true});
@@ -368,10 +478,10 @@
         overview.hidden = showHandout;
         handout.hidden = !showHandout;
         handoutLink.setAttribute('aria-expanded', String(showHandout));
-        handoutLink.querySelector('.tooltip').textContent = showHandout ? 'Закрыть раздатку' : 'Раздатка';
+        handoutLink.querySelector('.tooltip').textContent = showHandout ? 'Вернуться к карточке' : 'Раздатка';
         if (showHandout) handoutLink.setAttribute('aria-current', 'page');
         else handoutLink.removeAttribute('aria-current');
-        if (isStep) {
+        if (false) {
           chooseSheet('tasks');
           requestAnimationFrame(() => {
             const step = document.querySelector(hash);

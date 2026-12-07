@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Объёмная открытка из бумаги. Два прохода с надрезами от сгиба до пунктира.">
+  <meta name="description" content="Фрактальная открытка">
   <title>Фрактальная открытка · Чердаки дворца</title>
   <style>
     :root {
@@ -247,8 +247,10 @@
 @media (max-width: 760px) {
   #razdatka .spread[data-sheet="strips"] + #step-details { display: none; }
 }
+
+#razdatka .tasks { grid-template-columns: minmax(0, 1fr); }
   </style>
-<link rel="stylesheet" href="../../station-tokens.css">
+<link href="../../station-tokens.css" rel="stylesheet"/>
 <style id="station-menu-style">
 .station-menu-toggle {
   display: inline-grid;
@@ -381,42 +383,42 @@
         </a>
 
       </nav>
-      <button type="button" class="station-menu-toggle" popovertarget="station-menu" aria-label="Список станций"><span class="station-menu-bars" aria-hidden="true"></span></button>
+      <button aria-label="Список станций" class="station-menu-toggle" popovertarget="station-menu" type="button"><span aria-hidden="true" class="station-menu-bars"></span></button>
     </div>
   </header>
   <main class="shell">
     <section class="panel" id="ekran" aria-label="Обзор">
       <div class="grid"><article class="glance">
-      <a class="tile" href="#shag-1">
+      <div class="tile">
         <h2><span class="num">1</span>Первая пара надрезов</h2>
-        <img class="drawing" src="cut.svg" alt="Плоский лист и тот же лист после сгиба. Два надреза начинаются на ближнем ребре и доходят до короткого пунктира.">
+        <img class="drawing" src="step-1.svg" alt="Плоский лист и тот же лист после сгиба. Два надреза начинаются на ближнем ребре и доходят до короткого пунктира.">
         
         <p class="prompt caption">Сложи лист и режь от сгиба до пунктира через два слоя</p>
-      </a>
+      </div>
     </article>
 <article class="glance">
-      <a class="tile" href="#shag-2">
+      <div class="tile">
         <h2><span class="num">2</span>Большая ступенька</h2>
-        <img class="drawing" src="open.svg" alt="Перегиб по короткому пунктиру, нажим на участок длинного сгиба и первая раскрытая ступенька.">
+        <img class="drawing" src="step-2.svg" alt="Перегиб по короткому пунктиру, нажим на участок длинного сгиба и первая раскрытая ступенька.">
         
         <p class="prompt caption">Перегни полоску и вдави сгиб между надрезами</p>
-      </a>
+      </div>
     </article>
 <article class="glance">
-      <a class="tile" href="#shag-3">
+      <div class="tile">
         <h2><span class="num">3</span>Короткие надрезы</h2>
-        <img class="drawing" src="repeat.svg" alt="Сомкнутая открытка с выемкой. Стрелки идут от дна выемки по линиям 2 до дальнего пунктира.">
+        <img class="drawing" src="step-3.svg" alt="Сомкнутая открытка с выемкой. Стрелки идут от дна выемки по линиям 2 до дальнего пунктира.">
         
         <p class="prompt caption">Режь от дна выемки до пунктира через четыре слоя</p>
-      </a>
+      </div>
     </article>
 <article class="glance">
-      <a class="tile" href="#shag-4">
+      <div class="tile">
         <h2><span class="num">4</span>Готовая открытка</h2>
-        <img class="drawing" src="compare.svg" alt="Слева показано, куда нажать между короткими надрезами и как развести створки. Справа готовая открытка: одна большая ступенька, одна маленькая над ней и одна перед ней.">
+        <img class="drawing" src="step-4.svg" alt="Слева показано, куда нажать между короткими надрезами и как развести створки. Справа готовая открытка: одна большая ступенька, одна маленькая над ней и одна перед ней.">
         
         <p class="prompt caption">Вдави сгибы, раскрой и посчитай новые ступеньки</p>
-      </a>
+      </div>
     </article></div>
     </section>
     <section class="panel" id="razdatka" aria-label="Раздатка">
@@ -426,39 +428,11 @@
         <button type="button" data-sheet="strips" aria-controls="strip-sheet" aria-pressed="false">Выкройка</button>
       </div>
       <div class="spread">
-        <section class="sheet tasks" id="task-sheet" aria-label="Инструкция"><header class="handout-sheet-heading"><h2>Инструкция</h2><a href="instruction-a4.pdf">Скачать инструкцию · ЧБ А4</a></header><img class="print-sheet-image" src="instruction-a4.png" alt="Печатная инструкция: четыре шага с рисунками"></section>
+        <section class="sheet tasks" id="task-sheet" aria-label="Инструкция"><header class="handout-sheet-heading"><h2>Инструкция</h2><a href="instruction-a4.pdf">Инструкция А4</a></header><img class="print-sheet-image" src="instruction-a4.png" alt="Печатная инструкция"></section>
         <section class="sheet strip-sheet" id="strip-sheet" aria-label="Выкройка">
-          <header class="handout-sheet-heading"><h2>Выкройка</h2><a href="vykroyka-a4-100.pdf">Скачать выкройку · А4, 100 %</a></header><img class="strips" src="razvertka.svg" alt="Лист А4. Сплошные линии 1 и 2 отмечают надрезы, пунктир отмечает сгибы. Внизу контрольный отрезок 50 мм.">
+          <header class="handout-sheet-heading"><h2>Выкройка</h2><a href="vykroyka-a4-100.pdf">Выкройка А4</a></header><img class="strips" src="razvertka.svg" alt="Рабочая выкройка">
         </section>
       </div>
-      <section id="step-details" class="sheet tasks" hidden aria-label="Подробные шаги"><article class="step" id="shag-1">
-      <h2 tabindex="-1"><span class="num">1</span>Первая пара надрезов</h2>
-      <div class="body">
-        <img class="drawing" src="cut.svg" alt="Плоский лист и тот же лист после сгиба. Два надреза начинаются на ближнем ребре и доходят до короткого пунктира." loading="lazy">
-        <div class="copy"><ul class="actions"><li>Сложи выкройку по длинному пунктиру метками наружу.</li><li>Найди две линии 1. Покажи, где каждая начинается на сгибе и где упирается в короткий пунктир.</li><li>Режь по линиям 1 от сгиба через оба слоя. Остановись у короткого пунктира.</li></ul></div>
-      </div>
-    </article>
-<article class="step" id="shag-2">
-      <h2 tabindex="-1"><span class="num">2</span>Большая ступенька</h2>
-      <div class="body">
-        <img class="drawing" src="open.svg" alt="Перегиб по короткому пунктиру, нажим на участок длинного сгиба и первая раскрытая ступенька." loading="lazy">
-        <div class="copy"><ul class="actions"><li>Перегни полоску между надрезами по короткому пунктиру и верни на место.</li><li>Приоткрой лист и вдави внутрь участок длинного сгиба между надрезами.</li><li>Сомкни открытку, прогладь сгибы и открой. Внутри выступит большая ступенька.</li></ul></div>
-      </div>
-    </article>
-<article class="step" id="shag-3">
-      <h2 tabindex="-1"><span class="num">3</span>Короткие надрезы</h2>
-      <div class="body">
-        <img class="drawing" src="repeat.svg" alt="Сомкнутая открытка с выемкой. Стрелки идут от дна выемки по линиям 2 до дальнего пунктира." loading="lazy">
-        <div class="copy"><ul class="actions"><li>Сомкни открытку. Найди линии 2 на дне выемки. На каждой линии покажи начало у края и конец у пунктира.</li><li>Режь по линиям 2 через все четыре слоя. Начни от дна выемки и остановись у пунктира.</li><li>Перегни полоску между короткими надрезами по этому пунктиру и верни на место.</li></ul></div>
-      </div>
-    </article>
-<article class="step" id="shag-4">
-      <h2 tabindex="-1"><span class="num">4</span>Готовая открытка</h2>
-      <div class="body">
-        <img class="drawing" src="compare.svg" alt="Слева показано, куда нажать между короткими надрезами и как развести створки. Справа готовая открытка: одна большая ступенька, одна маленькая над ней и одна перед ней." loading="lazy">
-        <div class="copy"><ul class="actions"><li>Слегка разведи створки. Найди короткие надрезы и вдави внутрь сгиб между ними. Сделай так в каждом месте, где есть пара коротких надрезов.</li><li>Раскрой открытку и посчитай новые ступеньки. Найди одну над большой и другую перед ней.</li><li>Сравни длины надрезов на закрытой открытке, а ширины ступенек на открытой.</li><li>Где на каждой маленькой ступеньке можно повторить тот же приём?</li></ul></div>
-      </div>
-    </article></section>
     </section>
   </main>
   <script>
@@ -503,8 +477,7 @@
         handoutLink.querySelector('.tooltip').textContent = showHandout ? 'Вернуться к карточке' : 'Раздатка';
         if (showHandout) handoutLink.setAttribute('aria-current', 'page');
         else handoutLink.removeAttribute('aria-current');
-        document.querySelector("#step-details").hidden = !isStep;
-        if (isStep) {
+        if (false) {
           chooseSheet('tasks');
           requestAnimationFrame(() => {
             const step = document.querySelector(hash);

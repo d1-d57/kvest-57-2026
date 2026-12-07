@@ -116,6 +116,7 @@
       .grid { grid-template-rows: repeat(3, minmax(0, 1fr)); }
       .tasks { grid-template-rows: repeat(5, minmax(0, 1fr)); }
     }
+    .spread { grid-template-columns: minmax(0, 1fr); max-width: 57rem; }
     .overview-row { display: contents; }
     @media (min-width: 761px) {
       .grid.overview-rows { grid-template-columns: minmax(0, 1fr); }
@@ -137,14 +138,64 @@
         grid-template-rows: repeat(3, minmax(min-content, 1fr));
       }
     }
-    .drawing { background: transparent }
-    @media (min-width: 761px) { #ekran .drawing { object-position: center top } }
+#razdatka .spread { display: block; height: auto; }
+#razdatka .tasks { display: grid; grid-template-rows: auto; gap: 1.2rem; }
+#razdatka .step { margin: 0; padding: 0; scroll-margin-top: calc(var(--header-height) + 1rem); }
+#razdatka .body { display: block; }
+#razdatka .body .drawing { height: auto; max-height: 12rem; margin-block: .4rem; }
+#razdatka .body .copy { font-size: 1rem; }
+#razdatka .actions li + li { margin-top: .35rem; }
+.spread-back { display: inline-block; margin-bottom: .65rem; color: var(--accent); }
+.header-row:has(.tools) .quarter { margin-inline-end: 0; }
+@media (min-width: 761px) {
+  #razdatka .tasks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; }
+}
+
+#razdatka .spread:has(.strip-sheet:not([hidden])) .tasks { grid-template-columns: 1fr; }
+#razdatka .spread:has(.strip-sheet:not([hidden])) .sheet { padding: clamp(.65rem, 1.5vw, 1.05rem); }
+#razdatka .strips { position: static; aspect-ratio: 210 / 297; height: auto; }
+.handout-sheet-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 1rem;
+  row-gap: .3rem;
+}
+.handout-sheet-heading h2 { font-size: 1.15rem; }
+.handout-sheet-heading a { color: var(--accent); font-size: .9rem; }
+.strip-sheet .handout-sheet-heading { margin-bottom: .65rem; }
+@media (min-width: 761px) {
+  #razdatka .spread:has(.strip-sheet:not([hidden])) { display: grid; align-items: start; }
+}
+@media (max-width: 760px) {
+  #razdatka .spread[data-sheet="strips"] .tasks { display: none; }
+  #razdatka .sheet-picker:not([hidden]) { top: calc(var(--header-height) + 1.6rem); margin: 0 0 .58rem; }
+  #razdatka:has(.sheet-picker:not([hidden])) .step { scroll-margin-top: calc(var(--header-height) + 5rem); }
+}
+
+@media (min-width: 1100px) {
+  #razdatka .spread:has(.strip-sheet:not([hidden])) .body { display: grid; align-items: start; }
+}
+
+#razdatka .print-sheet-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 210 / 297;
+  object-fit: contain;
+  background: white;
+}
+#razdatka .sheet:has(.print-sheet-image) { gap: .65rem; }
+#step-details { margin-top: 1.15rem; }
+@media (max-width: 760px) {
+  #razdatka .spread[data-sheet="strips"] + #step-details { display: none; }
+}
+
+#razdatka .print-sheet-image, #razdatka .strips { aspect-ratio: 297 / 210; }
+
+#razdatka .tasks { grid-template-columns: minmax(0, 1fr); }
   </style>
-<style>
-.preview-footer { margin-block: 1.5rem 1rem; font-size: .9rem; color: var(--muted); }
-.preview-footer p { margin-block-start: .4rem; }
-</style>
-<link rel="stylesheet" href="../../station-tokens.css">
+<link href="../../station-tokens.css" rel="stylesheet"/>
 <style id="station-menu-style">
 .station-menu-toggle {
   display: inline-grid;
@@ -277,7 +328,7 @@
         </a>
 
       </nav>
-      <button type="button" class="station-menu-toggle" popovertarget="station-menu" aria-label="Список станций"><span class="station-menu-bars" aria-hidden="true"></span></button>
+      <button aria-label="Список станций" class="station-menu-toggle" popovertarget="station-menu" type="button"><span aria-hidden="true" class="station-menu-bars"></span></button>
     </div>
   </header>
   <main class="shell">
@@ -285,94 +336,62 @@
       <p class="task-line">Переведи людей или груз по условиям задачи</p>
       <div class="grid overview-rows"><div class="overview-row" style="--row-size: 2">
 <article class="glance">
-      <a class="tile" href="#shag-1">
+      <div class="tile">
         <h2><span class="num">1</span>Разложи фишки</h2>
-        <img class="drawing" src="raskladka.png" alt="">
-        <p class="action-cue">Пример. Волк, коза и капуста. Подпиши фишки и разложи их по условию. Поставь лодку у берега отплытия.</p>
-
-      </a>
+        <img class="drawing" src="step-1.png" alt="">
+        
+        <p class="prompt caption">Пример. Волк, коза и капуста. Подпиши фишки и разложи их по условию. Поставь лодку у берега отплытия</p>
+      </div>
     </article>
 <article class="glance">
-      <a class="tile" href="#shag-2">
+      <div class="tile">
         <h2><span class="num">2</span>Выбери экипаж</h2>
-        <img class="drawing" src="ekipazh.png" alt="">
-        <p class="action-cue">Выбери экипаж у лодки. Учти места и правила посадки. Здесь лодочник берёт до одного груза.</p>
-
-      </a>
+        <img class="drawing" src="step-2.png" alt="">
+        
+        <p class="prompt caption">Выбери экипаж у лодки. Учти места и правила посадки. Здесь лодочник берёт до одного груза</p>
+      </div>
     </article>
 </div>
 <div class="overview-row" style="--row-size: 1">
 <article class="glance">
-      <a class="tile" href="#shag-3">
+      <div class="tile">
         <h2><span class="num">3</span>Проверь берег отплытия</h2>
-        <img class="drawing" src="zapret.png" alt="">
-        <p class="action-cue">Если в задаче есть запрет на соседство, проверь берег отплытия. Без лодочника нельзя оставить козу с капустой или волка с козой.</p>
-
-      </a>
+        <img class="drawing" src="step-3.png" alt="">
+        
+        <p class="prompt caption">Если в задаче есть запрет на соседство, проверь берег отплытия. Без лодочника нельзя оставить козу с капустой или волка с козой</p>
+      </div>
     </article>
 </div>
 <div class="overview-row" style="--row-size: 2">
 <article class="glance">
-      <a class="tile" href="#shag-4">
+      <div class="tile">
         <h2><span class="num">4</span>Переставь лодку и фишки</h2>
-        <img class="drawing" src="rejs.png" alt="">
-        <p class="action-cue">Если рейс разрешён, переставь лодку и фишки на другой берег.</p>
-
-      </a>
+        <img class="drawing" src="step-4.png" alt="">
+        
+        <p class="prompt caption">Если рейс разрешён, переставь лодку и фишки на другой берег</p>
+      </div>
     </article>
 <article class="glance">
-      <a class="tile" href="#shag-5">
+      <div class="tile">
         <h2><span class="num">5</span>Проверь финиш</h2>
-        <img class="drawing" src="finish.png" alt="">
-        <p class="action-cue">Финиш — нужные фишки на нужных берегах. В примере лодочник и все три груза на другом берегу.</p>
-
-      </a>
+        <img class="drawing" src="step-5.png" alt="">
+        
+        <p class="prompt caption">Финиш — нужные фишки на нужных берегах. В примере лодочник и все три груза на другом берегу</p>
+      </div>
     </article>
 </div></div>
     </section>
     <section class="panel" id="razdatka" aria-label="Раздатка">
-      <div class="sheet-picker" role="group" aria-label="Листы раздатки">
-        <button type="button" data-sheet="tasks" aria-controls="task-sheet" aria-pressed="true">Задания</button>
-        <button type="button" data-sheet="strips" aria-controls="strip-sheet" aria-pressed="false">Рабочее поле</button>
+      <a class="spread-back" href="#ekran">← К карточке</a>
+      <div class="station-downloads"><ul><li><a href="rabochij-list-a4.pdf">Поле и фишки</a></li><li><a href="zadachi-a4.pdf">Задачи А4</a></li></ul></div>
+      <div class="sheet-picker" hidden role="group" aria-label="Листы раздатки">
+        <button type="button" data-sheet="tasks" aria-controls="task-sheet" aria-pressed="true">Инструкция</button>
+        <button type="button" data-sheet="strips" aria-controls="strip-sheet" aria-pressed="false">Выкройка</button>
       </div>
       <div class="spread">
-        <section class="sheet tasks" id="task-sheet" aria-label="Задания"><article class="step" id="shag-1">
-      <h2 tabindex="-1"><span class="num">1</span>Разложи фишки</h2>
-      <div class="body">
-        <img class="drawing" src="raskladka.png" alt="Волк, коза и капуста на одном берегу. Лодочник в лодке у того же берега." loading="lazy">
-        <div class="copy"><ul class="actions"><li>Пример. Волк, коза и капуста. Подпиши фишки и разложи их по условию. Поставь лодку у берега отплытия.</li></ul></div>
-      </div>
-    </article>
-<article class="step" id="shag-2">
-      <h2 tabindex="-1"><span class="num">2</span>Выбери экипаж</h2>
-      <div class="body">
-        <img class="drawing" src="ekipazh.png" alt="Лодочник в лодке у причала. Рядом с ним обозначено одно свободное место." loading="lazy">
-        <div class="copy"><ul class="actions"><li>Выбери экипаж у лодки. Учти места и правила посадки. Здесь лодочник берёт до одного груза.</li></ul></div>
-      </div>
-    </article>
-<article class="step" id="shag-3">
-      <h2 tabindex="-1"><span class="num">3</span>Проверь берег отплытия</h2>
-      <div class="body">
-        <img class="drawing" src="zapret.png" alt="Груз — волк: коза и капуста остаются, нельзя. Груз — капуста: волк и коза остаются, нельзя. Груз — коза: волк и капуста остаются, можно." loading="lazy">
-        <div class="copy"><ul class="actions"><li>Если в задаче есть запрет на соседство, проверь берег отплытия. Без лодочника нельзя оставить козу с капустой или волка с козой.</li></ul></div>
-      </div>
-    </article>
-<article class="step" id="shag-4">
-      <h2 tabindex="-1"><span class="num">4</span>Переставь лодку и фишки</h2>
-      <div class="body">
-        <img class="drawing" src="rejs.png" alt="До рейса лодочник и коза в лодке у исходного берега. Стрелка ведёт к прибытию: лодочник с лодкой и коза у другого берега. Волк и капуста остались на исходном берегу." loading="lazy">
-        <div class="copy"><ul class="actions"><li>Если рейс разрешён, переставь лодку и фишки на другой берег.</li></ul></div>
-      </div>
-    </article>
-<article class="step" id="shag-5">
-      <h2 tabindex="-1"><span class="num">5</span>Проверь финиш</h2>
-      <div class="body">
-        <img class="drawing" src="finish.png" alt="Волк, коза и капуста на правом берегу. Лодочник в лодке у этого берега. Левый берег пуст." loading="lazy">
-        <div class="copy"><ul class="actions"><li>Финиш — нужные фишки на нужных берегах. В примере лодочник и все три груза на другом берегу.</li></ul></div>
-      </div>
-    </article></section>
-        <section class="sheet strip-sheet" id="strip-sheet" aria-label="Рабочее поле">
-          <img class="strips" src="razvertka.png" alt="Поле с двумя берегами, лодкой, пустыми карточками и журналом рейсов.">
+        <section class="sheet tasks" id="task-sheet" aria-label="Инструкция"><header class="handout-sheet-heading"><h2>Инструкция</h2><a href="instruction-a4.pdf">Инструкция А4</a></header><img class="print-sheet-image" src="instruction-a4.png" alt="Печатная инструкция"></section>
+        <section class="sheet strip-sheet" hidden id="strip-sheet" aria-label="Полосы для вырезания">
+          
         </section>
       </div>
     </section>
@@ -394,6 +413,7 @@
       }
       sheetButtons.forEach(button => button.addEventListener('click', () => chooseSheet(button.dataset.sheet, true)));
       spread.addEventListener('touchstart', event => {
+        return;
         touchStart = mobile.matches && event.touches.length === 1 && (window.visualViewport?.scale ?? 1) < 1.05
           ? event.touches[0] : null;
       }, {passive:true});
@@ -416,10 +436,10 @@
         overview.hidden = showHandout;
         handout.hidden = !showHandout;
         handoutLink.setAttribute('aria-expanded', String(showHandout));
-        handoutLink.querySelector('.tooltip').textContent = showHandout ? 'Закрыть раздатку' : 'Раздатка';
+        handoutLink.querySelector('.tooltip').textContent = showHandout ? 'Вернуться к карточке' : 'Раздатка';
         if (showHandout) handoutLink.setAttribute('aria-current', 'page');
         else handoutLink.removeAttribute('aria-current');
-        if (isStep) {
+        if (false) {
           chooseSheet('tasks');
           requestAnimationFrame(() => {
             const step = document.querySelector(hash);

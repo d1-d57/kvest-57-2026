@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Четыре опыта с лентой Мёбиуса и бумажная раздатка.">
+  <meta name="description" content="Лента Мёбиуса">
   <title>Лента Мёбиуса · Магические мастерские</title>
   <style>
     :root {
@@ -111,8 +111,147 @@
       .step .body { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr); }
       .step .body .drawing { height: min(100%, 12rem); min-height: 0; margin: 0; aspect-ratio: auto; }
     }
+.header-row { align-items: baseline; }
+.header-row .task-line { margin: 0 0 0 .65rem; color: var(--muted); font-size: .96rem; }
+.header-row .quarter { padding-block: .7rem; }
+#ekran .tile { display: flex; flex-direction: column; min-height: 100%; }
+#ekran .drawing { height: auto; max-height: none; flex: none; aspect-ratio: 16 / 9; }
+#ekran .caption {
+  font-size: clamp(1.15rem, 1.67vw, 1.5rem);
+  line-height: 1.15;
+  margin-top: .13rem;
+}
+@media (min-width: 761px) {
+  .header-row h1 { padding-top: .75rem; }
+}
+@media (min-width: 1000px) and (min-height: 640px) {
+  #ekran .grid { --drawing-height: calc((var(--work-height) - .9rem) / 2 - 6.1rem); }
+  #ekran .drawing { height: var(--drawing-height); }
+}
+@media (min-width: 1200px) and (min-height: 700px) {
+  #ekran .grid {
+    --drawing-height: calc((var(--work-height) - .9rem) / 2 - 4.7rem);
+  }
+}
+@media (min-width: 761px) and (max-width: 999px), (min-width: 761px) and (max-height: 639px) {
+  #ekran .grid { height: auto; grid-auto-rows: 1fr; }
+  #ekran .drawing { min-height: 11rem; }
+}
+
+@media (max-width: 760px) {
+  .header-row:has(.task-line) { flex-wrap: wrap; row-gap: 0; padding-block-end: 4px; }
+  .header-row .task-line { order: 2; width: 100%; margin: 0; font-size: .86rem; padding-bottom: .28rem; }
+}
+.rule-frame {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
+  align-items: center;
+  gap: .6rem;
+  margin: .45rem 0;
+  background: var(--wash);
+}
+#ekran .rule-frame .drawing { margin: 0; aspect-ratio: 1; background: none; }
+.rule-copy {
+  padding: .4rem .85rem .4rem .45rem;
+  font-size: clamp(1.04rem, 1.5vw, 1.35rem);
+  line-height: 1.16;
+}
+.rule-intro { margin-bottom: .62rem; }
+.rules {
+  display: grid;
+  gap: .3rem;
+  padding-inline-start: 1.05rem;
+  margin: 0;
+}
+@media (min-width: 1000px) and (max-width: 1199px), (min-width: 1000px) and (max-height: 699px) {
+  #ekran .grid { height: auto; grid-template-rows: repeat(2, auto); }
+  #ekran .drawing { height: clamp(12rem, 28vh, 17rem); }
+}
+@media (min-width: 1200px) and (min-height: 700px) {
+  #ekran .grid {
+    --drawing-height: calc((var(--work-height) - .9rem) / 2 - 4.5rem);
+    height: auto;
+    min-height: var(--work-height);
+    grid-template-rows: repeat(2, minmax(min-content, 1fr));
+  }
+  #ekran .rule-frame { min-height: var(--drawing-height); }
+  .rule-frame {
+    grid-template-columns: minmax(0, calc(var(--drawing-height) - .5rem)) minmax(0, 1fr);
+    padding-inline-start: .45rem;
+  }
+}
+@media (max-width: 760px) {
+  .rule-frame { grid-template-columns: 1fr; gap: .25rem; }
+  #ekran .rule-frame .drawing,
+  #ekran .glance:nth-child(n+3) .drawing { height: min(68vw, 16rem); aspect-ratio: auto; }
+  .rule-copy { padding: .55rem 1rem .75rem; }
+}
+/* Keep the quarter label in the same header column as the other stations. */
+.tile:hover h2 { color: inherit; }
+.station-downloads { padding-block: 1rem 1.4rem; color: var(--muted); font-size: .9rem; }
+.station-downloads ul { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; list-style: none; padding: 0; margin: 0 0 .45rem; }
+@media (min-width: 761px) {
+  .header-row .quarter { margin-inline-end: calc(44px + clamp(.42rem, 1.7vw, 1.2rem)); }
+  #ekran .tile > .drawing,
+  #ekran .tile > .rule-frame { flex-grow: 1; }
+}
+#razdatka .spread { display: block; height: auto; }
+#razdatka .tasks { display: grid; grid-template-rows: auto; gap: 1.2rem; }
+#razdatka .step { margin: 0; padding: 0; scroll-margin-top: calc(var(--header-height) + 1rem); }
+#razdatka .body { display: block; }
+#razdatka .body .drawing { height: auto; max-height: 12rem; margin-block: .4rem; }
+#razdatka .body .copy { font-size: 1rem; }
+#razdatka .actions li + li { margin-top: .35rem; }
+.spread-back { display: inline-block; margin-bottom: .65rem; color: var(--accent); }
+.header-row:has(.tools) .quarter { margin-inline-end: 0; }
+@media (min-width: 761px) {
+  #razdatka .tasks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; }
+}
+
+#razdatka .spread:has(.strip-sheet:not([hidden])) .tasks { grid-template-columns: 1fr; }
+#razdatka .spread:has(.strip-sheet:not([hidden])) .sheet { padding: clamp(.65rem, 1.5vw, 1.05rem); }
+#razdatka .strips { position: static; aspect-ratio: 210 / 297; height: auto; }
+.handout-sheet-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 1rem;
+  row-gap: .3rem;
+}
+.handout-sheet-heading h2 { font-size: 1.15rem; }
+.handout-sheet-heading a { color: var(--accent); font-size: .9rem; }
+.strip-sheet .handout-sheet-heading { margin-bottom: .65rem; }
+@media (min-width: 761px) {
+  #razdatka .spread:has(.strip-sheet:not([hidden])) { display: grid; align-items: start; }
+}
+@media (max-width: 760px) {
+  #razdatka .spread[data-sheet="strips"] .tasks { display: none; }
+  #razdatka .sheet-picker:not([hidden]) { top: calc(var(--header-height) + 1.6rem); margin: 0 0 .58rem; }
+  #razdatka:has(.sheet-picker:not([hidden])) .step { scroll-margin-top: calc(var(--header-height) + 5rem); }
+}
+
+@media (min-width: 1100px) {
+  #razdatka .spread:has(.strip-sheet:not([hidden])) .body { display: grid; align-items: start; }
+}
+
+#razdatka .print-sheet-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 210 / 297;
+  object-fit: contain;
+  background: white;
+}
+#razdatka .sheet:has(.print-sheet-image) { gap: .65rem; }
+#step-details { margin-top: 1.15rem; }
+@media (max-width: 760px) {
+  #razdatka .spread[data-sheet="strips"] + #step-details { display: none; }
+}
+
+#razdatka .print-sheet-image, #razdatka .strips { aspect-ratio: 297 / 210; }
+
+#razdatka .tasks { grid-template-columns: minmax(0, 1fr); }
   </style>
-<link rel="stylesheet" href="../predprosmotr/instrukcii/station-screen.css">
 <style id="station-menu-style">
 .station-menu-toggle {
   display: inline-grid;
@@ -245,80 +384,54 @@
         </a>
 
       </nav>
-      <button type="button" class="station-menu-toggle" popovertarget="station-menu" aria-label="Список станций"><span class="station-menu-bars" aria-hidden="true"></span></button>
+      <button aria-label="Список станций" class="station-menu-toggle" popovertarget="station-menu" type="button"><span aria-hidden="true" class="station-menu-bars"></span></button>
     </div>
   </header>
   <main class="shell">
     <section class="panel" id="ekran" aria-label="Обзор">
       <div class="grid"><article class="glance">
-      <a class="tile" href="#shag-1">
+      <div class="tile">
         <h2><span class="num">1</span>Склей ленту</h2>
-        <img class="drawing" src="join.svg" alt="">
+        <img class="drawing" src="step-1.svg" alt="Склей ленту">
         
         <p class="prompt caption">Переверни конец и склей. Сколько сторон? Сколько краёв?</p>
-      </a>
+      </div>
     </article>
 <article class="glance">
-      <a class="tile" href="#shag-2">
+      <div class="tile">
         <h2><span class="num">2</span>Разрежь по середине</h2>
-        <img class="drawing" src="middle.svg" alt="">
+        <img class="drawing" src="step-2.svg" alt="Разрежь по середине">
         
         <p class="prompt caption">Разрежь ленту по линии. Сколько частей получится?</p>
-      </a>
+      </div>
     </article>
 <article class="glance">
-      <a class="tile" href="#shag-3">
+      <div class="tile">
         <h2><span class="num">3</span>Разрез на трети</h2>
-        <img class="drawing" src="third.svg" alt="">
+        <img class="drawing" src="step-3.svg" alt="Разрез на трети">
         
         <p class="prompt caption">А сколько сейчас частей получилось?</p>
-      </a>
+      </div>
     </article>
 <article class="glance">
-      <a class="tile" href="#shag-4">
+      <div class="tile">
         <h2><span class="num">4</span>Три полуповорота</h2>
-        <img class="drawing" src="three.svg" alt="">
+        <img class="drawing" src="step-4.svg" alt="Три полуповорота">
         
         <p class="prompt caption">Что изменится, если добавить два полуповорота?</p>
-      </a>
+      </div>
     </article></div>
     </section>
     <section class="panel" id="razdatka" aria-label="Раздатка">
+      <a class="spread-back" href="#ekran">← К карточке</a>
       <div class="sheet-picker" role="group" aria-label="Листы раздатки">
-        <button type="button" data-sheet="tasks" aria-controls="task-sheet" aria-pressed="true">Задания</button>
+        <button type="button" data-sheet="tasks" aria-controls="task-sheet" aria-pressed="true">Инструкция</button>
         <button type="button" data-sheet="strips" aria-controls="strip-sheet" aria-pressed="false">Выкройка</button>
       </div>
       <div class="spread">
-        <section class="sheet tasks" id="task-sheet" aria-label="Задания"><article class="step" id="shag-1">
-      <h2 tabindex="-1"><span class="num">1</span>Склей ленту</h2>
-      <div class="body">
-        <img class="drawing" src="join.svg" alt="Три вида одной бумаги: плоская полоска с метками, полоска с перевёрнутым концом и склеенная лента." loading="lazy">
-        <div class="copy"><ul class="actions"><li>Вырежи полоску 1–2. Поверни один конец на пол-оборота. Склей по меткам.</li><li>Проведи карандашом по середине до замыкания линии. Обойди край пальцем.</li></ul><p class="prompt observe">Сколько сторон? Сколько краёв?</p></div>
-      </div>
-    </article>
-<article class="step" id="shag-2">
-      <h2 tabindex="-1"><span class="num">2</span>Разрежь по середине</h2>
-      <div class="body">
-        <img class="drawing" src="middle.svg" alt="Средняя линия на плоской полоске и на замкнутой ленте Мёбиуса. На ленте коричневая линия проходит через стык." loading="lazy">
-        <div class="copy"><p class="prompt prediction">Сколько частей получится?</p><ul class="actions"><li>Надрежь ленту из задания 1 по линии карандаша. Режь, пока не вернёшься к надрезу.</li></ul></div>
-      </div>
-    </article>
-<article class="step" id="shag-3">
-      <h2 tabindex="-1"><span class="num">3</span>Разрез на трети</h2>
-      <div class="body">
-        <img class="drawing" src="third.svg" alt="Две линии на плоской полоске, крупный план стыка и путь на склеенной ленте." loading="lazy">
-        <div class="copy"><ul class="actions"><li>Склей полоску с двумя линиями, как в задании 1.</li><li>Режь по любой линии. У стыка найди продолжение. Остановись у первого надреза.</li></ul><p class="prompt observe">А сколько сейчас частей получилось?</p></div>
-      </div>
-    </article>
-<article class="step" id="shag-4">
-      <h2 tabindex="-1"><span class="num">4</span>Три полуповорота</h2>
-      <div class="body">
-        <img class="drawing" src="three.svg" alt="Четыре состояния одной полоски. Левый конец сохраняет положение, правый поворачивается трижды по пол-оборота." loading="lazy">
-        <div class="copy"><ul class="actions"><li>Поверни один конец новой полоски трижды на пол-оборота в одну сторону.</li><li>Склей. Разрежь по середине.</li></ul><p class="prompt observe">Что изменится, если добавить два полуповорота?</p></div>
-      </div>
-    </article></section>
-        <section class="sheet strip-sheet" id="strip-sheet" aria-label="Полосы для вырезания">
-          <img class="strips" src="razvertka.png" alt="Выкройка на две команды. В каждом комплекте три длинные полосы для заданий 1–2, 3 и 4.">
+        <section class="sheet tasks" id="task-sheet" aria-label="Инструкция"><header class="handout-sheet-heading"><h2>Инструкция</h2><a href="instruction-a4.pdf">Инструкция А4</a></header><img class="print-sheet-image" src="instruction-a4.png" alt="Печатная инструкция"></section>
+        <section class="sheet strip-sheet" id="strip-sheet" aria-label="Выкройка">
+          <header class="handout-sheet-heading"><h2>Выкройка</h2><a href="polosy-a4.pdf">Выкройка А4</a></header><img class="strips" src="razvertka.png" alt="Рабочая выкройка">
         </section>
       </div>
     </section>
@@ -362,10 +475,10 @@
         overview.hidden = showHandout;
         handout.hidden = !showHandout;
         handoutLink.setAttribute('aria-expanded', String(showHandout));
-        handoutLink.querySelector('.tooltip').textContent = showHandout ? 'Закрыть раздатку' : 'Раздатка';
+        handoutLink.querySelector('.tooltip').textContent = showHandout ? 'Вернуться к карточке' : 'Раздатка';
         if (showHandout) handoutLink.setAttribute('aria-current', 'page');
         else handoutLink.removeAttribute('aria-current');
-        if (isStep) {
+        if (false) {
           chooseSheet('tasks');
           requestAnimationFrame(() => {
             const step = document.querySelector(hash);
