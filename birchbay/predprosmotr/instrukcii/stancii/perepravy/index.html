@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="Переправы">
-  <title>Переправы · Старый город</title>
+  <title>Переправы · Задачи на переправу</title>
   <style>
     :root {
       color-scheme: light;
@@ -111,33 +111,90 @@
       .step .body { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr); }
       .step .body .drawing { height: min(100%, 12rem); min-height: 0; margin: 0; aspect-ratio: auto; }
     }
-    .task-line { margin-bottom: .9rem; }
-    @media (min-width: 761px) and (min-height: 600px) {
-      .grid { grid-template-rows: repeat(3, minmax(0, 1fr)); }
-      .tasks { grid-template-rows: repeat(5, minmax(0, 1fr)); }
-    }
-    .spread { grid-template-columns: minmax(0, 1fr); max-width: 57rem; }
-    .overview-row { display: contents; }
-    @media (min-width: 761px) {
-      .grid.overview-rows { grid-template-columns: minmax(0, 1fr); }
-      .overview-row {
-        display: grid;
-        grid-template-columns: repeat(var(--row-size), minmax(0, 1fr));
-        column-gap: inherit;
-      }
-    }
-    @media (min-width: 761px) and (min-height: 600px) {
-      #ekran:has(> .overview-rows) {
-        display: flex;
-        flex-direction: column;
-        min-height: calc(100svh - var(--header-height) - 1px);
-      }
-      .grid.overview-rows {
-        flex: 1;
-        height: auto;
-        grid-template-rows: repeat(3, minmax(min-content, 1fr));
-      }
-    }
+.header-row { align-items: baseline; }
+.header-row .task-line { margin: 0 0 0 .65rem; color: var(--muted); font-size: .96rem; }
+.header-row .quarter { padding-block: .7rem; }
+#ekran .tile { display: flex; flex-direction: column; min-height: 100%; }
+#ekran .drawing { height: auto; max-height: none; flex: none; aspect-ratio: 16 / 9; }
+#ekran .caption {
+  font-size: clamp(1.15rem, 1.67vw, 1.5rem);
+  line-height: 1.15;
+  margin-top: .13rem;
+}
+@media (min-width: 761px) {
+  .header-row h1 { padding-top: .75rem; }
+}
+@media (min-width: 1000px) and (min-height: 640px) {
+  #ekran .grid { --drawing-height: calc((var(--work-height) - .9rem) / 2 - 6.1rem); }
+  #ekran .drawing { height: var(--drawing-height); }
+}
+@media (min-width: 1200px) and (min-height: 700px) {
+  #ekran .grid {
+    --drawing-height: calc((var(--work-height) - .9rem) / 2 - 4.7rem);
+  }
+}
+@media (min-width: 761px) and (max-width: 999px), (min-width: 761px) and (max-height: 639px) {
+  #ekran .grid { height: auto; grid-auto-rows: 1fr; }
+  #ekran .drawing { min-height: 11rem; }
+}
+
+@media (max-width: 760px) {
+  .header-row:has(.task-line) { flex-wrap: wrap; row-gap: 0; padding-block-end: 4px; }
+  .header-row .task-line { order: 2; width: 100%; margin: 0; font-size: .86rem; padding-bottom: .28rem; }
+}
+.rule-frame {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
+  align-items: center;
+  gap: .6rem;
+  margin: .45rem 0;
+  background: var(--wash);
+}
+#ekran .rule-frame .drawing { margin: 0; aspect-ratio: 1; background: none; }
+.rule-copy {
+  padding: .4rem .85rem .4rem .45rem;
+  font-size: clamp(1.04rem, 1.5vw, 1.35rem);
+  line-height: 1.16;
+}
+.rule-intro { margin-bottom: .62rem; }
+.rules {
+  display: grid;
+  gap: .3rem;
+  padding-inline-start: 1.05rem;
+  margin: 0;
+}
+@media (min-width: 1000px) and (max-width: 1199px), (min-width: 1000px) and (max-height: 699px) {
+  #ekran .grid { height: auto; grid-template-rows: repeat(2, auto); }
+  #ekran .drawing { height: clamp(12rem, 28vh, 17rem); }
+}
+@media (min-width: 1200px) and (min-height: 700px) {
+  #ekran .grid {
+    --drawing-height: calc((var(--work-height) - .9rem) / 2 - 4.5rem);
+    height: auto;
+    min-height: var(--work-height);
+    grid-template-rows: repeat(2, minmax(min-content, 1fr));
+  }
+  #ekran .rule-frame { min-height: var(--drawing-height); }
+  .rule-frame {
+    grid-template-columns: minmax(0, calc(var(--drawing-height) - .5rem)) minmax(0, 1fr);
+    padding-inline-start: .45rem;
+  }
+}
+@media (max-width: 760px) {
+  .rule-frame { grid-template-columns: 1fr; gap: .25rem; }
+  #ekran .rule-frame .drawing,
+  #ekran .glance:nth-child(n+3) .drawing { height: min(68vw, 16rem); aspect-ratio: auto; }
+  .rule-copy { padding: .55rem 1rem .75rem; }
+}
+/* Keep the quarter label in the same header column as the other stations. */
+.tile:hover h2 { color: inherit; }
+.station-downloads { padding-block: 1rem 1.4rem; color: var(--muted); font-size: .9rem; }
+.station-downloads ul { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; list-style: none; padding: 0; margin: 0 0 .45rem; }
+@media (min-width: 761px) {
+  .header-row .quarter { margin-inline-end: calc(44px + clamp(.42rem, 1.7vw, 1.2rem)); }
+  #ekran .tile > .drawing,
+  #ekran .tile > .rule-frame { flex-grow: 1; }
+}
 #razdatka .spread { display: block; height: auto; }
 #razdatka .tasks { display: grid; grid-template-rows: auto; gap: 1.2rem; }
 #razdatka .step { margin: 0; padding: 0; scroll-margin-top: calc(var(--header-height) + 1rem); }
@@ -190,12 +247,56 @@
 @media (max-width: 760px) {
   #razdatka .spread[data-sheet="strips"] + #step-details { display: none; }
 }
+.print-book {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(.4rem, 1.25vw, 1rem);
+  max-width: calc((100svh - var(--header-height, 3.65rem) - 1.3rem) * 1.414 + 1rem);
+  margin-inline: auto;
+}
+.print-book::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 50%;
+  border-inline-start: 1px solid #dce1dc;
+  pointer-events: none;
+}
+main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: none; }
+.book-page {
+  display: block;
+  position: relative;
+  aspect-ratio: 210 / 297;
+  background: white;
+  box-shadow: 0 0 0 1px #dce1dc;
+}
+.book-page img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.book-page:focus-visible { outline: 2px solid var(--accent); }
+.book-page.landscape img {
+  width: 141.43%;
+  height: auto;
+  max-width: none;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+@media (max-width: 700px) {
+  .print-book { max-width: none; }
+}
+.header-row:has(.station-menu-toggle) { column-gap: .45rem; }
+.header-row > .tools { align-self: center; }
+.header-row:has(.station-menu-toggle) #handout-link .tooltip { display: none; }
+.header-row .station-menu-toggle,
+.header-row .tools .icon-button:not([aria-current]) { color: var(--muted, #4a605b); }
+.header-row .station-menu-toggle .station-menu-bars {
+  width: 18px;
+  box-shadow: 0 -6px currentColor, 0 6px currentColor;
+}
 
 #razdatka .print-sheet-image, #razdatka .strips { aspect-ratio: 297 / 210; }
 
 #razdatka .tasks { grid-template-columns: minmax(0, 1fr); }
   </style>
-<link href="../../station-tokens.css" rel="stylesheet"/>
 <style id="station-menu-style">
 .station-menu-toggle {
   display: inline-grid;
@@ -316,58 +417,44 @@
 @media (prefers-reduced-motion: reduce) { .station-menu:popover-open { animation: none; } }
 @media print { .station-menu-toggle, .station-menu, .station-materials-link { display: none !important; } }
 </style>
-<style id="station-print-book-style">
-.print-book {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  gap: clamp(.4rem, 1.25vw, 1rem);
-  max-width: calc((100svh - var(--header-height, 3.65rem) - 1.3rem) * 1.414 + 1rem);
-  margin-inline: auto;
+<style>
+.print-book:has(> .book-page:only-child) {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: min(100%, calc((100svh - var(--header-height, 3.65rem) - 1.3rem) * .707));
 }
-.print-book::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 50%;
-  border-inline-start: 1px solid #dce1dc;
-  pointer-events: none;
+.print-book:has(> .book-page:only-child)::before { content: none; }
+#ekran .glance:nth-child(2) .rule-frame {
+  grid-template: auto auto / minmax(0, 1fr);
+  align-content: center;
+  gap: .35rem;
+  padding-inline-start: 0;
 }
-main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: none; }
-.book-page {
-  display: block;
-  position: relative;
-  aspect-ratio: 210 / 297;
-  background: white;
-  box-shadow: 0 0 0 1px #dce1dc;
-}
-.book-page img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.book-page:focus-visible { outline: 2px solid var(--accent); }
-.book-page.landscape img {
-  width: 141.43%;
+#ekran .glance:nth-child(2) .rule-frame .drawing {
   height: auto;
-  max-width: none;
-  inset: 50% auto auto 50%;
-  transform: translate(-50%, -50%) rotate(90deg);
+  min-height: 0;
+  aspect-ratio: auto;
 }
-@media (max-width: 700px) {
-  .print-book { max-width: none; }
+#ekran .glance:nth-child(2) .rule-copy {
+  padding: .2rem .75rem .45rem;
+  text-align: center;
 }
-.header-row:has(.station-menu-toggle) { column-gap: .45rem; }
-.header-row > .tools { align-self: center; }
-.header-row:has(.station-menu-toggle) #handout-link .tooltip { display: none; }
-.header-row .station-menu-toggle,
-.header-row .tools .icon-button:not([aria-current]) { color: var(--muted, #4a605b); }
-.header-row .station-menu-toggle .station-menu-bars {
-  width: 18px;
-  box-shadow: 0 -6px currentColor, 0 6px currentColor;
+#ekran .glance:nth-child(2) .rules {
+  list-style: none;
+  padding-inline-start: 0;
+}
+@media (max-width: 760px) {
+  #ekran .glance:nth-child(3) .tile > .drawing {
+    height: auto;
+    aspect-ratio: auto;
+  }
 }
 </style>
 </head>
 <body>
   <header class="masthead">
     <div class="shell header-row">
-      <h1><a id="home" href="./">Переправы</a></h1>
+      <h1><a id="home" href="./">Переправы</a></h1><p class="task-line">Помоги путникам переправиться через реку</p>
+
       <nav class="tools" aria-label="Виды станции">
         <a id="handout-link" class="icon-button" href="#razdatka" aria-label="Раздатка" aria-controls="razdatka">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.8C9.6 4.2 6.1 3.9 3.4 4.7v13.8c2.8-.8 6.3-.5 8.6 1.1 2.3-1.6 5.8-1.9 8.6-1.1V4.7c-2.7-.8-6.2-.5-8.6 1.1Zm0 0v13.7"/></svg>
@@ -375,63 +462,47 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
         </a>
 
       </nav>
-      <button aria-label="Список станций" class="station-menu-toggle" popovertarget="station-menu" type="button"><span aria-hidden="true" class="station-menu-bars"></span></button>
+      <button type="button" class="station-menu-toggle" popovertarget="station-menu" aria-label="Список станций"><span class="station-menu-bars" aria-hidden="true"></span></button>
     </div>
   </header>
   <main class="shell">
     <section class="panel" id="ekran" aria-label="Обзор">
-      <p class="task-line">Переведи людей или груз по условиям задачи</p>
-      <div class="grid overview-rows"><div class="overview-row" style="--row-size: 2">
-<article class="glance">
+      <div class="grid"><article class="glance">
       <div class="tile">
-        <h2><span class="num">1</span>Разложи фишки</h2>
-        <img class="drawing" src="step-1.png" alt="">
+        <h2><span class="num">1</span>Подготовка</h2>
+        <div class="rule-frame"><img class="drawing" src="raskladka.png" alt="Волк, коза и капуста на левом берегу. Лодочник у левого причала. Правый берег пуст."><div class="rule-copy"><p class="rule-intro">На берегу волк, коза и капуста</p><ul class="rules"><li>Лодка вмещает лодочника и один груз</li><li>Без лодочника волка нельзя оставлять с козой, а козу — с капустой</li></ul></div></div>
         
-        <p class="prompt caption">Пример. Волк, коза и капуста. Подпиши фишки и разложи их по условию. Поставь лодку у берега отплытия</p>
+        
       </div>
     </article>
 <article class="glance">
       <div class="tile">
-        <h2><span class="num">2</span>Выбери экипаж</h2>
-        <img class="drawing" src="step-2.png" alt="">
+        <h2><span class="num">2</span>Перед отплытием</h2>
+        <div class="rule-frame"><img class="drawing" src="zapret.png" alt="Три пробных рейса. С волком справа слева остаются коза и капуста. С капустой справа слева остаются волк и коза. Оба рейса отмечены крестиком. С козой справа слева остаются волк и капуста. Этот рейс отмечен галочкой."><div class="rule-copy"><ul class="rules"><li>Проверь места в лодке и соседей на обоих берегах</li></ul></div></div>
         
-        <p class="prompt caption">Выбери экипаж у лодки. Учти места и правила посадки. Здесь лодочник берёт до одного груза</p>
-      </div>
-    </article>
-</div>
-<div class="overview-row" style="--row-size: 1">
-<article class="glance">
-      <div class="tile">
-        <h2><span class="num">3</span>Проверь берег отплытия</h2>
-        <img class="drawing" src="step-3.png" alt="">
         
-        <p class="prompt caption">Если в задаче есть запрет на соседство, проверь берег отплытия. Без лодочника нельзя оставить козу с капустой или волка с козой</p>
-      </div>
-    </article>
-</div>
-<div class="overview-row" style="--row-size: 2">
-<article class="glance">
-      <div class="tile">
-        <h2><span class="num">4</span>Переставь лодку и фишки</h2>
-        <img class="drawing" src="step-4.png" alt="">
-        
-        <p class="prompt caption">Если рейс разрешён, переставь лодку и фишки на другой берег</p>
       </div>
     </article>
 <article class="glance">
       <div class="tile">
-        <h2><span class="num">5</span>Проверь финиш</h2>
-        <img class="drawing" src="step-5.png" alt="">
+        <h2><span class="num">3</span>Перевези козу</h2>
+        <img class="drawing" src="rejs.png" alt="Лодочник с козой в лодке у левого берега. Стрелка ведёт к прибытию. Коза на правом берегу, лодка с лодочником у того же причала, волк и капуста слева.">
         
-        <p class="prompt caption">Финиш — нужные фишки на нужных берегах. В примере лодочник и все три груза на другом берегу</p>
+        
       </div>
     </article>
-</div></div>
+<article class="glance">
+      <div class="tile">
+        <h2><span class="num">4</span>Довези всех</h2>
+        <div class="rule-frame"><img class="drawing" src="finish.png" alt="Левый берег пуст. Волк, коза и капуста на правом берегу. Лодочник в лодке у правого причала."><div class="rule-copy"><ul class="rules"><li>Вернись один за капустой</li><li>Перевези капусту, забери козу обратно</li><li>Перевези волка и вернись один</li><li>Перевези козу ещё раз</li><li>Все на другом берегу</li></ul></div></div>
+        
+        
+      </div>
+    </article></div>
     </section>
     <section class="panel" id="razdatka" aria-label="Раздатка">
-      <div class="print-book"><a class="book-page" href="rabochij-list-a4.pdf" aria-label="Открыть PDF: Поле и фишки"><img src="book-rabochij-list-a4-1.png" alt=""></a>
-<a class="book-page" href="zadachi-a4.pdf" aria-label="Открыть PDF: Задачи А4"><img src="book-zadachi-a4-1.png" alt=""></a></div>
-      <div class="spread" hidden></div>
+      <div class="print-book"><a class="book-page" href="razdatka-a4.pdf" aria-label="Открыть PDF: Задачи и поле А4"><img src="book-razdatka-a4-1.png" alt=""></a></div>
+      
     </section>
   </main>
   <script>
@@ -445,18 +516,19 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
       const mobile = matchMedia('(max-width: 760px)');
       let touchStart;
       function chooseSheet(sheet, resetScroll = false) {
+        if (!spread) return;
         spread.dataset.sheet = sheet;
         sheetButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.sheet === sheet)));
         if (resetScroll) window.scrollTo({top:0,left:0});
       }
       sheetButtons.forEach(button => button.addEventListener('click', () => chooseSheet(button.dataset.sheet, true)));
-      spread.addEventListener('touchstart', event => {
+      spread?.addEventListener('touchstart', event => {
         return;
         touchStart = mobile.matches && event.touches.length === 1 && (window.visualViewport?.scale ?? 1) < 1.05
           ? event.touches[0] : null;
       }, {passive:true});
-      spread.addEventListener('touchcancel', () => { touchStart = null; });
-      spread.addEventListener('touchend', event => {
+      spread?.addEventListener('touchcancel', () => { touchStart = null; });
+      spread?.addEventListener('touchend', event => {
         const start = touchStart;
         touchStart = null;
         if (!start || event.touches.length || event.changedTouches.length !== 1) return;
@@ -469,7 +541,7 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
       chooseSheet('tasks');
       function update(scroll) {
         const hash = location.hash;
-        const isStep = /^#shag-[1-5]$/.test(hash);
+        const isStep = /^#shag-[1-4]$/.test(hash);
         const showHandout = isStep || hash === '#razdatka' || hash === '#instrukciya';
         overview.hidden = showHandout;
         handout.hidden = !showHandout;
@@ -502,6 +574,7 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
       update(false);
     })();
   </script>
+
 <!-- station-menu:start -->
 <nav id="station-menu" class="station-menu" popover aria-label="Оглавление">
   <div class="station-menu-panel">
@@ -511,7 +584,7 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
       </button>
     </div>
-    <details name="station-quarter"><summary>Головоломки</summary><ul><li><a href="../shikaku/index.html">Сикаку</a></li><li><a href="../akari/index.html">Акари</a></li><li><a href="../zamknutye-marshruty/index.html">Замкнутые маршруты</a></li></ul></details><details name="station-quarter"><summary>Игры</summary><ul><li><a href="../krestiki-noliki/index.html">Крестики-нолики 9×9</a></li><li><a href="../chernaya-dyra/index.html">Чёрная дыра</a></li><li><a href="../tochki-i-kvadraty/index.html">Точки и квадраты</a></li></ul></details><details name="station-quarter" open><summary>Задачи на переправу</summary><ul><li><a href="index.html" aria-current="page">Переправы</a></li></ul></details><details name="station-quarter"><summary>Конструкции</summary><ul><li><a href="../most-leonardo/index.html">Мост Леонардо</a></li><li><a href="../giperboloid/index.html">Гиперболоид</a></li></ul></details><details name="station-quarter"><summary>Сгибы и разрезы</summary><ul><li><a href="../../../../moebius/index.html">Лента Мёбиуса</a></li><li><a href="../snezhinki/index.html">Снежинки</a></li><li><a href="../odin-razrez/index.html">Один прямой разрез</a></li></ul></details><details name="station-quarter"><summary>Бумажные модели</summary><ul><li><a href="../miura/index.html">Миура</a></li><li><a href="../fraktalnaya-otkrytka/index.html">Фрактальная открытка</a></li><li><a href="../balansiruyushchaya-ptica/index.html">Балансирующая птица</a></li></ul></details>
+    <details name="station-quarter"><summary>Головоломки</summary><ul><li><a href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/shikaku/index.html">Сикаку</a></li><li><a href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/akari/index.html">Акари</a></li><li><a href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/zamknutye-marshruty/index.html">Замкнутые маршруты</a></li></ul></details><details name="station-quarter"><summary>Игры</summary><ul><li><a href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/krestiki-noliki/index.html">Крестики-нолики 9×9</a></li><li><a href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/chernaya-dyra/index.html">Чёрная дыра</a></li><li><a href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/tochki-i-kvadraty/index.html">Точки и квадраты</a></li></ul></details><details name="station-quarter" open><summary>Задачи на переправу</summary><ul><li><a href="index.html" aria-current="page">Переправы</a></li></ul></details><details name="station-quarter"><summary>Конструкции</summary><ul><li><a href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/most-leonardo/index.html">Мост Леонардо</a></li><li><a href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/giperboloid/index.html">Гиперболоид</a></li></ul></details><details name="station-quarter"><summary>Сгибы и разрезы</summary><ul><li><a href="https://d1-d57.github.io/kvest-57-2026/birchbay/moebius/index.html">Лента Мёбиуса</a></li><li><a href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/snezhinki/index.html">Снежинки</a></li><li><a href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/odin-razrez/index.html">Один прямой разрез</a></li></ul></details><details name="station-quarter"><summary>Бумажные модели</summary><ul><li><a href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/miura/index.html">Миура</a></li><li><a href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/fraktalnaya-otkrytka/index.html">Фрактальная открытка</a></li><li><a href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/balansiruyushchaya-ptica/index.html">Балансирующая птица</a></li></ul></details>
   </div>
 </nav>
 <script>
