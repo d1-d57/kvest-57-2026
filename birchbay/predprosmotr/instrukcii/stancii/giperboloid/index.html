@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Гиперболоид">
+  <meta name="description" content="Собери ажурную башню из отдельных палочек и проверь, как меняется её ширина">
   <title>Гиперболоид · Фабричный двор</title>
   <style>
     :root {
@@ -247,12 +247,56 @@
 @media (max-width: 760px) {
   #razdatka .spread[data-sheet="strips"] + #step-details { display: none; }
 }
+.print-book {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(.4rem, 1.25vw, 1rem);
+  max-width: calc((100svh - var(--header-height, 3.65rem) - 1.3rem) * 1.414 + 1rem);
+  margin-inline: auto;
+}
+.print-book::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 50%;
+  border-inline-start: 1px solid #dce1dc;
+  pointer-events: none;
+}
+main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: none; }
+.book-page {
+  display: block;
+  position: relative;
+  aspect-ratio: 210 / 297;
+  background: white;
+  box-shadow: 0 0 0 1px #dce1dc;
+}
+.book-page img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.book-page:focus-visible { outline: 2px solid var(--accent); }
+.book-page.landscape img {
+  width: 141.43%;
+  height: auto;
+  max-width: none;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+@media (max-width: 700px) {
+  .print-book { max-width: none; }
+}
+.header-row:has(.station-menu-toggle) { column-gap: .45rem; }
+.header-row > .tools { align-self: center; }
+.header-row:has(.station-menu-toggle) #handout-link .tooltip { display: none; }
+.header-row .station-menu-toggle,
+.header-row .tools .icon-button:not([aria-current]) { color: var(--muted, #4a605b); }
+.header-row .station-menu-toggle .station-menu-bars {
+  width: 18px;
+  box-shadow: 0 -6px currentColor, 0 6px currentColor;
+}
 
 #razdatka .print-sheet-image, #razdatka .strips { aspect-ratio: 297 / 210; }
 
 #razdatka .tasks { grid-template-columns: minmax(0, 1fr); }
   </style>
-<link href="../../station-tokens.css" rel="stylesheet"/>
 <style id="station-menu-style">
 .station-menu-toggle {
   display: inline-grid;
@@ -373,58 +417,12 @@
 @media (prefers-reduced-motion: reduce) { .station-menu:popover-open { animation: none; } }
 @media print { .station-menu-toggle, .station-menu, .station-materials-link { display: none !important; } }
 </style>
-<style id="station-print-book-style">
-.print-book {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  gap: clamp(.4rem, 1.25vw, 1rem);
-  max-width: calc((100svh - var(--header-height, 3.65rem) - 1.3rem) * 1.414 + 1rem);
-  margin-inline: auto;
-}
-.print-book::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 50%;
-  border-inline-start: 1px solid #dce1dc;
-  pointer-events: none;
-}
-main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: none; }
-.book-page {
-  display: block;
-  position: relative;
-  aspect-ratio: 210 / 297;
-  background: white;
-  box-shadow: 0 0 0 1px #dce1dc;
-}
-.book-page img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.book-page:focus-visible { outline: 2px solid var(--accent); }
-.book-page.landscape img {
-  width: 141.43%;
-  height: auto;
-  max-width: none;
-  inset: 50% auto auto 50%;
-  transform: translate(-50%, -50%) rotate(90deg);
-}
-@media (max-width: 700px) {
-  .print-book { max-width: none; }
-}
-.header-row:has(.station-menu-toggle) { column-gap: .45rem; }
-.header-row > .tools { align-self: center; }
-.header-row:has(.station-menu-toggle) #handout-link .tooltip { display: none; }
-.header-row .station-menu-toggle,
-.header-row .tools .icon-button:not([aria-current]) { color: var(--muted, #4a605b); }
-.header-row .station-menu-toggle .station-menu-bars {
-  width: 18px;
-  box-shadow: 0 -6px currentColor, 0 6px currentColor;
-}
-</style>
 </head>
 <body>
   <header class="masthead">
     <div class="shell header-row">
-      <h1><a id="home" href="./">Гиперболоид</a></h1>
+      <h1><a id="home" href="./">Гиперболоид</a></h1><p class="task-line">Собери башню из 12 палочек и 18 резинок</p>
+
       <nav class="tools" aria-label="Виды станции">
         <a id="handout-link" class="icon-button" href="#razdatka" aria-label="Раздатка" aria-controls="razdatka">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.8C9.6 4.2 6.1 3.9 3.4 4.7v13.8c2.8-.8 6.3-.5 8.6 1.1 2.3-1.6 5.8-1.9 8.6-1.1V4.7c-2.7-.8-6.2-.5-8.6 1.1Zm0 0v13.7"/></svg>
@@ -432,47 +430,47 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
         </a>
 
       </nav>
-      <button aria-label="Список станций" class="station-menu-toggle" popovertarget="station-menu" type="button"><span aria-hidden="true" class="station-menu-bars"></span></button>
+      <button type="button" class="station-menu-toggle" popovertarget="station-menu" aria-label="Список станций"><span class="station-menu-bars" aria-hidden="true"></span></button>
     </div>
   </header>
   <main class="shell">
     <section class="panel" id="ekran" aria-label="Обзор">
       <div class="grid"><article class="glance">
       <div class="tile">
-        <h2><span class="num">1</span>Найди карандашную риску</h2>
-        <img class="drawing" src="step-1.png" alt="Найди карандашную риску">
+        <h2><span class="num">1</span>Сделай шесть крестов</h2>
+        <img class="drawing" src="crosses.png" alt="Сверху три группы деталей: шесть светлых палочек, шесть тёмных и восемнадцать резинок. Внизу две палочки с резинкой посередине раздвигаются в крест. Сделай шесть таких крестов.">
         
-        <p class="prompt caption">Найди короткую карандашную риску и проведи пальцем вдоль палочки</p>
+        <p class="prompt caption">Скрепи две палочки посередине и раздвинь концы</p>
       </div>
     </article>
 <article class="glance">
       <div class="tile">
-        <h2><span class="num">2</span>Замкни ряд</h2>
-        <img class="drawing" src="step-2.png" alt="Замкни ряд">
+        <h2><span class="num">2</span>Соедини кресты в ряд</h2>
+        <img class="drawing" src="row.png" alt="Два креста по отдельности, затем соединены двумя резинками. Круг отмечает верхнее пересечение, ромб нижнее. Внизу ряд из шести крестов.">
         
-        <p class="prompt caption">Скрепи верхнюю пару одной резинкой, нижнюю другой</p>
+        <p class="prompt caption">Скрепи соседние кресты сверху и снизу</p>
       </div>
     </article>
 <article class="glance">
       <div class="tile">
-        <h2><span class="num">3</span>Сравни ширину башни на трёх высотах</h2>
-        <img class="drawing" src="step-3.png" alt="Сравни ширину башни на трёх высотах">
+        <h2><span class="num">3</span>Сверни ряд в башню</h2>
+        <img class="drawing" src="tower.png" alt="Плоский ряд поднимают на нижние концы, затем сводят его края. Два круга отмечают свободную верхнюю пару, два ромба нижнюю. Справа башня после замыкания обеих пар.">
         
-        <p class="prompt caption">Поворачивай башню целиком, сравнивай ширину на трёх высотах</p>
+        <p class="prompt caption">Поставь ряд на нижние концы и сведи его края</p>
       </div>
     </article>
 <article class="glance">
       <div class="tile">
-        <h2><span class="num">4</span>Верни ряд на поднос</h2>
-        <img class="drawing" src="step-4.png" alt="Верни ряд на поднос">
+        <h2><span class="num">4</span>Проверь, как меняется ширина</h2>
+        <img class="drawing" src="experiment.png" alt="Башня стоит на подносе. Две стрелки направлены на её верх вниз. Боковые отметки показывают, где сравнить ширину середины.">
         
-        <p class="prompt caption">Сними две резинки со стыков и разложи ряд на подносе</p>
+        <p class="prompt caption">Что станет с шириной при нажатии сверху?</p>
       </div>
     </article></div>
     </section>
     <section class="panel" id="razdatka" aria-label="Раздатка">
-      <div class="print-book"><a class="book-page landscape" href="instruction-a4.pdf" aria-label="Открыть PDF: Инструкция А4"><img src="book-instruction-a4-1.png" alt=""></a></div>
-      <div class="spread" hidden></div>
+      <div class="print-book"><a class="book-page landscape" href="instruction-a4.pdf" aria-label="Открыть PDF: Печатная инструкция"><img src="book-instruction-a4-1.png" alt=""></a></div>
+      
     </section>
   </main>
   <script>
@@ -486,18 +484,19 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
       const mobile = matchMedia('(max-width: 760px)');
       let touchStart;
       function chooseSheet(sheet, resetScroll = false) {
+        if (!spread) return;
         spread.dataset.sheet = sheet;
         sheetButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.sheet === sheet)));
         if (resetScroll) window.scrollTo({top:0,left:0});
       }
       sheetButtons.forEach(button => button.addEventListener('click', () => chooseSheet(button.dataset.sheet, true)));
-      spread.addEventListener('touchstart', event => {
+      spread?.addEventListener('touchstart', event => {
         return;
         touchStart = mobile.matches && event.touches.length === 1 && (window.visualViewport?.scale ?? 1) < 1.05
           ? event.touches[0] : null;
       }, {passive:true});
-      spread.addEventListener('touchcancel', () => { touchStart = null; });
-      spread.addEventListener('touchend', event => {
+      spread?.addEventListener('touchcancel', () => { touchStart = null; });
+      spread?.addEventListener('touchend', event => {
         const start = touchStart;
         touchStart = null;
         if (!start || event.touches.length || event.changedTouches.length !== 1) return;
@@ -543,6 +542,7 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
       update(false);
     })();
   </script>
+
 <!-- station-menu:start -->
 <nav id="station-menu" class="station-menu" popover aria-label="Оглавление">
   <div class="station-menu-panel">
@@ -552,7 +552,7 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
       </button>
     </div>
-    <details name="station-quarter"><summary>Головоломки</summary><ul><li><a href="../shikaku/index.html">Сикаку</a></li><li><a href="../akari/index.html">Акари</a></li><li><a href="../zamknutye-marshruty/index.html">Замкнутые маршруты</a></li></ul></details><details name="station-quarter"><summary>Игры</summary><ul><li><a href="../krestiki-noliki/index.html">Крестики-нолики 9×9</a></li><li><a href="../chernaya-dyra/index.html">Чёрная дыра</a></li><li><a href="../tochki-i-kvadraty/index.html">Точки и квадраты</a></li></ul></details><details name="station-quarter"><summary>Задачи на переправу</summary><ul><li><a href="../perepravy/index.html">Переправы</a></li></ul></details><details name="station-quarter" open><summary>Конструкции</summary><ul><li><a href="../most-leonardo/index.html">Мост Леонардо</a></li><li><a href="index.html" aria-current="page">Гиперболоид</a></li></ul></details><details name="station-quarter"><summary>Сгибы и разрезы</summary><ul><li><a href="../../../../moebius/index.html">Лента Мёбиуса</a></li><li><a href="../snezhinki/index.html">Снежинки</a></li><li><a href="../odin-razrez/index.html">Один прямой разрез</a></li></ul></details><details name="station-quarter"><summary>Бумажные модели</summary><ul><li><a href="../miura/index.html">Миура</a></li><li><a href="../fraktalnaya-otkrytka/index.html">Фрактальная открытка</a></li><li><a href="../balansiruyushchaya-ptica/index.html">Балансирующая птица</a></li></ul></details>
+    <details name="station-quarter"><summary>Головоломки</summary><ul><li><a href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/shikaku/index.html">Сикаку</a></li><li><a href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/akari/index.html">Акари</a></li><li><a href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/zamknutye-marshruty/index.html">Замкнутые маршруты</a></li></ul></details><details name="station-quarter"><summary>Игры</summary><ul><li><a href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/krestiki-noliki/index.html">Крестики-нолики 9×9</a></li><li><a href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/chernaya-dyra/index.html">Чёрная дыра</a></li><li><a href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/tochki-i-kvadraty/index.html">Точки и квадраты</a></li></ul></details><details name="station-quarter"><summary>Задачи на переправу</summary><ul><li><a href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/perepravy/index.html">Переправы</a></li></ul></details><details name="station-quarter" open><summary>Конструкции</summary><ul><li><a href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/most-leonardo/index.html">Мост Леонардо</a></li><li><a href="index.html" aria-current="page">Гиперболоид</a></li></ul></details><details name="station-quarter"><summary>Сгибы и разрезы</summary><ul><li><a href="https://d1-d57.github.io/kvest-57-2026/birchbay/moebius/index.html">Лента Мёбиуса</a></li><li><a href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/snezhinki/index.html">Снежинки</a></li><li><a href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/odin-razrez/index.html">Один прямой разрез</a></li></ul></details><details name="station-quarter"><summary>Бумажные модели</summary><ul><li><a href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/miura/index.html">Миура</a></li><li><a href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/fraktalnaya-otkrytka/index.html">Фрактальная открытка</a></li><li><a href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/balansiruyushchaya-ptica/index.html">Балансирующая птица</a></li></ul></details>
   </div>
 </nav>
 <script>
