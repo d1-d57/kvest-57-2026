@@ -1,6 +1,5 @@
 if (new URLSearchParams(location.search).get('stations') === '1' && window.parent !== window) document.documentElement.dataset.stationsEmbed = '';
 const stationCardsByPoint = {"И1": "krestiki-noliki", "И2": "chernaya-dyra", "И3": "tochki-i-kvadraty", "Г1": "shikaku", "Г2": "akari", "Г3": "zamknutye-marshruty", "Л1": "rycari-i-lzhecy", "Л2": "perepravy", "Л3": "tri-kuvshina", "К1": "most-leonardo", "К2": "giperboloid", "К3": "vilki", "Р2": "moebius", "Р1": "snezhinki", "Р3": "odin-razrez", "Р4": "tangram", "С3": "miura", "С2": "fraktalnaya-otkrytka", "С1": "balansiruyushchaya-ptica"};
-const stationQuarterNames = {"Квантик": "Портовый квартал", "Игры": "Караван-сарай", "Головоломки": "Ярмарка", "Задачки": "Старый город", "Конструкции": "Фабричный двор", "Разрезы": "Магические мастерские", "Сборка": "Чердаки дворца"};
 'use strict';
 
 const assetVersion = new URL(document.currentScript.src).search;
@@ -268,8 +267,14 @@ function showFloor(number) {
 
   for (const group of data.groups) {
     const section = addText(locations, 'section', '', 'location-group');
-    const heading = addText(section, 'h3', group.name);
-    if (stationQuarterNames[group.name]) addText(heading, 'small', stationQuarterNames[group.name], 'group-story');
+    if (group.secondary) {
+      section.classList.add('atlas-landmarks');
+      section.setAttribute('aria-label', group.name);
+    } else {
+      const heading = addText(section, 'h3', group.name);
+      const district = data.districts.find(item => item.name === group.name);
+      if (district) heading.style.setProperty('--quarter-color', district.color);
+    }
     const list = addText(section, 'ul', '');
     for (const place of group.places) drawLocation(place, data.anchors[place.code], list, group.name);
   }
@@ -307,10 +312,8 @@ function fitEmbeddedStationAtlas() {
     const fullHeight = Math.ceil(page.getBoundingClientRect().height);
     if (fullHeight > 0) window.parent.postMessage({type:'numervil-atlas-height', height:fullHeight}, atlasPostOrigin);
   } else {
-    const styles = getComputedStyle(atlasLayout);
-    const available = atlasLayout.clientHeight - parseFloat(styles.rowGap) - parseFloat(styles.paddingBottom);
-    const planShare = floor === 1 ? .62 : innerHeight < 610 ? .44 : .50;
-    mapStage.style.setProperty('--map-max-width', Math.max(0, available * planShare) * width / height + 'px');
+    const available = atlasLayout.querySelector('.plan-pane').clientHeight;
+    if (available > 0) mapStage.style.setProperty('--map-max-width', available * width / height + 'px');
   }
   if (previewTarget) positionPreview(previewTarget);
 }
@@ -338,7 +341,7 @@ if (document.documentElement.hasAttribute('data-stations-embed')) {
     if (selected) {
       if (selected.getAttribute('aria-pressed') !== 'true') select(selected, selected.getAttribute('aria-label'));
       if (selected === district) hidePreview(district);
-    } else if (data.district) {
+    } else {
       dismissPreview();
     }
   });
@@ -384,6 +387,7 @@ if (document.documentElement.hasAttribute('data-stations-embed')) {
       menuToggle.focus({preventScroll:true});
     }
     if (card) {
+      dismissPreview();
       send({type:'numervil-open-station', id:card});
     } else if (code) {
       const place = festivalAtlas[floor].groups.flatMap(group => group.places)

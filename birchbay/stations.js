@@ -6,6 +6,7 @@
   const readerClose = reader.querySelector('.description-close');
   const placeInfo = document.querySelector('#atlas-location-info');
   let content;
+  let pending;
   const links = [...panel.querySelectorAll('a[data-card]')];
   const cards = new Map(links.map(link => [link.dataset.card, link]));
   const quarters = new Map([...panel.querySelectorAll('[data-atlas-district]')].map(button => [button.dataset.quarter, button]));
@@ -86,6 +87,9 @@
     scheduleFit();
     showMap(selection);
     if (!card) {
+      pending?.remove();
+      pending = undefined;
+      reader.removeAttribute('aria-busy');
       if (reader.open) {
         reader.close();
         content?.remove();
@@ -94,37 +98,53 @@
       }
       return;
     }
-    if (!reader.open) reader.showModal();
-    if (content?.getAttribute('src') !== card.dataset.description) {
-      content?.remove();
-      readerClose.hidden = false;
-      content = document.createElement('iframe');
-      content.addEventListener('load', event => {
-        const doc = event.currentTarget.contentDocument;
-        if (!doc) return;
-        const transferFocus = document.activeElement === readerClose;
-        const close = window.installStationToolbar(doc, {
-          id: card.dataset.card,
-          title: card.getAttribute('aria-label'),
-          intro: card.dataset.teacherInfo,
-          address: card.dataset.address,
-          template: document.querySelector('#station-reader-catalog'),
-          close: readerClose,
-          onClose: closeCard,
-          openCard(id) {
-            history.replaceState(history.state, '', stationsHash + '/station/' + id);
-            render();
-          },
-        });
-        if (close) {
-          readerClose.hidden = true;
-          if (transferFocus && !doc.querySelector('#station-teacher-info[open]')) close.focus({preventScroll:true});
-        }
-      });
-      content.title = card.getAttribute('aria-label');
-      content.src = card.dataset.description;
-      reader.append(content);
+    const source = card.dataset.description;
+    if (pending?.getAttribute('src') === source) return;
+    pending?.remove();
+    pending = undefined;
+    if (content?.getAttribute('src') === source) {
+      reader.removeAttribute('aria-busy');
+      return;
     }
+    const frame = document.createElement('iframe');
+    pending = frame;
+    reader.setAttribute('aria-busy', 'true');
+    frame.setAttribute('aria-hidden', 'true');
+    frame.tabIndex = -1;
+    frame.title = card.getAttribute('aria-label');
+    frame.addEventListener('load', () => {
+      if (frame !== pending) return;
+      pending = undefined;
+      reader.removeAttribute('aria-busy');
+      content?.remove();
+      content = frame;
+      frame.removeAttribute('aria-hidden');
+      frame.removeAttribute('tabindex');
+      readerClose.hidden = false;
+      if (!reader.open) reader.showModal();
+      const doc = frame.contentDocument;
+      if (!doc) return;
+      const transferFocus = document.activeElement === readerClose;
+      const close = window.installStationToolbar(doc, {
+        id: card.dataset.card,
+        title: frame.title,
+        intro: card.dataset.teacherInfo,
+        address: card.dataset.address,
+        template: document.querySelector('#station-reader-catalog'),
+        close: readerClose,
+        onClose: closeCard,
+        openCard(id) {
+          history.replaceState(history.state, '', stationsHash + '/station/' + id);
+          render();
+        },
+      });
+      if (close) {
+        readerClose.hidden = true;
+        if (transferFocus && !doc.querySelector('#station-teacher-info[open]')) close.focus({preventScroll:true});
+      }
+    });
+    frame.src = source;
+    reader.append(frame);
   }
 
   function openCard(card, trigger) {

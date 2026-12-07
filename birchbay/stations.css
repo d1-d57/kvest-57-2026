@@ -91,3 +91,6 @@ html:root #cc #festival-stations[data-fit] .station-list {
   display:grid; place-items:center; background:none; color:inherit; border:0; cursor:pointer;
 }
 #atlas-location-info svg { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round }
+
+#station-description iframe[aria-hidden="true"] { position:absolute; inset:0; visibility:hidden; pointer-events:none }
+body:has(#station-description[aria-busy="true"]) .station-card-ref { cursor:progress }

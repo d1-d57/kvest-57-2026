@@ -14,15 +14,17 @@
         max-height:calc(100dvh - 70px); box-sizing:border-box; overflow:auto; padding:.7rem 1rem;
         background:var(--bg,#fcfcf8); color:var(--ink,#202b2a); border:1px solid #9db5a8;
         border-radius:8px; box-shadow:0 6px 25px #0004; font-size:clamp(1.05rem,2.4vw,1.35rem); }
-      #station-catalog details + details { border-top:1px solid #becbc0; }
-      #station-catalog summary { padding:.42em; font-weight:650; cursor:pointer; }
-      #station-catalog .group-story { display:inline-block; margin-inline-start:.55em; font-size:.82em; font-weight:400; color:#4a605b; }
-      #station-catalog ul { list-style:none; margin:0 0 .4em; padding:0; }
-      #station-catalog li a { display:block; padding:.32em .45em .32em 1.4em; color:inherit; }
+      #station-catalog:popover-open { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem 1.4rem; }
+      #station-catalog h3 { margin:0 0 .24rem; padding:.38em 0; border-top:1px solid #becbc0; font-size:.8em; color:#4a605b; }
+      #station-catalog ul { list-style:none; margin:0; padding:0; }
+      #station-catalog li a { display:block; padding:.28em 0; color:inherit; line-height:1.2; text-underline-offset:.18em; }
+      #station-catalog li a[aria-current] { color:#236955; font-weight:700; }
+      @media (max-width:380px) { #station-catalog:popover-open { gap:.7rem; font-size:1rem; } }
       #station-teacher-info { margin:auto; box-sizing:border-box; width:min(560px,calc(100% - 2rem));
         padding:1.35rem; border:1px solid #b2c4b8; border-radius:8px; background:#fcfcf5f5; color:#202b2a;
         font:1.13rem/1.5 system-ui,sans-serif; }
       #station-teacher-info h2 { margin:0; font-size:1.2em; }
+      #station-teacher-info h2:focus { outline:none; }
       #station-teacher-info p { margin:.6em 0 0; }
       #station-teacher-info::backdrop { background:#17342b55; }
       @media (max-width:440px) { .numervil-reader-tools .icon-button { min-width:36px; width:36px; } }
@@ -41,6 +43,8 @@
     intro.setAttribute('aria-label', 'О станции');
     const heading = doc.createElement('h2');
     heading.textContent = options.title;
+    heading.tabIndex = -1;
+    heading.setAttribute('autofocus', '');
     intro.append(heading);
     if (options.address) {
       const address = doc.createElement('small');
@@ -83,7 +87,7 @@
     const menuToggle = menu.querySelector('.atlas-catalog-toggle');
     menuToggle.classList.add('icon-button');
     const catalog = menu.querySelector('#station-catalog');
-    catalog.querySelector(`[data-card="${options.id}"]`)?.closest('details').setAttribute('open', '');
+    catalog.querySelector(`[data-card="${options.id}"]`)?.setAttribute('aria-current', 'page');
     catalog.addEventListener('click', event => {
       const link = event.target.closest('[data-card]');
       if (!options.openCard || !link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
