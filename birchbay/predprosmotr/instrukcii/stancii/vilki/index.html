@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Вилки и опоры">
+  <title>Вилки и опоры · Фабричный двор</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #fcfcf8;
+      --ink: #202b2a;
+      --muted: #4a605b;
+      --accent: #20554b;
+      --rule: #cbd6ce;
+      --wash: #eff3ee;
+      --sans: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      --serif: Georgia, "Times New Roman", serif;
+      --header-height: 3.65rem;
+    }
+    * { box-sizing: border-box }
+    html { scroll-padding-top: 4.3rem }
+    body { margin: 0; color: var(--ink); background: var(--paper); font: 1.06rem/1.44 var(--sans) }
+    [hidden] { display: none !important }
+    a { color: inherit }
+    button { font: inherit }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+    h1, h2, p { margin: 0 }
+    .shell { margin-inline: auto; padding-inline: clamp(.65rem, 2vw, 1.65rem) }
+    .masthead { z-index: 2; position: sticky; top: 0; background: var(--paper) }
+    .header-row { min-height: var(--header-height); display: flex; align-items: center; gap: clamp(.42rem, 1.7vw, 1.2rem) }
+    .quarter { margin-left: auto; color: var(--muted); font-size: clamp(.64rem, 1.2vw, .89rem); white-space: nowrap }
+    h1 { font-size: clamp(1.05rem, 2.4vw, 1.65rem); line-height: 1.15; letter-spacing: -.042em; white-space: nowrap }
+    h1 a { text-decoration: none }
+    h1 a:hover, h1 a:focus-visible { color: var(--accent); text-decoration: underline; text-underline-offset: .22em }
+    .tools { display: flex; gap: .1rem; align-items: center }
+    .icon-button { position: relative; display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+      appearance: none; background: transparent; border: 0; text-decoration: none; color: var(--muted); cursor: pointer; border-radius: .3rem }
+    .icon-button:hover, .icon-button:focus-visible, .icon-button[aria-current="page"] { color: var(--accent); background: var(--wash) }
+    .icon-button svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round }
+    .tooltip { pointer-events: none; visibility: hidden; opacity: 0; border-radius: .2rem; position: absolute;
+      right: 0; top: calc(100% + .26rem); white-space: nowrap; padding: .29rem .46rem; background: var(--ink);
+      color: white; font: 400 .76rem/1.2 var(--sans) }
+    .icon-button:focus-visible .tooltip { visibility: visible; opacity: 1 }
+    @media (hover: hover) { .icon-button:hover .tooltip { visibility: visible; opacity: 1 } }
+    .panel { padding-block: .9rem 1.4rem }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem clamp(.8rem, 2.55vw, 2.15rem) }
+    .glance { min-width: 0 }
+    .tile { display: block; min-height: 100%; color: var(--ink); text-decoration: none }
+    .tile:hover h2 { color: var(--accent) }
+    .tile h2, .step h2 { display: flex; align-items: baseline; gap: .53rem;
+      font-size: clamp(1.12rem, 1.9vw, 1.52rem); font-weight: 650; letter-spacing: -.025em; line-height: 1.2 }
+    .num { color: var(--accent); min-width: 1em; font-weight: 650; font-variant-numeric: tabular-nums }
+    .drawing { display: block; width: 100%; height: auto; aspect-ratio: 30 / 13; background: var(--wash);
+      object-fit: contain; margin: .45rem 0 }
+    .glance .drawing { max-height: clamp(8rem, 24vh, 17rem) }
+    .prompt { font: italic 1.09em/1.28 var(--serif); color: var(--accent) }
+    .caption { margin-top: .12rem }
+    .action-cue { font: 400 1em/1.34 var(--sans); color: var(--ink) }
+    .spread { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(.65rem, 2vw, 1.25rem);
+      width: 100%; margin-inline: auto; align-items: stretch }
+    .sheet { padding: clamp(.6rem, 2vw, 1.25rem); background: white; border: 1px solid var(--rule); min-width: 0; }
+    .strip-sheet { position: relative; padding: 0; }
+    .strips { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
+    .step + .step { margin-top: .52rem; padding-top: .42rem }
+    .step { scroll-margin-top: 4.25rem; }
+    .step h2 { font-size: clamp(1rem, 1.3vw, 1.24rem) }
+    .body { display: grid; grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr); gap: .36rem .62rem; align-items: center }
+    .body .drawing { margin: .3rem 0 }
+    .body .copy { font-size: clamp(.8rem, 1vw, 1rem); line-height: 1.34 }
+    .step .prompt { margin-bottom: .28rem }
+    .step .observe { margin-top: .3rem; margin-bottom: 0 }
+    .actions { margin: 0; padding: 0; list-style: none }
+    .actions li + li { margin-top: .2rem }
+    .sheet-picker { display: none; }
+    @media (max-width: 760px) {
+      .spread, .grid { grid-template-columns: 1fr; }
+      .spread { max-width: 36rem }
+      .sheet-picker { display: flex; position: sticky; z-index: 1;
+        top: calc(var(--header-height) + 1px); gap: 1rem; margin: -.9rem 0 .58rem;
+        padding-inline: .14rem; background: var(--paper); }
+      .sheet-picker button { padding: .15rem .03rem; min-height: 44px; border: 0;
+        border-bottom: 2px solid transparent; background: none; color: var(--muted); cursor: pointer; }
+      .sheet-picker button[aria-pressed="true"] { border-color: var(--accent); color: var(--ink); font-weight: 650; }
+      .spread[data-sheet="tasks"] .strip-sheet, .spread[data-sheet="strips"] .tasks { display: none }
+      .step { scroll-margin-top: 6.5rem }
+      .glance .drawing { max-height: none }
+      .body .copy { font-size: .99rem }
+      .body { grid-template-columns: 1fr; }
+      .strips { position: static; height: auto; aspect-ratio: 210 / 297 }
+    }
+    @media (max-width: 370px) {
+      .header-row { gap: .32rem }
+      .header-row.shell { padding-inline: .5rem }
+      .quarter { max-width: 4.65rem; font-size: .59rem; line-height: 1.15; white-space: normal }
+      .tools { gap: 0 }
+    }
+    @media (min-width: 761px) and (min-height: 600px) {
+      main { --work-height: calc(100svh - var(--header-height) - 1px - 1.5rem); }
+      .panel { padding-block: .7rem .8rem; }
+      .grid, .spread { height: var(--work-height); }
+      .grid { grid-template-rows: repeat(2, minmax(0, 1fr)); }
+      .glance { min-height: 0; }
+      .tile { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+      .glance .drawing { flex: 1 1 0; min-height: 0; height: 0; max-height: none; aspect-ratio: auto; }
+      .sheet { min-height: 0; padding: clamp(.56rem, 1.5vh, 1.05rem); }
+      .strip-sheet { padding: 0; }
+      .tasks { display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); }
+      .step { display: flex; flex-direction: column; min-height: 0; }
+      .step .body { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr); }
+      .step .body .drawing { height: min(100%, 12rem); min-height: 0; margin: 0; aspect-ratio: auto; }
+    }
+.header-row { align-items: baseline; }
+.header-row .task-line { margin: 0 0 0 .65rem; color: var(--muted); font-size: .96rem; }
+.header-row .quarter { padding-block: .7rem; }
+#ekran .tile { display: flex; flex-direction: column; min-height: 100%; }
+#ekran .drawing { height: auto; max-height: none; flex: none; aspect-ratio: 16 / 9; }
+#ekran .caption {
+  font-size: clamp(1.15rem, 1.67vw, 1.5rem);
+  line-height: 1.15;
+  margin-top: .13rem;
+}
+@media (min-width: 761px) {
+  .header-row h1 { padding-top: .75rem; }
+}
+@media (min-width: 1000px) and (min-height: 640px) {
+  #ekran .grid { --drawing-height: calc((var(--work-height) - .9rem) / 2 - 6.1rem); }
+  #ekran .drawing { height: var(--drawing-height); }
+}
+@media (min-width: 1200px) and (min-height: 700px) {
+  #ekran .grid {
+    --drawing-height: calc((var(--work-height) - .9rem) / 2 - 4.7rem);
+  }
+}
+@media (min-width: 761px) and (max-width: 999px), (min-width: 761px) and (max-height: 639px) {
+  #ekran .grid { height: auto; grid-auto-rows: 1fr; }
+  #ekran .drawing { min-height: 11rem; }
+}
+
+@media (max-width: 760px) {
+  .header-row:has(.task-line) { flex-wrap: wrap; row-gap: 0; padding-block-end: 4px; }
+  .header-row .task-line { order: 2; width: 100%; margin: 0; font-size: .86rem; padding-bottom: .28rem; }
+}
+.rule-frame {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
+  align-items: center;
+  gap: .6rem;
+  margin: .45rem 0;
+  background: var(--wash);
+}
+#ekran .rule-frame .drawing { margin: 0; aspect-ratio: 1; background: none; }
+.rule-copy {
+  padding: .4rem .85rem .4rem .45rem;
+  font-size: clamp(1.04rem, 1.5vw, 1.35rem);
+  line-height: 1.16;
+}
+.rule-intro { margin-bottom: .62rem; }
+.rules {
+  display: grid;
+  gap: .3rem;
+  padding-inline-start: 1.05rem;
+  margin: 0;
+}
+@media (min-width: 1000px) and (max-width: 1199px), (min-width: 1000px) and (max-height: 699px) {
+  #ekran .grid { height: auto; grid-template-rows: repeat(2, auto); }
+  #ekran .drawing { height: clamp(12rem, 28vh, 17rem); }
+}
+@media (min-width: 1200px) and (min-height: 700px) {
+  #ekran .grid {
+    --drawing-height: calc((var(--work-height) - .9rem) / 2 - 4.5rem);
+    height: auto;
+    min-height: var(--work-height);
+    grid-template-rows: repeat(2, minmax(min-content, 1fr));
+  }
+  #ekran .rule-frame { min-height: var(--drawing-height); }
+  .rule-frame {
+    grid-template-columns: minmax(0, calc(var(--drawing-height) - .5rem)) minmax(0, 1fr);
+    padding-inline-start: .45rem;
+  }
+}
+@media (max-width: 760px) {
+  .rule-frame { grid-template-columns: 1fr; gap: .25rem; }
+  #ekran .rule-frame .drawing,
+  #ekran .glance:nth-child(n+3) .drawing { height: min(68vw, 16rem); aspect-ratio: auto; }
+  .rule-copy { padding: .55rem 1rem .75rem; }
+}
+/* Keep the quarter label in the same header column as the other stations. */
+.tile:hover h2 { color: inherit; }
+.station-downloads { padding-block: 1rem 1.4rem; color: var(--muted); font-size: .9rem; }
+.station-downloads ul { display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; list-style: none; padding: 0; margin: 0 0 .45rem; }
+@media (min-width: 761px) {
+  .header-row .quarter { margin-inline-end: calc(44px + clamp(.42rem, 1.7vw, 1.2rem)); }
+  #ekran .tile > .drawing,
+  #ekran .tile > .rule-frame { flex-grow: 1; }
+}
+/* On a wide board, illustrations share the space left by the captions. */
+@media (min-width: 1200px) and (min-height: 700px) {
+  #ekran .grid:has(> .glance:nth-child(4):last-child):not(:has(.rule-frame)) .tile > .drawing {
+    flex: 1 1 0;
+    height: 0;
+    min-height: 8rem;
+    aspect-ratio: auto;
+  }
+}
+#razdatka .spread { display: block; height: auto; }
+#razdatka .tasks { display: grid; grid-template-rows: auto; gap: 1.2rem; }
+#razdatka .step { margin: 0; padding: 0; scroll-margin-top: calc(var(--header-height) + 1rem); }
+#razdatka .body { display: block; }
+#razdatka .body .drawing { height: auto; max-height: 12rem; margin-block: .4rem; }
+#razdatka .body .copy { font-size: 1rem; }
+#razdatka .actions li + li { margin-top: .35rem; }
+.spread-back { display: inline-block; margin-bottom: .65rem; color: var(--accent); }
+.header-row:has(.tools) .quarter { margin-inline-end: 0; }
+@media (min-width: 761px) {
+  #razdatka .tasks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; }
+}
+
+#razdatka .spread:has(.strip-sheet:not([hidden])) .tasks { grid-template-columns: 1fr; }
+#razdatka .spread:has(.strip-sheet:not([hidden])) .sheet { padding: clamp(.65rem, 1.5vw, 1.05rem); }
+#razdatka .strips { position: static; aspect-ratio: 210 / 297; height: auto; }
+.handout-sheet-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 1rem;
+  row-gap: .3rem;
+}
+.handout-sheet-heading h2 { font-size: 1.15rem; }
+.handout-sheet-heading a { color: var(--accent); font-size: .9rem; }
+.strip-sheet .handout-sheet-heading { margin-bottom: .65rem; }
+@media (min-width: 761px) {
+  #razdatka .spread:has(.strip-sheet:not([hidden])) { display: grid; align-items: start; }
+}
+@media (max-width: 760px) {
+  #razdatka .spread[data-sheet="strips"] .tasks { display: none; }
+  #razdatka .sheet-picker:not([hidden]) { top: calc(var(--header-height) + 1.6rem); margin: 0 0 .58rem; }
+  #razdatka:has(.sheet-picker:not([hidden])) .step { scroll-margin-top: calc(var(--header-height) + 5rem); }
+}
+
+@media (min-width: 1100px) {
+  #razdatka .spread:has(.strip-sheet:not([hidden])) .body { display: grid; align-items: start; }
+}
+
+#razdatka .print-sheet-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 210 / 297;
+  object-fit: contain;
+  background: white;
+}
+#razdatka .sheet:has(.print-sheet-image) { gap: .65rem; }
+#step-details { margin-top: 1.15rem; }
+@media (max-width: 760px) {
+  #razdatka .spread[data-sheet="strips"] + #step-details { display: none; }
+}
+.print-book {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(.4rem, 1.25vw, 1rem);
+  max-width: calc((100svh - var(--header-height, 3.65rem) - 1.3rem) * 1.414 + 1rem);
+  margin-inline: auto;
+}
+.print-book::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 50%;
+  border-inline-start: 1px solid #dce1dc;
+  pointer-events: none;
+}
+main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: none; }
+.book-page {
+  display: block;
+  position: relative;
+  aspect-ratio: 210 / 297;
+  background: white;
+  box-shadow: 0 0 0 1px #dce1dc;
+}
+.book-page img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.book-page:focus-visible { outline: 2px solid var(--accent); }
+.book-page.landscape img {
+  width: 141.43%;
+  height: auto;
+  max-width: none;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+@media (max-width: 700px) {
+  .print-book { max-width: none; }
+}
+.header-row:has(.station-menu-toggle) { column-gap: .45rem; }
+.header-row > .tools { align-self: center; }
+.header-row:has(.station-menu-toggle) #handout-link .tooltip { display: none; }
+.header-row .station-menu-toggle,
+.header-row .tools .icon-button:not([aria-current]) { color: var(--muted, #4a605b); }
+.header-row .station-menu-toggle .station-menu-bars {
+  width: 18px;
+  box-shadow: 0 -6px currentColor, 0 6px currentColor;
+}
+
+#razdatka .print-sheet-image, #razdatka .strips { aspect-ratio: 297 / 210; }
+
+#razdatka .tasks { grid-template-columns: minmax(0, 1fr); }
+  </style>
+<style id="station-menu-style">
+.station-menu-toggle {
+  display: inline-grid;
+  flex: 0 0 2.75rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  align-self: center;
+  color: var(--accent, #235c53);
+  border-radius: .45rem;
+  text-decoration: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.header-row:has(.station-menu-toggle) > .tools { margin-inline-start: auto; }
+.header-row:not(:has(> .tools)) > .station-menu-toggle { margin-inline-start: auto; }
+.header-row > .station-materials-link { margin-inline-start: auto; }
+.header-row:has(> .station-materials-link) > .station-menu-toggle { margin-inline-start: 0; }
+.station-materials-link {
+  display: inline-grid;
+  flex: 0 0 2.75rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  align-self: center;
+  color: var(--accent, #235c53);
+  border-radius: .45rem;
+}
+.station-materials-link svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.station-materials-link:hover { background: #e6eee8; }
+.masthead .header nav:has(.station-materials-link) { align-items: center; gap: .35rem; }
+.masthead .header nav .station-materials-link { display: inline-grid; padding: 0; }
+@media (max-width: 760px) {
+  .header-row:has(.station-menu-toggle) { align-items: center; flex-wrap: wrap; row-gap: 0; }
+  .header-row:has(.station-menu-toggle) .task-line { order: 2; width: 100%; margin-inline: 0; }
+  .header-row:has(.station-menu-toggle) h1 { min-width: 0; white-space: normal; }
+}
+.station-menu-bars {
+  display: block;
+  width: 1.2rem;
+  height: 2px;
+  background: currentColor;
+  box-shadow: 0 -.36rem currentColor, 0 .36rem currentColor;
+}
+.station-menu {
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: 0;
+  width: min(25rem, calc(100vw - 2.25rem));
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  box-sizing: border-box;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-inline-start: 1px solid #d5dad3;
+  padding: 0;
+  color: #202b28;
+  background: #fafaf6;
+  box-shadow: -.25rem 0 2rem rgb(28 43 39 / .18);
+  font: 1rem/1.35 system-ui, sans-serif;
+}
+.station-menu:popover-open { animation: station-menu-enter 160ms ease-out; }
+.station-menu::backdrop { background: rgb(26 39 35 / .24); }
+@keyframes station-menu-enter {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+.station-menu-panel { min-height: 100%; padding: 1rem 1.15rem 1.25rem; box-sizing: border-box; }
+.station-menu-heading { display: flex; justify-content: flex-end; }
+.station-menu-close {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: .45rem;
+  color: #235c53;
+  background: transparent;
+  cursor: pointer;
+}
+.station-menu-close svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.station-menu-heading { margin-bottom: .65rem; }
+.station-menu details { border-bottom: 1px solid #d5dad3; }
+.station-menu summary { min-height: 44px; padding: .65rem .35rem; cursor: pointer; font-weight: 650; color: #235c53; }
+.station-menu ul { margin: 0 0 .45rem; padding: 0; list-style: none; }
+.station-menu li a {
+  display: block;
+  min-height: 44px;
+  align-content: center;
+  padding: .58rem .65rem;
+  border-radius: .35rem;
+  color: inherit;
+  text-decoration: none;
+}
+.station-menu a[aria-current="page"] { color: #235c53; background: #e6eee8; font-weight: 650; }
+.station-menu a:hover, .station-menu summary:hover, .station-menu-close:hover,
+.station-menu-toggle:hover { background: #e6eee8; }
+.station-menu :focus-visible, .station-menu-toggle:focus-visible { outline: 2px solid #235c53; outline-offset: -2px; }
+@media (prefers-reduced-motion: reduce) { .station-menu:popover-open { animation: none; } }
+@media print { .station-menu-toggle, .station-menu, .station-materials-link { display: none !important; } }
+</style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell header-row">
+      <h1><a id="home" href="./">Вилки и опоры</a></h1><p class="task-line">Удержи вилки на острие зубочистки</p>
+
+      <nav class="tools" aria-label="Виды станции">
+        <a id="handout-link" class="icon-button" href="#razdatka" aria-label="Раздатка" aria-controls="razdatka">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.8C9.6 4.2 6.1 3.9 3.4 4.7v13.8c2.8-.8 6.3-.5 8.6 1.1 2.3-1.6 5.8-1.9 8.6-1.1V4.7c-2.7-.8-6.2-.5-8.6 1.1Zm0 0v13.7"/></svg>
+          <span class="tooltip" aria-hidden="true">Раздатка</span>
+        </a>
+
+      </nav>
+      <button type="button" class="station-menu-toggle" popovertarget="station-menu" aria-label="Список станций"><span class="station-menu-bars" aria-hidden="true"></span></button>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="panel" id="ekran" aria-label="Обзор">
+      <div class="grid"><article class="glance">
+      <div class="tile">
+        <h2><span class="num">1</span>Сцепи вилки зубцами</h2>
+        <img class="drawing" src="forks.webp" alt="Две руки сцепляют зубцы двух вилок. Затем рука вставляет зубочистку сбоку в щель между сцепленными зубцами.">
+        
+        <p class="prompt caption">Вставь зубочистку в щель между зубцами</p>
+      </div>
+    </article>
+<article class="glance">
+      <div class="tile">
+        <h2><span class="num">2</span>Удержи вилки на краю стакана</h2>
+        <img class="drawing" src="cup.webp" alt="Связка висит сама. Зубочистка проходит между зубцами и ложится на ободок стакана. Обе ручки вилок свободны.">
+        
+        <p class="prompt caption">Чуть подвинь вилки к стакану или от него и убери руки</p>
+      </div>
+    </article>
+<article class="glance">
+      <div class="tile">
+        <h2><span class="num">3</span>Перенеси вилки на острие</h2>
+        <img class="drawing" src="tip.webp" alt="Рука подносит сцепленные вилки к бутылке с пробкой. Первая зубочистка, зажатая вилками, ложится свободной частью на кончик второй, которая стоит вертикально в пробке.">
+        
+        <p class="prompt caption">На острие второй положи то место первой, что лежало на ободке</p>
+      </div>
+    </article>
+<article class="glance">
+      <div class="tile">
+        <h2><span class="num">4</span>Разверни вилки на острие</h2>
+        <img class="drawing" src="turn.webp" alt="Первая зубочистка лежит на самом кончике второй. Две вилки висят свободно. Палец отведён в сторону, лёгкие штрихи показывают поворот ручки вокруг вертикальной зубочистки.">
+        
+        <p class="prompt caption">Толкни ручку сбоку. Вилки повернутся и останутся на острие</p>
+      </div>
+    </article></div>
+    </section>
+    <section class="panel" id="razdatka" aria-label="Раздатка">
+      <div class="print-book"><a class="book-page landscape" href="instruction-a4.pdf" aria-label="Открыть PDF: Печатная инструкция"><img src="book-instruction-a4-1.png" alt=""></a></div>
+      
+    </section>
+  </main>
+  <script>
+    (() => {
+      const overview = document.querySelector('#ekran');
+      const handout = document.querySelector('#razdatka');
+      const handoutLink = document.querySelector('#handout-link');
+      const home = document.querySelector('#home');
+      const spread = document.querySelector('.spread');
+      const sheetButtons = [...document.querySelectorAll('.sheet-picker button')];
+      const mobile = matchMedia('(max-width: 760px)');
+      let touchStart;
+      function chooseSheet(sheet, resetScroll = false) {
+        if (!spread) return;
+        spread.dataset.sheet = sheet;
+        sheetButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.sheet === sheet)));
+        if (resetScroll) window.scrollTo({top:0,left:0});
+      }
+      sheetButtons.forEach(button => button.addEventListener('click', () => chooseSheet(button.dataset.sheet, true)));
+      spread?.addEventListener('touchstart', event => {
+        return;
+        touchStart = mobile.matches && event.touches.length === 1 && (window.visualViewport?.scale ?? 1) < 1.05
+          ? event.touches[0] : null;
+      }, {passive:true});
+      spread?.addEventListener('touchcancel', () => { touchStart = null; });
+      spread?.addEventListener('touchend', event => {
+        const start = touchStart;
+        touchStart = null;
+        if (!start || event.touches.length || event.changedTouches.length !== 1) return;
+        const end = event.changedTouches[0];
+        const horizontal = end.clientX - start.clientX;
+        const vertical = end.clientY - start.clientY;
+        if (Math.abs(horizontal) > 60 && Math.abs(horizontal) > Math.abs(vertical) * 1.7)
+          chooseSheet(horizontal < 0 ? 'strips' : 'tasks', true);
+      }, {passive:true});
+      chooseSheet('tasks');
+      function update(scroll) {
+        const hash = location.hash;
+        const isStep = /^#shag-[1-4]$/.test(hash);
+        const showHandout = isStep || hash === '#razdatka' || hash === '#instrukciya';
+        overview.hidden = showHandout;
+        handout.hidden = !showHandout;
+        handoutLink.setAttribute('aria-expanded', String(showHandout));
+        handoutLink.querySelector('.tooltip').textContent = showHandout ? 'Вернуться к карточке' : 'Раздатка';
+        if (showHandout) handoutLink.setAttribute('aria-current', 'page');
+        else handoutLink.removeAttribute('aria-current');
+        if (false) {
+          chooseSheet('tasks');
+          requestAnimationFrame(() => {
+            const step = document.querySelector(hash);
+            if (scroll) step.querySelector('h2').focus({preventScroll:true});
+            step.scrollIntoView({block:'nearest'});
+          });
+        } else if (scroll) window.scrollTo({top:0,left:0});
+      }
+      document.addEventListener('click', event => {
+        const link = event.target.closest('a');
+        if (!link || (link !== home && !link.getAttribute('href').startsWith('#')) ||
+          event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
+        event.preventDefault();
+        const goHome = link === home || (link === handoutLink && !handout.hidden);
+        const target = goHome ? location.pathname + location.search : link.hash;
+        if (goHome ? Boolean(location.hash) : location.hash !== link.hash)
+          history.pushState(null, '', target);
+        update(true);
+      });
+      window.addEventListener('popstate', () => update(true));
+      window.addEventListener('hashchange', () => update(true));
+      update(false);
+    })();
+  </script>
+
+<!-- station-menu:start -->
+<nav id="station-menu" class="station-menu" popover aria-label="Оглавление">
+  <div class="station-menu-panel">
+    <div class="station-menu-heading">
+      <button type="button" class="station-menu-close" popovertarget="station-menu"
+              popovertargetaction="hide" aria-label="Закрыть список станций">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <details name="station-quarter"><summary>Головоломки</summary><ul><li><a href="../shikaku/index.html">Сикаку</a></li><li><a href="../akari/index.html">Акари</a></li><li><a href="../zamknutye-marshruty/index.html">Замкнутые маршруты</a></li></ul></details><details name="station-quarter"><summary>Игры</summary><ul><li><a href="../krestiki-noliki/index.html">Крестики-нолики 9×9</a></li><li><a href="../chernaya-dyra/index.html">Чёрная дыра</a></li><li><a href="../tochki-i-kvadraty/index.html">Точки и квадраты</a></li></ul></details><details name="station-quarter"><summary>Задачи на переправу</summary><ul><li><a href="../perepravy/index.html">Переправы</a></li></ul></details><details name="station-quarter" open><summary>Конструкции</summary><ul><li><a href="../most-leonardo/index.html">Мост Леонардо</a></li><li><a href="../giperboloid/index.html">Гиперболоид</a></li><li><a href="index.html" aria-current="page">Вилки и опоры</a></li></ul></details><details name="station-quarter"><summary>Сгибы и разрезы</summary><ul><li><a href="../../../../moebius/index.html">Лента Мёбиуса</a></li><li><a href="../snezhinki/index.html">Снежинки</a></li><li><a href="../odin-razrez/index.html">Один прямой разрез</a></li></ul></details><details name="station-quarter"><summary>Бумажные модели</summary><ul><li><a href="../miura/index.html">Миура</a></li><li><a href="../fraktalnaya-otkrytka/index.html">Фрактальная открытка</a></li><li><a href="../balansiruyushchaya-ptica/index.html">Балансирующая птица</a></li></ul></details>
+  </div>
+</nav>
+<script>
+(() => {
+  const panel = document.getElementById("station-menu");
+  const trigger = document.querySelector(".station-menu-toggle");
+  const currentGroup = panel.querySelector('[aria-current="page"]')?.closest("details");
+  const close = panel.querySelector(".station-menu-close");
+  const entry = new URLSearchParams(location.search).get("menu");
+  let firstOpen = entry === "1";
+
+  // As in the lenta table of contents, reopen on the current group.
+  panel.addEventListener("beforetoggle", event => {
+    if (event.newState !== "open" || !currentGroup) return;
+    currentGroup.open = !firstOpen;
+    firstOpen = false;
+  });
+  panel.addEventListener("toggle", event => {
+    if (event.newState === "open") close.focus({ preventScroll: true });
+  });
+  panel.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+    event.preventDefault();
+    panel.hidePopover();
+    trigger.focus({ preventScroll: true });
+  });
+  panel.addEventListener("click", event => {
+    if (event.target.closest('a[aria-current="page"]')) panel.hidePopover();
+  });
+  if (entry === "1" || entry === "quarter") trigger.click();
+})();
+</script>
+<!-- station-menu:end -->
+</body>
+</html>
