@@ -373,6 +373,45 @@
 @media (prefers-reduced-motion: reduce) { .station-menu:popover-open { animation: none; } }
 @media print { .station-menu-toggle, .station-menu, .station-materials-link { display: none !important; } }
 </style>
+<style id="station-print-book-style">
+.print-book {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(.4rem, 1.25vw, 1rem);
+  max-width: calc((100svh - var(--header-height, 3.65rem) - 1.3rem) * 1.414 + 1rem);
+  margin-inline: auto;
+}
+.print-book:has(.book-page:only-child) { grid-template-columns: minmax(0, 1fr); max-width: 30rem; }
+.book-page {
+  display: block;
+  position: relative;
+  aspect-ratio: 210 / 297;
+  background: white;
+  box-shadow: 0 0 0 1px #dce1dc;
+}
+.book-page img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.book-page:focus-visible { outline: 2px solid var(--accent); }
+.book-page.landscape img {
+  width: 141.43%;
+  height: auto;
+  max-width: none;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+@media (max-width: 700px) {
+  .print-book { max-width: none; }
+}
+.header-row:has(.station-menu-toggle) { column-gap: .45rem; }
+.header-row > .tools { align-self: center; }
+.header-row:has(.station-menu-toggle) #handout-link .tooltip { display: none; }
+.header-row .station-menu-toggle,
+.header-row .tools .icon-button:not([aria-current]) { color: var(--muted, #4a605b); }
+.header-row .station-menu-toggle .station-menu-bars {
+  width: 18px;
+  box-shadow: 0 -6px currentColor, 0 6px currentColor;
+}
+</style>
 </head>
 <body>
   <header class="masthead">
@@ -424,18 +463,9 @@
     </article></div>
     </section>
     <section class="panel" id="razdatka" aria-label="Раздатка">
-      <a class="spread-back" href="#ekran">← К карточке</a>
-      <div class="station-downloads"><ul><li><a href="rabochij-list-a4.pdf">Выкройка А4</a></li></ul></div>
-      <div class="sheet-picker" hidden role="group" aria-label="Листы раздатки">
-        <button type="button" data-sheet="tasks" aria-controls="task-sheet" aria-pressed="true">Инструкция</button>
-        <button type="button" data-sheet="strips" aria-controls="strip-sheet" aria-pressed="false">Выкройка</button>
-      </div>
-      <div class="spread">
-        <section class="sheet tasks" id="task-sheet" aria-label="Инструкция"><header class="handout-sheet-heading"><h2>Инструкция</h2><a href="instruction-a4.pdf">Инструкция А4</a></header><img class="print-sheet-image" src="instruction-a4.png" alt="Печатная инструкция"></section>
-        <section class="sheet strip-sheet" hidden id="strip-sheet" aria-label="Полосы для вырезания">
-          
-        </section>
-      </div>
+      <div class="print-book"><a class="book-page landscape" href="instruction-a4.pdf" aria-label="Открыть PDF: Инструкция А4"><img src="book-instruction-a4-1.png" alt=""></a>
+<a class="book-page" href="rabochij-list-a4.pdf" aria-label="Открыть PDF: Выкройка А4"><img src="book-rabochij-list-a4-1.png" alt=""></a></div>
+      <div class="spread" hidden></div>
     </section>
   </main>
   <script>
