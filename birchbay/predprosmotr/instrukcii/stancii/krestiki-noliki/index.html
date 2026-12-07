@@ -247,12 +247,56 @@
 @media (max-width: 760px) {
   #razdatka .spread[data-sheet="strips"] + #step-details { display: none; }
 }
+.print-book {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(.4rem, 1.25vw, 1rem);
+  max-width: calc((100svh - var(--header-height, 3.65rem) - 1.3rem) * 1.414 + 1rem);
+  margin-inline: auto;
+}
+.print-book::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 50%;
+  border-inline-start: 1px solid #dce1dc;
+  pointer-events: none;
+}
+main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: none; }
+.book-page {
+  display: block;
+  position: relative;
+  aspect-ratio: 210 / 297;
+  background: white;
+  box-shadow: 0 0 0 1px #dce1dc;
+}
+.book-page img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.book-page:focus-visible { outline: 2px solid var(--accent); }
+.book-page.landscape img {
+  width: 141.43%;
+  height: auto;
+  max-width: none;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+@media (max-width: 700px) {
+  .print-book { max-width: none; }
+}
+.header-row:has(.station-menu-toggle) { column-gap: .45rem; }
+.header-row > .tools { align-self: center; }
+.header-row:has(.station-menu-toggle) #handout-link .tooltip { display: none; }
+.header-row .station-menu-toggle,
+.header-row .tools .icon-button:not([aria-current]) { color: var(--muted, #4a605b); }
+.header-row .station-menu-toggle .station-menu-bars {
+  width: 18px;
+  box-shadow: 0 -6px currentColor, 0 6px currentColor;
+}
 
 #razdatka .print-sheet-image, #razdatka .strips { aspect-ratio: 297 / 210; }
 
 #razdatka .tasks { grid-template-columns: minmax(0, 1fr); }
   </style>
-<link href="../../station-tokens.css" rel="stylesheet"/>
 <style id="station-menu-style">
 .station-menu-toggle {
   display: inline-grid;
@@ -373,58 +417,12 @@
 @media (prefers-reduced-motion: reduce) { .station-menu:popover-open { animation: none; } }
 @media print { .station-menu-toggle, .station-menu, .station-materials-link { display: none !important; } }
 </style>
-<style id="station-print-book-style">
-.print-book {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  gap: clamp(.4rem, 1.25vw, 1rem);
-  max-width: calc((100svh - var(--header-height, 3.65rem) - 1.3rem) * 1.414 + 1rem);
-  margin-inline: auto;
-}
-.print-book::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 50%;
-  border-inline-start: 1px solid #dce1dc;
-  pointer-events: none;
-}
-main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: none; }
-.book-page {
-  display: block;
-  position: relative;
-  aspect-ratio: 210 / 297;
-  background: white;
-  box-shadow: 0 0 0 1px #dce1dc;
-}
-.book-page img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.book-page:focus-visible { outline: 2px solid var(--accent); }
-.book-page.landscape img {
-  width: 141.43%;
-  height: auto;
-  max-width: none;
-  inset: 50% auto auto 50%;
-  transform: translate(-50%, -50%) rotate(90deg);
-}
-@media (max-width: 700px) {
-  .print-book { max-width: none; }
-}
-.header-row:has(.station-menu-toggle) { column-gap: .45rem; }
-.header-row > .tools { align-self: center; }
-.header-row:has(.station-menu-toggle) #handout-link .tooltip { display: none; }
-.header-row .station-menu-toggle,
-.header-row .tools .icon-button:not([aria-current]) { color: var(--muted, #4a605b); }
-.header-row .station-menu-toggle .station-menu-bars {
-  width: 18px;
-  box-shadow: 0 -6px currentColor, 0 6px currentColor;
-}
-</style>
 </head>
 <body>
   <header class="masthead">
     <div class="shell header-row">
       <h1><a id="home" href="./">Крестики-нолики 9×9</a></h1>
+
       <nav class="tools" aria-label="Виды станции">
         <a id="handout-link" class="icon-button" href="#razdatka" aria-label="Раздатка" aria-controls="razdatka">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.8C9.6 4.2 6.1 3.9 3.4 4.7v13.8c2.8-.8 6.3-.5 8.6 1.1 2.3-1.6 5.8-1.9 8.6-1.1V4.7c-2.7-.8-6.2-.5-8.6 1.1Zm0 0v13.7"/></svg>
@@ -432,47 +430,47 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
         </a>
 
       </nav>
-      <button aria-label="Список станций" class="station-menu-toggle" popovertarget="station-menu" type="button"><span aria-hidden="true" class="station-menu-bars"></span></button>
+      <button type="button" class="station-menu-toggle" popovertarget="station-menu" aria-label="Список станций"><span class="station-menu-bars" aria-hidden="true"></span></button>
     </div>
   </header>
   <main class="shell">
     <section class="panel" id="ekran" aria-label="Обзор">
       <div class="grid"><article class="glance">
       <div class="tile">
-        <h2><span class="num">1</span>Поставь первый ×</h2>
-        <img class="drawing" src="step-1.svg" alt="Поставь первый ×">
+        <h2><span class="num">1</span>Сделай первый ход</h2>
+        <div class="rule-frame"><img class="drawing" src="step-1.svg" alt="Сделай первый ход"><div class="rule-copy"><ul class="rules"><li>Ходите по очереди: крестик, нолик</li><li>Ставьте знак только в пустую клетку</li><li>Первый игрок ставит крестик в любую клетку</li></ul></div></div>
         
-        <p class="prompt caption">На доске девять малых полей 3×3. Поставь первый × в любую клетку. Дальше ходите по очереди</p>
+        
       </div>
     </article>
 <article class="glance">
       <div class="tile">
-        <h2><span class="num">2</span>Найди поле для ответа</h2>
-        <img class="drawing" src="step-2.svg" alt="Найди поле для ответа">
+        <h2><span class="num">2</span>Место клетки указывает поле хода</h2>
+        <img class="drawing" src="step-2.svg" alt="Найди поле для хода">
         
-        <p class="prompt caption">Найди на всей доске поле на том же месте, где последний знак стоит внутри малого поля. Поставь свой знак в любую пустую клетку этого поля</p>
+        
       </div>
     </article>
 <article class="glance">
       <div class="tile">
-        <h2><span class="num">3</span>Выбери открытое поле</h2>
-        <img class="drawing" src="step-3.svg" alt="Выбери открытое поле">
+        <h2><span class="num">3</span>Как закрываются поля</h2>
+        <div class="rule-frame"><img class="drawing" src="step-3.svg" alt="Стрелка от последнего крестика ведёт к закрытому полю с большим крестиком"><div class="rule-copy"><ul class="rules"><li>Три своих знака в ряду, столбце или по диагонали закрывают поле</li><li>Ставьте большой знак сразу, даже с пустыми клетками</li><li>Поле заполнено без победителя? Поставьте прочерк</li><li>Поле закрыто? Ходите в любое открытое</li></ul></div></div>
         
-        <p class="prompt caption">Тройка — большой знак. Полное без тройки — прочерк. Если поле для ответа закрыто, то ходи в пустую клетку любого открытого</p>
+        
       </div>
     </article>
 <article class="glance">
       <div class="tile">
-        <h2><span class="num">4</span>Собери большую тройку</h2>
-        <img class="drawing" src="step-4.svg" alt="Собери большую тройку">
+        <h2><span class="num">4</span>Три своих поля на линии — победа</h2>
+        <img class="drawing" src="step-4.svg" alt="Три нолика в нижнем ряду малого поля образуют третий большой нолик в правом столбце доски">
         
-        <p class="prompt caption">Три выигранных поля в ряду, столбце или по диагонали — победа. Если все поля закрылись без большой тройки, то ничья</p>
+        
       </div>
     </article></div>
     </section>
     <section class="panel" id="razdatka" aria-label="Раздатка">
       <div class="print-book"><a class="book-page" href="rabochij-list-a4.pdf" aria-label="Открыть PDF: Игровое поле"><img src="book-rabochij-list-a4-1.png" alt=""></a></div>
-      <div class="spread" hidden></div>
+      
     </section>
   </main>
   <script>
@@ -486,18 +484,19 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
       const mobile = matchMedia('(max-width: 760px)');
       let touchStart;
       function chooseSheet(sheet, resetScroll = false) {
+        if (!spread) return;
         spread.dataset.sheet = sheet;
         sheetButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.sheet === sheet)));
         if (resetScroll) window.scrollTo({top:0,left:0});
       }
       sheetButtons.forEach(button => button.addEventListener('click', () => chooseSheet(button.dataset.sheet, true)));
-      spread.addEventListener('touchstart', event => {
+      spread?.addEventListener('touchstart', event => {
         return;
         touchStart = mobile.matches && event.touches.length === 1 && (window.visualViewport?.scale ?? 1) < 1.05
           ? event.touches[0] : null;
       }, {passive:true});
-      spread.addEventListener('touchcancel', () => { touchStart = null; });
-      spread.addEventListener('touchend', event => {
+      spread?.addEventListener('touchcancel', () => { touchStart = null; });
+      spread?.addEventListener('touchend', event => {
         const start = touchStart;
         touchStart = null;
         if (!start || event.touches.length || event.changedTouches.length !== 1) return;
@@ -543,6 +542,7 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
       update(false);
     })();
   </script>
+
 <!-- station-menu:start -->
 <nav id="station-menu" class="station-menu" popover aria-label="Оглавление">
   <div class="station-menu-panel">
