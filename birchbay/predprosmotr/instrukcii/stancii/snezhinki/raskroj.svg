@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 250" role="img">
+<title>Белая снежинка после раскрытия и следующий шаг — раскраска</title>
+<style>
+.paper,.behind {fill:#fff;stroke:#25413c;stroke-width:2.2;stroke-linejoin:round}
+.behind {fill:#f4f8f6;stroke:#758b83;stroke-width:1.55}
+.flap {fill:#dcece5}
+.frame {fill:#fff;stroke:#25413c;stroke-width:3;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.guide,.fold,.cut,.motion,.next {fill:none;stroke-linecap:round;stroke-linejoin:round}
+.guide {stroke:#5a645e;stroke-width:1.5;stroke-dasharray:4 4}
+.fold {stroke:#255c50;stroke-width:2.5;stroke-dasharray:5 3}
+.cut {stroke:#192321;stroke-width:3}
+.motion,.next {stroke:#255c50;stroke-width:2.6;marker-end:url(#arrow)}
+.fold-actions .motion {stroke-width:5.1}
+.waste {fill:#7299b3}
+.badge {fill:#25413c}
+.num {fill:#fff;font:700 21px Arial,sans-serif;text-anchor:middle}
+.print-num {fill:#202321;font:700 20px Arial,sans-serif;text-anchor:middle}
+.paper,.behind,.fold,.guide,.cut {vector-effect:non-scaling-stroke}
+.tip-color {fill:#8fc9d3;stroke:#367e8b;stroke-width:1.9}
+.window-color {fill:none;stroke:#a64e43;stroke-width:4}
+</style>
+<defs>
+ <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+  <path d="M0 0L12 6L0 12Z" fill="#255c50"/>
+ </marker>
+ <g id="scissors" fill="none" stroke="#1b302c" stroke-width="2.1" stroke-linecap="round">
+  <circle cx="-10" cy="-5" r="4.3"/><circle cx="-10" cy="5" r="4.3"/>
+  <path d="M-6.3-3L11 7M-6.3 3L11-7"/>
+ </g>
+</defs>
+  <g transform="translate(145 126) scale(0.71)">
+<path d="M 144.00,0.00 86.60,50.00 72.00,124.70 0.00,100.00 -72.00,124.70 -86.60,50.00 -144.00,0.00 -86.60,-50.00 -72.00,-124.70 -0.00,-100.00 72.00,-124.70 86.60,-50.00 Z M 34.64,20.00 41.62,37.47 62.36,36.00 53.26,17.31 Z M 0.00,40.00 -11.64,54.78 0.00,72.00 11.64,54.78 Z M -34.64,20.00 -53.26,17.31 -62.36,36.00 -41.62,37.47 Z M -34.64,-20.00 -41.62,-37.47 -62.36,-36.00 -53.26,-17.31 Z M -0.00,-40.00 11.64,-54.78 -0.00,-72.00 -11.64,-54.78 Z M 34.64,-20.00 53.26,-17.31 62.36,-36.00 41.62,-37.47 Z M 80.00,0.00 94.54,-16.67 112.01,0.00 94.54,16.67 Z M 40.00,69.28 61.71,73.54 56.00,97.00 32.83,90.21 Z M -40.00,69.28 -32.83,90.21 -56.00,97.00 -61.71,73.54 Z M -80.00,0.00 -94.54,16.67 -112.01,0.00 -94.54,-16.67 Z M -40.00,-69.28 -61.71,-73.54 -56.00,-97.00 -32.83,-90.21 Z M 40.00,-69.28 32.83,-90.21 56.00,-97.00 61.71,-73.54 Z M 15.99,0.00 13.85,8.00 8.00,13.85 -0.00,16.00 -8.00,13.85 -13.85,8.00 -15.99,0.00 -13.85,-8.00 -8.00,-13.85 0.00,-16.00 8.00,-13.85 13.85,-8.00 Z" fill-rule="evenodd" class="paper"/>
+</g>
+  <path d="M264 126H309" class="next"/>
+  <g transform="translate(429 126) scale(0.71)">
+<path d="M 144.00,0.00 86.60,50.00 72.00,124.70 0.00,100.00 -72.00,124.70 -86.60,50.00 -144.00,0.00 -86.60,-50.00 -72.00,-124.70 -0.00,-100.00 72.00,-124.70 86.60,-50.00 Z M 34.64,20.00 41.62,37.47 62.36,36.00 53.26,17.31 Z M 0.00,40.00 -11.64,54.78 0.00,72.00 11.64,54.78 Z M -34.64,20.00 -53.26,17.31 -62.36,36.00 -41.62,37.47 Z M -34.64,-20.00 -41.62,-37.47 -62.36,-36.00 -53.26,-17.31 Z M -0.00,-40.00 11.64,-54.78 -0.00,-72.00 -11.64,-54.78 Z M 34.64,-20.00 53.26,-17.31 62.36,-36.00 41.62,-37.47 Z M 80.00,0.00 94.54,-16.67 112.01,0.00 94.54,16.67 Z M 40.00,69.28 61.71,73.54 56.00,97.00 32.83,90.21 Z M -40.00,69.28 -32.83,90.21 -56.00,97.00 -61.71,73.54 Z M -80.00,0.00 -94.54,16.67 -112.01,0.00 -94.54,-16.67 Z M -40.00,-69.28 -61.71,-73.54 -56.00,-97.00 -32.83,-90.21 Z M 40.00,-69.28 32.83,-90.21 56.00,-97.00 61.71,-73.54 Z M 15.99,0.00 13.85,8.00 8.00,13.85 -0.00,16.00 -8.00,13.85 -13.85,8.00 -15.99,0.00 -13.85,-8.00 -8.00,-13.85 0.00,-16.00 8.00,-13.85 13.85,-8.00 Z" fill-rule="evenodd" class="paper"/>
+<polygon points="124.00,-13.00 144.00,0.00 124.00,13.00" class="tip-color"/>
+<polygon points="75.42,0.00 94.32,-21.68 117.03,0.00 94.32,21.68" class="window-color"/>
+<polygon points="73.26,100.89 72.00,124.71 50.74,113.89" class="tip-color"/>
+<polygon points="37.71,65.32 65.93,70.85 58.51,101.35 28.39,92.52" class="window-color"/>
+<polygon points="-50.74,113.89 -72.00,124.71 -73.26,100.89" class="tip-color"/>
+<polygon points="-37.71,65.32 -28.39,92.52 -58.51,101.35 -65.93,70.85" class="window-color"/>
+<polygon points="-124.00,13.00 -144.00,0.00 -124.00,-13.00" class="tip-color"/>
+<polygon points="-75.42,0.00 -94.32,21.68 -117.03,0.00 -94.32,-21.68" class="window-color"/>
+<polygon points="-73.26,-100.89 -72.00,-124.71 -50.74,-113.89" class="tip-color"/>
+<polygon points="-37.71,-65.32 -65.93,-70.85 -58.51,-101.35 -28.39,-92.52" class="window-color"/>
+<polygon points="50.74,-113.89 72.00,-124.71 73.26,-100.89" class="tip-color"/>
+<polygon points="37.71,-65.32 28.39,-92.52 58.51,-101.35 65.93,-70.85" class="window-color"/>
+</g>
+  <g transform="translate(541 72) rotate(24)" stroke="#25413c" stroke-width="1.5"><path d="M0 0H9V57L4.5 66L0 57Z" fill="#8fc9d3"/><path d="M0 57H9" fill="none"/><path d="M17 7H26V64L21.5 73L17 64Z" fill="#d49b87"/><path d="M17 64H26" fill="none"/></g>
+</svg>
