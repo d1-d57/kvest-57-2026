@@ -195,14 +195,243 @@
   #ekran .tile > .drawing,
   #ekran .tile > .rule-frame { flex-grow: 1; }
 }
+#razdatka .spread { display: block; height: auto; }
+#razdatka .tasks { display: grid; grid-template-rows: auto; gap: 1.2rem; }
+#razdatka .step { margin: 0; padding: 0; scroll-margin-top: calc(var(--header-height) + 1rem); }
+#razdatka .body { display: block; }
+#razdatka .body .drawing { height: auto; max-height: 12rem; margin-block: .4rem; }
+#razdatka .body .copy { font-size: 1rem; }
+#razdatka .actions li + li { margin-top: .35rem; }
+.spread-back { display: inline-block; margin-bottom: .65rem; color: var(--accent); }
+.header-row:has(.tools) .quarter { margin-inline-end: 0; }
+@media (min-width: 761px) {
+  #razdatka .tasks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; }
+}
+
+#razdatka .spread:has(.strip-sheet:not([hidden])) .tasks { grid-template-columns: 1fr; }
+#razdatka .spread:has(.strip-sheet:not([hidden])) .sheet { padding: clamp(.65rem, 1.5vw, 1.05rem); }
+#razdatka .strips { position: static; aspect-ratio: 210 / 297; height: auto; }
+.handout-sheet-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 1rem;
+  row-gap: .3rem;
+}
+.handout-sheet-heading h2 { font-size: 1.15rem; }
+.handout-sheet-heading a { color: var(--accent); font-size: .9rem; }
+.strip-sheet .handout-sheet-heading { margin-bottom: .65rem; }
+@media (min-width: 761px) {
+  #razdatka .spread:has(.strip-sheet:not([hidden])) { display: grid; align-items: start; }
+}
+@media (max-width: 760px) {
+  #razdatka .spread[data-sheet="strips"] .tasks { display: none; }
+  #razdatka .sheet-picker:not([hidden]) { top: calc(var(--header-height) + 1.6rem); margin: 0 0 .58rem; }
+  #razdatka:has(.sheet-picker:not([hidden])) .step { scroll-margin-top: calc(var(--header-height) + 5rem); }
+}
+
+@media (min-width: 1100px) {
+  #razdatka .spread:has(.strip-sheet:not([hidden])) .body { display: grid; align-items: start; }
+}
+
+#razdatka .print-sheet-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 210 / 297;
+  object-fit: contain;
+  background: white;
+}
+#razdatka .sheet:has(.print-sheet-image) { gap: .65rem; }
+#step-details { margin-top: 1.15rem; }
+@media (max-width: 760px) {
+  #razdatka .spread[data-sheet="strips"] + #step-details { display: none; }
+}
+.print-book {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(.4rem, 1.25vw, 1rem);
+  max-width: calc((100svh - var(--header-height, 3.65rem) - 1.3rem) * 1.414 + 1rem);
+  margin-inline: auto;
+}
+.print-book::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 50%;
+  border-inline-start: 1px solid #dce1dc;
+  pointer-events: none;
+}
+main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: none; }
+.book-page {
+  display: block;
+  position: relative;
+  aspect-ratio: 210 / 297;
+  background: white;
+  box-shadow: 0 0 0 1px #dce1dc;
+}
+.book-page img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.book-page:focus-visible { outline: 2px solid var(--accent); }
+.book-page.landscape img {
+  width: 141.43%;
+  height: auto;
+  max-width: none;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+@media (max-width: 700px) {
+  .print-book { max-width: none; }
+}
+.header-row:has(.station-menu-toggle) { column-gap: .45rem; }
+.header-row > .tools { align-self: center; }
+.header-row:has(.station-menu-toggle) #handout-link .tooltip { display: none; }
+.header-row .station-menu-toggle,
+.header-row .tools .icon-button:not([aria-current]) { color: var(--muted, #4a605b); }
+.header-row .station-menu-toggle .station-menu-bars {
+  width: 18px;
+  box-shadow: 0 -6px currentColor, 0 6px currentColor;
+}
+
+#razdatka .print-sheet-image, #razdatka .strips { aspect-ratio: 297 / 210; }
+
+#razdatka .tasks { grid-template-columns: minmax(0, 1fr); }
   </style>
+<style id="station-menu-style">
+.station-menu-toggle {
+  display: inline-grid;
+  flex: 0 0 2.75rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  align-self: center;
+  color: var(--accent, #235c53);
+  border-radius: .45rem;
+  text-decoration: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.header-row:has(.station-menu-toggle) > .tools { margin-inline-start: auto; }
+.header-row:not(:has(> .tools)) > .station-menu-toggle { margin-inline-start: auto; }
+.header-row > .station-materials-link { margin-inline-start: auto; }
+.header-row:has(> .station-materials-link) > .station-menu-toggle { margin-inline-start: 0; }
+.station-materials-link {
+  display: inline-grid;
+  flex: 0 0 2.75rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  align-self: center;
+  color: var(--accent, #235c53);
+  border-radius: .45rem;
+}
+.station-materials-link svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.station-materials-link:hover { background: #e6eee8; }
+.masthead .header nav:has(.station-materials-link) { align-items: center; gap: .35rem; }
+.masthead .header nav .station-materials-link { display: inline-grid; padding: 0; }
+@media (max-width: 760px) {
+  .header-row:has(.station-menu-toggle) { align-items: center; flex-wrap: wrap; row-gap: 0; }
+  .header-row:has(.station-menu-toggle) .task-line { order: 2; width: 100%; margin-inline: 0; }
+  .header-row:has(.station-menu-toggle) h1 { min-width: 0; white-space: normal; }
+}
+.station-menu-bars {
+  display: block;
+  width: 1.2rem;
+  height: 2px;
+  background: currentColor;
+  box-shadow: 0 -.36rem currentColor, 0 .36rem currentColor;
+}
+.station-menu {
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: 0;
+  width: min(25rem, calc(100vw - 2.25rem));
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  box-sizing: border-box;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-inline-start: 1px solid #d5dad3;
+  padding: 0;
+  color: #202b28;
+  background: #fafaf6;
+  box-shadow: -.25rem 0 2rem rgb(28 43 39 / .18);
+  font: 1rem/1.35 system-ui, sans-serif;
+}
+.station-menu:popover-open { animation: station-menu-enter 160ms ease-out; }
+.station-menu::backdrop { background: rgb(26 39 35 / .24); }
+@keyframes station-menu-enter {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+.station-menu-panel { min-height: 100%; padding: 1rem 1.15rem 1.25rem; box-sizing: border-box; }
+.station-menu-heading { display: flex; justify-content: flex-end; }
+.station-menu-close {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: .45rem;
+  color: #235c53;
+  background: transparent;
+  cursor: pointer;
+}
+.station-menu-close svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.station-menu-heading { margin-bottom: .65rem; }
+.station-menu details { border-bottom: 1px solid #d5dad3; }
+.station-menu summary { min-height: 44px; padding: .65rem .35rem; cursor: pointer; font-weight: 650; color: #235c53; }
+.station-menu ul { margin: 0 0 .45rem; padding: 0; list-style: none; }
+.station-menu li a {
+  display: block;
+  min-height: 44px;
+  align-content: center;
+  padding: .58rem .65rem;
+  border-radius: .35rem;
+  color: inherit;
+  text-decoration: none;
+}
+.station-menu a[aria-current="page"] { color: #235c53; background: #e6eee8; font-weight: 650; }
+.station-menu a:hover, .station-menu summary:hover, .station-menu-close:hover,
+.station-menu-toggle:hover { background: #e6eee8; }
+.station-menu :focus-visible, .station-menu-toggle:focus-visible { outline: 2px solid #235c53; outline-offset: -2px; }
+@media (prefers-reduced-motion: reduce) { .station-menu:popover-open { animation: none; } }
+@media print { .station-menu-toggle, .station-menu, .station-materials-link { display: none !important; } }
+</style>
 <link href="../../../../station-viewport.css?v=4526b300b27e" rel="stylesheet"/>
 </head>
 <body>
   <header class="masthead">
     <div class="shell header-row">
       <h1><a id="home" href="./">Принцесса или тигр?</a></h1><p class="task-line">Найди принцессу</p>
-      <span class="quarter">Старый город</span>
+
+      <nav class="tools" aria-label="Виды станции">
+        <a id="handout-link" class="icon-button" href="#razdatka" aria-label="Раздатка" aria-controls="razdatka">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.8C9.6 4.2 6.1 3.9 3.4 4.7v13.8c2.8-.8 6.3-.5 8.6 1.1 2.3-1.6 5.8-1.9 8.6-1.1V4.7c-2.7-.8-6.2-.5-8.6 1.1Zm0 0v13.7"/></svg>
+          <span class="tooltip" aria-hidden="true">Раздатка</span>
+        </a>
+
+      </nav>
+      <button type="button" class="station-menu-toggle" popovertarget="station-menu" aria-label="Список станций"><span class="station-menu-bars" aria-hidden="true"></span></button>
     </div>
   </header>
   <main class="shell">
@@ -240,8 +469,125 @@
       </div>
     </article></div>
     </section>
+    <section class="panel" id="razdatka" aria-label="Раздатка">
+      <div class="print-book"><a class="book-page landscape" href="instruction-a4.pdf" aria-label="Открыть PDF: Печатная инструкция"><img src="book-instruction-a4-1.png" alt=""></a></div>
+
+    </section>
     <footer class="station-downloads"><p>Пример из книги Рэймонда Смаллиана «Принцесса или тигр?». Подборка задач пока уточняется.</p></footer>
   </main>
+  <script>
+    (() => {
+      const overview = document.querySelector('#ekran');
+      const handout = document.querySelector('#razdatka');
+      const handoutLink = document.querySelector('#handout-link');
+      const home = document.querySelector('#home');
+      const spread = document.querySelector('.spread');
+      const sheetButtons = [...document.querySelectorAll('.sheet-picker button')];
+      const mobile = matchMedia('(max-width: 760px)');
+      let touchStart;
+      function chooseSheet(sheet, resetScroll = false) {
+        if (!spread) return;
+        spread.dataset.sheet = sheet;
+        sheetButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.sheet === sheet)));
+        if (resetScroll) window.scrollTo({top:0,left:0});
+      }
+      sheetButtons.forEach(button => button.addEventListener('click', () => chooseSheet(button.dataset.sheet, true)));
+      spread?.addEventListener('touchstart', event => {
+        return;
+        touchStart = mobile.matches && event.touches.length === 1 && (window.visualViewport?.scale ?? 1) < 1.05
+          ? event.touches[0] : null;
+      }, {passive:true});
+      spread?.addEventListener('touchcancel', () => { touchStart = null; });
+      spread?.addEventListener('touchend', event => {
+        const start = touchStart;
+        touchStart = null;
+        if (!start || event.touches.length || event.changedTouches.length !== 1) return;
+        const end = event.changedTouches[0];
+        const horizontal = end.clientX - start.clientX;
+        const vertical = end.clientY - start.clientY;
+        if (Math.abs(horizontal) > 60 && Math.abs(horizontal) > Math.abs(vertical) * 1.7)
+          chooseSheet(horizontal < 0 ? 'strips' : 'tasks', true);
+      }, {passive:true});
+      chooseSheet('tasks');
+      function update(scroll) {
+        const hash = location.hash;
+        const isStep = /^#shag-[1-4]$/.test(hash);
+        const showHandout = isStep || hash === '#razdatka' || hash === '#instrukciya';
+        overview.hidden = showHandout;
+        handout.hidden = !showHandout;
+        handoutLink.setAttribute('aria-expanded', String(showHandout));
+        handoutLink.querySelector('.tooltip').textContent = showHandout ? 'Вернуться к карточке' : 'Раздатка';
+        if (showHandout) handoutLink.setAttribute('aria-current', 'page');
+        else handoutLink.removeAttribute('aria-current');
+        if (false) {
+          chooseSheet('tasks');
+          requestAnimationFrame(() => {
+            const step = document.querySelector(hash);
+            if (scroll) step.querySelector('h2').focus({preventScroll:true});
+            step.scrollIntoView({block:'nearest'});
+          });
+        } else if (scroll) window.scrollTo({top:0,left:0});
+      }
+      document.addEventListener('click', event => {
+        const link = event.target.closest('a');
+        if (!link || (link !== home && !link.getAttribute('href').startsWith('#')) ||
+          event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
+        event.preventDefault();
+        const goHome = link === home || (link === handoutLink && !handout.hidden);
+        const target = goHome ? location.pathname + location.search : link.hash;
+        if (goHome ? Boolean(location.hash) : location.hash !== link.hash)
+          history.pushState(null, '', target);
+        update(true);
+      });
+      window.addEventListener('popstate', () => update(true));
+      window.addEventListener('hashchange', () => update(true));
+      update(false);
+    })();
+  </script>
+
+<!-- station-menu:start -->
+<nav id="station-menu" class="station-menu" popover aria-label="Оглавление">
+  <div class="station-menu-panel">
+    <div class="station-menu-heading">
+      <button type="button" class="station-menu-close" popovertarget="station-menu"
+              popovertargetaction="hide" aria-label="Закрыть список станций">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <details name="station-quarter"><summary>Игры</summary><ul><li><a href="../krestiki-noliki/index.html">Крестики-нолики 9×9</a></li><li><a href="../chernaya-dyra/index.html">Чёрная дыра</a></li><li><a href="../tochki-i-kvadraty/index.html">Точки и квадраты</a></li></ul></details><details name="station-quarter"><summary>Головоломки</summary><ul><li><a href="../shikaku/index.html">Сикаку</a></li><li><a href="../akari/index.html">Акари</a></li><li><a href="../zamknutye-marshruty/index.html">Замкнутые маршруты</a></li></ul></details><details name="station-quarter" open><summary>Задачки</summary><ul><li><a href="index.html" aria-current="page">Принцесса или тигр?</a></li><li><a href="../perepravy/index.html">Джинн и облако</a></li><li><a href="../tri-kuvshina/index.html">Три кувшина</a></li></ul></details><details name="station-quarter"><summary>Конструкции</summary><ul><li><a href="../most-leonardo/index.html">Мост Леонардо</a></li><li><a href="../giperboloid/index.html">Гиперболоид</a></li><li><a href="../vilki/index.html">Вилки и опоры</a></li></ul></details><details name="station-quarter"><summary>Разрезы</summary><ul><li><a href="../../../../moebius/index.html">Лента Мёбиуса</a></li><li><a href="../snezhinki/index.html">Снежинки</a></li><li><a href="../odin-razrez/index.html">Одним прямым разрезом</a></li><li><a href="../tangram/index.html">Танграм</a></li></ul></details><details name="station-quarter"><summary>Сборка</summary><ul><li><a href="../miura/index.html">Складка Миуры</a></li><li><a href="../fraktalnaya-otkrytka/index.html">Фрактальная открытка</a></li><li><a href="../balansiruyushchaya-ptica/index.html">Балансирующая птица</a></li></ul></details>
+  </div>
+</nav>
+<script>
+(() => {
+  const panel = document.getElementById("station-menu");
+  const trigger = document.querySelector(".station-menu-toggle");
+  const currentGroup = panel.querySelector('[aria-current="page"]')?.closest("details");
+  const close = panel.querySelector(".station-menu-close");
+  const entry = new URLSearchParams(location.search).get("menu");
+  let firstOpen = entry === "1";
+
+  // As in the lenta table of contents, reopen on the current group.
+  panel.addEventListener("beforetoggle", event => {
+    if (event.newState !== "open" || !currentGroup) return;
+    currentGroup.open = !firstOpen;
+    firstOpen = false;
+  });
+  panel.addEventListener("toggle", event => {
+    if (event.newState === "open") close.focus({ preventScroll: true });
+  });
+  panel.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+    event.preventDefault();
+    panel.hidePopover();
+    trigger.focus({ preventScroll: true });
+  });
+  panel.addEventListener("click", event => {
+    if (event.target.closest('a[aria-current="page"]')) panel.hidePopover();
+  });
+  if (entry === "1" || entry === "quarter") trigger.click();
+})();
+</script>
+<!-- station-menu:end -->
 <template data-address="Дворец султана · II этаж · каб. 20" data-card="rycari-i-lzhecy" data-intro="Команда читает [надписи на двух дверях](#ekran) и проверяет, кто может быть за каждой дверью, если верна ровно одна надпись. Печать ставят, когда дети находят дверь принцессы и объясняют свой выбор. Возможен и вариант с переходом между партами. Выбрав правильную дверь, команда переходит к следующей парте." data-title="Принцесса или тигр?" id="station-standalone"><button aria-label="Оглавление" class="atlas-catalog-toggle" popovertarget="station-catalog" title="Оглавление" type="button">
 <svg aria-hidden="true" viewbox="0 0 24 24"><path d="M8 5h12M8 12h12M8 19h12M4 5h.02M4 12h.02M4 19h.02"></path></svg>
 </button><nav aria-label="Оглавление" id="station-catalog" popover=""><section class="catalog-group"><h3>Игры</h3><ul><li><a data-card="krestiki-noliki" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/krestiki-noliki/index.html" target="_top">Крестики-нолики 9×9</a></li><li><a data-card="chernaya-dyra" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/chernaya-dyra/index.html" target="_top">Чёрная дыра</a></li><li><a data-card="tochki-i-kvadraty" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/tochki-i-kvadraty/index.html" target="_top">Точки и квадраты</a></li></ul></section><section class="catalog-group"><h3>Головоломки</h3><ul><li><a data-card="shikaku" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/shikaku/index.html" target="_top">Сикаку</a></li><li><a data-card="akari" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/akari/index.html" target="_top">Акари</a></li><li><a data-card="zamknutye-marshruty" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/zamknutye-marshruty/index.html" target="_top">Замкнутые маршруты</a></li></ul></section><section class="catalog-group"><h3>Задачки</h3><ul><li><a data-card="rycari-i-lzhecy" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/rycari-i-lzhecy/index.html" target="_top">Принцесса или тигр?</a></li><li><a data-card="perepravy" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/perepravy/index.html" target="_top">Джинн и облако</a></li><li><a data-card="tri-kuvshina" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/tri-kuvshina/index.html" target="_top">Три кувшина</a></li></ul></section><section class="catalog-group"><h3>Конструкции</h3><ul><li><a data-card="most-leonardo" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/most-leonardo/index.html" target="_top">Мост Леонардо</a></li><li><a data-card="giperboloid" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/giperboloid/index.html" target="_top">Гиперболоид</a></li><li><a data-card="vilki" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/vilki/index.html" target="_top">Вилки и опоры</a></li></ul></section><section class="catalog-group"><h3>Разрезы</h3><ul><li><a data-card="moebius" href="https://d1-d57.github.io/kvest-57-2026/birchbay/moebius/index.html" target="_top">Лента Мёбиуса</a></li><li><a data-card="snezhinki" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/snezhinki/index.html" target="_top">Снежинки</a></li><li><a data-card="odin-razrez" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/odin-razrez/index.html" target="_top">Одним прямым разрезом</a></li><li><a data-card="tangram" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/tangram/index.html" target="_top">Танграм</a></li></ul></section><section class="catalog-group"><h3>Сборка</h3><ul><li><a data-card="miura" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/miura/index.html" target="_top">Складка Миуры</a></li><li><a data-card="fraktalnaya-otkrytka" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/fraktalnaya-otkrytka/index.html" target="_top">Фрактальная открытка</a></li><li><a data-card="balansiruyushchaya-ptica" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/balansiruyushchaya-ptica/index.html" target="_top">Балансирующая птица</a></li></ul></section></nav></template>

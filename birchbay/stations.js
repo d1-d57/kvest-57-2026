@@ -102,6 +102,7 @@
     }
     const address = new URL(card.dataset.description, location.href);
     address.searchParams.set('view', 'viewport');
+    if (card.dataset.version) address.searchParams.set('v', card.dataset.version);
     const source = address.href;
     if (pending?.getAttribute('src') === source) return;
     pending?.remove();
