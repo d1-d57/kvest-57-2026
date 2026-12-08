@@ -159,7 +159,7 @@ function drawLocation(place, anchor, list, groupName) {
       control.target = '_top';
       control.dataset.card = card;
     }
-    addText(control, 'small', 'Кабинет уточняется');
+    addText(control, 'small', note || 'Кабинет уточняется');
     return;
   }
   const mark = station || mapLabel;
@@ -265,7 +265,7 @@ function showFloor(number) {
   mapStage.append(map);
   drawDistricts(data);
 
-  for (const group of data.groups) {
+  for (const group of [...data.groups, festivalPendingPlaces]) {
     const section = addText(locations, 'section', '', 'location-group');
     if (group.secondary) {
       section.classList.add('atlas-landmarks');

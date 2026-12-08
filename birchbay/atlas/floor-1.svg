@@ -21,13 +21,13 @@
       </defs>
       <path d="M85 34 H238 V82 H770 V326 H356.2 V339 H88.33 V239.28 H85 Z" fill="#e1ebe4" />
       <path d="M85 146.34 H238 V170.65 H565.74 V82 H605.27 V169.22 H770 V240.71 H356.2 V339 H88.33 V239.28 H85 Z" fill="#e7eee8" />
-      <path d="M181.46 34 H238 V174.94 H181.46 Z M238 82 H505.12 V170.65 H238 Z M88.33 240.71 H196.42 V339 H88.33 Z M356.2 240.71 H478.76 V326 H356.2 Z M552.56 240.71 H643.49 V326 H552.56 Z" fill="url(#closed)" />
+      <path d="M181.46 34 H238 V174.94 H181.46 Z M238 82 H505.12 V170.65 H238 Z M88.33 240.71 H196.42 V339 H88.33 Z M552.56 240.71 H643.49 V326 H552.56 Z" fill="url(#closed)" />
       <path d="M505.12 82 H565.74 V170.65 H505.12 Z" fill="#e1e9ed" />
       <g class="district-areas" fill-opacity=".58">
         <path d="M85 34 H181.46 V174.94 H238 V240.71 H88.33 V222.12 H85 Z" fill="#b9c9b0" data-district="Причал" />
         <path d="M196.42 240.71 H356.2 V339 H196.42 Z" fill="#d9a990" data-district="Городские ворота · регистрация" />
         <path d="M478.76 240.71 H552.56 V326 H478.76 Z" fill="#918cb4" data-district="Резерв I этажа · кабинет 8" />
-        <path d="M238 170.65 H565.74 V82 H605.27 V240.71 H238 Z" fill="#86bcb5" data-district="Портовый квартал" />
+        <path d="M356.2 240.71 H478.76 V326 H356.2 Z" fill="#86bcb5" data-district="Портовый квартал" />
         <path d="M605.27 82 H770 V326 H643.49 V240.71 H605.27 Z" fill="#e5bf7c" data-district="Караван-сарай" />
       </g>
       <g fill="none" stroke="#647571" stroke-width="1.55">
