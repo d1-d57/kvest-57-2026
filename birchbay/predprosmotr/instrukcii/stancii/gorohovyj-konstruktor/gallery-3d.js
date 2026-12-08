@@ -16,21 +16,23 @@
     attribute vec3 aPosition, aNormal, aColor;
     uniform mat3 uView;
     uniform vec2 uScale;
-    varying vec3 vNormal, vColor, vPosition;
+    uniform float uPerspective;
+    varying vec3 vNormal, vColor, vPosition, vViewPosition;
     void main() {
       vec3 p = uView * aPosition;
-      gl_Position = vec4(p.xy * uScale, -p.z * 0.29, 1.0);
+      gl_Position = vec4(p.xy * uScale, -p.z * 0.29, 1.0 - p.z * uPerspective);
       vNormal = uView * aNormal;
       vColor = aColor;
       vPosition = aPosition;
+      vViewPosition = p;
     }`;
   const fragmentSource = `
     precision mediump float;
-    varying vec3 vNormal, vColor, vPosition;
+    varying vec3 vNormal, vColor, vPosition, vViewPosition;
     void main() {
       vec3 n = normalize(vNormal);
       if (!gl_FrontFacing) n = -n;
-      vec3 light = normalize(vec3(-0.45,0.65,0.75));
+      vec3 light = normalize(vec3(-2.1,3.6,4.7) - vViewPosition);
       float diffuse = max(dot(light, n), 0.0);
       float texture = cos(vPosition.x * 105.0) * sin(vPosition.y * 97.0) * 0.007;
       gl_FragColor = vec4(vColor * (0.56 + 0.46 * diffuse + texture), 1.0);
@@ -94,7 +96,8 @@
       const normal = unit(cross(vectorSub(b, a), vectorSub(c, a)));
       for (let j = 1; j < face.length - 1; j++) {
         for (const i of [face[0], face[j], face[j + 1]]) {
-          surfaces.push(...points[i], ...normal, ...mesh.colors[index]);
+          const color = i === mesh.recess ? scaleVector(mesh.colors[index], 0.54) : mesh.colors[index];
+          surfaces.push(...points[i], ...normal, ...color);
         }
       }
     }
@@ -103,7 +106,7 @@
       const axis = unit(vectorSub(points[b], points[a]));
       const u = unit(cross(axis, Math.abs(axis[2]) < 0.8 ? [0, 0, 1] : [1, 0, 0]));
       const v = cross(axis, u);
-      const color = accents.has(edgeId(a, b)) ? [0.65, 0.31, 0.15] : [0.43, 0.32, 0.19];
+      const color = accents.has(edgeId(a, b)) ? [0.50, 0.25, 0.16] : [0.34, 0.28, 0.20];
       for (let i = 0; i < 8; i++) {
         const normals = [i, i + 1].map(j =>
           vectorAdd(scaleVector(u, Math.cos(j * Math.PI / 4)), scaleVector(v, Math.sin(j * Math.PI / 4)))
@@ -116,8 +119,9 @@
     }
     for (const [index, point] of points.entries()) {
       const marked = index === 0 && accents.size;
+      const color = marked ? [0.98, 0.76, 0.46] : [0.91, 0.70, 0.40];
       addJoint(joints, point, marked ? 0.044 : 0.035,
-               marked ? [0.98, 0.76, 0.46] : [0.91, 0.70, 0.40]);
+               index === mesh.recess ? scaleVector(color, 0.72) : color);
     }
     const [ex, ey, ez] = mesh.eye;
     return {
@@ -145,6 +149,7 @@
     attrs.forEach(attribute => gl.enableVertexAttribArray(attribute));
     const view = gl.getUniformLocation(shader, 'uView');
     const lens = gl.getUniformLocation(shader, 'uScale');
+    const perspective = gl.getUniformLocation(shader, 'uPerspective');
     gl.enable(gl.DEPTH_TEST);
     gl.clearColor(0.925, 0.942, 0.893, 1);
     const models = data.map(model => buildMesh(gl, model));
@@ -172,7 +177,8 @@
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       const slot = Math.floor(w / models.length);
       const aspect = slot / h;
-      const zoom = (models.length === 1 ? 0.95 : 0.82) * Math.min(aspect, 1) / span;
+      const zoom = (models.length === 1 ? 0.92 : 0.80) * Math.min(aspect, 1) / span;
+      gl.uniform1f(perspective, 0.25 / span);
       for (const [index, model] of models.entries()) {
         gl.viewport(index * slot, 0, slot, h);
         gl.uniformMatrix3fv(view, false, camera(model.yaw + yaw, clampPitch(model.pitch + pitch)));
