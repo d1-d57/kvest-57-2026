@@ -1,0 +1,76 @@
+#ekran .model-panel {
+  position: relative;
+  isolation: isolate;
+  background: #ecefe4;
+  overflow: hidden;
+}
+.model-panel img, .model-panel canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.model-panel canvas, .model-turn { visibility: hidden; }
+.model-ready canvas { visibility: visible; cursor: grab; touch-action: pan-y; }
+.model-ready canvas:active { cursor: grabbing; }
+.model-ready img { visibility: hidden; }
+.model-ready .model-turn { visibility: visible; }
+.model-ready canvas:focus-visible { outline-offset: -3px; }
+.model-comparison {
+  position: absolute;
+  inset: auto 0 .45rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  text-align: center;
+  color: #29514b;
+  font: .81rem/1.2 var(--sans);
+  pointer-events: none;
+}
+.model-turn {
+  position: absolute;
+  inset: auto .5rem .5rem auto;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 1px solid #aebcaf;
+  border-radius: 50%;
+  background: #fcfcf6;
+  color: #29514b;
+  font: 1.2rem/1 var(--sans);
+  cursor: pointer;
+}
+.model-mode {
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+  padding: .26rem .65rem;
+  border: 1px solid #aebcaf;
+  border-radius: .35rem;
+  background: var(--paper);
+  color: var(--accent);
+  font-size: .88rem;
+  cursor: pointer;
+}
+.model-mode[aria-pressed="true"], .model-turn:hover {
+  background: #dce7dc;
+  border-color: #697e6e;
+}
+.model-mode:not([hidden]) ~ .numervil-reader-tools { margin-inline-start: .2rem; }
+@media (max-width: 760px) {
+  #ekran .model-panel { aspect-ratio: 16 / 9; }
+  .model-mode { font-size: .76rem; padding: .28rem .4rem; }
+  .model-turn { width: 2.7rem; height: 2.7rem; }
+}
+@media (max-width: 440px) {
+  .masthead .header-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: .12rem .35rem;
+  }
+  .header-row h1 { grid-column: 1 / -1; grid-row: 1; padding-top: .45rem; }
+  .header-row .task-line { grid-column: 1; grid-row: 2; width: auto; margin: 0; padding: 0; }
+  .header-row .model-mode { grid-column: 2; grid-row: 2; margin: 0; }
+  .header-row .numervil-reader-tools { grid-column: 3; grid-row: 2; margin: 0; }
+  .model-ready .model-comparison span:last-child { transform: translateX(-1.2rem); }
+}
