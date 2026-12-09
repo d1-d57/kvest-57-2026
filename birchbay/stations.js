@@ -13,6 +13,12 @@
   const mapOrigin = location.protocol === 'file:' ? 'null' : location.origin;
   const postOrigin = location.protocol === 'file:' ? '*' : location.origin;
   const stationsHash = '#festival-stations';
+  const festivalURL = location.href;
+  // Callbacks on the iframe's buttons must resolve hashes against the festival
+  // document. WebKit otherwise resolves location.replace() against the iframe.
+  function festivalAddress(hash) {
+    return new URL(hash, festivalURL).href;
+  }
   let openedFrom;
   let returnTo;
   let frameReady = false;
@@ -143,7 +149,7 @@
         close: readerClose,
         onClose: closeCard,
         openCard(id) {
-          history.replaceState(history.state, '', '#' + id);
+          history.replaceState(history.state, '', festivalAddress('#' + id));
           render();
         },
       });
@@ -161,18 +167,18 @@
     returnTo = returnHash;
     const hash = '#' + card.dataset.card;
     openedFrom = trigger;
-    history.pushState({returnHash}, '', hash);
+    history.pushState({returnHash}, '', festivalAddress(hash));
     render();
   }
 
   function closeCard() {
     const returnHash = returnTo || history.state?.returnHash;
     if (returnHash) {
-      location.replace(returnHash);
+      location.replace(festivalAddress(returnHash));
     } else {
       const {id,quarter,floor} = state();
       const suffix = quarter || cards.get(id)?.dataset.quarter || (floor && 'floor-' + floor);
-      location.replace(stationsHash + (suffix ? '/' + suffix : ''));
+      location.replace(festivalAddress(stationsHash + (suffix ? '/' + suffix : '')));
     }
   }
 
