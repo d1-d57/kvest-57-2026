@@ -293,10 +293,51 @@
 }
 
 #ekran .drawing { --wash: #303632; }
+#ekran .caption { font-style: normal; line-height: 1.3; }
+.paper-guides {
+  display: flex;
+  justify-content: flex-end;
+  gap: .65rem;
+  margin-inline-start: auto;
+  white-space: nowrap;
+  font-size: clamp(.74rem, 1.05vw, .9rem);
+}
+.paper-guides + .tools { margin-inline-start: 0; }
+.paper-guides span { display: inline-flex; align-items: center; gap: .32rem; }
+.paper-guides i {
+  display: inline-flex;
+  width: 1.55rem;
+  height: .85rem;
+  align-items: center;
+  justify-content: center;
+  background: #9da997;
+  border-radius: .13rem;
+}
+.paper-guides i::after { content: ''; width: 1.18rem; border-top: 2px dashed #17392e; }
+.paper-guides .fold i::after { border-top-color: #effbe7; }
 @media screen and (min-width: 761px) {
   #ekran .grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  #ekran .grid { grid-template-rows: 1.16fr 1.02fr .82fr; }
   #ekran .grid > article { grid-column: span 2; }
   #ekran .grid > article:nth-child(n+4) { grid-column: span 3; }
+  #ekran .caption { font-size: clamp(.77rem, min(1.13vw, 2.2dvh), 1.07rem); }
+}
+@media screen and (min-width: 761px) and (max-height: 520px) {
+  body:has(#ekran:not([hidden])) {
+    height: auto;
+    min-height: 100dvh;
+    grid-template-rows: auto minmax(min-content, 1fr);
+  }
+  #ekran .grid { height: auto; grid-template-rows: repeat(3, auto); }
+  #ekran .tile > .drawing { flex: none; height: 85px; }
+}
+@media (max-width: 760px) {
+  .paper-guides {
+    order: 2;
+    justify-content: flex-start;
+    width: 100%;
+    margin: .25rem 0 0;
+  }
 }
 .print-book {
   position: relative;
@@ -471,6 +512,11 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
   <header class="masthead">
     <div class="shell header-row">
       <h1><a id="home" href="./">Треугольник Серпинского своими руками</a></h1>
+      <div class="paper-guides" role="group" aria-label="Обозначения на рисунках">
+        <span><i aria-hidden="true"></i>Резать</span>
+        <span class="fold"><i aria-hidden="true"></i>Сгибать</span>
+      </div>
+
 
       <nav class="tools" aria-label="Виды станции">
         <a id="handout-link" class="icon-button" href="#razdatka" aria-label="Раздатка" aria-controls="razdatka">
@@ -487,9 +533,9 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
       <div class="grid"><article class="glance">
       <div class="tile">
         <h2><span class="num">1–2</span>Первый сгиб и разрез</h2>
-        <img class="drawing" src="kadr-1-2.webp" alt="Развёрнутый лист. Сложенный лист с меткой реза от округлого правого сгиба до точки. Заготовка после отгиба.">
+        <img class="drawing" src="kadr-1-2.webp" alt="На развёрнутом листе светлый пунктир задаёт сгиб пополам. На сложенном листе один тёмный горизонтальный пунктир ведёт от округлого правого сгиба к точке остановки, светлый вертикальный — от точки вниз. Справа результат отгиба влево.">
 
-        <p class="prompt caption">Сложи лист, режь от сгиба и отогни влево</p>
+        <p class="prompt caption">Согни лист пополам по светлому пунктиру. Сначала надрежь от правого сгиба примерно до середины по тёмному пунктиру, затем отогни ступеньку влево по светлому</p>
       </div>
     </article>
 <article class="glance">
@@ -497,15 +543,15 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
         <h2><span class="num">3</span>Первая ступенька</h2>
         <img class="drawing" src="kadr-3.webp" alt="Слева в раскрытом листе видна щель и мягкий изгиб бумаги под ней. Справа этот участок выправлен в выступающую ступеньку.">
 
-        <p class="prompt caption">Раскрой лист, затем выправь ступеньку</p>
+        <p class="prompt caption">Разверни лист. Выправь сгибы, чтобы ступенька выступила</p>
       </div>
     </article>
 <article class="glance">
       <div class="tile">
         <h2><span class="num">4</span>Два разреза</h2>
-        <img class="drawing" src="kadr-4.webp" alt="Две тёмные метки реза идут от округлых правых краёв до светлых меток сгиба. Рядом два клапана с узкими видимыми кромками.">
+        <img class="drawing" src="kadr-4.webp" alt="Два тёмных горизонтальных пунктира ведут от правых кромок до точек остановки. Светлые вертикальные пунктиры показывают сгибы. Справа оба клапана отогнуты влево.">
 
-        <p class="prompt caption">Сложи, надрежь справа и отогни влево</p>
+        <p class="prompt caption">Сложи заготовку. Сначала надрежь каждую ступеньку примерно наполовину по тёмному пунктиру, затем отогни влево по светлому</p>
       </div>
     </article>
 <article class="glance">
@@ -513,15 +559,15 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
         <h2><span class="num">5</span>Новые ступеньки</h2>
         <img class="drawing" src="kadr-5.webp" alt="Слева над большой ступенькой и по её бокам видны три свежие щели. Справа в этих местах появились три новые ступеньки.">
 
-        <p class="prompt caption">Раскрой лист и выправь три ступеньки</p>
+        <p class="prompt caption">Разверни лист и выправь сгибы у трёх новых ступенек</p>
       </div>
     </article>
 <article class="glance">
       <div class="tile">
         <h2><span class="num">6</span>Четыре разреза</h2>
-        <img class="drawing" src="kadr-6.webp" alt="Слева тёмные метки реза и светлые метки сгиба на четырёх уступах. Справа сложенная заготовка после перегиба.">
+        <img class="drawing" src="kadr-6.webp" alt="На каждом из четырёх уступов тёмный горизонтальный пунктир идёт от правой кромки до точки, светлый вертикальный — от точки вниз. Справа заготовка после отгиба влево.">
 
-        <p class="prompt caption">Повтори рез и отгиб на четырёх уступах</p>
+        <p class="prompt caption">Сложи заготовку. Сначала надрежь четыре уступа примерно наполовину по тёмным пунктирам, затем отогни влево по светлым</p>
       </div>
     </article>
 <article class="glance">
@@ -529,7 +575,7 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
         <h2><span class="num">7</span>Раскрытая модель</h2>
         <img class="drawing" src="kadr-7.webp" alt="Слева крупные и средние ступеньки уже стоят, а мелкие ещё видны как щели. Справа мелкие ступеньки выправлены.">
 
-        <p class="prompt caption">Раскрой лист и выправь мелкие ступеньки</p>
+        <p class="prompt caption">Разверни лист и выправь сгибы у мелких ступенек</p>
       </div>
     </article>
 <article class="glance">
@@ -537,7 +583,7 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
         <h2><span class="num">8</span>После ещё одного повтора</h2>
         <img class="drawing" src="kadr-8.webp" alt="Модель после ещё одного повтора, вид сверху и сбоку. Ступеньки образуют треугольный силуэт.">
 
-        <p class="prompt caption">Повтори тот же ход на мелких уступах</p>
+        <p class="prompt caption">Повторяй те же разрезы и отгибы на меньших уступах. Получится модель, похожая на треугольник Серпинского</p>
       </div>
     </article></div>
     </section>
