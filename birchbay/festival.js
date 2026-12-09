@@ -35,13 +35,18 @@
   zoomProbe.remove();
   let fitRequest = 0;
 
+  function clearFit(page) {
+    delete page.dataset.fit;
+    for (const name of ['zoom', 'width', 'min-height']) page.style.removeProperty(name);
+  }
+
   function fitSlide() {
     if (!measuresZoom || presentation.hidden) return;
     const page = pages.find(item => !item.hidden);
     if (!page || ['guide', 'festival-atlas'].includes(page.id)) return;
-    if (page.id === 'festival-stations' || mobileNavigation.matches || !desktopSlides.matches || (page.id === 'format' && window.matchMedia('(max-width:960px) and (max-height:500px)').matches)) {
-      delete page.dataset.fit;
-      for (const name of ['zoom', 'width', 'min-height']) page.style.removeProperty(name);
+    const isStations = page.id === 'festival-stations';
+    if ((isStations && !desktopStationFit.matches) || mobileNavigation.matches || !desktopSlides.matches || (page.id === 'format' && window.matchMedia('(max-width:960px) and (max-height:500px)').matches)) {
+      clearFit(page);
       return;
     }
 
@@ -60,7 +65,16 @@
     if (apply(1)) return;
     let low = Math.min(0.95, height / page.getBoundingClientRect().height);
     let high = 1;
-    while (!apply(low) && low > 0.125) low /= 2;
+    if (isStations) {
+      // Prefer scrolling when fitting stations would make their text too small.
+      low = 0.8;
+      if (!apply(low)) {
+        clearFit(page);
+        return;
+      }
+    } else {
+      while (!apply(low) && low > 0.125) low /= 2;
+    }
     for (let step = 0; step < 8; step++) {
       const trial = (low + high) / 2;
       if (apply(trial)) low = trial;
@@ -80,6 +94,7 @@
     document.fonts.addEventListener('loadingdone', scheduleFit);
   }
 
+  const desktopStationFit = window.matchMedia('(hover: hover) and (pointer: fine)');
   const mobileNavigation = window.matchMedia('(max-width: 740px), (max-width: 960px) and (pointer: coarse)');
   const mapFrame = presentation.querySelector('.festival-map-frame');
   let atlasFloor = null;

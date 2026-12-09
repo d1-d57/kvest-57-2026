@@ -103,3 +103,9 @@ body:has(#station-description[aria-busy="true"]) .station-card-ref { cursor:prog
 
 #cc .festival-nav a { font-size:clamp(17px,1.3vw,22px) }
 @media (max-width:740px) { #cc .festival-nav a { font-size:16px } }
+
+@media screen and (max-height:800px) {
+  html:root #cc #festival-stations[data-fit] { row-gap:8px }
+  #cc #festival-stations[data-fit] .school-place { padding-block:4px }
+  #cc #festival-stations[data-fit] .station-heading { margin-bottom:.2em }
+}
