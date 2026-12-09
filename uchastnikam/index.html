@@ -93,7 +93,7 @@ p{margin:0}
   body.oblozhka .razvorot{grid-template-columns:1fr 1fr}   /* the poster title needs half the window */
 }
 @media(max-width:899px){
-  .razvorot{grid-template-columns:1fr}
+  .razvorot{grid-template-columns:minmax(0,1fr)}
   .afisha{padding:var(--o6) var(--pole) var(--o5)}
   .lenta{padding:var(--o3) var(--pole) var(--o7)}
 }
@@ -484,7 +484,7 @@ p{margin:0}
   body.oblozhka .razvorot{grid-template-columns:1fr 1fr}   
 }
 @media(max-width:899px){
-  .razvorot{grid-template-columns:1fr}
+  .razvorot{grid-template-columns:minmax(0,1fr)}
   .afisha{padding:var(--o6) var(--pole) var(--o5)}
   .lenta{padding:var(--o3) var(--pole) var(--o7)}
 }
