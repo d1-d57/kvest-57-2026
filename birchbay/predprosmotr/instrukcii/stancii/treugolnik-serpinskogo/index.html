@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="Треугольник Серпинского своими руками">
-  <title>Треугольник Серпинского своими руками · Чердаки дворца</title>
+  <title>Треугольник Серпинского · Чердаки дворца</title>
   <style>
     :root {
       color-scheme: light;
@@ -294,27 +294,6 @@
 
 #ekran .drawing { --wash: #303632; }
 #ekran .caption { font-style: normal; line-height: 1.25; }
-.paper-guides {
-  display: flex;
-  justify-content: flex-end;
-  gap: .65rem;
-  margin-inline-start: auto;
-  white-space: nowrap;
-  font-size: clamp(.74rem, 1.05vw, .9rem);
-}
-.paper-guides + .tools { margin-inline-start: 0; }
-.paper-guides span { display: inline-flex; align-items: center; gap: .32rem; }
-.paper-guides i {
-  display: inline-flex;
-  width: 1.55rem;
-  height: .85rem;
-  align-items: center;
-  justify-content: center;
-  background: #9da997;
-  border-radius: .13rem;
-}
-.paper-guides i::after { content: ''; width: 1.18rem; border-top: 2px dashed #17392e; }
-.paper-guides .fold i::after { border-top-color: #effbe7; }
 @media screen and (min-width: 761px) {
   #ekran .grid {
     grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -363,12 +342,6 @@
 }
 @media (max-width: 760px) {
   #ekran .drawing-frame { display: contents; }
-  .paper-guides {
-    order: 2;
-    justify-content: flex-start;
-    width: 100%;
-    margin: .25rem 0 0;
-  }
 }
 .print-book {
   position: relative;
@@ -542,12 +515,7 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
 <body>
   <header class="masthead">
     <div class="shell header-row">
-      <h1><a id="home" href="./">Треугольник Серпинского своими руками</a></h1>
-      <div class="paper-guides" role="group" aria-label="Обозначения на рисунках">
-        <span><i aria-hidden="true"></i>Резать</span>
-        <span class="fold"><i aria-hidden="true"></i>Сгибать</span>
-      </div>
-
+      <h1><a id="home" href="./">Треугольник Серпинского</a></h1><p class="task-line">своими руками</p>
 
       <nav class="tools" aria-label="Виды станции">
         <a id="handout-link" class="icon-button" href="#razdatka" aria-label="Раздатка" aria-controls="razdatka">
@@ -619,7 +587,7 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
     </article></div>
     </section>
     <section class="panel" id="razdatka" aria-label="Раздатка">
-      <div class="print-book"><a class="book-page" href="instruction-a4.pdf" aria-label="Открыть PDF: Инструкция А4"><img src="book-instruction-a4-1.png" alt=""></a></div>
+      <div class="print-book"><a class="book-page" href="instruction-a4.pdf" aria-label="Открыть PDF: Инструкция А4"><img src="book-instruction-a4-1.png" alt="" loading="lazy"></a></div>
 
     </section>
   </main>
