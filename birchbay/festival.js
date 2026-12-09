@@ -29,14 +29,18 @@
   const supportsPopover = typeof HTMLElement.prototype.showPopover === 'function';
   // Older Chromium returns unscaled bounds for elements with CSS zoom.
   const zoomProbe = document.createElement('div');
-  zoomProbe.style.cssText = 'position:fixed;visibility:hidden;width:20px;zoom:.5';
+  zoomProbe.style.cssText = 'position:fixed;visibility:hidden;width:100px;zoom:1';
   document.body.append(zoomProbe);
-  const measuresZoom = zoomProbe.getBoundingClientRect().width === 10;
+  const originalWidth = zoomProbe.getBoundingClientRect().width;
+  zoomProbe.style.zoom = '.5';
+  const measuredRatio = zoomProbe.getBoundingClientRect().width / originalWidth;
+  const measuresZoom = Math.abs(measuredRatio - .5) < .02;
   zoomProbe.remove();
   let fitRequest = 0;
 
   function clearFit(page) {
     delete page.dataset.fit;
+    delete page.dataset.fitCompact;
     for (const name of ['zoom', 'width', 'min-height']) page.style.removeProperty(name);
   }
 
@@ -56,6 +60,7 @@
     const height = Math.max(1, viewport.clientHeight - slideHeader.getBoundingClientRect().height);
     const width = viewport.clientWidth;
     page.dataset.fit = '';
+    delete page.dataset.fitCompact;
     function apply(scale) {
       page.style.zoom = String(scale);
       page.style.width = (width / scale) + 'px';
@@ -69,8 +74,12 @@
       // Prefer scrolling when fitting stations would make their text too small.
       low = 0.8;
       if (!apply(low)) {
-        clearFit(page);
-        return;
+        page.dataset.fitCompact = '';
+        if (apply(1)) return;
+        if (!apply(low)) {
+          clearFit(page);
+          return;
+        }
       }
     } else {
       while (!apply(low) && low > 0.125) low /= 2;

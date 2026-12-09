@@ -1110,6 +1110,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #cc .stage-list summary {display:inline;cursor:pointer;color:var(--festival-green);font:500 .83em/1.3 var(--festival-sans);text-decoration:underline dotted;text-underline-offset:.22em}
 #cc .stage-list details p {margin:.3em 0 0;font:inherit}
 #cc #festival-stations {scroll-margin-block-start:8rem}
+
+@media screen {
+  html:root #cc #festival-stations[data-fit-compact] { row-gap:8px }
+  html:root #cc #festival-stations[data-fit-compact] .station-directory {
+    grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);
+  }
+  #cc #festival-stations[data-fit-compact] .school-place { padding-block:3px }
+  #cc #festival-stations[data-fit-compact] .station-heading { margin-bottom:.16em }
+}
+
 @media(max-width:740px){
  #cc #school,#cc #games,#cc #festival-stations .venue-guide {grid-template-columns:1fr}
  #cc .zone-list li {font-size:18px;padding:.7em 0}
@@ -1725,14 +1735,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   const supportsPopover = typeof HTMLElement.prototype.showPopover === 'function';
   // Older Chromium returns unscaled bounds for elements with CSS zoom.
   const zoomProbe = document.createElement('div');
-  zoomProbe.style.cssText = 'position:fixed;visibility:hidden;width:20px;zoom:.5';
+  zoomProbe.style.cssText = 'position:fixed;visibility:hidden;width:100px;zoom:1';
   document.body.append(zoomProbe);
-  const measuresZoom = zoomProbe.getBoundingClientRect().width === 10;
+  const originalWidth = zoomProbe.getBoundingClientRect().width;
+  zoomProbe.style.zoom = '.5';
+  const measuredRatio = zoomProbe.getBoundingClientRect().width / originalWidth;
+  const measuresZoom = Math.abs(measuredRatio - .5) < .02;
   zoomProbe.remove();
   let fitRequest = 0;
 
   function clearFit(page) {
     delete page.dataset.fit;
+    delete page.dataset.fitCompact;
     for (const name of ['zoom', 'width', 'min-height']) page.style.removeProperty(name);
   }
 
@@ -1752,6 +1766,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     const height = Math.max(1, viewport.clientHeight - slideHeader.getBoundingClientRect().height);
     const width = viewport.clientWidth;
     page.dataset.fit = '';
+    delete page.dataset.fitCompact;
     function apply(scale) {
       page.style.zoom = String(scale);
       page.style.width = (width / scale) + 'px';
@@ -1765,8 +1780,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       // Prefer scrolling when fitting stations would make their text too small.
       low = 0.8;
       if (!apply(low)) {
-        clearFit(page);
-        return;
+        page.dataset.fitCompact = '';
+        if (apply(1)) return;
+        if (!apply(low)) {
+          clearFit(page);
+          return;
+        }
       }
     } else {
       while (!apply(low) && low > 0.125) low /= 2;
