@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Девять шагов, чтобы сложить и вырезать фрактальную открытку из одного листа.">
+  <meta name="theme-color" content="#e9eee7">
+  <title>Фрактальная открытка · Бёрчбей</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --canvas: #e9eee7;
+      --sheet: #fafaf4;
+      --ink: #20312b;
+      --accent: #20554b;
+      --muted: #50635a;
+      --line: #cbd6c9;
+      --sans: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+    * { box-sizing: border-box }
+    html { background: var(--canvas); color: var(--ink); font-family: var(--sans) }
+    body { margin: 0 }
+    .poster {
+      max-width: 1540px;
+      margin: clamp(.55rem,1.8vw,1.6rem) auto;
+      padding: clamp(1.05rem,3vw,2.7rem);
+      width: min(96%,1540px);
+      background: var(--sheet);
+    }
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0,1.8fr) minmax(15rem,.65fr);
+      align-items: end;
+      gap: .75rem 3rem;
+      padding: 0 0 clamp(1rem,2vw,1.65rem);
+      border-bottom: 2px solid var(--accent);
+    }
+    h1 { margin: 0; font: 400 clamp(2.4rem,5.6vw,5.75rem)/.97 var(--serif); letter-spacing: -.055em }
+    .guide { margin: 0; color: var(--muted); font: 400 clamp(1.03rem,1.7vw,1.5rem)/1.24 var(--serif); max-width: 20ch }
+    .steps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin: 0; padding: 0; list-style: none }
+    .step {
+      min-width: 0;
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+      gap: .5rem;
+      padding: clamp(.7rem,1.25vw,1.15rem) clamp(.6rem,1.25vw,1.15rem) clamp(.65rem,1.15vw,1rem);
+      border-bottom: 1px solid var(--line);
+    }
+    .step:not(:nth-child(3n)) { border-right: 1px solid var(--line) }
+    .step:nth-child(3n+1) { padding-left: 0 }
+    .step:nth-child(3n) { padding-right: 0 }
+    .step h2 { margin: 0; display: flex; align-items: baseline; gap: .62rem; font-size: clamp(.96rem,1.38vw,1.31rem); line-height: 1.15; font-weight: 650; letter-spacing: -.018em }
+    .number { color: var(--accent); font: italic 400 1.35em/.9 var(--serif); min-width: .8em; font-variant-numeric: lining-nums }
+    .detail { display: block; min-width: 0; cursor: zoom-in }
+    .detail:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+    .step img { display: block; width: 100%; height: auto; aspect-ratio: 30/13; object-fit: contain; background: #e5ebe4 }
+    .step p { margin: 0; color: var(--accent); font: italic clamp(1rem,1.35vw,1.27rem)/1.27 var(--serif); max-width: 45ch }
+    footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .35rem 1rem; padding-top: .9rem; color: var(--muted); font-size: .79rem; line-height: 1.3 }
+    footer p { margin: 0 }
+    @media screen and (min-width: 821px) {
+      .poster { margin-block: clamp(.5rem,1.4vh,1.15rem); padding-block: clamp(.85rem,2.2vh,2rem) }
+      .masthead { padding-bottom: .87rem }
+      h1 { font-size: clamp(2.5rem,min(5.6vw,8.35vh),5.75rem) }
+      .guide { font-size: clamp(.98rem,1.4vw,1.31rem); max-width: 26ch }
+      .step { gap: .38rem; padding-block: .53rem .55rem }
+      .step img { height: clamp(6.5rem,calc((100svh - 27.1rem) / 3),13.5rem); aspect-ratio: auto }
+      .step p { font-size: clamp(.94rem,1.26vw,1.15rem); line-height: 1.2 }
+      footer { padding-top: .62rem }
+    }
+    @media (max-width: 820px) {
+      .masthead { gap: .75rem; grid-template-columns: 1fr; align-items: start; }
+      .guide { max-width: 32ch; }
+      .steps { grid-template-columns: repeat(2,minmax(0,1fr)) }
+      .step:nth-child(n) { padding-inline: .7rem; border-right: 0 }
+      .step:nth-child(odd) { padding-left: 0; border-right: 1px solid var(--line) }
+      .step:nth-child(even) { padding-right: 0 }
+      .step:last-child { border-right: 0 }
+    }
+    @media (max-width: 540px) {
+      .poster { width: auto; margin: 0; padding: 1.05rem }
+      .steps { grid-template-columns: 1fr }
+      .step:nth-child(n) { padding-inline: 0; border-right: 0; padding-block: .9rem }
+      .step h2 { font-size: 1.12rem }
+      .step p { font-size: 1.08rem }
+    }
+    @page { size: A3 landscape; margin: 10mm }
+    @media print {
+      html { background: white; print-color-adjust: exact; -webkit-print-color-adjust: exact }
+      .poster { width: 100%; margin: 0; padding: 0; }
+      .masthead { grid-template-columns: minmax(0,1.8fr) minmax(15rem,.65fr) }
+      h1 { font-size: 52pt }
+      .steps { grid-template-columns: repeat(3,minmax(0,1fr)) }
+      .step:nth-child(n) { padding: .65rem .8rem; border-right: 1px solid var(--line); break-inside: avoid }
+      .step:nth-child(3n) { padding-right: 0; border-right: 0 }
+      .step:nth-child(3n+1) { padding-left: 0 }
+      .step { gap: 2mm; }
+      .step img { height: 50mm; aspect-ratio: auto; }
+      .step p { font-size: 12pt; line-height: 1.2 }
+      footer { padding-top: .65rem }
+    }
+  </style>
+</head>
+<body>
+  <main class="poster">
+    <header class="masthead">
+      <h1>Фрактальная открытка</h1>
+      <p class="guide">Возьми лист с разметкой и ножницы. Сделай открытку со ступеньками.</p>
+    </header>
+    <ol class="steps" aria-label="Девять шагов">
+      <li class="step"><h2><span class="number" aria-hidden="true">1</span> Первый сгиб</h2>
+        <a class="detail" href="risunki/1-1140.webp" aria-label="Увеличить иллюстрацию шага 1" target="_blank" rel="noopener"><img src="risunki/1-660.webp" srcset="risunki/1-660.webp 660w, risunki/1-1140.webp 1140w" sizes="(max-width: 540px) 96vw, (max-width: 820px) 46vw, 31vw" width="1140" height="494" fetchpriority="high" alt="Развёртка с выделенной средней линией и лист после сгиба."></a>
+        <p>Сложи лист по выделенной средней линии.</p></li>
+      <li class="step"><h2><span class="number" aria-hidden="true">2</span> Два надреза</h2>
+        <a class="detail" href="risunki/2-1140.webp" aria-label="Увеличить иллюстрацию шага 2" target="_blank" rel="noopener"><img src="risunki/2-660.webp" srcset="risunki/2-660.webp 660w, risunki/2-1140.webp 1140w" sizes="(max-width: 540px) 96vw, (max-width: 820px) 46vw, 31vw" width="1140" height="494" decoding="async" alt="Два коротких вертикальных отрезка. Ножницы входят в бумагу на правом отрезке."></a>
+        <p>Режь по двум выделенным линиям до пунктира.</p></li>
+      <li class="step"><h2><span class="number" aria-hidden="true">3</span> Сгиб перемычки</h2>
+        <a class="detail" href="risunki/3-1140.webp" aria-label="Увеличить иллюстрацию шага 3" target="_blank" rel="noopener"><img src="risunki/3-660.webp" srcset="risunki/3-660.webp 660w, risunki/3-1140.webp 1140w" sizes="(max-width: 540px) 96vw, (max-width: 820px) 46vw, 31vw" width="1140" height="494" decoding="async" alt="Слева перемычка между двумя прорезями. Справа она целиком поднята по горизонтальному сгибу."></a>
+        <p>Подними всю перемычку по выделенному сгибу.</p></li>
+      <li class="step"><h2><span class="number" aria-hidden="true">4</span> Первая ступенька</h2>
+        <a class="detail" href="risunki/4-1140.webp" aria-label="Увеличить иллюстрацию шага 4" target="_blank" rel="noopener"><img src="risunki/4-660.webp" srcset="risunki/4-660.webp 660w, risunki/4-1140.webp 1140w" sizes="(max-width: 540px) 96vw, (max-width: 820px) 46vw, 31vw" width="1140" height="494" loading="lazy" decoding="async" alt="На раскрытом листе одна широкая выступающая ступенька."></a>
+        <p>Выгни ступеньку и раскрой лист.</p></li>
+      <li class="step"><h2><span class="number" aria-hidden="true">5</span> Сложи лист</h2>
+        <a class="detail" href="risunki/5-1140.webp" aria-label="Увеличить иллюстрацию шага 5" target="_blank" rel="noopener"><img src="risunki/5-660.webp" srcset="risunki/5-660.webp 660w, risunki/5-1140.webp 1140w" sizes="(max-width: 540px) 96vw, (max-width: 820px) 46vw, 31vw" width="1140" height="494" loading="lazy" decoding="async" alt="Сложенный лист с широкой выемкой и двумя короткими метками над ней."></a>
+        <p>Сомкни открытку по намеченным сгибам.</p></li>
+      <li class="step"><h2><span class="number" aria-hidden="true">6</span> Две маленькие ступеньки</h2>
+        <a class="detail" href="risunki/6-1140.webp" aria-label="Увеличить иллюстрацию шага 6" target="_blank" rel="noopener"><img src="risunki/6-660.webp" srcset="risunki/6-660.webp 660w, risunki/6-1140.webp 1140w" sizes="(max-width: 540px) 96vw, (max-width: 820px) 46vw, 31vw" width="1140" height="494" loading="lazy" decoding="async" alt="Слева выделены надрезы, справа к широкой выемке добавилась узкая. Палец удерживает клапан."></a>
+        <p>Режь по меткам до пунктира и перегни оба клапана.</p></li>
+      <li class="step"><h2><span class="number" aria-hidden="true">7</span> Выгни и снова сложи</h2>
+        <a class="detail" href="risunki/7-1140.webp" aria-label="Увеличить иллюстрацию шага 7" target="_blank" rel="noopener"><img src="risunki/7-660.webp" srcset="risunki/7-660.webp 660w, risunki/7-1140.webp 1140w" sizes="(max-width: 540px) 96vw, (max-width: 820px) 46vw, 31vw" width="1140" height="494" loading="lazy" decoding="async" alt="Слева одна малая ступенька над большой, вторая перед ней. Справа открытка снова сложена."></a>
+        <p>Раскрой. Одна ступенька над большой, другая перед ней. Снова сложи.</p></li>
+      <li class="step"><h2><span class="number" aria-hidden="true">8</span> Четыре новых сгиба</h2>
+        <a class="detail" href="risunki/8-1140.webp" aria-label="Увеличить иллюстрацию шага 8" target="_blank" rel="noopener"><img src="risunki/8-660.webp" srcset="risunki/8-660.webp 660w, risunki/8-1140.webp 1140w" sizes="(max-width: 540px) 96vw, (max-width: 820px) 46vw, 31vw" width="1140" height="494" loading="lazy" decoding="async" alt="Крупный план. Пальцы удерживают один малый клапан у линии сгиба."></a>
+        <p>Разрежь по линиям и наметь сгибы на четырёх ступеньках.</p></li>
+      <li class="step"><h2><span class="number" aria-hidden="true">9</span> Готовая открытка</h2>
+        <a class="detail" href="risunki/9-1140.webp" aria-label="Увеличить иллюстрацию шага 9" target="_blank" rel="noopener"><img src="risunki/9-660.webp" srcset="risunki/9-660.webp 660w, risunki/9-1140.webp 1140w" sizes="(max-width: 540px) 96vw, (max-width: 820px) 46vw, 31vw" width="1140" height="494" loading="lazy" decoding="async" alt="Раскрытая открытка с одной большой, двумя средними и четырьмя маленькими ступеньками."></a>
+        <p>Выгни ступеньки и раскрой открытку.</p></li>
+    </ol>
+    <footer><p>По авторской инструкции</p><p>Бёрчбей</p></footer>
+  </main>
+</body>
+</html>
