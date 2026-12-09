@@ -86,7 +86,13 @@
   justify-content: space-between;
   gap: .4em;
 }
-#cc .people-experiments a {
+#cc .people-lectures-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .4em;
+}
+#cc :is(.people-experiments, .people-lectures-heading) a {
   color: #285d50;
   line-height: 1;
   white-space: nowrap;

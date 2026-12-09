@@ -293,8 +293,11 @@ function showFloor(number) {
 }
 
 function floorFromUrl() {
+  const hall = location.hash === '#floor-3/aktovyj-zal';
   const match = /^#floor-([123])$/.exec(location.hash);
-  showFloor(match ? Number(match[1]) : 1);
+  dismissPreview();
+  showFloor(hall ? 3 : match ? Number(match[1]) : 1);
+  if (hall) mapStage.querySelector('.pin[data-code="α10"]')?.click();
 }
 document.addEventListener('pointerdown', event => {
   if (!event.target.closest('.pin, .district, .location')) dismissPreview();
