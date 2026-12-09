@@ -62,17 +62,22 @@
   font: inherit;
 }
 
-#cc .people-experiments {
+#cc .people-side {
   margin-top: .45em;
   padding-top: .28em;
   border-top: 1px solid #cbd9d1;
 }
 
-#cc .people-experiments small {
+#cc .people-side small {
   display: block;
   color: #435d54;
   font-size: .73em;
   line-height: 1.2;
+}
+
+#cc .people-side p {
+  margin: 0;
+  overflow-wrap: anywhere;
 }
 
 #cc .people-experiments p {
@@ -80,8 +85,6 @@
   align-items: baseline;
   justify-content: space-between;
   gap: .4em;
-  margin: 0;
-  overflow-wrap: anywhere;
 }
 #cc .people-experiments a {
   color: #285d50;
