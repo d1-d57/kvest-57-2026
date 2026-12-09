@@ -247,20 +247,48 @@
 @media (max-width: 760px) {
   #razdatka .spread[data-sheet="strips"] + #step-details { display: none; }
 }
-@media (min-width: 1000px) {
+@media screen and (min-width: 761px) {
+  body:has(#ekran:not([hidden])) {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    height: 100dvh;
+  }
+  main:has(#ekran:not([hidden])) {
+    display: flex;
+    flex-direction: column;
+    margin-inline: 0;
+    min-height: 0;
+  }
+  #ekran {
+    flex: 1;
+    min-height: 0;
+    padding-block: clamp(.3rem, 1.4dvh, .7rem) clamp(.35rem, 1.6dvh, .8rem);
+  }
   #ekran .grid {
-    height: auto;
+    height: 100%;
     min-height: 0;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-rows: none;
-    gap: clamp(.55rem, 1.15vh, .85rem) clamp(.8rem, 2vw, 1.7rem);
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: clamp(.25rem, 1.15dvh, .85rem) clamp(.55rem, 2vw, 1.7rem);
   }
+  #ekran .tile { height: 100%; min-height: 0; }
   #ekran .tile > .drawing {
-    flex-grow: 0;
-    height: clamp(7rem, calc((100svh - var(--header-height) - 13.75rem) / 3), 15rem);
+    flex: 1 1 0;
+    height: 0;
+    min-height: 0;
+    aspect-ratio: auto;
+    margin-block: clamp(.15rem, .85dvh, .45rem);
   }
-  #ekran .tile h2 { font-size: clamp(1.05rem, 1.32vw, 1.35rem); }
-  #ekran .caption { font-size: clamp(1rem, 1.25vw, 1.25rem); }
+  #ekran .tile h2 {
+    flex: none;
+    font-size: clamp(.85rem, min(1.32vw, 2.45dvh), 1.35rem);
+  }
+  #ekran .caption {
+    flex: none;
+    font-size: clamp(.8rem, min(1.25vw, 2.35dvh), 1.25rem);
+  }
+}
+@media (min-width: 1000px) {
   #razdatka .tasks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 .print-book {
@@ -607,7 +635,7 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
       </button>
     </div>
-    <details name="station-quarter"><summary>Игры</summary><ul><li><a href="../krestiki-noliki/index.html">Крестики-нолики 9×9</a></li><li><a href="../chernaya-dyra/index.html">Чёрная дыра</a></li><li><a href="../tochki-i-kvadraty/index.html">Точки и квадраты</a></li></ul></details><details name="station-quarter"><summary>Головоломки</summary><ul><li><a href="../shikaku/index.html">Сикаку</a></li><li><a href="../akari/index.html">Акари</a></li><li><a href="../zamknutye-marshruty/index.html">Замкнутые маршруты</a></li></ul></details><details name="station-quarter"><summary>Задачки</summary><ul><li><a href="../rycari-i-lzhecy/index.html">Логические задачи</a></li><li><a href="../perepravy/index.html">Джинн и облако</a></li><li><a href="../tri-kuvshina/index.html">Три кувшина</a></li></ul></details><details name="station-quarter"><summary>Конструкции</summary><ul><li><a href="../most-leonardo/index.html">Мост Леонардо</a></li><li><a href="../giperboloid/index.html">Гиперболоид</a></li><li><a href="../vilki/index.html">Вилки и опоры</a></li></ul></details><details name="station-quarter"><summary>Разрезы</summary><ul><li><a href="../../../../moebius/index.html">Лента Мёбиуса</a></li><li><a href="../snezhinki/index.html">Снежинки</a></li><li><a href="../odin-razrez/index.html">Одним прямым разрезом</a></li><li><a href="../tangram/index.html">Танграм</a></li></ul></details><details name="station-quarter" open><summary>Сборка</summary><ul><li><a href="../miura/index.html">Складка Миуры</a></li><li><a href="index.html" aria-current="page">Фрактальная открытка</a></li><li><a href="../balansiruyushchaya-ptica/index.html">Балансирующая птица</a></li></ul></details>
+    <details name="station-quarter"><summary>Игры</summary><ul><li><a href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/krestiki-noliki/index.html">Крестики-нолики 9×9</a></li><li><a href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/chernaya-dyra/index.html">Чёрная дыра</a></li><li><a href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/tochki-i-kvadraty/index.html">Точки и квадраты</a></li></ul></details><details name="station-quarter"><summary>Головоломки</summary><ul><li><a href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/shikaku/index.html">Сикаку</a></li><li><a href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/akari/index.html">Акари</a></li><li><a href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/zamknutye-marshruty/index.html">Замкнутые маршруты</a></li></ul></details><details name="station-quarter"><summary>Задачки</summary><ul><li><a href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/rycari-i-lzhecy/index.html">Логические задачи</a></li><li><a href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/perepravy/index.html">Джинн и облако</a></li><li><a href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/tri-kuvshina/index.html">Три кувшина</a></li></ul></details><details name="station-quarter"><summary>Конструкции</summary><ul><li><a href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/most-leonardo/index.html">Мост Леонардо</a></li><li><a href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/giperboloid/index.html">Гиперболоид</a></li><li><a href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/vilki/index.html">Вилки и опоры</a></li></ul></details><details name="station-quarter"><summary>Разрезы</summary><ul><li><a href="https://d1-d57.github.io/kvest-57-2026/birchbay/moebius/index.html">Лента Мёбиуса</a></li><li><a href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/snezhinki/index.html">Снежинки</a></li><li><a href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/odin-razrez/index.html">Одним прямым разрезом</a></li><li><a href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/tangram/index.html">Танграм</a></li></ul></details><details name="station-quarter" open><summary>Сборка</summary><ul><li><a href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/miura/index.html">Складка Миуры</a></li><li><a href="index.html" aria-current="page">Фрактальная открытка</a></li><li><a href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/balansiruyushchaya-ptica/index.html">Балансирующая птица</a></li></ul></details>
   </div>
 </nav>
 <script>
