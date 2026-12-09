@@ -247,10 +247,70 @@
 @media (max-width: 760px) {
   #razdatka .spread[data-sheet="strips"] + #step-details { display: none; }
 }
+@media (min-width: 1000px) {
+  #ekran .grid {
+    height: auto;
+    min-height: 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: none;
+    gap: clamp(.55rem, 1.15vh, .85rem) clamp(.8rem, 2vw, 1.7rem);
+  }
+  #ekran .tile > .drawing {
+    flex-grow: 0;
+    height: clamp(7rem, calc((100svh - var(--header-height) - 13.75rem) / 3), 15rem);
+  }
+  #ekran .tile h2 { font-size: clamp(1.05rem, 1.32vw, 1.35rem); }
+  #ekran .caption { font-size: clamp(1rem, 1.25vw, 1.25rem); }
+  #razdatka .tasks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.print-book {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(.4rem, 1.25vw, 1rem);
+  max-width: calc((100svh - var(--header-height, 3.65rem) - 1.3rem) * 1.414 + 1rem);
+  margin-inline: auto;
+}
+.print-book::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 50%;
+  border-inline-start: 1px solid #dce1dc;
+  pointer-events: none;
+}
+main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: none; }
+.book-page {
+  display: block;
+  position: relative;
+  aspect-ratio: 210 / 297;
+  background: white;
+  box-shadow: 0 0 0 1px #dce1dc;
+}
+.book-page img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.book-page:focus-visible { outline: 2px solid var(--accent); }
+.book-page.landscape img {
+  width: 141.43%;
+  height: auto;
+  max-width: none;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+@media (max-width: 700px) {
+  .print-book { max-width: none; }
+}
+.header-row:has(.station-menu-toggle) { column-gap: .45rem; }
+.header-row > .tools { align-self: center; }
+.header-row:has(.station-menu-toggle) #handout-link .tooltip { display: none; }
+.header-row .station-menu-toggle,
+.header-row .tools .icon-button:not([aria-current]) { color: var(--muted, #4a605b); }
+.header-row .station-menu-toggle .station-menu-bars {
+  width: 18px;
+  box-shadow: 0 -6px currentColor, 0 6px currentColor;
+}
 
 #razdatka .tasks { grid-template-columns: minmax(0, 1fr); }
   </style>
-<link href="../../station-tokens.css" rel="stylesheet"/>
 <style id="station-menu-style">
 .station-menu-toggle {
   display: inline-grid;
@@ -371,59 +431,12 @@
 @media (prefers-reduced-motion: reduce) { .station-menu:popover-open { animation: none; } }
 @media print { .station-menu-toggle, .station-menu, .station-materials-link { display: none !important; } }
 </style>
-<style id="station-print-book-style">
-.print-book {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  gap: clamp(.4rem, 1.25vw, 1rem);
-  max-width: calc((100svh - var(--header-height, 3.65rem) - 1.3rem) * 1.414 + 1rem);
-  margin-inline: auto;
-}
-.print-book::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 50%;
-  border-inline-start: 1px solid #dce1dc;
-  pointer-events: none;
-}
-main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: none; }
-.book-page {
-  display: block;
-  position: relative;
-  aspect-ratio: 210 / 297;
-  background: white;
-  box-shadow: 0 0 0 1px #dce1dc;
-}
-.book-page img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.book-page:focus-visible { outline: 2px solid var(--accent); }
-.book-page.landscape img {
-  width: 141.43%;
-  height: auto;
-  max-width: none;
-  inset: 50% auto auto 50%;
-  transform: translate(-50%, -50%) rotate(90deg);
-}
-@media (max-width: 700px) {
-  .print-book { max-width: none; }
-}
-.header-row:has(.station-menu-toggle) { column-gap: .45rem; }
-.header-row > .tools { align-self: center; }
-.header-row:has(.station-menu-toggle) #handout-link .tooltip { display: none; }
-.header-row .station-menu-toggle,
-.header-row .tools .icon-button:not([aria-current]) { color: var(--muted, #4a605b); }
-.header-row .station-menu-toggle .station-menu-bars {
-  width: 18px;
-  box-shadow: 0 -6px currentColor, 0 6px currentColor;
-}
-</style>
-<link href="../../../../station-viewport.css?v=4526b300b27e" rel="stylesheet"/>
 </head>
 <body>
   <header class="masthead">
     <div class="shell header-row">
       <h1><a id="home" href="./">Фрактальная открытка</a></h1><p class="task-line">Сделай открытку со ступеньками</p>
+
       <nav class="tools" aria-label="Виды станции">
         <a id="handout-link" class="icon-button" href="#razdatka" aria-label="Раздатка" aria-controls="razdatka">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.8C9.6 4.2 6.1 3.9 3.4 4.7v13.8c2.8-.8 6.3-.5 8.6 1.1 2.3-1.6 5.8-1.9 8.6-1.1V4.7c-2.7-.8-6.2-.5-8.6 1.1Zm0 0v13.7"/></svg>
@@ -431,48 +444,88 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
         </a>
 
       </nav>
-      <button aria-label="Список станций" class="station-menu-toggle" popovertarget="station-menu" type="button"><span aria-hidden="true" class="station-menu-bars"></span></button>
+      <button type="button" class="station-menu-toggle" popovertarget="station-menu" aria-label="Список станций"><span class="station-menu-bars" aria-hidden="true"></span></button>
     </div>
   </header>
   <main class="shell">
     <section class="panel" id="ekran" aria-label="Обзор">
       <div class="grid"><article class="glance">
       <div class="tile">
-        <h2><span class="num">1</span>Сделай два надреза</h2>
-        <img class="drawing" src="step-1.svg" alt="Плоский лист и тот же лист после сгиба. Два надреза начинаются на ближнем ребре и доходят до короткого пунктира.">
+        <h2><span class="num">1</span>Первый сгиб</h2>
+        <img class="drawing" src="step-1.webp" alt="Развёртка с выделенной средней линией и тот же лист после сгиба.">
         
-        <p class="prompt caption">Сложи лист и режь от сгиба до пунктира через два слоя.</p>
+        <p class="prompt caption">Сложи лист по средней линии</p>
       </div>
     </article>
 <article class="glance">
       <div class="tile">
-        <h2><span class="num">2</span>Большая ступенька</h2>
-        <img class="drawing" src="step-2.svg" alt="Перегиб по короткому пунктиру, нажим на участок длинного сгиба и первая раскрытая ступенька.">
+        <h2><span class="num">2</span>Два надреза</h2>
+        <img class="drawing" src="step-2.webp" alt="Две отмеченные линии от сгиба до пунктира. Ножницы входят в бумагу справа.">
         
-        <p class="prompt caption">Выверни полоску между надрезами внутрь.</p>
+        <p class="prompt caption">Режь по меткам до пунктира</p>
       </div>
     </article>
 <article class="glance">
       <div class="tile">
-        <h2><span class="num">3</span>Надрежь бумагу</h2>
-        <img class="drawing" src="step-3.svg" alt="Сложенная открытка. Стрелки показывают два надреза по линиям 2 до пунктира.">
+        <h2><span class="num">3</span>Сгиб перемычки</h2>
+        <img class="drawing" src="step-3.webp" alt="Слева две прорези до поперечной линии. Справа вся перемычка поднята, разметка находится на ней.">
         
-        <p class="prompt caption">Режь через четыре слоя до пунктира.</p>
+        <p class="prompt caption">Подними всю перемычку по метке</p>
       </div>
     </article>
 <article class="glance">
       <div class="tile">
-        <h2><span class="num">4</span>Раскрой открытку</h2>
-        <img class="drawing" src="step-4.svg" alt="Слева показано, куда нажать между короткими надрезами и как развести створки. Справа готовая открытка: одна большая ступенька, одна маленькая над ней и одна перед ней.">
+        <h2><span class="num">4</span>Первая ступенька</h2>
+        <img class="drawing" src="step-4.webp" alt="На раскрытом листе одна широкая ступенька.">
         
-        <p class="prompt caption">Нажми на сгибы и посчитай маленькие ступеньки.</p>
+        <p class="prompt caption">Выгни ступеньку и раскрой лист</p>
+      </div>
+    </article>
+<article class="glance">
+      <div class="tile">
+        <h2><span class="num">5</span>Снова сложи лист</h2>
+        <img class="drawing" src="step-5.webp" alt="Сложенная открытка с широкой выемкой и двумя метками внутри.">
+        
+        <p class="prompt caption">Совмести створки по сгибам</p>
+      </div>
+    </article>
+<article class="glance">
+      <div class="tile">
+        <h2><span class="num">6</span>Две маленькие ступеньки</h2>
+        <img class="drawing" src="step-6.webp" alt="Слева отмечены два новых разреза. Справа широкий проём продолжен вверх, палец держит клапан.">
+        
+        <p class="prompt caption">Режь до пунктира и перегни клапаны</p>
+      </div>
+    </article>
+<article class="glance">
+      <div class="tile">
+        <h2><span class="num">7</span>Выгни и снова сложи</h2>
+        <img class="drawing" src="step-7.webp" alt="Слева раскрытая открытка с двумя малыми ступеньками. Справа та же открытка снова сложена.">
+        
+        <p class="prompt caption">Одна ступенька сверху, другая спереди</p>
+      </div>
+    </article>
+<article class="glance">
+      <div class="tile">
+        <h2><span class="num">8</span>Четыре новых сгиба</h2>
+        <img class="drawing" src="step-8.webp" alt="Пальцы держат один малый клапан у короткого пунктира.">
+        
+        <p class="prompt caption">Повтори надрезы и наметь сгибы</p>
+      </div>
+    </article>
+<article class="glance">
+      <div class="tile">
+        <h2><span class="num">9</span>Готовая открытка</h2>
+        <img class="drawing" src="step-9.webp" alt="Раскрытая открытка с одной большой, двумя средними и четырьмя малыми ступеньками.">
+        
+        <p class="prompt caption">Выверни ступеньки и раскрой лист</p>
       </div>
     </article></div>
     </section>
     <section class="panel" id="razdatka" aria-label="Раздатка">
-      <div class="print-book"><a class="book-page" href="instruction-a4.pdf" aria-label="Открыть PDF: Инструкция А4"><img src="book-instruction-a4-1.png" alt=""></a>
-<a class="book-page" href="vykroyka-a4-100.pdf" aria-label="Открыть PDF: Выкройка А4"><img src="book-vykroyka-a4-100-1.png" alt=""></a></div>
-      <div class="spread" hidden></div>
+      <div class="print-book"><a class="book-page" href="instruction-a4.pdf#page=1" aria-label="Открыть PDF: Инструкция А4 · 1/2"><img src="book-instruction-a4-1.png" alt=""></a>
+<a class="book-page" href="instruction-a4.pdf#page=2" aria-label="Открыть PDF: Инструкция А4 · 2/2"><img src="book-instruction-a4-2.png" alt=""></a></div>
+
     </section>
   </main>
   <script>
@@ -486,17 +539,19 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
       const mobile = matchMedia('(max-width: 760px)');
       let touchStart;
       function chooseSheet(sheet, resetScroll = false) {
+        if (!spread) return;
         spread.dataset.sheet = sheet;
         sheetButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.sheet === sheet)));
         if (resetScroll) window.scrollTo({top:0,left:0});
       }
       sheetButtons.forEach(button => button.addEventListener('click', () => chooseSheet(button.dataset.sheet, true)));
-      spread.addEventListener('touchstart', event => {
+      spread?.addEventListener('touchstart', event => {
+        return;
         touchStart = mobile.matches && event.touches.length === 1 && (window.visualViewport?.scale ?? 1) < 1.05
           ? event.touches[0] : null;
       }, {passive:true});
-      spread.addEventListener('touchcancel', () => { touchStart = null; });
-      spread.addEventListener('touchend', event => {
+      spread?.addEventListener('touchcancel', () => { touchStart = null; });
+      spread?.addEventListener('touchend', event => {
         const start = touchStart;
         touchStart = null;
         if (!start || event.touches.length || event.changedTouches.length !== 1) return;
@@ -509,7 +564,7 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
       chooseSheet('tasks');
       function update(scroll) {
         const hash = location.hash;
-        const isStep = /^#shag-[1-4]$/.test(hash);
+        const isStep = /^#shag-[1-9]$/.test(hash);
         const showHandout = isStep || hash === '#razdatka' || hash === '#instrukciya';
         overview.hidden = showHandout;
         handout.hidden = !showHandout;
@@ -542,6 +597,7 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
       update(false);
     })();
   </script>
+
 <!-- station-menu:start -->
 <nav id="station-menu" class="station-menu" popover aria-label="Оглавление">
   <div class="station-menu-panel">
@@ -551,7 +607,7 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
       </button>
     </div>
-    <details name="station-quarter"><summary>Головоломки</summary><ul><li><a href="../shikaku/index.html">Сикаку</a></li><li><a href="../akari/index.html">Акари</a></li><li><a href="../zamknutye-marshruty/index.html">Замкнутые маршруты</a></li></ul></details><details name="station-quarter"><summary>Игры</summary><ul><li><a href="../krestiki-noliki/index.html">Крестики-нолики 9×9</a></li><li><a href="../chernaya-dyra/index.html">Чёрная дыра</a></li><li><a href="../tochki-i-kvadraty/index.html">Точки и квадраты</a></li></ul></details><details name="station-quarter"><summary>Задачки</summary><ul><li><a href="../perepravy/index.html">Джинн и облако</a></li></ul></details><details name="station-quarter"><summary>Конструкции</summary><ul><li><a href="../most-leonardo/index.html">Мост Леонардо</a></li><li><a href="../giperboloid/index.html">Гиперболоид</a></li><li><a href="../vilki/index.html">Вилки и опоры</a></li></ul></details><details name="station-quarter"><summary>Разрезы</summary><ul><li><a href="../../../../moebius/index.html">Лента Мёбиуса</a></li><li><a href="../snezhinki/index.html">Снежинки</a></li><li><a href="../odin-razrez/index.html">Один прямой разрез</a></li></ul></details><details name="station-quarter" open><summary>Сборка</summary><ul><li><a href="../miura/index.html">Миура</a></li><li><a href="index.html" aria-current="page">Фрактальная открытка</a></li><li><a href="../balansiruyushchaya-ptica/index.html">Балансирующая птица</a></li></ul></details>
+    <details name="station-quarter"><summary>Игры</summary><ul><li><a href="../krestiki-noliki/index.html">Крестики-нолики 9×9</a></li><li><a href="../chernaya-dyra/index.html">Чёрная дыра</a></li><li><a href="../tochki-i-kvadraty/index.html">Точки и квадраты</a></li></ul></details><details name="station-quarter"><summary>Головоломки</summary><ul><li><a href="../shikaku/index.html">Сикаку</a></li><li><a href="../akari/index.html">Акари</a></li><li><a href="../zamknutye-marshruty/index.html">Замкнутые маршруты</a></li></ul></details><details name="station-quarter"><summary>Задачки</summary><ul><li><a href="../rycari-i-lzhecy/index.html">Логические задачи</a></li><li><a href="../perepravy/index.html">Джинн и облако</a></li><li><a href="../tri-kuvshina/index.html">Три кувшина</a></li></ul></details><details name="station-quarter"><summary>Конструкции</summary><ul><li><a href="../most-leonardo/index.html">Мост Леонардо</a></li><li><a href="../giperboloid/index.html">Гиперболоид</a></li><li><a href="../vilki/index.html">Вилки и опоры</a></li></ul></details><details name="station-quarter"><summary>Разрезы</summary><ul><li><a href="../../../../moebius/index.html">Лента Мёбиуса</a></li><li><a href="../snezhinki/index.html">Снежинки</a></li><li><a href="../odin-razrez/index.html">Одним прямым разрезом</a></li><li><a href="../tangram/index.html">Танграм</a></li></ul></details><details name="station-quarter" open><summary>Сборка</summary><ul><li><a href="../miura/index.html">Складка Миуры</a></li><li><a href="index.html" aria-current="page">Фрактальная открытка</a></li><li><a href="../balansiruyushchaya-ptica/index.html">Балансирующая птица</a></li></ul></details>
   </div>
 </nav>
 <script>
@@ -585,9 +641,5 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
 })();
 </script>
 <!-- station-menu:end -->
-<template data-address="Тайная лестница · III этаж" data-card="fraktalnaya-otkrytka" data-intro="Из [заготовки](https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/fraktalnaya-otkrytka/vykroyka-a4-100.pdf) дети складывают и надрезают бумагу по [рисункам на доске](#ekran). Для печати они раскрывают открытку перед ведущим и показывают, какие ступеньки получились." data-title="Фрактальная открытка" id="station-standalone"><button aria-label="Оглавление" class="atlas-catalog-toggle" popovertarget="station-catalog" title="Оглавление" type="button">
-<svg aria-hidden="true" viewbox="0 0 24 24"><path d="M8 5h12M8 12h12M8 19h12M4 5h.02M4 12h.02M4 19h.02"></path></svg>
-</button><nav aria-label="Оглавление" id="station-catalog" popover=""><section class="catalog-group"><h3>Игры</h3><ul><li><a data-card="krestiki-noliki" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/krestiki-noliki/index.html" target="_top">Крестики-нолики 9×9</a></li><li><a data-card="chernaya-dyra" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/chernaya-dyra/index.html" target="_top">Чёрная дыра</a></li><li><a data-card="tochki-i-kvadraty" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/tochki-i-kvadraty/index.html" target="_top">Точки и квадраты</a></li></ul></section><section class="catalog-group"><h3>Головоломки</h3><ul><li><a data-card="shikaku" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/shikaku/index.html" target="_top">Сикаку</a></li><li><a data-card="akari" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/akari/index.html" target="_top">Акари</a></li><li><a data-card="zamknutye-marshruty" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/zamknutye-marshruty/index.html" target="_top">Замкнутые маршруты</a></li></ul></section><section class="catalog-group"><h3>Задачки</h3><ul><li><a data-card="rycari-i-lzhecy" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/rycari-i-lzhecy/index.html" target="_top">Логические задачи</a></li><li><a data-card="perepravy" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/perepravy/index.html" target="_top">Джинн и облако</a></li><li><a data-card="tri-kuvshina" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/tri-kuvshina/index.html" target="_top">Три кувшина</a></li></ul></section><section class="catalog-group"><h3>Конструкции</h3><ul><li><a data-card="most-leonardo" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/most-leonardo/index.html" target="_top">Мост Леонардо</a></li><li><a data-card="giperboloid" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/giperboloid/index.html" target="_top">Гиперболоид</a></li><li><a data-card="vilki" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/vilki/index.html" target="_top">Вилки и опоры</a></li></ul></section><section class="catalog-group"><h3>Разрезы</h3><ul><li><a data-card="moebius" href="https://d1-d57.github.io/kvest-57-2026/birchbay/moebius/index.html" target="_top">Лента Мёбиуса</a></li><li><a data-card="snezhinki" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/snezhinki/index.html" target="_top">Снежинки</a></li><li><a data-card="odin-razrez" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/odin-razrez/index.html" target="_top">Одним прямым разрезом</a></li><li><a data-card="tangram" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/tangram/index.html" target="_top">Танграм</a></li></ul></section><section class="catalog-group"><h3>Сборка</h3><ul><li><a data-card="miura" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/miura/index.html" target="_top">Складка Миуры</a></li><li><a data-card="fraktalnaya-otkrytka" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/fraktalnaya-otkrytka/index.html" target="_top">Фрактальная открытка</a></li><li><a data-card="balansiruyushchaya-ptica" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/balansiruyushchaya-ptica/index.html" target="_top">Балансирующая птица</a></li></ul></section></nav></template>
-<script defer="" src="../../../../station-card.js?v=9f44c61c945f"></script>
 </body>
 </html>
