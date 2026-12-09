@@ -430,3 +430,24 @@ h1 { margin: 0; font-size: clamp(1.7rem, 3.2vw, 2.4rem); font-weight: 600; line-
   :root[data-stations-embed] #locations .atlas-landmarks .location { min-height:35px; font-size:.78rem }
 }
 #station-catalog .catalog-group:nth-child(-n+2) h3 { border-top:0 }
+
+    .map-stage { container-type:inline-size; }
+    .map-stage .pin {
+      font-size:min(1.42rem, 3.05cqi);
+      min-width:min(28px, 5.2cqi);
+      min-height:min(28px, 5.2cqi);
+      padding:0 .24cqi;
+    }
+    .atlas[data-active-floor="2"] .pin:is([data-code="19"], [data-code="21"]) {
+      font-size:min(1.42rem, 2.75cqi);
+    }
+    @media (max-width:900px) {
+      :root:not([data-embedded]) body { display:block; height:auto; min-height:100dvh; }
+      :root:not([data-embedded]) main.page { display:block; }
+      :root:not([data-embedded]) .atlas {
+        grid-template-columns:minmax(0, 1fr);
+        grid-template-rows:auto auto;
+        align-content:start;
+      }
+      :root:not([data-embedded]) .places { overflow:visible; max-height:none; }
+    }

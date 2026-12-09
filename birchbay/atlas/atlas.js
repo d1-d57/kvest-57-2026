@@ -1,6 +1,7 @@
 if (new URLSearchParams(location.search).get('stations') === '1' && window.parent !== window) document.documentElement.dataset.stationsEmbed = '';
-const stationCardsByPoint = {"И1": "krestiki-noliki", "И2": "chernaya-dyra", "И3": "tochki-i-kvadraty", "Г1": "shikaku", "Г2": "akari", "Г3": "zamknutye-marshruty", "Л1": "rycari-i-lzhecy", "Л2": "perepravy", "Л3": "tri-kuvshina", "К1": "most-leonardo", "К2": "giperboloid", "К3": "vilki", "α16": "gorohovyj-konstruktor", "Р2": "moebius", "Р1": "snezhinki", "Р3": "odin-razrez", "Р4": "tangram", "С3": "miura", "С2": "fraktalnaya-otkrytka", "С1": "balansiruyushchaya-ptica"};
+const stationCardsByPoint = {"И1": "krestiki-noliki", "И2": "chernaya-dyra", "И3": "tochki-i-kvadraty", "Г1": "shikaku", "Г2": "akari", "Г3": "zamknutye-marshruty", "Л1": "rycari-i-lzhecy", "Л2": "perepravy", "Л3": "tri-kuvshina", "К1": "most-leonardo", "К2": "giperboloid", "К3": "vilki", "Р2": "moebius", "Р1": "snezhinki", "Р3": "odin-razrez", "Р4": "tangram", "С3": "miura", "С2": "fraktalnaya-otkrytka", "С1": "balansiruyushchaya-ptica"};
 'use strict';
+
 
 const assetVersion = new URL(document.currentScript.src).search;
 const mapStage = document.getElementById('map-stage');
@@ -10,7 +11,7 @@ const atlasLayout = document.querySelector('.atlas');
 const mapFrame = document.querySelector('.map-frame');
 const placesPanel = document.querySelector('.places');
 const desktopFit = window.matchMedia('(min-width: 901px)');
-const stackedLayout = window.matchMedia('(max-width: 760px)');
+const stackedLayout = window.matchMedia('(max-width: 900px)');
 const floorLinks = [...document.querySelectorAll('[data-floor]')];
 const floorNames = {1: 'I этаж', 2: 'II этаж', 3: 'III этаж'};
 const svgNamespace = 'http://www.w3.org/2000/svg';
@@ -115,7 +116,7 @@ function drawDistricts(data) {
   const clip = document.createElementNS(svgNamespace, 'clipPath');
   clip.id = 'atlas-school-clip';
   const outline = document.createElementNS(svgNamespace, 'polygon');
-  outline.setAttribute('points', festivalSchool.outline);
+  outline.setAttribute('points', data.outline);
   clip.append(outline);
   overlay.append(clip);
   const clipped = document.createElementNS(svgNamespace, 'g');
@@ -165,6 +166,8 @@ function drawLocation(place, anchor, list, groupName) {
   const mark = station || mapLabel;
   const marker = addText(mapStage, 'button', mark, 'pin');
   marker.dataset.code = code;
+  const card = stationCardsByPoint[station];
+  if (card) marker.dataset.card = card;
   marker.style.setProperty('--x', anchor.x + '%');
   marker.style.setProperty('--y', anchor.y + '%');
   marker.type = 'button';
@@ -178,6 +181,7 @@ function drawLocation(place, anchor, list, groupName) {
   const row = addText(list, 'li', '');
   const button = addText(row, 'button', '', 'location');
   button.type = 'button';
+  if (card) button.dataset.card = card;
   button.setAttribute('aria-pressed', 'false');
   button.setAttribute('aria-label', displayName + ' · ' + fullDetail);
   const label = addText(button, 'span', '', 'location-name');
@@ -219,6 +223,12 @@ function fitMap() {
   if (!floor) return;
   if (document.documentElement.hasAttribute('data-stations-embed')) return fitEmbeddedStationAtlas();
   const {width, height} = festivalAtlas[floor];
+  if (stackedLayout.matches) {
+    resetListSize();
+    mapStage.style.setProperty('--map-max-width', '100%');
+    if (previewTarget) positionPreview(previewTarget);
+    return;
+  }
   if (desktopFit.matches) {
     fitList();
     mapStage.style.setProperty('--map-max-width', mapFrame.clientHeight * width / height + 'px');
@@ -265,7 +275,7 @@ function showFloor(number) {
   mapStage.append(map);
   drawDistricts(data);
 
-  for (const group of [...data.groups, festivalPendingPlaces]) {
+  for (const group of data.groups) {
     const section = addText(locations, 'section', '', 'location-group');
     if (group.secondary) {
       section.classList.add('atlas-landmarks');
@@ -379,7 +389,7 @@ if (document.documentElement.hasAttribute('data-stations-embed')) {
     const room = event.target.closest('.location');
     const code = pin?.textContent || room?.querySelector('.station-code')?.textContent;
     const unplacedLink = room?.matches('a[data-card]') ? room : null;
-    const card = menuLink?.dataset.card || unplacedLink?.dataset.card || stationCardsByPoint[code];
+    const card = menuLink?.dataset.card || room?.dataset.card || pin?.dataset.card;
     if (unplacedLink) event.preventDefault();
     if (menuLink) {
       event.preventDefault();
@@ -413,8 +423,7 @@ if (window.parent === window) {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.defaultPrevented) return;
     const pin = event.target.closest('.pin');
     const room = event.target.closest('button.location');
-    const code = pin?.textContent || room?.querySelector('.station-code')?.textContent;
-    const card = stationCardsByPoint[code];
+    const card = pin?.dataset.card || room?.dataset.card;
     if (card) location.assign('../../birchbay-illustrated/#' + card);
   });
 }
