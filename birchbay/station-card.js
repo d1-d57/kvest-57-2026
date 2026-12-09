@@ -6,7 +6,7 @@
     const style = doc.createElement('style');
     style.textContent = `
       .numervil-reader-tools { margin-inline-start:auto; display:flex; align-items:center; gap:2px; }
-      .numervil-reader-tools [hidden] { display:none !important; }
+      .numervil-reader-tools [hidden], #station-menu[hidden] { display:none !important; }
       .numervil-reader-tools button { flex:none; }
       .numervil-reader-tools svg { width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; }
       .numervil-reader-tools .atlas-catalog-toggle { display:grid; place-items:center; }
@@ -24,7 +24,11 @@
       #station-teacher-info { margin:auto; box-sizing:border-box; width:min(560px,calc(100% - 2rem));
         padding:1.35rem; border:1px solid #b2c4b8; border-radius:8px; background:#fcfcf5f5; color:#202b2a;
         font:1.13rem/1.5 system-ui,sans-serif; }
-      #station-teacher-info h2 { margin:0; font-size:1.2em; }
+      #station-teacher-info h2 { margin:0 40px 0 0; font-size:1.2em; }
+      #station-teacher-info .station-info-close { position:absolute; inset:6px 6px auto auto;
+        width:38px; height:38px; border:0; border-radius:4px; background:transparent;
+        color:inherit; font:1.3rem/1 system-ui,sans-serif; cursor:pointer; }
+      #station-teacher-info .station-info-close:hover { background:#17342b12; }
       #station-teacher-info h2:focus { outline:none; }
       #station-teacher-info p { margin:.6em 0 0; }
       #station-teacher-info::backdrop { background:#17342b55; }
@@ -46,7 +50,13 @@
     heading.textContent = options.title;
     heading.tabIndex = -1;
     heading.setAttribute('autofocus', '');
-    intro.append(heading);
+    const introClose = doc.createElement('button');
+    introClose.type = 'button';
+    introClose.className = 'station-info-close';
+    introClose.setAttribute('aria-label', 'Закрыть сведения');
+    introClose.textContent = '×';
+    introClose.addEventListener('click', () => intro.close());
+    intro.append(heading, introClose);
     if (options.address) {
       const address = doc.createElement('small');
       address.textContent = options.address;
@@ -113,8 +123,14 @@
       }
     });
     toolbar.querySelector('.station-menu-toggle')?.style.setProperty('display', 'none');
-    doc.querySelector('#station-menu:popover-open')?.hidePopover();
-    controls.append(menu);
+    const originalMenu = doc.getElementById('station-menu');
+    const supportsPopover = typeof catalog.showPopover === 'function';
+    if (supportsPopover) {
+      originalMenu?.hidePopover();
+      controls.append(menu);
+    } else if (originalMenu) {
+      originalMenu.hidden = true;
+    }
     let close;
     if (options.close) {
       close = doc.importNode(options.close, true);
@@ -124,7 +140,7 @@
       controls.append(close);
     }
     toolbar.append(controls);
-    if (options.startInCatalog) {
+    if (options.startInCatalog && supportsPopover) {
       catalog.showPopover();
     } else if (options.intro && ['', '#ekran'].includes(doc.defaultView.location.hash)) {
       showInfo();

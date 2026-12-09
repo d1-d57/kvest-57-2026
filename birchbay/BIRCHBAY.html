@@ -1116,6 +1116,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
  #cc #festival-stations .venue-guide {gap:22px}
  #cc #festival-stations .venue-column {gap:22px}
  #cc #festival-stations .school-place li {padding:.32em 0}
+ #cc #festival-stations {scroll-margin-block-start:8rem}
  #cc #festival-stations .school-place {scroll-margin-top:8em}
  #cc .catalog-key {gap:.4em 1em}
  #cc .catalog-key .catalog-note {margin-left:0;width:100%}
@@ -1208,6 +1209,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   box-sizing:border-box;position:fixed;inset:auto;margin:0;
   padding:12px;overflow:hidden;border:1px solid var(--festival-rule);border-radius:8px;
   background:var(--festival-panel);color:var(--festival-ink);box-shadow:0 8px 30px rgb(0 0 0/.42);
+}
+@supports not selector(:popover-open) {
+  #cc [popover] {display:none}
 }
 #cc .zone-card:popover-open {
   display:grid;grid-template-columns:minmax(0,1fr) 32px;gap:4px;align-items:start;
@@ -1718,13 +1722,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   const pages = [...presentation.querySelectorAll('.festival-panel')];
   const slideHeader = presentation.querySelector('.festival-header');
   const desktopSlides = window.matchMedia('(min-width: 901px), (min-width: 741px) and (orientation: landscape) and (hover: hover) and (pointer: fine)');
+  const supportsPopover = typeof HTMLElement.prototype.showPopover === 'function';
+  // Older Chromium returns unscaled bounds for elements with CSS zoom.
+  const zoomProbe = document.createElement('div');
+  zoomProbe.style.cssText = 'position:fixed;visibility:hidden;width:20px;zoom:.5';
+  document.body.append(zoomProbe);
+  const measuresZoom = zoomProbe.getBoundingClientRect().width === 10;
+  zoomProbe.remove();
   let fitRequest = 0;
 
   function fitSlide() {
-    if (presentation.hidden) return;
+    if (!measuresZoom || presentation.hidden) return;
     const page = pages.find(item => !item.hidden);
     if (!page || page.id === 'guide') return;
-    if (mobileNavigation.matches || !desktopSlides.matches || (page.id === 'format' && window.matchMedia('(max-width:960px) and (max-height:500px)').matches)) {
+    if (page.id === 'festival-stations' || mobileNavigation.matches || !desktopSlides.matches || (page.id === 'format' && window.matchMedia('(max-width:960px) and (max-height:500px)').matches)) {
       delete page.dataset.fit;
       for (const name of ['zoom', 'width', 'min-height']) page.style.removeProperty(name);
       return;
@@ -1861,7 +1872,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       if (card === hoverExample) card.hidePopover();
     }, 220);
   }
-  for (const button of document.querySelectorAll('.mechanic-trigger')) {
+  const previewButtons = supportsPopover ? document.querySelectorAll('.mechanic-trigger') : [];
+  for (const button of previewButtons) {
     const card = document.getElementById(button.getAttribute('popovertarget'));
     button.addEventListener('pointerenter', event => {
       if (event.pointerType !== 'mouse') return;
@@ -1950,7 +1962,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   }
   zoneList.addEventListener('click', event => {
     const button = event.target.closest('.zone-trigger');
-    if (!button) return;
+    if (!supportsPopover || !button) return;
     event.preventDefault();
     if (zoneButton === button) {
       zoneCard.hidePopover();
@@ -1993,7 +2005,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   window.addEventListener('resize',positionZoneCard);
   window.addEventListener('scroll',positionZoneCard,{passive:true});
   window.addEventListener('hashchange', () => {
-    if (zoneCard.matches(':popover-open')) zoneCard.hidePopover();
+    if (supportsPopover && zoneCard.matches(':popover-open')) zoneCard.hidePopover();
   });
 
   const manualStore = document.getElementById('manual-data');
@@ -2063,7 +2075,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
   function changeSection(event) {
     if (contents.matches(':popover-open')) return;
-    if (zoneCard.matches(':popover-open')) return;
+    if (supportsPopover && zoneCard.matches(':popover-open')) return;
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (event.target.isContentEditable || event.target.closest?.('input, textarea, select')) return;
     if (exampleCard && exampleCard !== hoverExample) return;

@@ -26,13 +26,20 @@
     }
     page.append(forward);
   }
+  const supportsPopover = typeof HTMLElement.prototype.showPopover === 'function';
+  // Older Chromium returns unscaled bounds for elements with CSS zoom.
+  const zoomProbe = document.createElement('div');
+  zoomProbe.style.cssText = 'position:fixed;visibility:hidden;width:20px;zoom:.5';
+  document.body.append(zoomProbe);
+  const measuresZoom = zoomProbe.getBoundingClientRect().width === 10;
+  zoomProbe.remove();
   let fitRequest = 0;
 
   function fitSlide() {
-    if (presentation.hidden) return;
+    if (!measuresZoom || presentation.hidden) return;
     const page = pages.find(item => !item.hidden);
     if (!page || ['guide', 'festival-atlas'].includes(page.id)) return;
-    if (mobileNavigation.matches || !desktopSlides.matches || (page.id === 'format' && window.matchMedia('(max-width:960px) and (max-height:500px)').matches)) {
+    if (page.id === 'festival-stations' || mobileNavigation.matches || !desktopSlides.matches || (page.id === 'format' && window.matchMedia('(max-width:960px) and (max-height:500px)').matches)) {
       delete page.dataset.fit;
       for (const name of ['zoom', 'width', 'min-height']) page.style.removeProperty(name);
       return;
@@ -171,7 +178,8 @@
       if (card === hoverExample) card.hidePopover();
     }, 220);
   }
-  for (const button of document.querySelectorAll('.mechanic-trigger')) {
+  const previewButtons = supportsPopover ? document.querySelectorAll('.mechanic-trigger') : [];
+  for (const button of previewButtons) {
     const card = document.getElementById(button.getAttribute('popovertarget'));
     button.addEventListener('pointerenter', event => {
       if (event.pointerType !== 'mouse') return;
@@ -260,7 +268,7 @@
   }
   zoneList.addEventListener('click', event => {
     const button = event.target.closest('.zone-trigger');
-    if (!button) return;
+    if (!supportsPopover || !button) return;
     event.preventDefault();
     if (zoneButton === button) {
       zoneCard.hidePopover();
@@ -303,7 +311,7 @@
   window.addEventListener('resize',positionZoneCard);
   window.addEventListener('scroll',positionZoneCard,{passive:true});
   window.addEventListener('hashchange', () => {
-    if (zoneCard.matches(':popover-open')) zoneCard.hidePopover();
+    if (supportsPopover && zoneCard.matches(':popover-open')) zoneCard.hidePopover();
   });
 
 
@@ -313,7 +321,7 @@
   });
 
   function changeSection(event) {
-    if (zoneCard.matches(':popover-open')) return;
+    if (supportsPopover && zoneCard.matches(':popover-open')) return;
     if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if (event.target.isContentEditable || event.target.closest?.('input, textarea, select')) return;
     if (exampleCard && exampleCard !== hoverExample) return;

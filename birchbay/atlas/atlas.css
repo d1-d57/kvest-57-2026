@@ -416,6 +416,9 @@ h1 { margin: 0; font-size: clamp(1.7rem, 3.2vw, 2.4rem); font-weight: 600; line-
   padding:.35em 0; color:#c0cbc7; min-height:27px; font-size:clamp(.73rem,1.5vh,.96rem);
 }
 :root[data-stations-embed] #locations .atlas-landmarks strong { font-weight:400 }
+@supports not selector(:popover-open) {
+  #station-catalog, :root[data-stations-embed] .atlas-catalog-toggle { display:none }
+}
 #station-catalog:popover-open { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem 1rem; padding:.72rem }
 #station-catalog h3 { margin:0; padding:.38em 0 .32em; border-top:1px solid var(--line); font-size:.81em; color:var(--secondary) }
 #station-catalog .catalog-group ul { margin:0 }
