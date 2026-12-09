@@ -200,7 +200,7 @@ function resetListSize() {
 
 function fitList() {
   resetListSize();
-  if (floor === 1) return;
+  if (floor === 1 && document.documentElement.hasAttribute('data-embedded')) return;
   const height = placesPanel.clientHeight;
   function apply(scale) {
     locations.style.zoom = String(scale);

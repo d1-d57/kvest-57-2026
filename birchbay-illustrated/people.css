@@ -45,6 +45,8 @@
   font-weight: 600;
   white-space: nowrap;
 }
+#cc .people-title .people-floor a { text-decoration: underline; }
+#cc .people-title .people-floor a:hover { color: #172f28; }
 #cc .people-team ul { list-style: none; margin: 0; padding: 0; }
 #cc .people-team li { margin: 0; overflow-wrap: anywhere; }
 #cc .people-team strong { font-weight: 700; }

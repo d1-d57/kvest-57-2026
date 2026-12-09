@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="ru">
+<html lang="ru" data-edition="illustrated">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
@@ -10,19 +10,37 @@
 <script>
     if (new URLSearchParams(location.search).get('embed') === '1') {
       document.documentElement.dataset.embedded = '';
+    } else {
+      const style = document.createElement('link');
+      style.rel = 'stylesheet';
+      style.href = '../festival.css?v=4f566aa34006';
+      document.head.append(style);
     }
   </script>
-<link href="atlas.css?v=0c5cb5dcbe39" rel="stylesheet"/>
+<link href="atlas.css?v=28474ec65ea5" rel="stylesheet"/>
 <script defer="" src="atlas-data.js?v=9a54cf6d49c4"></script>
-<script defer="" src="atlas.js?v=9a54cf6d49c4"></script>
+<script defer="" src="atlas.js?v=9a8e86f63940"></script>
 </head>
 <body>
-<header class="masthead">
-<div class="page masthead-inner">
-<a class="brand" href="../#festival-atlas">Нумервиль</a>
+<div id="cc" class="atlas-masthead">
+<header class="festival-header">
+<div class="festival-header-inner">
+<!-- editorial:brand -->
+<a class="festival-brand" href="../../birchbay-illustrated/index.html#format"><strong>Нумервиль</strong> <small>Материалы для проводящих · 13 декабря</small></a>
+<!-- /editorial:brand -->
+<nav aria-label="Разделы фестиваля" class="festival-nav">
+<a href="../../birchbay-illustrated/index.html#city">Сюжет</a>
+<a href="../../birchbay-illustrated/index.html#school">Город</a>
+<a href="../../birchbay-illustrated/index.html#festival-stations">Станции</a>
+<a href="../../birchbay-illustrated/index.html#festival-people">Люди</a>
+
+
+</nav>
+
 </div>
 </header>
-<main class="page">
+</div>
+<main class="page" aria-label="Атлас Знаменки">
 <div class="intro">
 <h1>Атлас Знаменки</h1>
 <nav aria-label="Этажи" class="floors">

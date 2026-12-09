@@ -44,18 +44,9 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
   outline-offset: 3px;
 }
 .page { max-width: 1440px; margin-inline: auto; padding-inline: clamp(16px, 3.2vw, 48px) }
-.masthead { background: var(--nav) }
-.masthead-inner {
-  min-height: 51px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 5px 16px;
-  padding-block: 9px;
-}
-.masthead a { font-size: .95rem }
-.masthead .brand { text-decoration: none; font-weight: 600; font-size: 1.06rem }
+#cc.atlas-masthead { display: block; min-height: 0 }
+:root[data-embedded] #cc.atlas-masthead { display: none }
+:root:not([data-embedded]) .intro h1 { display: none }
 .intro {
   display: flex;
   align-items: center;
@@ -76,6 +67,8 @@ h1 { margin: 0; font-size: clamp(1.7rem, 3.2vw, 2.4rem); font-weight: 600; line-
   border-radius: 5px;
   text-decoration: none;
 }
+:root:not([data-embedded]) .floors a { font-family: "City Sans", system-ui, sans-serif }
+:root:not([data-embedded]) .floors a:not([aria-current]) { color: var(--ink) }
 .floors a[aria-current] { background: #e8eee8; color: #233834; font-weight: 600 }
 .floors a:hover:not([aria-current]) { background: #293b39 }
 .atlas {
@@ -213,16 +206,12 @@ h1 { margin: 0; font-size: clamp(1.7rem, 3.2vw, 2.4rem); font-weight: 600; line-
 .location small { margin-left: .72em }
 
 @media (min-width: 761px) and (max-height: 760px) {
-  .masthead-inner { min-height: 38px; padding-block: 4px }
   .intro { padding-block: 8px }
   .location { min-height: 25px; padding-block: 2px }
   .location-group + .location-group { margin-top: 2px }
 }
 
 @media (max-width: 760px) {
-  .masthead-inner { min-height: 39px; padding-block: 5px }
-  .masthead a { font-size: .81rem }
-  .masthead .brand { font-size: .89rem }
   .intro { padding-block: 7px }
   h1 { font-size: clamp(1.23rem, 5vw, 1.55rem) }
   .floors { gap: 3px }
@@ -269,6 +258,7 @@ h1 { margin: 0; font-size: clamp(1.7rem, 3.2vw, 2.4rem); font-weight: 600; line-
     border-radius: 6px;
     background: var(--map);
   }
+  :root:not([data-embedded]) .map-frame { align-items: start; background: transparent }
   #locations {
     min-height: 100%;
     display: flex;
@@ -295,23 +285,22 @@ h1 { margin: 0; font-size: clamp(1.7rem, 3.2vw, 2.4rem); font-weight: 600; line-
   }
   .location small, .story-name { font-size: .92em }
   .pin { font-size: clamp(1.02rem, min(1.39vw, 2.16vh), 1.42rem) }
-  .atlas[data-active-floor="1"] {
+  :root[data-embedded] .atlas[data-active-floor="1"] {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr) auto;
     gap: clamp(8px, 1.4vh, 18px);
   }
-  .atlas[data-active-floor="1"] #locations {
+  :root[data-embedded] .atlas[data-active-floor="1"] #locations {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 5px clamp(20px, 2.7vw, 42px);
   }
-  .atlas[data-active-floor="1"] .location-group { margin: 0 }
+  :root[data-embedded] .atlas[data-active-floor="1"] .location-group { margin: 0 }
 }
 
 :root[data-embedded], :root[data-embedded] body { width: 100%; height: 100%; background: var(--bg) }
 :root[data-embedded] body { grid-template-rows: minmax(0, 1fr) }
 :root[data-embedded] main.page { max-width: none }
-:root[data-embedded] .masthead { display: none }
 :root[data-embedded] h1 { font-size: clamp(1.2rem, 2.45vw, 2.4rem) }
 
 :root:not([data-stations-embed]) :is(.atlas-catalog-toggle,#station-catalog) { display:none }
