@@ -47,7 +47,7 @@
   function fitSlide() {
     if (!measuresZoom || presentation.hidden) return;
     const page = pages.find(item => !item.hidden);
-    if (!page || ['guide', 'festival-atlas'].includes(page.id)) return;
+    if (!page || ['guide', 'festival-atlas', 'festival-people'].includes(page.id)) return;
     const isStations = page.id === 'festival-stations';
     if ((isStations && !desktopStationFit.matches) || mobileNavigation.matches || !desktopSlides.matches || (page.id === 'format' && window.matchMedia('(max-width:960px) and (max-height:500px)').matches)) {
       clearFit(page);
