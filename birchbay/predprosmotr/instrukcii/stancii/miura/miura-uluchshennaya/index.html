@@ -507,6 +507,92 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
   }
 }
 </style>
+<style id="improved-miura-handout">.station-examples {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+  margin-block: .75rem .45rem;
+}
+.station-examples figure {
+  display: grid;
+  grid-template-columns: minmax(0, 36%) minmax(0, 1fr);
+  align-items: center;
+  gap: .7rem;
+  margin: 0;
+  padding: .5rem .75rem;
+  border-top: 1px solid var(--accent);
+  background: var(--wash);
+}
+.station-examples img {
+  display: block;
+  width: 100%;
+  height: clamp(4.5rem, 11vw, 6.2rem);
+  object-fit: contain;
+}
+.station-examples strong { display: block; margin-bottom: .15em; color: var(--ink); }
+.station-examples p { margin: 0; font-size: .92em; line-height: 1.28; }
+@media (min-width: 1000px) and (min-height: 640px) {
+  #ekran:has(.station-examples) .grid {
+    --drawing-height: max(7.5rem, calc((var(--work-height) - 9rem) / 2 - 7rem));
+    height: auto;
+    min-height: 0;
+    grid-template-rows: repeat(2, auto);
+  }
+}
+@media (max-width: 720px) {
+  .station-examples { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+}
+#ekran .drawing { --wash: #303632; object-fit: contain; }
+#ekran .caption { font-style: normal; }
+#razdatka .book-print-note {
+  max-width: 46rem; margin: .25rem auto .5rem; padding-inline: .5rem;
+  text-align: center; font-size: .92rem; color: var(--muted);
+}
+#razdatka .print-book { grid-template-columns: minmax(0, 1fr); max-width: min(100%, 38rem); }
+#razdatka .print-book::before { display: none; }
+#razdatka .book-page { aspect-ratio: auto; }
+#razdatka .book-page img {
+  display: block; position: static; width: 100%; height: auto; transform: none;
+}
+#razdatka .book-pdf-label {
+  display: block; padding: .55rem; text-align: center; text-decoration: underline;
+}
+@media (min-width: 761px) {
+  body:has(#ekran:not([hidden])) {
+    height: auto; min-height: 100dvh;
+  }
+  #ekran { display: flex; flex-direction: column; }
+  #ekran[hidden] { display: none; }
+  #ekran .grid {
+    height: auto; flex: 1;
+    grid-template-rows: repeat(3, minmax(13rem, 1fr));
+  }
+  #ekran .tile { height: auto; }
+  #ekran .tile > .drawing { min-height: 8.75rem; }
+}
+@media (max-width: 760px) {
+  #ekran .glance:nth-child(n) .drawing { height: auto; min-height: 0; aspect-ratio: 1.5; }
+  #ekran .glance:nth-child(4) .drawing { aspect-ratio: 1.72; }
+  #ekran .glance:nth-child(5) .drawing { aspect-ratio: 1.92; }
+}
+@media (min-width: 1200px) and (min-height: 780px) {
+  #ekran .grid {
+    min-height: 0;
+    grid-template-rows: repeat(3, auto);
+    gap: .45rem clamp(.55rem, 2vw, 1.7rem);
+  }
+  #ekran .tile > .drawing {
+    flex: none;
+    height: clamp(9.8rem, 18.5dvh, 14rem);
+  }
+}
+#razdatka .print-book { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: min(100%, 64rem); }
+@media (max-width: 760px) {
+  #razdatka .print-book { grid-template-columns: minmax(0, 1fr); max-width: min(100%, 36rem); }
+}
+
+#ekran .station-legend { padding: .38rem .65rem; margin: 0 0 .45rem; border-inline-start: 2px solid #567263; background: #e6ede7; color: #23332d; }
+</style>
 </head>
 <body>
   <header class="masthead">
@@ -525,82 +611,83 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
   </header>
   <main class="shell">
     <section class="panel" id="ekran" aria-label="Обзор">
-      <div class="grid"><article class="glance">
+      <p class="station-legend"><strong>Общее правило.</strong> Сплошные сгибы должны смотреть на вас, пунктирные — от вас.</p><div class="grid"><article class="glance">
       <div class="tile">
         <h2><span class="num">1</span>Вырежьте квадрат</h2>
         <img class="drawing" src="01-kontur.webp" alt="Квадрат на серой сетке. Толстый зелёный контур, внутри зелёные сплошные и голубые пунктирные отрезки.">
-
-        <p class="prompt caption">Режьте по толстому зелёному контуру</p>
+        
+        <p class="prompt caption">Режьте по внешнему контуру квадрата</p>
       </div>
     </article>
 <article class="glance">
       <div class="tile">
         <h2><span class="num">2</span>Прогладьте 14 сгибов</h2>
         <img class="drawing" src="02-sgiby.webp" alt="Семь салатовых вертикалей и семь голубых горизонталей выделены по всей длине, поверх печатных меток.">
-
-        <p class="prompt caption">С усилием прогладьте в обе стороны семь вертикалей и семь горизонталей</p>
+        
+        <p class="prompt caption">Прогладьте семь вертикальных и семь горизонтальных сгибов в обе стороны</p>
       </div>
     </article>
 <article class="glance">
       <div class="tile">
         <h2><span class="num">3</span>Прогните четыре косых сгиба</h2>
         <img class="drawing" src="03-kosye.webp" alt="Салатовая и зелёная линии идут от левых краёв к центру. Голубая и серая идут от центра к правым краям. Рядом приподнятый лист.">
-
-        <p class="prompt caption">Прогните все четыре выделенные линии в обе стороны. Точка на рисунке показывает место захвата</p>
+        
+        <p class="prompt caption">Прогните четыре отмеченные косые линии в обе стороны</p>
       </div>
     </article>
 <article class="glance">
       <div class="tile">
         <h2><span class="num">4а</span>Начните угловую гармошку</h2>
         <img class="drawing" src="04-a.webp" alt="На схеме четыре группы сгибов. На соседнем рисунке видны расходящиеся складки и ближнее место захвата.">
-
-        <p class="prompt caption">Начните с углов. Держите лист метками к себе. Сплошные сгибы — к вам, пунктирные — от вас</p>
+        
+        <p class="prompt caption">Начните складывать гармошку от углов. Держите лист метками к себе</p>
       </div>
     </article>
 <article class="glance">
       <div class="tile">
         <h2><span class="num">4б</span>Сложите угловые гармошки</h2>
         <img class="drawing" src="04-b.webp" alt="Два вида угловых гармошек. Первый показывает схождение диагоналей, второй помогает увидеть ближний перекрытый слой.">
-
-        <p class="prompt caption">На двух ракурсах угловых гармошек проверьте, как складки заходят друг за друга</p>
+        
+        <p class="prompt caption">Сравните, как складки заходят друг за друга</p>
       </div>
     </article>
 <article class="glance">
       <div class="tile">
         <h2><span class="num">5</span>Выгните центральные углы</h2>
         <img class="drawing" src="05-ugly.webp" alt="Четыре стрелки к вершинам центрального ромба. Верхняя правая и нижняя левая отмечены оранжевым, их поднимают. Верхняя левая и нижняя правая отмечены зелёным, их выгибают вниз.">
-
-        <p class="prompt caption">Поднимите два угла, отмеченные оранжевым. Два угла, отмеченные зелёным, выгните вниз</p>
+        
+        <p class="prompt caption">Поднимите два оранжевых угла, два зелёных выгните вниз</p>
       </div>
     </article>
 <article class="glance">
       <div class="tile">
         <h2><span class="num">6а</span>Сведите голубые отрезки</h2>
         <img class="drawing" src="06-golubye.webp" alt="Голубая стрелка соединяет два состояния. Те же два ребра отмечены в обоих состояниях, часть дальнего скрывается при сгибе.">
-
-        <p class="prompt caption">Сведите рёбра, отмеченные голубым. Сверьте результат с правым рисунком</p>
+        
+        <p class="prompt caption">Сведите голубые рёбра</p>
       </div>
     </article>
 <article class="glance">
       <div class="tile">
         <h2><span class="num">6б</span>Сведите зелёные отрезки</h2>
         <img class="drawing" src="06-zelenye.webp" alt="В новом ракурсе зелёные метки стоят на двух косых рёбрах. Двусторонняя стрелка лежит между ними, одиночная стрелка ведёт к результату.">
-
-        <p class="prompt caption">Поверните модель как на левом рисунке, затем сведите рёбра, отмеченные зелёным</p>
+        
+        <p class="prompt caption">Поверните модель и сведите зелёные рёбра</p>
       </div>
     </article>
 <article class="glance">
       <div class="tile">
         <h2><span class="num">7</span>Готово</h2>
         <img class="drawing" src="07-finish.webp" alt="Готовое складывание спереди и с торца. На первом виде веер между плоскими концами, на втором видна узкая стопка слоёв.">
-
-        <p class="prompt caption">Сравните свою модель с двумя видами. С торца видны слои сложенного веера</p>
+        
+        <p class="prompt caption">Сравните готовую модель с двумя видами</p>
       </div>
-    </article></div>
+    </article></div><aside class="station-examples" aria-label="Где это встречается"><figure><img src="primenenie-panel.webp" alt="Бумажная модель и солнечная панель в космосе. Стрелка соединяет модель с панелью."><figcaption><strong>Применение к солнечной панели</strong><p>Солнечную панель можно компактно сложить для перевозки и раскрыть на месте. Иллюстрация из раздатки Полины Романовой.</p></figcaption></figure></aside>
     </section>
     <section class="panel" id="razdatka" aria-label="Раздатка">
-      <p class="book-print-note">Для печати выберите бумагу А4 и режим «Подогнать под страницу».</p>
-      <div class="print-book"><a class="book-page" href="vykroika-a4.pdf" aria-label="Скачать PDF А4: чертёж улучшенной Миуры"><img src="book-vykroika-a4-1.png" alt=""><span class="book-pdf-label">Скачать чертёж А4</span></a></div>
+      <p class="book-print-note">Раздатка и схема — отдельные PDF формата А4.</p>
+      <div class="print-book"><a class="book-page" href="instruction-a4.pdf#page=1" aria-label="Открыть PDF: Печатная инструкция · 1/2"><img src="book-instruction-a4-1.png" alt=""><span class="book-pdf-label">Скачать раздатку А4 · 2 страницы</span></a>
+<a class="book-page" href="shema-a4.pdf" aria-label="Открыть PDF: Схема А4"><img src="book-shema-a4-1.png" alt=""><span class="book-pdf-label">Скачать схему А4</span></a></div>
 
     </section>
     <footer class="station-downloads"><p>По инструкции Полины Романовой</p></footer>
