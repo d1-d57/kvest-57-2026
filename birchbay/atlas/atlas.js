@@ -333,7 +333,7 @@ function fitEmbeddedStationAtlas() {
 
 if (document.documentElement.hasAttribute('data-stations-embed')) {
   const menu = document.querySelector('#atlas-station-menu');
-  const menuToggle = document.querySelector('.atlas-catalog-toggle');
+  const menuToggle = document.querySelector('#atlas-station-menu-toggle');
   const sizeObserver = new ResizeObserver(scheduleFit);
   sizeObserver.observe(document.querySelector('main.page'));
   sizeObserver.observe(locations);
