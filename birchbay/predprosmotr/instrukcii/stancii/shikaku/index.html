@@ -419,7 +419,8 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
   transform: translate(-50%, -50%) rotate(90deg);
 }
 @media (max-width: 700px) {
-  .print-book { max-width: none; }
+  .print-book { grid-template-columns: minmax(0, 1fr); max-width: none; }
+  .print-book::before { display: none; }
 }
 .header-row:has(.station-menu-toggle) { column-gap: .45rem; }
 .header-row > .tools { align-self: center; }
