@@ -4,7 +4,15 @@
   const mapSlot = panel.querySelector('#station-atlas-slot');
   const reader = document.querySelector('#station-description');
   const readerClose = reader.querySelector('.description-close');
-  const loading = reader.querySelector('#station-loading');
+  const loading = reader.querySelector('#station-loading') || document.createElement('div');
+  if (!loading.isConnected) {
+    // A cached catalogue can be served with the current script.
+    loading.id = 'station-loading';
+    loading.hidden = true;
+    loading.innerHTML = '<strong></strong><p role="status"></p>'
+      + '<a target="_blank" rel="noopener">Открыть в отдельной вкладке</a>';
+    reader.prepend(loading);
+  }
   const loadingTitle = loading.querySelector('strong');
   const loadingStatus = loading.querySelector('[role="status"]');
   const directLink = loading.querySelector('a');
