@@ -1,6 +1,6 @@
 (() => {
   const catalogURL = new URL('../birchbay-illustrated/', document.currentScript.src);
-  const menuStyleURL = new URL('station-menu.css?v=1ee91f30e13f', document.currentScript.src);
+  const menuStyleURL = new URL('station-menu.css?v=b3d491da6911', document.currentScript.src);
   function fillStationCatalog(catalog, panel, selected) {
     const doc = catalog.ownerDocument;
     function linkFrom(source) {

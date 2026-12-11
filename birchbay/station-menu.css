@@ -79,6 +79,8 @@
   gap: .8rem 1.4rem;
 }
 .station-menu .catalog-group { min-width: 0; container-type: inline-size; }
+/* The Assembly quarter stays opposite Cuts even when a nested list opens. */
+.station-menu > .catalog-group:nth-child(6) { grid-column: 2; grid-row: 3; }
 .station-menu .catalog-group h3 {
   margin: 0;
   padding: .4em .6em;
