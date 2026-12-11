@@ -443,3 +443,11 @@ h1 { margin: 0; font-size: clamp(1.7rem, 3.2vw, 2.4rem); font-weight: 600; line-
       }
       :root:not([data-embedded]) .places { overflow:visible; max-height:none; }
     }
+
+:root[data-stations-embed] #atlas-station-menu-toggle { display:none }
+#atlas-station-menu { background:var(--bg); color:var(--ink); border:1px solid var(--line) }
+#atlas-station-menu :is(h3, a, summary) { color:inherit }
+#atlas-station-menu :is(a, summary):hover {
+  background:color-mix(in srgb,var(--ink) 12%,var(--bg));
+}
+#atlas-station-menu-toggle { color:var(--ink) }

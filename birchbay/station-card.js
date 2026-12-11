@@ -233,7 +233,7 @@
   const rootTrigger = document.querySelector('#festival-station-menu-toggle');
   const rootPanel = document.querySelector('#festival-stations');
   if (rootMenu && rootTrigger && rootPanel) {
-    document.body.append(rootMenu);
+    rootPanel.closest("#cc").append(rootMenu);
     fillStationCatalog(rootMenu, rootPanel, location.hash.slice(1));
     bindStationMenu(rootTrigger, rootMenu);
     rootMenu.addEventListener('click', event => {

@@ -134,3 +134,23 @@ body:has(#station-description[aria-busy="true"]) .station-card-ref { cursor:prog
 #station-loading[hidden] { display: none; }
 #station-loading strong { font-size: 1.25rem; }
 #station-loading a { color: #235c53; }
+
+/* The outer station directory owns the menu, including when the atlas is embedded. */
+#cc #festival-stations .station-directory { position:relative }
+#cc #festival-station-menu-toggle {
+  position:absolute; inset-block-start:4px; inset-inline-end:4px; z-index:2;
+  color:var(--festival-ink); background:var(--festival-panel);
+}
+#cc #festival-station-menu {
+  background:var(--festival-panel); color:var(--festival-ink);
+  border:1px solid var(--festival-rule);
+}
+#cc #festival-station-menu :is(h3, a, summary) { color:inherit }
+#cc #festival-station-menu :is(a, summary) { white-space:normal; overflow-wrap:anywhere }
+#cc #festival-station-menu :is(a, summary):hover,
+#cc #festival-station-menu-toggle:hover {
+  background:color-mix(in srgb,var(--festival-ink) 12%,var(--festival-panel));
+}
+@media (max-width:740px), (max-width:960px) and (pointer:coarse) {
+  #cc #festival-stations .station-rule { padding-inline-end:3.25rem }
+}
