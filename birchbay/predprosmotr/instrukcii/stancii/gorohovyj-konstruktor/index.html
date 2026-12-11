@@ -243,6 +243,7 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
 .book-page.landscape { aspect-ratio: 297 / 210; }
 .print-book:has(> .book-page:only-child) {
   grid-template-columns: minmax(0, 1fr);
+  max-width: calc((100svh - var(--header-height, 3.65rem) - 1.5rem - 1px) * (210 / 297));
 }
 .print-book:has(> .book-page.landscape:only-child) {
   max-width: calc((100svh - var(--header-height, 3.65rem) - 1.3rem) * 1.414);
