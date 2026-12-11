@@ -1,4 +1,4 @@
-"""Собрать две версии Нумервиля из общего текста и основной страницы."""
+"""Собрать две версии Аксиомы из общего текста и основной страницы."""
 
 import argparse
 from hashlib import sha256
@@ -37,13 +37,13 @@ def edition_link(*, illustrated=False):
 ART = "../numervil/posters/art/"
 MEDIA = "../birchbay/media/"
 GALLERIES = {
-    "story": ("Персонажи и виды Нумервиля", [
+    "story": ("Персонажи и виды Аксиомы", [
         ("../numervil/assets/01-screen-12d7550628.webp", (900, 1200), "Дед Мороз на Ниле"),
-        (ART + "quay.webp", (1491, 1055), "Причал Нумервиля"),
+        (ART + "quay.webp", (1491, 1055), "Причал Аксиомы"),
         ("../numervil/assets/10-screen-e2a75d06dc.webp", (1200, 676), "Тот со списком подарков"),
         (ART + "caravan.webp", (1491, 1055), "Караван-сарай"),
     ]),
-    "logistics": ("Кварталы Нумервиля", [
+    "logistics": ("Кварталы Аксиомы", [
         (ART + "port.webp", (1491, 1055), "Портовый квартал"),
         (ART + "fair.webp", (1491, 1055), "Ярмарка"),
         (ART + "workshops.webp", (1491, 1055), "Мастерские во Дворце"),

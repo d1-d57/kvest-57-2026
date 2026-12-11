@@ -3,7 +3,7 @@
 Public page of the New Year math quest game. The page is not edited here: the kitchen builds it.
 Source: private repo `matigra-57-26-27-kuhnya`; page at https://d1-d57.github.io/matigra-57-26-27/
 
-## Нумервиль
+## Аксиома
 
 Две подачи одного сайта: `birchbay/` и `birchbay-illustrated/`.
 Общее правило квеста, названия кварталов, описания и примеры берутся из
