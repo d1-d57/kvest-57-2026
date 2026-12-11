@@ -308,6 +308,12 @@
   pointer-events: none;
 }
 main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: none; }
+/* Портретная раздатка на одном листе. */
+.print-book:has(> .book-page:only-child) {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: calc((100svh - var(--header-height, 3.65rem) - 1.3rem) * .707);
+}
+.print-book:has(> .book-page:only-child)::before { content: none; }
 .book-page {
   display: block;
   position: relative;
@@ -563,8 +569,7 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
     </article></div>
     </section>
     <section class="panel" id="razdatka" aria-label="Раздатка">
-      <div class="print-book"><a class="book-page" href="instruction-a4.pdf?v=edinye-risunki#page=1" aria-label="Открыть PDF: Инструкция А4 · 1/2"><img src="book-instruction-a4-1.png?v=edinye-risunki" alt=""></a>
-<a class="book-page" href="instruction-a4.pdf?v=edinye-risunki#page=2" aria-label="Открыть PDF: Инструкция А4 · 2/2"><img src="book-instruction-a4-2.png?v=edinye-risunki" alt=""></a></div>
+      <div class="print-book"><a class="book-page" href="instruction-a4.pdf?v=odin-list-a4#page=1" aria-label="Открыть PDF: Инструкция А4"><img src="book-instruction-a4-1.png?v=odin-list-a4" alt=""></a></div>
 
     </section>
   </main>
