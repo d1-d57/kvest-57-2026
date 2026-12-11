@@ -118,3 +118,19 @@ body:has(#station-description[aria-busy="true"]) .station-card-ref { cursor:prog
   #cc #festival-stations[data-fit-compact] .school-place { padding-block:3px }
   #cc #festival-stations[data-fit-compact] .station-heading { margin-bottom:.16em }
 }
+
+#station-loading {
+  position: absolute;
+  inset: 3.65rem 0 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: .45rem;
+  padding: 1.2rem;
+  background: #fcfcf8;
+  text-align: center;
+  font: 1rem/1.35 system-ui, sans-serif;
+}
+#station-loading[hidden] { display: none; }
+#station-loading strong { font-size: 1.25rem; }
+#station-loading a { color: #235c53; }

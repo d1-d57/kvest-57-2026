@@ -118,9 +118,6 @@
   outline: 2px solid var(--ui, var(--accent, #235c53));
   outline-offset: -2px;
 }
-.station-menu li a:is([data-card="gorohovyj-konstruktor"],[data-card="origami-miura-uluchshennaya"]) {
-  font-size: min(16px, 6.4cqi);
-}
 @media (max-width: 580px) {
   .station-menu { inset-inline-end: 16px; }
   .station-menu:popover-open { column-gap: .6rem; }

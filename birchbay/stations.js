@@ -4,10 +4,15 @@
   const mapSlot = panel.querySelector('#station-atlas-slot');
   const reader = document.querySelector('#station-description');
   const readerClose = reader.querySelector('.description-close');
+  const loading = reader.querySelector('#station-loading');
+  const loadingTitle = loading.querySelector('strong');
+  const loadingStatus = loading.querySelector('[role="status"]');
+  const directLink = loading.querySelector('a');
   const placeInfo = document.querySelector('#atlas-location-info');
   const groups = new Map([...panel.querySelectorAll('.station-choice-group[id]')].map(group => [group.id, group]));
   let content;
   let pending;
+  let readinessTimer;
   const links = [...panel.querySelectorAll('a[data-card]')];
   const cards = new Map(links.map(link => [link.dataset.card, link]));
   const quarters = new Map([...panel.querySelectorAll('[data-atlas-district]')].map(button => [button.dataset.quarter, button]));
@@ -84,6 +89,24 @@
   }
 
 
+  function cancelPending() {
+    clearTimeout(readinessTimer);
+    pending?.remove();
+    pending = undefined;
+  }
+
+  function showStationLoading(card) {
+    content?.remove();
+    content = undefined;
+    loadingTitle.textContent = card.getAttribute('aria-label');
+    loadingStatus.textContent = 'Открываем станцию…';
+    directLink.href = new URL(card.dataset.description, location.href);
+    loading.hidden = false;
+    readerClose.hidden = false;
+    reader.setAttribute('aria-busy', 'true');
+    if (!reader.open) reader.showModal();
+  }
+
   function render() {
     const selection = state();
     const group = groups.get(selection.id);
@@ -107,8 +130,8 @@
     showMap(selection);
     if (!card) {
       returnTo = undefined;
-      pending?.remove();
-      pending = undefined;
+      cancelPending();
+      loading.hidden = true;
       reader.removeAttribute('aria-busy');
       if (reader.open) {
         reader.close();
@@ -123,32 +146,32 @@
     if (card.dataset.version) address.searchParams.set('v', card.dataset.version);
     const source = address.href;
     if (pending?.getAttribute('src') === source) return;
-    pending?.remove();
-    pending = undefined;
+    cancelPending();
     if (content?.getAttribute('src') === source) {
       reader.removeAttribute('aria-busy');
       return;
     }
+    showStationLoading(card);
     const frame = document.createElement('iframe');
     pending = frame;
-    reader.setAttribute('aria-busy', 'true');
     frame.setAttribute('aria-hidden', 'true');
     frame.tabIndex = -1;
     frame.inert = true;
     frame.title = card.getAttribute('aria-label');
-    frame.addEventListener('load', () => {
-      if (frame !== pending) return;
+    const deadline = performance.now() + 7000;
+    function ready() {
+      if (frame !== pending) return true;
+      const doc = frame.contentDocument;
+      if (!doc || doc.URL === 'about:blank' || doc.readyState === 'loading'
+          || !doc.querySelector('.masthead,.header-row,#ekran')) return false;
+      clearTimeout(readinessTimer);
       pending = undefined;
       reader.removeAttribute('aria-busy');
-      content?.remove();
+      loading.hidden = true;
       content = frame;
       frame.removeAttribute('aria-hidden');
       frame.removeAttribute('tabindex');
       frame.inert = false;
-      readerClose.hidden = false;
-      if (!reader.open) reader.showModal();
-      const doc = frame.contentDocument;
-      if (!doc) return;
       const transferFocus = document.activeElement === readerClose;
       const close = window.installStationToolbar(doc, {
         id: card.dataset.card,
@@ -160,6 +183,7 @@
         close: readerClose,
         onClose: closeCard,
         openCard(id) {
+          if (!cards.has(id)) return;
           history.replaceState(history.state, '', festivalAddress('#' + id));
           render();
         },
@@ -168,9 +192,20 @@
         readerClose.hidden = true;
         if (transferFocus && !doc.querySelector('#station-teacher-info[open]')) close.focus({preventScroll:true});
       }
-    });
+      return true;
+    }
+    function checkReady() {
+      if (ready()) return;
+      if (performance.now() >= deadline) {
+        loadingStatus.textContent = 'Загрузка заняла больше времени.';
+        return;
+      }
+      readinessTimer = setTimeout(checkReady, 120);
+    }
+    frame.addEventListener('load', ready);
     frame.src = source;
     reader.append(frame);
+    readinessTimer = setTimeout(checkReady, 120);
   }
 
   function openCard(card, trigger) {

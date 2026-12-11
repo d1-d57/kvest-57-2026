@@ -332,7 +332,7 @@ function fitEmbeddedStationAtlas() {
 }
 
 if (document.documentElement.hasAttribute('data-stations-embed')) {
-  const menu = document.querySelector('#station-catalog');
+  const menu = document.querySelector('#atlas-station-menu');
   const menuToggle = document.querySelector('.atlas-catalog-toggle');
   const sizeObserver = new ResizeObserver(scheduleFit);
   sizeObserver.observe(document.querySelector('main.page'));
@@ -387,7 +387,7 @@ if (document.documentElement.hasAttribute('data-stations-embed')) {
       chooseDistrict(district);
       return;
     }
-    const menuLink = event.target.closest('#station-catalog a[data-card]');
+    const menuLink = event.target.closest('#atlas-station-menu a[data-card]');
     const pin = event.target.closest('.pin');
     const room = event.target.closest('.location');
     const code = pin?.textContent || room?.querySelector('.station-code')?.textContent;

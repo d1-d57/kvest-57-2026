@@ -1,6 +1,6 @@
 (() => {
   const catalogURL = new URL('../birchbay-illustrated/', document.currentScript.src);
-  const menuStyleURL = new URL('station-menu.css?v=b3d491da6911', document.currentScript.src);
+  const menuStyleURL = new URL('station-menu.css?v=9317411d1bd3', document.currentScript.src);
   function fillStationCatalog(catalog, panel, selected) {
     const doc = catalog.ownerDocument;
     function linkFrom(source) {
@@ -72,6 +72,14 @@
       clear();
       if (event.pointerType === 'mouse' && menu.matches(':popover-open')) event.preventDefault();
     });
+  }
+
+  function loadCatalogue(menu, selected) {
+    fetch(catalogURL, {cache:'no-cache'}).then(response => response.ok ? response.text() : null).then(html => {
+      if (!html) return;
+      const catalogue = new DOMParser().parseFromString(html, 'text/html').querySelector('#festival-stations');
+      if (catalogue) fillStationCatalog(menu, catalogue, selected);
+    }).catch(() => {});
   }
 
   function installStationToolbar(doc, options) {
@@ -185,11 +193,7 @@
       fillStationCatalog(catalog, options.panel, options.id);
     } else {
       // The embedded list is a fallback for older offline station exports.
-      fetch(catalogURL).then(response => response.ok ? response.text() : null).then(html => {
-        if (!html) return;
-        const live = new DOMParser().parseFromString(html, 'text/html').querySelector('#festival-stations');
-        if (live) fillStationCatalog(catalog, live, options.id);
-      }).catch(() => {});
+      loadCatalogue(catalog, options.id);
     }
     catalog.addEventListener('click', event => {
       const link = event.target.closest('[data-card]');
@@ -235,6 +239,19 @@
     rootMenu.addEventListener('click', event => {
       if (event.target.closest('a[data-card]')) rootMenu.hidePopover();
     });
+  }
+
+  const atlasMenu = document.querySelector('#atlas-station-menu');
+  const atlasButton = document.querySelector('[popovertarget="atlas-station-menu"]');
+  if (atlasMenu && atlasButton) {
+    let parentCatalogue;
+    if (window.parent !== window) {
+      try { parentCatalogue = window.parent.document.querySelector('#festival-stations'); }
+      catch (_) { /* A standalone embed can be served on another origin. */ }
+    }
+    if (parentCatalogue) fillStationCatalog(atlasMenu, parentCatalogue, null);
+    else loadCatalogue(atlasMenu, null);
+    bindStationMenu(atlasButton, atlasMenu);
   }
 
   window.installStationToolbar = installStationToolbar;
