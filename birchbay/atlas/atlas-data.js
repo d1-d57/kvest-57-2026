@@ -448,8 +448,8 @@ const festivalAtlas = {
             "station": "С3"
           },
           {
-            "code": "32",
-            "place": "32",
+            "code": "30",
+            "place": "30",
             "story": "Гнездо дракона",
             "name": "Волшебные грани",
             "station": "С4"
