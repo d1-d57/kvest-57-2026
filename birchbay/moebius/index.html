@@ -421,6 +421,42 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
 </style>
 <link href="../station-viewport.css?v=4526b300b27e" rel="stylesheet"/>
 <style>.tile details {margin-top:.4rem;font-size:.92em} .tile details summary {cursor:pointer} .tile details p {margin:.3em 0}</style>
+<style id="station-examples-style">.station-examples {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+  margin-block: .75rem .45rem;
+}
+.station-examples figure {
+  display: grid;
+  grid-template-columns: minmax(0, 36%) minmax(0, 1fr);
+  align-items: center;
+  gap: .7rem;
+  margin: 0;
+  padding: .5rem .75rem;
+  border-top: 1px solid var(--accent);
+  background: var(--wash);
+}
+.station-examples img {
+  display: block;
+  width: 100%;
+  height: clamp(4.5rem, 11vw, 6.2rem);
+  object-fit: contain;
+}
+.station-examples strong { display: block; margin-bottom: .15em; color: var(--ink); }
+.station-examples p { margin: 0; font-size: .92em; line-height: 1.28; }
+@media (min-width: 1000px) and (min-height: 640px) {
+  #ekran:has(.station-examples) .grid {
+    --drawing-height: max(7.5rem, calc((var(--work-height) - 9rem) / 2 - 7rem));
+    height: auto;
+    min-height: 0;
+    grid-template-rows: repeat(2, auto);
+  }
+}
+@media (max-width: 720px) {
+  .station-examples { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+}
+</style>
 </head>
 <body>
   <header class="masthead">
@@ -444,7 +480,7 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
         <img class="drawing" src="step-1.svg" alt="Полоска с круглыми и квадратными метками и стык с одним полуповоротом.">
         
         <p class="prompt caption">Склей круг с кругом, квадрат с квадратом</p>
-        <details name="mobius-steps"><summary>Ход опыта</summary><p>Вырежи длинную полоску вдоль длинной стороны А4. С двух концов нарисуй круг и квадрат, как на рисунке. Перекрути один конец на пол-оборота. Склей круг с кругом, квадрат с квадратом.</p><p>Отметь точку и веди карандаш по середине один круг. Он окажется с обратной стороны бумаги, напротив точки. Проверь, сколько у ленты краёв.</p><p>У ленты Мёбиуса одна сторона. Если придать такую форму ремню конвейера, он будет изнашиваться равномернее.</p></details>
+        <details name="mobius-steps"><summary>Ход опыта</summary><p>Вырежи длинную полоску вдоль длинной стороны А4. С двух концов нарисуй круг и квадрат, как на рисунке. Перекрути один конец на пол-оборота. Склей круг с кругом, квадрат с квадратом.</p><p>Отметь точку и веди карандаш по середине один круг. Он окажется с обратной стороны бумаги, напротив точки. Проверь, сколько у ленты краёв.</p></details>
       </div>
     </article>
 <article class="glance">
@@ -471,9 +507,10 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
         <img class="drawing" src="step-4.svg" alt="Один конец новой полоски получает три полуповорота в одну сторону.">
         
         <p class="prompt caption">Склей и разрежь посередине</p>
-        <details name="mobius-steps"><summary>Ход опыта</summary><p>Вырежи ещё одну длинную полоску. Трижды перекрути один конец на пол-оборота в одну сторону. Склей и разрежь посередине. Получится кольцо с узлом-трилистником.</p><p>Трилистники встречаются и в ДНК. Нить ДНК иногда завязывается в узел. Ферменты топоизомеразы помогают ей распутаться. Химики умеют завязывать такие узлы и в отдельных молекулах.</p></details>
+        <details name="mobius-steps"><summary>Ход опыта</summary><p>Вырежи ещё одну длинную полоску. Трижды перекрути один конец на пол-оборота в одну сторону. Склей и разрежь посередине. Получится кольцо с узлом-трилистником.</p></details>
       </div>
     </article></div>
+    <aside class="station-examples" aria-label="Где это встречается"><figure><img src="remen-mebiusa.webp" alt="Один ремень на двух роликах. На нижнем участке видна одна перекрутка."><figcaption><strong>Ремень конвейера</strong><p>Перекрутка по очереди подставляет под груз обе поверхности исходной полоски. При равномерной нагрузке каждая изнашивается вдвое медленнее.</p></figcaption></figure><figure><img src="dnk-trilistnik.webp" alt="Двойная спираль ДНК образует узел-трилистник из трёх перекрёстков."><figcaption><strong>Трилистник в ДНК</strong><p>Двойная спираль ДНК может завязаться в трилистник. Ферменты топоизомеразы помогают ей распутаться. Такие узлы умеют делать и в отдельных молекулах.</p></figcaption></figure></aside>
     </section>
     <section class="panel" id="razdatka" aria-label="Раздатка">
       <div class="print-book"><a class="book-page" href="instruction-a4.pdf" aria-label="Открыть PDF: Печатная инструкция"><img src="book-instruction-a4-1.png" alt=""></a></div>
