@@ -485,6 +485,20 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
   #ekran .sego-sequence li:nth-child(n + 4) { grid-column: span 3; }
 }
 </style>
+<style id="solar-panel-book">
+#razdatka .panel-book {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1rem;
+  max-width: min(100%, 58rem);
+}
+#razdatka .panel-book .book-page { padding: .5rem; }
+#razdatka .panel-book .book-pdf-label { margin-bottom: .25rem; }
+@media (max-width: 760px) {
+  #razdatka .panel-book { grid-template-columns: minmax(0, 1fr); max-width: min(100%, 28rem); }
+}
+</style>
 </head>
 <body>
   <header class="masthead">
@@ -545,7 +559,8 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
     </section>
     <section class="panel" id="razdatka" aria-label="Раздатка">
       <p class="book-print-note">Для печати выберите бумагу А4 и режим «Подогнать под страницу».</p>
-      <div class="print-book"><a class="book-page landscape" href="vykroyka-a4.pdf" aria-label="Скачать PDF А4: чертёж солнечной панели"><img src="book-vykroyka-a4-1.png" alt=""><span class="book-pdf-label">Скачать чертёж А4</span></a></div>
+      <div class="print-book panel-book"><a class="book-page" href="instruction-a4.pdf" aria-label="Открыть PDF: Ученическая инструкция А4"><span class="book-pdf-label">Скачать ученическую инструкцию А4</span><img src="book-instruction-a4-1.png" alt=""></a>
+<a class="book-page landscape" href="vykroyka-a4.pdf" aria-label="Открыть PDF: Чертёж солнечной панели А4"><span class="book-pdf-label">Скачать схему сгибов А4</span><img src="book-vykroyka-a4-1.png" alt=""></a></div>
 
     </section>
   </main>
