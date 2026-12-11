@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 218"><defs>
+  <pattern id="scrap" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <rect width="6" height="6" fill="#f3f1ea"/><path d="M0 0v6" stroke="#a29c8f" stroke-width="1.5"/>
+  </pattern>
+  <pattern id="glue" width="5" height="5" patternUnits="userSpaceOnUse">
+    <rect width="5" height="5" fill="#d0dfd6"/><circle cx="2.5" cy="2.5" r="1.15" fill="#496a5c"/>
+  </pattern>
+  <linearGradient id="kraft" x2="95%" y2="100%"><stop stop-color="#f8e6c9"/><stop offset="1" stop-color="#cba879"/></linearGradient>
+  <linearGradient id="bagshade"><stop stop-color="#a6845f"/><stop offset=".35" stop-color="#e0c49f"/><stop offset="1" stop-color="#f5e5ce"/></linearGradient>
+  <marker id="arrow" markerWidth="7" markerHeight="7" refX="5.6" refY="3" orient="auto" markerUnits="strokeWidth">
+    <path d="M0 0l6 3-6 3z" fill="#345950"/>
+  </marker>
+  <g id="scissors" fill="none" stroke="#253533" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="-9" cy="-4" rx="4" ry="3.3"/><ellipse cx="-9" cy="5" rx="4" ry="3.3"/>
+    <path d="M-5-3l20 9M-5 4l20-10M1 0h.5"/>
+  </g>
+</defs><g transform="translate(37 14)"><path d="M0 1H110V172H0Z" fill="url(#scrap)" stroke="#9ba29a" stroke-width="1.25" stroke-linejoin="round" /><path d="M0 172V114L27 88Q32 82 29 74L8 92Q4 94 0 91Q9 68 7 50L17 62Q20 45 12 20L25 35Q29 11 36 2L58 5L71 3Q79 17 83 35L98 20Q90 49 93 62L103 51Q99 73 110 91Q105 96 100 91L81 74Q78 82 84 89L110 114V172Z" fill="url(#kraft)" stroke="#253533" stroke-width="2" stroke-linejoin="round" fill-rule="evenodd"/><path d="M1 129H109" fill="none" stroke="#8d795f" stroke-width="1" stroke-linejoin="round" /><path d="M51 71H59V157H104V166H6V157H51Z" fill="url(#glue)" stroke="#345950" stroke-width="1.15" stroke-linejoin="round" /><use href="#scissors" transform="translate(18 30) rotate(-70) scale(0.83)"/></g><text x="92" y="207" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" fill="#253533" style="font-size:13px">Штриховка — обрезки</text></svg>
