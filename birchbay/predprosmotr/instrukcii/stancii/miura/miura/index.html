@@ -415,23 +415,14 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
 #ekran .station-examples { grid-template-columns: minmax(0, 1fr); margin: .45rem 0 0; }
 #ekran .station-examples figure { grid-template-columns: minmax(8rem, 26%) minmax(0, 1fr); }
 #ekran .station-examples img { height: 4.2rem; }
-#razdatka .print-book { max-width: 62rem; }
-#razdatka .book-page { position: static; aspect-ratio: auto; }
-#razdatka .book-page img {
-  position: static; display: block; width: 100%; height: auto; transform: none;
-  object-fit: contain; max-height: 75svh; background: white;
-}
-#razdatka .book-pdf-label {
-  display: block; padding: .5rem; border-top: 1px solid var(--rule);
-  text-align: center; text-decoration: underline;
-}
 @media (min-width: 761px) and (min-height: 700px) {
+  #ekran:has(> .overview-rows) { min-height: 0; }
   #ekran .grid.overview-rows { flex: 0 1 auto; }
   #ekran .tile { height: auto; }
   #ekran .drawing { height: clamp(8rem, 22svh, 15rem); max-height: none; }
 }
 @media (max-width: 760px) {
-  #razdatka .print-book { grid-template-columns: minmax(0, 1fr); }
+  #razdatka .print-book { grid-template-columns: minmax(0, 1fr); max-width: none; }
   #razdatka .print-book::before { display: none; }
 }
 @media (max-width: 760px) {
@@ -512,8 +503,8 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
 </div></div><aside class="station-examples" aria-label="Где это встречается"><figure><img src="sputnik-sfu.webp" alt="Японский спутник Space Flyer Unit с раскрытыми солнечными панелями."><figcaption><strong>Солнечная панель в космосе</strong><p>На японском спутнике Space Flyer Unit испытали раскрытие солнечной панели со складкой Миуры. Иллюстрация из раздатки Полины Романовой.</p></figcaption></figure></aside>
     </section>
     <section class="panel" id="razdatka" aria-label="Раздатка">
-      <div class="print-book"><a class="book-page" href="instruction-a4.pdf" aria-label="Открыть PDF: Печатная инструкция"><img src="book-instruction-a4-1.png" alt=""><span class="book-pdf-label">Скачать раздатку А4</span></a>
-<a class="book-page landscape" href="shema-a4.pdf" aria-label="Открыть PDF: Схема А4"><img src="book-shema-a4-1.png" alt=""><span class="book-pdf-label">Скачать схему А4</span></a></div>
+      <div class="print-book"><a class="book-page" href="instruction-a4.pdf" aria-label="Открыть PDF: Ученическая инструкция А4"><img src="book-instruction-a4-1.png" alt=""></a>
+<a class="book-page landscape" href="shema-a4.pdf" aria-label="Открыть PDF: Схема А4"><img src="book-shema-a4-1.png" alt=""></a></div>
 
     </section>
     <footer class="station-downloads"><p>По инструкции Полины Романовой</p></footer>
