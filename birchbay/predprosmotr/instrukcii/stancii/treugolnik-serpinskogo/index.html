@@ -642,10 +642,23 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
           chooseSheet(horizontal < 0 ? 'strips' : 'tasks', true);
       }, {passive:true});
       chooseSheet('tasks');
+      let bookLoaded = false;
+      const bookReady = Promise.allSettled(
+        Array.from(handout.querySelectorAll('.book-page img'), image => image.decode())
+      ).then(() => { bookLoaded = true; });
       function update(scroll) {
         const hash = location.hash;
         const isStep = /^#shag-[1-7]$/.test(hash);
         const showHandout = isStep || hash === '#razdatka' || hash === '#instrukciya';
+        if (showHandout && !bookLoaded) {
+          handout.hidden = true;
+          handoutLink.setAttribute('aria-busy', 'true');
+          bookReady.then(() => {
+            if (location.hash === hash) update(scroll);
+          });
+          return;
+        }
+        handoutLink.removeAttribute('aria-busy');
         overview.hidden = showHandout;
         handout.hidden = !showHandout;
         handoutLink.setAttribute('aria-expanded', String(showHandout));
