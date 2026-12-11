@@ -72,6 +72,11 @@
   box-shadow: 0 10px 40px var(--ten-oglavlenie, #172c2640);
   font-family: var(--sans, system-ui, sans-serif);
 }
+/* The browser's popover attribute only hides the menu when it supports popovers. */
+.station-menu[popover] { display: none; }
+@supports not selector(:popover-open) {
+  .station-menu-toggle[popovertarget] { display: none !important; }
+}
 .station-menu:popover-open {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
