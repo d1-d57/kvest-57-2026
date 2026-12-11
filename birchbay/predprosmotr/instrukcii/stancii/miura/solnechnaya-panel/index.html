@@ -443,6 +443,48 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
 }
 </style>
 <style>#ekran .panel-fold-rule{grid-column:1/-1;margin:0;padding:.24em .55em;font-size:.92em;line-height:1.25;border-inline-start:2px solid var(--accent)} @media(min-width:1200px) and (min-height:700px){#ekran .grid{grid-template-rows:auto auto auto;--drawing-height:max(12rem,calc((100dvh - 21.5rem) / 2))}}</style>
+<style id="sego-steps-style">
+#ekran .sego-sequence {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: center;
+  min-height: var(--drawing-height, 12rem);
+  gap: 2px;
+  margin: 0;
+  padding: .38rem .25rem;
+  list-style: none;
+  background: #303632;
+  counter-reset: sego-step;
+}
+#ekran .sego-sequence li {
+  position: relative;
+  min-width: 0;
+  counter-increment: sego-step;
+}
+#ekran .sego-sequence li::before {
+  content: counter(sego-step);
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: .25em;
+  color: #ffd19b;
+  font: 600 .85rem/1.1 system-ui, sans-serif;
+}
+#ekran .sego-sequence img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 760px) {
+  #ekran .sego-sequence {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    min-height: 0;
+    row-gap: .15rem;
+    padding: .45rem .25rem .25rem;
+  }
+  #ekran .sego-sequence li { grid-column: span 2; }
+  #ekran .sego-sequence li:nth-child(n + 4) { grid-column: span 3; }
+}
+</style>
 </head>
 <body>
   <header class="masthead">
@@ -489,7 +531,13 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
 <article class="glance">
       <div class="tile">
         <h2><span class="num">4</span>Сведите углы</h2>
-        <img class="drawing" src="04-slozhite-panel.webp?v=66a2b24e52" alt="Слева руки берутся за противоположные углы. В середине те же углы показаны ближе друг к другу, между ними поднялись треугольные грани. Справа панель сложена в плоскую стопку.">
+        <ol class="sego-sequence" role="list" aria-label="Пять фаз складывания панели Sego">
+          <li><img src="sego-1.webp" width="495" height="415" alt="Панель раскрыта и лежит в одной плоскости."></li>
+          <li><img src="sego-2.webp" width="495" height="415" alt="Руки начали сближать противоположные углы. Между ними поднялись первые грани."></li>
+          <li><img src="sego-3.webp" width="495" height="415" alt="Углы ближе друг к другу. Передние грани образуют выступы, две нижние створки ещё раскрыты."></li>
+          <li><img src="sego-4.webp" width="495" height="415" alt="Руки почти свели углы. Выступы складываются, справа ещё виден просвет между слоями."></li>
+          <li><img src="sego-5.webp" width="495" height="415" alt="Панель в руке собрана в узкую стопку. Слева видны параллельные кромки слоёв."></li>
+        </ol>
 
         <p class="prompt caption">Поверните лист сплошными сгибами поперёк. Сведите углы в стопку. Разведите их, чтобы раскрыть панель</p>
       </div>
