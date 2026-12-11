@@ -5,6 +5,7 @@
   const reader = document.querySelector('#station-description');
   const readerClose = reader.querySelector('.description-close');
   const placeInfo = document.querySelector('#atlas-location-info');
+  const origami = panel.querySelector('#miura');
   let content;
   let pending;
   const links = [...panel.querySelectorAll('a[data-card]')];
@@ -85,7 +86,15 @@
 
   function render() {
     const selection = state();
+    const isOrigamiGroup = origami && (location.hash === '#miura' || selection.id === 'miura');
     const card = cards.get(selection.id);
+    if (isOrigamiGroup) {
+      selection.quarter = 'stations-island';
+      origami.open = true;
+      reveal(origami);
+    } else if (card && origami?.contains(card)) {
+      origami.open = true;
+    }
     if (card && !selection.quarter) selection.quarter = card.dataset.quarter;
     for (const [id, button] of quarters) {
       const active = id === selection.quarter;
@@ -243,6 +252,8 @@
       const button = [...quarters.values()].find(item =>
         Number(item.dataset.atlasFloor) === data.floor && item.dataset.atlasDistrict === data.district);
       if (button) chooseQuarter(button, true);
+    } else if (data?.type === 'numervil-open-station' && origami && data.id === 'miura') {
+      location.hash = 'miura';
     } else if (data?.type === 'numervil-open-station' && cards.has(data.id)) {
       openCard(cards.get(data.id), map);
     } else if (data?.type === 'numervil-open-place' && typeof data.name === 'string') {

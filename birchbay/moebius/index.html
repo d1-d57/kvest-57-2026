@@ -424,7 +424,7 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
 <body>
   <header class="masthead">
     <div class="shell header-row">
-      <h1><a id="home" href="./">Лента Мёбиуса</a></h1><p class="task-line">Перекрути, склей и разрежь</p>
+      <h1><a id="home" href="./">Лента Мёбиуса</a></h1>
       <nav class="tools" aria-label="Виды станции">
         <a id="handout-link" class="icon-button" href="#razdatka" aria-label="Раздатка" aria-controls="razdatka">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.8C9.6 4.2 6.1 3.9 3.4 4.7v13.8c2.8-.8 6.3-.5 8.6 1.1 2.3-1.6 5.8-1.9 8.6-1.1V4.7c-2.7-.8-6.2-.5-8.6 1.1Zm0 0v13.7"/></svg>
@@ -439,42 +439,43 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
     <section class="panel" id="ekran" aria-label="Обзор">
       <div class="grid"><article class="glance">
       <div class="tile">
-        <h2><span class="num">1</span>Склей ленту. Сколько сторон и краёв?</h2>
-        <img class="drawing" src="step-1.svg" alt="Склей ленту">
+        <h2><span class="num">1</span>Склей ленту Мёбиуса</h2>
+        <img class="drawing" src="step-1.svg" alt="Полоска с круглыми и квадратными метками и стык с одним полуповоротом.">
         
-        <p class="prompt caption">Поверни конец на пол-оборота и склей по меткам.</p>
+        <p class="prompt caption">Поверни конец на пол-оборота и совмести метки</p>
       </div>
     </article>
 <article class="glance">
       <div class="tile">
         <h2><span class="num">2</span>Разрежь посередине</h2>
-        <img class="drawing" src="step-2.svg" alt="Разрежь по середине">
+        <img class="drawing" src="step-2.svg" alt="Ножницы идут по средней линии склеенной ленты.">
         
-        <p class="prompt caption">Разрежь ленту по линии. Сколько частей получится?</p>
+        <p class="prompt caption">Сколько частей получится</p>
       </div>
     </article>
 <article class="glance">
       <div class="tile">
-        <h2><span class="num">3</span>Возьми полоску с двумя линиями</h2>
-        <img class="drawing" src="step-3.svg" alt="Разрез на трети">
+        <h2><span class="num">3</span>Разрежь на трети от края</h2>
+        <img class="drawing" src="step-3.svg" alt="Новая лента с двумя направляющими делит ширину на три равные части.">
         
-        <p class="prompt caption">Склей новую полоску и режь по одной линии.</p>
+        <p class="prompt caption">Сколько частей выйдет? Можно ли их разнять?</p>
       </div>
     </article>
 <article class="glance">
       <div class="tile">
-        <h2><span class="num">4</span>Три полуповорота в одну сторону</h2>
-        <img class="drawing" src="step-4.svg" alt="Три полуповорота">
+        <h2><span class="num">4</span>Сделай три полуповорота</h2>
+        <img class="drawing" src="step-4.svg" alt="Один конец новой полоски получает три полуповорота в одну сторону.">
         
-        <p class="prompt caption">Склей и разрежь посередине. Что изменилось?</p>
+        <p class="prompt caption">Склей и разрежь посередине</p>
       </div>
     </article></div>
     </section>
     <section class="panel" id="razdatka" aria-label="Раздатка">
-      <div class="print-book"><a class="book-page landscape" href="instruction-a4.pdf" aria-label="Открыть PDF: Инструкция А4"><img src="book-instruction-a4-1.png" alt=""></a>
-<a class="book-page landscape" href="polosy-a4.pdf" aria-label="Открыть PDF: Выкройка А4"><img src="book-polosy-a4-1.png" alt=""></a></div>
-      <div class="spread" hidden></div>
+      <div class="print-book"><a class="book-page landscape" href="instruction-a4.pdf" aria-label="Открыть PDF: Печатная инструкция"><img src="book-instruction-a4-1.png" alt=""></a>
+<a class="book-page landscape" href="polosy-a4.pdf" aria-label="Открыть PDF: Полоски А4"><img src="book-polosy-a4-1.png" alt=""></a></div>
+
     </section>
+    <footer class="station-downloads"><p>По раздатке Полины Романовой «Лента Мёбиуса».</p></footer>
   </main>
   <script>
     (() => {

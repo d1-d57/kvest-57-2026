@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 744 172" role="img"><title>Исходный лист, первый сгиб и стопка перед разрезом</title><svg viewBox="0 0 264 172" role="img" x="0" width="264" height="172">
+<title>Плоский лист, перенос нижнего левого угла под верхний правый</title>
+<style>
+.paper {fill:#fffefa;stroke:#354c4b;stroke-width:1.15;stroke-linejoin:round}
+.layer {fill:#d7e2df;stroke:#677d77;stroke-width:.8;stroke-linejoin:round}
+.crease,.idle,.ink,.turn {fill:none;stroke-linecap:round;stroke-linejoin:round}
+.crease {stroke:#376c68;stroke-width:1.65;stroke-dasharray:3.2 2.5}
+.idle {stroke:#92a6a0;stroke-width:1;stroke-dasharray:3 2.8}
+.ink {stroke:#227271;stroke-width:1.7}
+.turn {stroke:#8b4e27;stroke-width:1.65;stroke-dasharray:3 3}
+.corner-start {fill:#8b4e27;stroke:#fffefa;stroke-width:1}
+.corner-end {fill:#fffefa;stroke:#8b4e27;stroke-width:1.55}
+</style>
+<defs><marker id="arrow-0" markerWidth="6" markerHeight="7" refX="5" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 .4L5 3.5L0 6.6" fill="none" stroke="#8b4e27" stroke-width="1.1" /></marker></defs>
+<polygon class="paper" points="53.56,33.82 180.84,21.98 210.44,118.18 83.16,130.02" />
+<polyline class="idle" points="180.84,21.98 83.16,130.02" />
+<polyline class="crease" points="53.56,33.82 210.44,118.18" />
+<polyline class="ink" points="92.78,54.91 156.42,48.99 171.22,97.09 107.58,103.01 92.78,54.91" />
+<polyline class="turn" points="84.82,141.00 86.88,144.86 89.70,147.54 93.25,149.00 97.46,149.21 102.27,148.17 107.58,145.90 113.31,142.42 119.36,137.82 125.63,132.15 132.00,125.52 138.37,118.05 144.64,109.85 150.69,101.08 156.42,91.88 161.73,82.40 166.54,72.82 170.75,63.29 174.30,53.98 177.12,45.04 179.18,36.64 180.42,28.91" marker-end="url(#arrow-0)" />
+<circle class="corner-start" cx="83.16" cy="130.02" r="3.2" /><circle class="corner-end" cx="180.84" cy="21.98" r="3.9" />
+</svg><svg viewBox="0 0 264 172" role="img" x="240" width="264" height="172">
+<title>После первого сгиба: перенос двух слоёв нижнего правого угла под верхний левый</title>
+<style>
+.paper {fill:#fffefa;stroke:#354c4b;stroke-width:1.15;stroke-linejoin:round}
+.layer {fill:#d7e2df;stroke:#677d77;stroke-width:.8;stroke-linejoin:round}
+.crease,.idle,.ink,.turn {fill:none;stroke-linecap:round;stroke-linejoin:round}
+.crease {stroke:#376c68;stroke-width:1.65;stroke-dasharray:3.2 2.5}
+.idle {stroke:#92a6a0;stroke-width:1;stroke-dasharray:3 2.8}
+.ink {stroke:#227271;stroke-width:1.7}
+.turn {stroke:#8b4e27;stroke-width:1.65;stroke-dasharray:3 3}
+.corner-start {fill:#8b4e27;stroke:#fffefa;stroke-width:1}
+.corner-end {fill:#fffefa;stroke:#8b4e27;stroke-width:1.55}
+</style>
+<defs><marker id="arrow-1" markerWidth="6" markerHeight="7" refX="5" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 .4L5 3.5L0 6.6" fill="none" stroke="#8b4e27" stroke-width="1.1" /></marker></defs>
+<polygon class="layer" points="53.56,36.28 180.84,24.44 210.44,120.64" /><polygon class="paper" points="53.56,33.82 180.84,21.98 210.44,118.18" />
+<polyline class="crease" points="180.84,21.98 132.00,76.00" />
+<polyline class="ink" points="92.78,54.91 156.42,48.99 171.22,97.09" />
+<polyline class="turn" points="207.77,129.56 204.47,133.92 199.93,137.29 194.23,139.61 187.47,140.84 179.75,140.97 171.22,139.98 162.02,137.89 152.30,134.75 142.24,130.60 132.00,125.52 121.76,119.59 111.70,112.92 101.98,105.61 92.78,97.80 84.25,89.61 76.53,81.19 69.77,72.68 64.07,64.23 59.53,55.98 56.23,48.07 54.23,40.64" marker-end="url(#arrow-1)" />
+<circle class="corner-start" cx="210.44" cy="118.18" r="3.2" /><circle class="corner-end" cx="53.56" cy="33.82" r="3.9" />
+</svg><svg viewBox="0 0 264 172" role="img" x="480" width="264" height="172">
+<title>Четыре слоя, длинный край от участника</title>
+<style>
+.paper {fill:#fffefa;stroke:#354c4b;stroke-width:1.15;stroke-linejoin:round}
+.layer {fill:#d7e2df;stroke:#677d77;stroke-width:.8;stroke-linejoin:round}
+.crease,.idle,.ink,.turn {fill:none;stroke-linecap:round;stroke-linejoin:round}
+.crease {stroke:#376c68;stroke-width:1.65;stroke-dasharray:3.2 2.5}
+.idle {stroke:#92a6a0;stroke-width:1;stroke-dasharray:3 2.8}
+.ink {stroke:#227271;stroke-width:1.7}
+.turn {stroke:#8b4e27;stroke-width:1.65;stroke-dasharray:3 3}
+.corner-start {fill:#8b4e27;stroke:#fffefa;stroke-width:1}
+.corner-end {fill:#fffefa;stroke:#8b4e27;stroke-width:1.55}
+</style>
+<defs><marker id="arrow-2" markerWidth="6" markerHeight="7" refX="5" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 .4L5 3.5L0 6.6" fill="none" stroke="#8b4e27" stroke-width="1.1" /></marker></defs>
+<polygon class="layer" points="53.56,41.19 180.84,29.35 132.00,83.37" /><polygon class="layer" points="53.56,38.73 180.84,26.89 132.00,80.91" /><polygon class="layer" points="53.56,36.28 180.84,24.44 132.00,78.46" /><polygon class="paper" points="53.56,33.82 180.84,21.98 132.00,76.00" />
+</svg></svg>
