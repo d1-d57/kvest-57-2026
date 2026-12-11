@@ -390,8 +390,16 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
 }
 
 #razdatka .tasks { grid-template-columns: minmax(0, 1fr); }
-  @media (max-width: 700px) {
-  #razdatka .print-book { grid-template-columns: minmax(0, 1fr); }
+#razdatka .print-book:has(> .book-page:only-child) {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: calc((100svh - var(--header-height, 3.65rem) - 1.3rem) * .707);
+}
+#razdatka .print-book:has(> .book-page:only-child)::before { display: none; }
+@media (max-width: 700px) {
+  #razdatka .print-book, #razdatka .print-book:has(> .book-page:only-child) {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: none;
+  }
   #razdatka .print-book::before { display: none; }
 }
 </style>
@@ -603,8 +611,7 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
     </article></div>
     </section>
     <section class="panel" id="razdatka" aria-label="Раздатка">
-      <div class="print-book"><a class="book-page" target="_blank" rel="noopener" href="instruction-a4.pdf?v=93bea8b873ea#page=1" aria-label="Открыть PDF: Инструкция А4 · 1/2"><img src="book-instruction-a4-1.png?v=30f50d9e5bc8" alt=""></a>
-<a class="book-page" target="_blank" rel="noopener" href="instruction-a4.pdf?v=93bea8b873ea#page=2" aria-label="Открыть PDF: Инструкция А4 · 2/2"><img src="book-instruction-a4-2.png?v=c75b68e9524d" alt=""></a></div>
+      <div class="print-book"><a class="book-page" target="_blank" rel="noopener" href="instruction-a4.pdf?v=3d35c7b63087" aria-label="Открыть PDF: Инструкция А4"><img src="book-instruction-a4-1.png?v=f6e0be310ccf" alt=""></a></div>
 
     </section>
   </main>
