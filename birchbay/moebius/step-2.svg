@@ -6,7 +6,7 @@
 	</clipPath>
 	<g id="group" transform="scale(1,-1) translate(0,-156)" style="clip-path: url(#clip)">
 		<g transform="">
-			<rect x="8" y="54" width="117" height="41" style="stroke: rgb(26%,38%,35%); stroke-linecap: butt; stroke-width: 0.85; fill: rgb(90%,93%,91%); fill-rule: evenodd;"/>
+			<rect x="8" y="62.5" width="117" height="24" style="stroke: rgb(26%,38%,35%); stroke-linecap: butt; stroke-width: 0.85; fill: rgb(90%,93%,91%); fill-rule: evenodd;"/>
 			<path d="M 9 74.5 L 124 74.5 " style="stroke: rgb(46%,32%,22%); stroke-linecap: butt; stroke-width: 1.6; fill: none; fill-rule: evenodd; stroke-dasharray: 4.0, 3.2;"/>
 			<polygon points="249.083 96.83806, 246 97.1, 246 137.9, 249.12 138.101" style="stroke: rgb(89%,92%,90%); stroke-linecap: butt; stroke-width: 0.55; fill: rgb(89%,92%,90%); fill-rule: evenodd;"/>
 			<polygon points="246 97.1, 242.88 97.3089, 242.917 137.6302, 246 137.9" style="stroke: rgb(89%,92%,90%); stroke-linecap: butt; stroke-width: 0.55; fill: rgb(89%,92%,90%); fill-rule: evenodd;"/>

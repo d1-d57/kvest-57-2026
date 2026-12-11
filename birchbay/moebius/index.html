@@ -420,6 +420,7 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
 }
 </style>
 <link href="../station-viewport.css?v=4526b300b27e" rel="stylesheet"/>
+<style>.tile details {margin-top:.4rem;font-size:.92em} .tile details summary {cursor:pointer} .tile details p {margin:.3em 0}</style>
 </head>
 <body>
   <header class="masthead">
@@ -442,7 +443,8 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
         <h2><span class="num">1</span>Склей ленту Мёбиуса</h2>
         <img class="drawing" src="step-1.svg" alt="Полоска с круглыми и квадратными метками и стык с одним полуповоротом.">
         
-        <p class="prompt caption">Поверни конец на пол-оборота и совмести метки</p>
+        <p class="prompt caption">Склей круг с кругом, квадрат с квадратом</p>
+        <details name="mobius-steps"><summary>Ход опыта</summary><p>Вырежи длинную полоску вдоль длинной стороны А4. С двух концов нарисуй круг и квадрат, как на рисунке. Перекрути один конец на пол-оборота. Склей круг с кругом, квадрат с квадратом.</p><p>Отметь точку и веди карандаш по середине один круг. Он окажется с обратной стороны бумаги, напротив точки. Проверь, сколько у ленты краёв.</p><p>У ленты Мёбиуса одна сторона. Если придать такую форму ремню конвейера, он будет изнашиваться равномернее.</p></details>
       </div>
     </article>
 <article class="glance">
@@ -450,7 +452,8 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
         <h2><span class="num">2</span>Разрежь посередине</h2>
         <img class="drawing" src="step-2.svg" alt="Ножницы идут по средней линии склеенной ленты.">
         
-        <p class="prompt caption">Сколько частей получится</p>
+        <p class="prompt caption">Угадай число частей. Проверь разрезом</p>
+        <details name="mobius-steps"><summary>Ход опыта</summary><p>Сколько частей получится? Разрежь ленту по середине до начального надреза. Сколько краёв у получившегося кольца?</p></details>
       </div>
     </article>
 <article class="glance">
@@ -458,21 +461,22 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
         <h2><span class="num">3</span>Разрежь на трети от края</h2>
         <img class="drawing" src="step-3.svg" alt="Новая лента с двумя направляющими делит ширину на три равные части.">
         
-        <p class="prompt caption">Сколько частей выйдет? Можно ли их разнять?</p>
+        <p class="prompt caption">Сколько частей? Можно ли их разнять?</p>
+        <details name="mobius-steps"><summary>Ход опыта</summary><p>Вырежи такую же длинную полоску. Двумя линиями вдоль полоски раздели её ширину на три равные части. Склей с одной перекруткой.</p><p>Угадай, сколько частей выйдет и можно ли их разнять. Режь по линии в трети ширины от края. После стыка продолжай по линии до первого надреза.</p></details>
       </div>
     </article>
 <article class="glance">
       <div class="tile">
-        <h2><span class="num">4</span>Сделай три полуповорота</h2>
+        <h2><span class="num">4</span>Три перекрутки</h2>
         <img class="drawing" src="step-4.svg" alt="Один конец новой полоски получает три полуповорота в одну сторону.">
         
         <p class="prompt caption">Склей и разрежь посередине</p>
+        <details name="mobius-steps"><summary>Ход опыта</summary><p>Вырежи ещё одну длинную полоску. Трижды перекрути один конец на пол-оборота в одну сторону. Склей и разрежь посередине. Получится кольцо с узлом-трилистником.</p><p>Трилистники встречаются и в ДНК. Нить ДНК иногда завязывается в узел. Ферменты топоизомеразы помогают ей распутаться. Химики умеют завязывать такие узлы и в отдельных молекулах.</p></details>
       </div>
     </article></div>
     </section>
     <section class="panel" id="razdatka" aria-label="Раздатка">
-      <div class="print-book"><a class="book-page landscape" href="instruction-a4.pdf" aria-label="Открыть PDF: Печатная инструкция"><img src="book-instruction-a4-1.png" alt=""></a>
-<a class="book-page landscape" href="polosy-a4.pdf" aria-label="Открыть PDF: Полоски А4"><img src="book-polosy-a4-1.png" alt=""></a></div>
+      <div class="print-book"><a class="book-page" href="instruction-a4.pdf" aria-label="Открыть PDF: Печатная инструкция"><img src="book-instruction-a4-1.png" alt=""></a></div>
 
     </section>
     <footer class="station-downloads"><p>По раздатке Полины Романовой «Лента Мёбиуса».</p></footer>
@@ -587,7 +591,7 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
 })();
 </script>
 <!-- station-menu:end -->
-<template data-address="Лестница без конца · III этаж · каб. 38" data-card="moebius" data-intro="Команда получает [бумажные полоски](https://d1-d57.github.io/kvest-57-2026/birchbay/moebius/polosy-a4.pdf) и смотрит [на доске](#ekran), как склеить ленту с полуповоротом. Дети разрезают ленту вдоль и показывают ведущему, что получилось. За это получают печать. Затем можно взять полоску с двумя линиями и сравнить разрезы." data-title="Лента Мёбиуса" id="station-standalone"><button aria-label="Оглавление" class="atlas-catalog-toggle" popovertarget="station-catalog" title="Оглавление" type="button">
+<template data-address="Лестница без конца · III этаж · каб. 38" data-card="moebius" data-intro="Выдайте чистый А4, ножницы, карандаш и скотч. Участники сами вырезают полоски." data-title="Лента Мёбиуса" id="station-standalone"><button aria-label="Оглавление" class="atlas-catalog-toggle" popovertarget="station-catalog" title="Оглавление" type="button">
 <svg aria-hidden="true" viewbox="0 0 24 24"><path d="M8 5h12M8 12h12M8 19h12M4 5h.02M4 12h.02M4 19h.02"></path></svg>
 </button><nav aria-label="Оглавление" id="station-catalog" popover=""><section class="catalog-group"><h3>Игры</h3><ul><li><a data-card="krestiki-noliki" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/krestiki-noliki/index.html" target="_top">Крестики-нолики 9×9</a></li><li><a data-card="chernaya-dyra" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/chernaya-dyra/index.html" target="_top">Чёрная дыра</a></li><li><a data-card="tochki-i-kvadraty" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/tochki-i-kvadraty/index.html" target="_top">Точки и квадраты</a></li></ul></section><section class="catalog-group"><h3>Головоломки</h3><ul><li><a data-card="shikaku" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/shikaku/index.html" target="_top">Сикаку</a></li><li><a data-card="akari" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/akari/index.html" target="_top">Акари</a></li><li><a data-card="zamknutye-marshruty" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/zamknutye-marshruty/index.html" target="_top">Замкнутые маршруты</a></li></ul></section><section class="catalog-group"><h3>Задачки</h3><ul><li><a data-card="rycari-i-lzhecy" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/rycari-i-lzhecy/index.html" target="_top">Логические задачи</a></li><li><a data-card="perepravy" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/perepravy/index.html" target="_top">Джинн и облако</a></li><li><a data-card="tri-kuvshina" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/tri-kuvshina/index.html" target="_top">Три кувшина</a></li></ul></section><section class="catalog-group"><h3>Конструкции</h3><ul><li><a data-card="most-leonardo" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/most-leonardo/index.html" target="_top">Мост Леонардо</a></li><li><a data-card="giperboloid" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/giperboloid/index.html" target="_top">Гиперболоид</a></li></ul></section><section class="catalog-group"><h3>Разрезы</h3><ul><li><a data-card="moebius" href="https://d1-d57.github.io/kvest-57-2026/birchbay/moebius/index.html" target="_top">Лента Мёбиуса</a></li><li><a data-card="snezhinki" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/snezhinki/index.html" target="_top">Снежинки</a></li><li><a data-card="odin-razrez" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/odin-razrez/index.html" target="_top">Одним разрезом</a></li><li><a data-card="tangram" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/tangram/index.html" target="_top">Танграм</a></li></ul></section><section class="catalog-group"><h3>Сборка</h3><ul><li><a data-card="miura" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/miura/index.html" target="_top">Складка Миуры</a></li><li><a data-card="fraktalnaya-otkrytka" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/fraktalnaya-otkrytka/index.html" target="_top">Фрактальная открытка</a></li><li><a data-card="balansiruyushchaya-ptica" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/balansiruyushchaya-ptica/index.html" target="_top">Балансирующая птица</a></li></ul></section></nav></template>
 <script defer="" src="../station-card.js?v=9f44c61c945f"></script>
