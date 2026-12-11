@@ -415,17 +415,29 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
 #ekran .station-examples { grid-template-columns: minmax(0, 1fr); margin: .45rem 0 0; }
 #ekran .station-examples figure { grid-template-columns: minmax(8rem, 26%) minmax(0, 1fr); }
 #ekran .station-examples img { height: 4.2rem; }
+.miura-books {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(.85rem, 3vw, 2.4rem);
+  max-width: 77rem;
+  margin-inline: auto;
+}
+.miura-books .print-book { width: 100%; max-width: none; }
+.miura-books .print-book::before { display: none; }
+.miura-book-improved h2 {
+  margin: 0 0 .45rem;
+  font-size: clamp(.98rem, 2.2vw, 1.2rem);
+  line-height: 1.25;
+}
 @media (min-width: 761px) and (min-height: 700px) {
   #ekran:has(> .overview-rows) { min-height: 0; }
   #ekran .grid.overview-rows { flex: 0 1 auto; }
   #ekran .tile { height: auto; }
-  #ekran .drawing { height: clamp(8rem, 22svh, 15rem); max-height: none; }
+  #ekran .drawing { height: clamp(8rem, calc((100svh - 25.5rem) / 2), 20rem); max-height: none; }
 }
 @media (max-width: 760px) {
-  #razdatka .print-book { grid-template-columns: minmax(0, 1fr); max-width: none; }
-  #razdatka .print-book::before { display: none; }
-}
-@media (max-width: 760px) {
+  .miura-books { grid-template-columns: minmax(0, 1fr); }
   #ekran .glance .drawing { height: auto; max-height: none; aspect-ratio: 1.65; }
   #ekran .glance:nth-child(4) .drawing,
   #ekran .glance:nth-child(5) .drawing { aspect-ratio: 1.95; }
@@ -503,8 +515,10 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
 </div></div><aside class="station-examples" aria-label="Где это встречается"><figure><img src="sputnik-sfu.webp" alt="Японский спутник Space Flyer Unit с раскрытыми солнечными панелями."><figcaption><strong>Солнечная панель в космосе</strong><p>На японском спутнике Space Flyer Unit испытали раскрытие солнечной панели со складкой Миуры. Иллюстрация из раздатки Полины Романовой.</p></figcaption></figure></aside>
     </section>
     <section class="panel" id="razdatka" aria-label="Раздатка">
-      <div class="print-book"><a class="book-page" href="instruction-a4.pdf" aria-label="Открыть PDF: Ученическая инструкция А4"><img src="book-instruction-a4-1.png" alt=""></a>
-<a class="book-page landscape" href="shema-a4.pdf" aria-label="Открыть PDF: Схема А4"><img src="book-shema-a4-1.png" alt=""></a></div>
+      <div class="miura-books"><div class="print-book"><a class="book-page" href="instruction-a4.pdf#page=1&amp;view=Fit" aria-label="Открыть PDF: Ученическая инструкция А4"><img src="book-instruction-a4-1.png" alt=""></a>
+<a class="book-page landscape" href="shema-a4.pdf#page=1&amp;view=Fit" aria-label="Открыть PDF: Схема А4"><img src="book-shema-a4-1.png" alt=""></a></div><section class="miura-book-improved" aria-labelledby="miura-improved-title"><h2 id="miura-improved-title">Улучшенная Миура · раздатка Полины</h2><div class="print-book"><a class="book-page" href="uluchshennaya-instruction-a4.pdf#page=1&amp;view=Fit" aria-label="Открыть PDF: Улучшенная Миура: инструкция Полины А4"><img src="book-uluchshennaya-instruction-a4-1.png" alt=""></a>
+<a class="book-page" href="uluchshennaya-shema-a4.pdf#page=1&amp;view=Fit" aria-label="Открыть PDF: Улучшенная Миура: паттерн Полины А4"><img src="book-uluchshennaya-shema-a4-1.png" alt=""></a></div>
+</section></div>
 
     </section>
     <footer class="station-downloads"><p>По инструкции Полины Романовой</p></footer>
