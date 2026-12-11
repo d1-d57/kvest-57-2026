@@ -417,7 +417,8 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
 }
 </style>
 <link href="../../../../station-viewport.css?v=4526b300b27e" rel="stylesheet"/>
-</head>
+
+<link rel="stylesheet" data-book-standard href="../../../../station-book-standard.css"></head>
 <body>
   <header class="masthead">
     <div class="shell header-row">
@@ -468,9 +469,10 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
     </article></div>
     </section>
     <section class="panel" id="razdatka" aria-label="Раздатка">
-      <div class="print-book"><a class="book-page" href="instruction-a4.pdf" aria-label="Открыть PDF: Инструкция А4"><img src="book-instruction-a4-1.png" alt=""></a>
-<a class="book-page" href="polya-a4.pdf#page=1" aria-label="Открыть PDF: Поля А4 · 1/2"><img src="book-polya-a4-1.png" alt=""></a>
-<a class="book-page" href="polya-a4.pdf#page=2" aria-label="Открыть PDF: Поля А4 · 2/2"><img src="book-polya-a4-2.png" alt=""></a></div>
+      <div class="print-book"><a aria-label="Открыть PDF: Инструкция А4" class="book-page" href="instruction-a4.pdf#page=1&amp;view=Fit" rel="noopener" target="_blank"><img alt="" src="book-instruction-a4-1.png"/></a>
+<a aria-label="Открыть PDF: Поля А4 · 1/2" class="book-page" href="polya-a4.pdf#page=1&amp;view=Fit" rel="noopener" target="_blank"><img alt="" src="book-polya-a4-1.png"/></a>
+<a aria-label="Открыть PDF: Поля А4 · 2/2" class="book-page" href="polya-a4.pdf#page=2&amp;view=Fit" rel="noopener" target="_blank"><img alt="" src="book-polya-a4-2.png"/></a>
+</div>
       <div class="spread" hidden></div>
     </section>
     <footer class="station-downloads"><p>GLmathgrant, ред. Axenicely. Добавлена учебная разметка. Исходное поле · CC BY-SA 3.0</p><p>Раздатка: <a href="https://aztest.org/static/main/logic/booklets/slitherlink-sample-booklet.pdf">AZTest Slitherlink</a>, № 8, 3, 4, 11 (Easy), № 13, 21, 23, 15 (Medium).</p></footer>

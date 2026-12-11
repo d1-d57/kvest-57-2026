@@ -1,7 +1,218 @@
 <!doctype html>
-<html lang="ru"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Снежинки · Аксиома</title><style id="station-menu-style">
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Снежинки из листа бумаги">
+  <title>Снежинки из листа бумаги · Разрезы</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #fcfcf8;
+      --ink: #202b2a;
+      --muted: #4a605b;
+      --accent: #20554b;
+      --rule: #cbd6ce;
+      --wash: #eff3ee;
+      --sans: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      --serif: Georgia, "Times New Roman", serif;
+      --header-height: 3.65rem;
+    }
+    * { box-sizing: border-box }
+    html { scroll-padding-top: 4.3rem }
+    body { margin: 0; color: var(--ink); background: var(--paper); font: 1.06rem/1.44 var(--sans) }
+    [hidden] { display: none !important }
+    a { color: inherit }
+    button { font: inherit }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+    h1, h2, p { margin: 0 }
+    .shell { margin-inline: auto; padding-inline: clamp(.65rem, 2vw, 1.65rem) }
+    .masthead { z-index: 2; position: sticky; top: 0; background: var(--paper) }
+    .header-row { min-height: var(--header-height); display: flex; align-items: center; gap: clamp(.42rem, 1.7vw, 1.2rem) }
+    .quarter { margin-left: auto; color: var(--muted); font-size: clamp(.64rem, 1.2vw, .89rem); white-space: nowrap }
+    h1 { font-size: clamp(1.05rem, 2.4vw, 1.65rem); line-height: 1.15; letter-spacing: -.042em; white-space: nowrap }
+    h1 a { text-decoration: none }
+    h1 a:hover, h1 a:focus-visible { color: var(--accent); text-decoration: underline; text-underline-offset: .22em }
+    .tools { display: flex; gap: .1rem; align-items: center }
+    .icon-button { position: relative; display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+      appearance: none; background: transparent; border: 0; text-decoration: none; color: var(--muted); cursor: pointer; border-radius: .3rem }
+    .icon-button:hover, .icon-button:focus-visible, .icon-button[aria-current="page"] { color: var(--accent); background: var(--wash) }
+    .icon-button svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round }
+    .tooltip { pointer-events: none; visibility: hidden; opacity: 0; border-radius: .2rem; position: absolute;
+      right: 0; top: calc(100% + .26rem); white-space: nowrap; padding: .29rem .46rem; background: var(--ink);
+      color: white; font: 400 .76rem/1.2 var(--sans) }
+    .icon-button:focus-visible .tooltip { visibility: visible; opacity: 1 }
+    @media (hover: hover) { .icon-button:hover .tooltip { visibility: visible; opacity: 1 } }
+    .panel { padding-block: .9rem 1.4rem }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem clamp(.8rem, 2.55vw, 2.15rem) }
+    .glance { min-width: 0 }
+    .tile { display: block; min-height: 100%; color: var(--ink); text-decoration: none }
+    .tile:hover h2 { color: var(--accent) }
+    .tile h2, .step h2 { display: flex; align-items: baseline; gap: .53rem;
+      font-size: clamp(1.12rem, 1.9vw, 1.52rem); font-weight: 650; letter-spacing: -.025em; line-height: 1.2 }
+    .num { color: var(--accent); min-width: 1em; font-weight: 650; font-variant-numeric: tabular-nums }
+    .drawing { display: block; width: 100%; height: auto; aspect-ratio: 30 / 13; background: var(--wash);
+      object-fit: contain; margin: .45rem 0 }
+    .glance .drawing { max-height: clamp(8rem, 24vh, 17rem) }
+    .prompt { font: italic 1.09em/1.28 var(--serif); color: var(--accent) }
+    .caption { margin-top: .12rem }
+    .action-cue { font: 400 1em/1.34 var(--sans); color: var(--ink) }
+    .spread { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(.65rem, 2vw, 1.25rem);
+      width: 100%; margin-inline: auto; align-items: stretch }
+    .sheet { padding: clamp(.6rem, 2vw, 1.25rem); background: white; border: 1px solid var(--rule); min-width: 0; }
+    .strip-sheet { position: relative; padding: 0; }
+    .strips { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
+    .step + .step { margin-top: .52rem; padding-top: .42rem }
+    .step { scroll-margin-top: 4.25rem; }
+    .step h2 { font-size: clamp(1rem, 1.3vw, 1.24rem) }
+    .body { display: grid; grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr); gap: .36rem .62rem; align-items: center }
+    .body .drawing { margin: .3rem 0 }
+    .body .copy { font-size: clamp(.8rem, 1vw, 1rem); line-height: 1.34 }
+    .step .prompt { margin-bottom: .28rem }
+    .step .observe { margin-top: .3rem; margin-bottom: 0 }
+    .actions { margin: 0; padding: 0; list-style: none }
+    .actions li + li { margin-top: .2rem }
+    .sheet-picker { display: none; }
+    @media (max-width: 760px) {
+      .spread, .grid { grid-template-columns: 1fr; }
+      .spread { max-width: 36rem }
+      .sheet-picker { display: flex; position: sticky; z-index: 1;
+        top: calc(var(--header-height) + 1px); gap: 1rem; margin: -.9rem 0 .58rem;
+        padding-inline: .14rem; background: var(--paper); }
+      .sheet-picker button { padding: .15rem .03rem; min-height: 44px; border: 0;
+        border-bottom: 2px solid transparent; background: none; color: var(--muted); cursor: pointer; }
+      .sheet-picker button[aria-pressed="true"] { border-color: var(--accent); color: var(--ink); font-weight: 650; }
+      .spread[data-sheet="tasks"] .strip-sheet, .spread[data-sheet="strips"] .tasks { display: none }
+      .step { scroll-margin-top: 6.5rem }
+      .glance .drawing { max-height: none }
+      .body .copy { font-size: .99rem }
+      .body { grid-template-columns: 1fr; }
+      .strips { position: static; height: auto; aspect-ratio: 210 / 297 }
+    }
+    @media (max-width: 370px) {
+      .header-row { gap: .32rem }
+      .header-row.shell { padding-inline: .5rem }
+      .quarter { max-width: 4.65rem; font-size: .59rem; line-height: 1.15; white-space: normal }
+      .tools { gap: 0 }
+    }
+    @media (min-width: 761px) and (min-height: 600px) {
+      main { --work-height: calc(100svh - var(--header-height) - 1px - 1.5rem); }
+      .panel { padding-block: .7rem .8rem; }
+      .grid, .spread { height: var(--work-height); }
+      .grid { grid-template-rows: repeat(2, minmax(0, 1fr)); }
+      .glance { min-height: 0; }
+      .tile { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+      .glance .drawing { flex: 1 1 0; min-height: 0; height: 0; max-height: none; aspect-ratio: auto; }
+      .sheet { min-height: 0; padding: clamp(.56rem, 1.5vh, 1.05rem); }
+      .strip-sheet { padding: 0; }
+      .tasks { display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); }
+      .step { display: flex; flex-direction: column; min-height: 0; }
+      .step .body { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr); }
+      .step .body .drawing { height: min(100%, 12rem); min-height: 0; margin: 0; aspect-ratio: auto; }
+    }
+    @media (min-width: 761px) and (min-height: 600px) {
+      .grid { grid-template-rows: repeat(1, minmax(0, 1fr)); }
+      .tasks { grid-template-rows: repeat(1, minmax(0, 1fr)); }
+    }
+    .grid { grid-template-columns: 1fr; }
+    .spread { grid-template-columns: minmax(0, 1fr); max-width: 57rem; }
+    #ekran .tile[href="#shag-1"] .drawing { flex: none; height: auto; max-height: none; aspect-ratio: auto }
+#razdatka .spread { display: block; height: auto; }
+#razdatka .tasks { display: grid; grid-template-rows: auto; gap: 1.2rem; }
+#razdatka .step { margin: 0; padding: 0; scroll-margin-top: calc(var(--header-height) + 1rem); }
+#razdatka .body { display: block; }
+#razdatka .body .drawing { height: auto; max-height: 12rem; margin-block: .4rem; }
+#razdatka .body .copy { font-size: 1rem; }
+#razdatka .actions li + li { margin-top: .35rem; }
+.spread-back { display: inline-block; margin-bottom: .65rem; color: var(--accent); }
+.header-row:has(.tools) .quarter { margin-inline-end: 0; }
+@media (min-width: 761px) {
+  #razdatka .tasks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; }
+}
+
+#razdatka .spread:has(.strip-sheet:not([hidden])) .tasks { grid-template-columns: 1fr; }
+#razdatka .spread:has(.strip-sheet:not([hidden])) .sheet { padding: clamp(.65rem, 1.5vw, 1.05rem); }
+#razdatka .strips { position: static; aspect-ratio: 210 / 297; height: auto; }
+.handout-sheet-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 1rem;
+  row-gap: .3rem;
+}
+.handout-sheet-heading h2 { font-size: 1.15rem; }
+.handout-sheet-heading a { color: var(--accent); font-size: .9rem; }
+.strip-sheet .handout-sheet-heading { margin-bottom: .65rem; }
+@media (min-width: 761px) {
+  #razdatka .spread:has(.strip-sheet:not([hidden])) { display: grid; align-items: start; }
+}
+@media (max-width: 760px) {
+  #razdatka .spread[data-sheet="strips"] .tasks { display: none; }
+  #razdatka .sheet-picker:not([hidden]) { top: calc(var(--header-height) + 1.6rem); margin: 0 0 .58rem; }
+  #razdatka:has(.sheet-picker:not([hidden])) .step { scroll-margin-top: calc(var(--header-height) + 5rem); }
+}
+
+@media (min-width: 1100px) {
+  #razdatka .spread:has(.strip-sheet:not([hidden])) .body { display: grid; align-items: start; }
+}
+
+#razdatka .print-sheet-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 210 / 297;
+  object-fit: contain;
+  background: white;
+}
+#razdatka .sheet:has(.print-sheet-image) { gap: .65rem; }
+#step-details { margin-top: 1.15rem; }
+@media (max-width: 760px) {
+  #razdatka .spread[data-sheet="strips"] + #step-details { display: none; }
+}
+/* Keep the pages in PDF order. At narrow widths the same pages scroll in one column. */
+.print-book {
+  --book-gap: clamp(.4rem, 1.25vw, 1rem);
+  --book-leaf: clamp(16rem, calc((100svh - var(--header-height, 3.65rem) - 1.3rem) * .707), 36rem);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(15rem, calc((100% - 2 * var(--book-gap)) / 3))), 1fr));
+  align-items: start;
+  gap: var(--book-gap);
+  width: 100%;
+  max-width: calc(3 * var(--book-leaf) + 2 * var(--book-gap));
+  margin-inline: auto;
+}
+.print-book:has(> .book-page:nth-child(2)):not(:has(> .book-page:nth-child(3))) {
+  max-width: calc(2 * var(--book-leaf) + var(--book-gap));
+}
+.print-book:has(> .book-page:only-child) { max-width: var(--book-leaf); }
+main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: none; }
+.book-page {
+  display: block;
+  position: relative;
+  aspect-ratio: 210 / 297;
+  background: white;
+  box-shadow: 0 0 0 1px #dce1dc;
+}
+.book-page img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.book-page:focus-visible { outline: 2px solid var(--accent); }
+.book-page.landscape { aspect-ratio: 297 / 210; }
+@media (max-width: 700px) {
+  .print-book { grid-template-columns: minmax(0, 1fr); }
+}
+.header-row:has(.station-menu-toggle) { column-gap: .45rem; }
+.header-row > .tools { align-self: center; }
+.header-row:has(.station-menu-toggle) #handout-link .tooltip { display: none; }
+.header-row .station-menu-toggle,
+.header-row .tools .icon-button:not([aria-current]) { color: var(--muted, #4a605b); }
+.header-row .station-menu-toggle .station-menu-bars {
+  width: 18px;
+  box-shadow: 0 -6px currentColor, 0 6px currentColor;
+}
+
+#razdatka .tasks { grid-template-columns: minmax(0, 1fr); }
+  </style>
+<style id="station-menu-style">
 .station-menu-toggle {
   display: inline-grid;
   flex: 0 0 2.75rem;
@@ -133,149 +344,123 @@
   .station-menu-toggle, .station-menu, .station-materials-link { display: none !important; }
 }
 </style>
-<style>    :root {
-      color-scheme: light;
-      --paper: #fcfcf8;
-      --ink: #202b2a;
-      --muted: #4a605b;
-      --accent: #20554b;
-      --rule: #cbd6ce;
-      --wash: #eff3ee;
-      --sans: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-      --serif: Georgia, "Times New Roman", serif;
-      --header-height: 3.65rem;
-    }
-* { box-sizing: border-box }
-[hidden] { display: none !important }
-html { scroll-padding-top: 4.5rem }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 1.05rem/1.48 var(--sans) }
-a { color: var(--accent); text-underline-offset: .19em }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
-button { font: inherit }
-h1, h2, h3, p, figure { margin: 0 }
-h1, h2, h3 { line-height: 1.17 }
-h1 { font-size: clamp(1.2rem, 3vw, 1.65rem); letter-spacing: -.035em }
-h1 a { color: inherit; text-decoration: none }
-h2 { font-size: clamp(1.26rem, 3vw, 1.8rem); letter-spacing: -.02em }
-h3 { font-size: 1.2rem }
-img { display: block; max-width: 100%; height: auto }
-.shell { width: min(100% - 2.4rem, 78rem); margin-inline: auto }
-.masthead { position: sticky; top: 0; z-index: 2; background: var(--paper); border-bottom: 1px solid var(--rule) }
-.header-row { display: flex; gap: .55rem; align-items: center; min-height: var(--header-height) }
-.header-row:not(:has(> .tools)) > .station-menu-toggle { margin-inline-start: 0 }
-.quarter { margin-left: auto; font-size: .86rem; color: var(--muted) }
-.book { display: grid; width: 44px; height: 44px; place-items: center; color: var(--muted); border-radius: .26rem }
-.book:hover, .book[aria-current] { background: var(--wash); color: var(--accent) }
-.book svg { width: 23px; fill: none; stroke: currentColor; stroke-width: 1.5 }
-main { padding-block: 1rem 2rem }
-.mode-pick, .operations, .pairs { display: grid; gap: clamp(.65rem, 1.5vw, 1.25rem) }
-.mode-pick { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: .4rem auto 0 }
-.card { border: 1px solid var(--rule); border-radius: .55rem; background: #fff }
-.mode { display: grid; grid-template-rows: auto 1fr auto; justify-items: start; gap: .85rem;
-  padding: clamp(.7rem, 3vw, 2rem); text-decoration: none; color: inherit }
-.mode:hover { border-color: var(--accent); background: var(--wash) }
-.mode img { width: 100%; height: clamp(150px, 48svh, 460px); object-fit: contain; border-radius: .3rem }
-.mode span { color: var(--accent) }
-.page-head { display: flex; justify-content: space-between; align-items: baseline; gap: .65rem; margin-bottom: .65rem }
-.drawings { display:flex; flex-wrap:wrap; gap:.4rem .8rem; margin-bottom:.55rem }
-.drawings a, .drawing-links a { display:inline-block; padding:.3rem .6rem; border: 1px solid var(--rule); border-radius: .3rem; background: var(--wash) }
-.fold-story { display: block; margin-inline: auto; width: min(100%, 950px) }
-.fold-story img { width: 100%; height: auto }
-.guide { text-align: center; margin: .7rem auto 0; max-width: 58rem; color: var(--muted) }
-.drawing-page figure { margin: .45rem auto .7rem; width: min(100%, calc(100svh - 160px)); min-width: min(100%, 270px) }
-.drawing-page figure img { border: 1px solid var(--rule); width: 100% }
-.drawing-links { display: flex; flex-wrap:wrap; gap:.5rem; justify-content: center }
-.operations, .pairs { grid-template-columns: repeat(3, minmax(0, 1fr)) }
-.operation { overflow: hidden; padding: .65rem .8rem .85rem }
-.operation img { width: 100% }
-.operation h3 { margin-top: .2rem; margin-bottom: .28rem }
-#uzory { margin-top: 1rem }
-.pair { padding: .55rem .5rem; }
-.pair figcaption { font-weight: 650; margin: 0 0 .28rem .3rem }
-.pair div { display:grid; grid-template-columns: 1fr auto 1.25fr; align-items:center; gap: .25rem; }
-.pair div span { color: var(--accent); font-size: 1.2rem }
-.pair img { width: 100%; border-radius: .21rem }
-.print-links { margin: 0; padding: 0; list-style: none }
-.print-links a { display: inline-block; padding: .53rem 0 }
-.teacher { max-width: 50rem }
-.teacher h2 { margin: 1rem 0 .45rem }
-.teacher li + li { margin-top: .4rem }
-@media (max-width: 760px) {
-  .shell { width: min(100% - 1.1rem, 42rem) }
-  .mode-pick, .operations, .pairs { grid-template-columns: minmax(0, 1fr) }
-  .mode img { height: min(46vw, 210px) }
-  .mode { gap: .6rem }
-  .quarter { font-size: .72rem; white-space: normal; text-align: right }
-  .drawing-page figure { width: 100% }
-}
-@media (min-width: 761px) and (max-height: 760px) {
-  main { padding-block: .65rem 1rem }
-  .fold-story { width: min(100%, 885px) }
-  .operation img { max-height: 147px; object-fit: contain }
-  .operation { font-size: .95rem }
-  .pair img { max-height: 142px; object-fit: contain }
-}
-</style>
-<link href="../../../../station-viewport.css?v=4526b300b27e" rel="stylesheet"/>
-<style id="station-print-book-style">
-.print-book {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  gap: clamp(.4rem, 1.25vw, 1rem);
-  max-width: calc((100svh - var(--header-height, 3.65rem) - 1.3rem) * 1.414 + 1rem);
-  margin-inline: auto;
-}
-.print-book::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 50%;
-  border-inline-start: 1px solid #dce1dc;
-  pointer-events: none;
-}
-main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: none; }
-.book-page {
-  display: block;
-  position: relative;
-  aspect-ratio: 210 / 297;
-  background: white;
-  box-shadow: 0 0 0 1px #dce1dc;
-}
-.book-page img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.book-page:focus-visible { outline: 2px solid var(--accent); }
-.book-page.landscape img {
-  width: 141.43%;
-  height: auto;
-  max-width: none;
-  inset: 50% auto auto 50%;
-  transform: translate(-50%, -50%) rotate(90deg);
-}
-@media (max-width: 700px) {
-  .print-book { max-width: none; }
-}
-.header-row:has(.station-menu-toggle) { column-gap: .45rem; }
-.header-row > .tools { align-self: center; }
-.header-row:has(.station-menu-toggle) #handout-link .tooltip { display: none; }
-.header-row .station-menu-toggle,
-.header-row .tools .icon-button:not([aria-current]) { color: var(--muted, #4a605b); }
-.header-row .station-menu-toggle .station-menu-bars {
-  width: 18px;
-  box-shadow: 0 -6px currentColor, 0 6px currentColor;
-}
-</style>
-</head><body>
-<header class="masthead"><div class="shell header-row"><button type="button" class="station-menu-toggle" popovertarget="station-menu" aria-label="Список станций"><span class="station-menu-bars" aria-hidden="true"></span></button>
-  <h1><a href="#ekran">Снежинки</a></h1>
-  <nav class="tools" aria-label="Виды станции"><a id="handout-link" class="book icon-button" href="#razdatka" aria-label="Раздатка" title="Раздатка">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.8C9.6 4.2 6.1 3.9 3.4 4.7v13.8c2.8-.8 6.3-.5 8.6 1.1 2.3-1.6 5.8-1.9 8.6-1.1V4.7c-2.7-.8-6.2-.5-8.6 1.1Zm0 0v13.7"/></svg>
-  </a></nav>
-  <span class="quarter">Магические мастерские</span>
-</div></header>
+<link href="../../../../station-viewport.css?v=4526b300b27e" rel="stylesheet"/><style>
+.snow-three-sheets {grid-template-columns:repeat(3,minmax(0,1fr));max-width:calc((100svh - 5rem) * 2.12)}
+.snow-three-sheets::before {display:none}
+@media (max-width:700px) { .snow-three-sheets {max-width:none} }
+</style><script>
+const snowPath = {'#pakety':'pakety/', '#sars-cov-2':'sars-cov-2.pdf',
+                  '#adenovirus':'adenovirus.pdf', '#rnk-vakcina':'rnk-vakcina.pdf'}[location.hash];
+if (snowPath) location.replace(snowPath);
+</script>
+<link rel="stylesheet" data-book-standard href="../../../../station-book-standard.css"></head>
+<body>
+  <header class="masthead">
+    <div class="shell header-row">
+      <h1><a id="home" href="./">Снежинки из листа бумаги</a></h1>
+
+      <nav class="tools" aria-label="Виды станции">
+        <a id="handout-link" class="icon-button" href="#razdatka" aria-label="Раздатка" aria-controls="razdatka">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.8C9.6 4.2 6.1 3.9 3.4 4.7v13.8c2.8-.8 6.3-.5 8.6 1.1 2.3-1.6 5.8-1.9 8.6-1.1V4.7c-2.7-.8-6.2-.5-8.6 1.1Zm0 0v13.7"/></svg>
+          <span class="tooltip" aria-hidden="true">Раздатка</span>
+        </a>
+
+      </nav>
+      <button type="button" class="station-menu-toggle" popovertarget="station-menu" aria-label="Список станций"><span class="station-menu-bars" aria-hidden="true"></span></button>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="panel" id="ekran" aria-label="Обзор">
+      <div class="grid"><article class="glance">
+      <div class="tile">
+        <h2><span class="num">1</span>Снежинка из листа бумаги</h2>
+        <img class="drawing" src="bumaga.svg" alt="">
+
+        <p class="prompt caption">Выбери чертёж, сложи и вырежи узор</p>
+      </div>
+    </article></div>
+    </section>
+    <section class="panel" id="razdatka" aria-label="Раздатка">
+      <div class="print-book snow-three-sheets"><a aria-label="Открыть PDF: Частица SARS-CoV-2 с антителами" class="book-page" href="sars-cov-2.pdf#page=1&amp;view=Fit" rel="noopener" target="_blank"><img alt="" src="book-sars-cov-2-1.png"/></a>
+<a aria-label="Открыть PDF: Аденовирус" class="book-page" href="adenovirus.pdf#page=1&amp;view=Fit" rel="noopener" target="_blank"><img alt="" src="book-adenovirus-1.png"/></a>
+<a aria-label="Открыть PDF: Частица РНК-вакцины" class="book-page" href="rnk-vakcina.pdf#page=1&amp;view=Fit" rel="noopener" target="_blank"><img alt="" src="book-rnk-vakcina-1.png"/></a>
+</div>
+
+    </section>
+  </main>
+  <script>
+    (() => {
+      const overview = document.querySelector('#ekran');
+      const handout = document.querySelector('#razdatka');
+      const handoutLink = document.querySelector('#handout-link');
+      const home = document.querySelector('#home');
+      const spread = document.querySelector('.spread');
+      const sheetButtons = [...document.querySelectorAll('.sheet-picker button')];
+      const mobile = matchMedia('(max-width: 760px)');
+      let touchStart;
+      function chooseSheet(sheet, resetScroll = false) {
+        if (!spread) return;
+        spread.dataset.sheet = sheet;
+        sheetButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.sheet === sheet)));
+        if (resetScroll) window.scrollTo({top:0,left:0});
+      }
+      sheetButtons.forEach(button => button.addEventListener('click', () => chooseSheet(button.dataset.sheet, true)));
+      spread?.addEventListener('touchstart', event => {
+        return;
+        touchStart = mobile.matches && event.touches.length === 1 && (window.visualViewport?.scale ?? 1) < 1.05
+          ? event.touches[0] : null;
+      }, {passive:true});
+      spread?.addEventListener('touchcancel', () => { touchStart = null; });
+      spread?.addEventListener('touchend', event => {
+        const start = touchStart;
+        touchStart = null;
+        if (!start || event.touches.length || event.changedTouches.length !== 1) return;
+        const end = event.changedTouches[0];
+        const horizontal = end.clientX - start.clientX;
+        const vertical = end.clientY - start.clientY;
+        if (Math.abs(horizontal) > 60 && Math.abs(horizontal) > Math.abs(vertical) * 1.7)
+          chooseSheet(horizontal < 0 ? 'strips' : 'tasks', true);
+      }, {passive:true});
+      chooseSheet('tasks');
+      function update(scroll) {
+        const hash = location.hash;
+        const isStep = /^#shag-[1-1]$/.test(hash);
+        const showHandout = isStep || hash === '#razdatka' || hash === '#instrukciya';
+        overview.hidden = showHandout;
+        handout.hidden = !showHandout;
+        handoutLink.setAttribute('aria-expanded', String(showHandout));
+        handoutLink.querySelector('.tooltip').textContent = showHandout ? 'Вернуться к карточке' : 'Раздатка';
+        if (showHandout) handoutLink.setAttribute('aria-current', 'page');
+        else handoutLink.removeAttribute('aria-current');
+        if (false) {
+          chooseSheet('tasks');
+          requestAnimationFrame(() => {
+            const step = document.querySelector(hash);
+            if (scroll) step.querySelector('h2').focus({preventScroll:true});
+            step.scrollIntoView({block:'nearest'});
+          });
+        } else if (scroll) window.scrollTo({top:0,left:0});
+      }
+      document.addEventListener('click', event => {
+        const link = event.target.closest('a');
+        if (!link || (link !== home && !link.getAttribute('href').startsWith('#')) ||
+          event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
+        event.preventDefault();
+        const goHome = link === home || (link === handoutLink && !handout.hidden);
+        const target = goHome ? location.pathname + location.search : link.hash;
+        if (goHome ? Boolean(location.hash) : location.hash !== link.hash)
+          history.pushState(null, '', target);
+        update(true);
+      });
+      window.addEventListener('popstate', () => update(true));
+      window.addEventListener('hashchange', () => update(true));
+      update(false);
+    })();
+  </script>
 
 <!-- station-menu:start -->
 <nav id="station-menu" class="station-menu" popover aria-label="Оглавление">
-  <section class="catalog-group"><h3>Игры</h3><ul><li><a data-card="krestiki-noliki" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/krestiki-noliki/index.html">Крестики-нолики 9×9</a></li><li><a data-card="chernaya-dyra" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/chernaya-dyra/index.html">Чёрная дыра</a></li><li><a data-card="tochki-i-kvadraty" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/tochki-i-kvadraty/index.html">Точки и квадраты</a></li></ul></section><section class="catalog-group"><h3>Головоломки</h3><ul><li><a data-card="shikaku" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/shikaku/index.html">Сикаку</a></li><li><a data-card="akari" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/akari/index.html">Акари</a></li><li><a data-card="zamknutye-marshruty" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/zamknutye-marshruty/index.html">Замкнутые маршруты</a></li></ul></section><section class="catalog-group"><h3>Задачки</h3><ul><li><a data-card="rycari-i-lzhecy" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/rycari-i-lzhecy/index.html">Логические задачи</a></li><li><a data-card="perepravy" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/perepravy/index.html">Джинн и облако</a></li><li><a data-card="tri-kuvshina" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/tri-kuvshina/index.html">Три кувшина</a></li></ul></section><section class="catalog-group"><h3>Конструкции</h3><ul><li><a data-card="most-leonardo" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/most-leonardo/index.html">Мост Леонардо</a></li><li><a data-card="giperboloid" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/giperboloid/index.html">Гиперболоид</a></li><li><a data-card="gorohovyj-konstruktor" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/gorohovyj-konstruktor/index.html">Нутовый конструктор</a></li></ul></section><section class="catalog-group"><h3>Разрезы</h3><ul><li><a data-card="moebius" href="https://d1-d57.github.io/kvest-57-2026/birchbay/moebius/index.html">Лента Мёбиуса</a></li><li><a data-card="snezhinki" href="index.html" aria-current="page">Снежинки</a></li><li><a data-card="odin-razrez" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/odin-razrez/index.html">Одним разрезом</a></li></ul></section><section class="catalog-group"><h3>Сборка</h3><ul><li><details class="station-choice-group"><summary class="station-choice">Инженерное оригами</summary><ul><li><a data-card="solnechnaya-panel" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/miura/solnechnaya-panel/index.html">Солнечная панель</a></li><li><a data-card="miura" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/miura/miura/index.html">Складывание Миуры</a></li></ul></details></li><li><details class="station-choice-group"><summary class="station-choice">Фракталы</summary><ul><li><a data-card="fraktalnaya-otkrytka" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/fraktalnaya-otkrytka/index.html">Фрактальная открытка</a></li><li><a data-card="treugolnik-serpinskogo" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/treugolnik-serpinskogo/index.html">Треугольник Серпинского</a></li></ul></details></li><li><a data-card="balansiruyushchaya-ptica" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/balansiruyushchaya-ptica/index.html">Балансирующая птица</a></li></ul></section>
+  <section class="catalog-group"><h3>Игры</h3><ul><li><a data-card="krestiki-noliki" href="../krestiki-noliki/index.html">Крестики-нолики 9×9</a></li><li><a data-card="chernaya-dyra" href="../chernaya-dyra/index.html">Чёрная дыра</a></li><li><a data-card="tochki-i-kvadraty" href="../tochki-i-kvadraty/index.html">Точки и квадраты</a></li></ul></section><section class="catalog-group"><h3>Головоломки</h3><ul><li><a data-card="shikaku" href="../shikaku/index.html">Сикаку</a></li><li><a data-card="akari" href="../akari/index.html">Акари</a></li><li><a data-card="zamknutye-marshruty" href="../zamknutye-marshruty/index.html">Замкнутые маршруты</a></li></ul></section><section class="catalog-group"><h3>Задачки</h3><ul><li><a data-card="rycari-i-lzhecy" href="../rycari-i-lzhecy/index.html">Логические задачи</a></li><li><a data-card="perepravy" href="../perepravy/index.html">Джинн и облако</a></li><li><a data-card="tri-kuvshina" href="../tri-kuvshina/index.html">Три кувшина</a></li></ul></section><section class="catalog-group"><h3>Конструкции</h3><ul><li><a data-card="most-leonardo" href="../most-leonardo/index.html">Мост Леонардо</a></li><li><a data-card="giperboloid" href="../giperboloid/index.html">Гиперболоид</a></li><li><a data-card="gorohovyj-konstruktor" href="../gorohovyj-konstruktor/index.html">Нутовый конструктор</a></li></ul></section><section class="catalog-group"><h3>Разрезы</h3><ul><li><a data-card="moebius" href="../../../../moebius/index.html">Лента Мёбиуса</a></li><li><details class="station-choice-group" open><summary class="station-choice">Снежинки</summary><ul><li><a data-card="snezhinki-bumaga" href="index.html" aria-current="page">Из листа бумаги</a></li><li><a data-card="snezhinki-pakety" href="pakety/index.html">Из бумажных пакетов</a></li></ul></details></li><li><a data-card="odin-razrez" href="../odin-razrez/index.html">Одним разрезом</a></li></ul></section><section class="catalog-group"><h3>Сборка</h3><ul><li><details class="station-choice-group"><summary class="station-choice">Инженерное оригами</summary><ul><li><a data-card="solnechnaya-panel" href="../miura/solnechnaya-panel/index.html">Солнечная панель</a></li><li><a data-card="miura" href="../miura/miura/index.html">Складывание Миуры</a></li></ul></details></li><li><details class="station-choice-group"><summary class="station-choice">Фракталы</summary><ul><li><a data-card="fraktalnaya-otkrytka" href="../fraktalnaya-otkrytka/index.html">Фрактальная открытка</a></li><li><a data-card="treugolnik-serpinskogo" href="../treugolnik-serpinskogo/index.html">Треугольник Серпинского</a></li></ul></details></li><li><a data-card="balansiruyushchaya-ptica" href="../balansiruyushchaya-ptica/index.html">Балансирующая птица</a></li></ul></section>
 </nav>
 <script>
 (() => {
@@ -304,71 +489,9 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
 })();
 </script>
 <!-- station-menu:end -->
-
-<main class="shell">
-      <section data-page id="ekran" class="mode-pick">
-        <a class="mode card" href="#bumaga"><h2>Из листа бумаги</h2>
-          <img src="bumazhnaya.svg" alt="Плоская снежинка из листа" width="136" height="136">
-          <span>Выбери чертёж, сложи и вырежи<span aria-hidden="true"> →</span></span></a>
-        <a class="mode card" href="#pakety"><h2>Из бумажных пакетов</h2>
-          <img src="paket-gotov-1.webp" alt="Объёмная снежинка из пакетов" width="269" height="255">
-          <span>Склей, вырежи узор и раскрой<span aria-hidden="true"> →</span></span></a>
-      </section>
-      <section data-page id="bumaga">
-      <div class="page-head"><h2>Из листа бумаги</h2><a href="#razdatka">Печать</a></div>
-      <nav class="drawings" aria-label="Чертежи"><a href="#sars-cov-2">Частица SARS-CoV-2 с антителами</a><a href="#adenovirus">Аденовирус</a><a href="#rnk-vakcina">Частица РНК-вакцины</a></nav>
-      <picture class="fold-story"><source media="(max-width: 640px)" srcset="slozhit-uzko.svg"><img src="slozhit.svg" alt="Вырежи квадрат. Загни нижнюю половину под лист. Загни левую треть и правую треть под лист по диагональным пунктирам. Узор остаётся наверху. Вырежи его сквозь все слои, убери заштрихованные части и раскрой бумагу." width="672" height="370"></picture>
-      <p class="guide">Сплошной контур — рез. Прямой пунктир — сгиб. На кромках сгиба оставляй перемычки.</p>
-    </section><section data-page id="pakety">
-      <div class="page-head"><h2>Из бумажных пакетов</h2><a href="#uzory">Узоры</a></div>
-      <div class="operations"><article class="card operation"><img src="paket-klej.svg" alt="Открытые края наверху. Клей по середине и поперёк над дном." width="420" height="224"><h3>Склей пакеты</h3><p>Положи пакеты открытыми краями в одну сторону. Нанеси клей по полосе с точками. Положи сверху следующий пакет и прижми. На верхний пакет пока клей не наноси.</p></article><article class="card operation"><img src="paket-rez.svg" alt="Срезы входят с верхнего и боковых краёв. Центральная полоска и дно целы." width="420" height="224"><h3>Вырежи узор</h3><p>Выбери форму ниже и обведи её на верхнем пакете. Начинай рез от края. Оставь целыми середину и широкий низ.</p></article><article class="card operation"><img src="paket-raskryt.svg" alt="Стопка раскрывается веером, две крайние поверхности сближаются." width="420" height="224"><h3>Раскрой и склей</h3><p>Возьмись за первый и последний пакеты. Разведи их веером, сведи свободные стенки и склей по той же Т-образной полосе.</p></article></div>
-      <div id="uzory" class="page-head"><h2>Выбери форму</h2></div>
-      <div class="pairs"><figure class="card pair"><figcaption>Острые лучи</figcaption><div><img src="paket-kontur-1.svg" alt="Острые выступы и два боковых выреза, которые открываются наружу." width="190" height="218"><span aria-hidden="true">→</span><img src="paket-gotov-1.webp" alt="Готовая снежинка «Острые лучи»" width="270" height="261"></div></figure><figure class="card pair"><figcaption>Лепестки</figcaption><div><img src="paket-kontur-2.svg" alt="Округлый верх, боковые лепестки и два замкнутых овальных окна." width="190" height="218"><span aria-hidden="true">→</span><img src="paket-gotov-2.webp" alt="Готовая снежинка «Лепестки»" width="270" height="261"></div></figure><figure class="card pair"><figcaption>Ромбы</figcaption><div><img src="paket-kontur-3.svg" alt="Глубокая выемка сверху и два замкнутых треугольных окна по бокам." width="190" height="218"><span aria-hidden="true">→</span><img src="paket-gotov-3.webp" alt="Готовая снежинка «Ромбы»" width="270" height="261"></div></figure></div>
-      <p class="guide">Для «Лепестков» и «Ромбов» попроси ведущего сделать вход для каждого окна. Вырежи окно изнутри по контуру.</p>
-    </section><section data-page id="sars-cov-2" class="drawing-page">
-          <div class="page-head"><h2>Частица SARS-CoV-2 с антителами</h2><a href="sars-cov-2.pdf">PDF</a></div>
-          <figure><img src="sars-cov-2.png" alt="Чертёж «Частица SARS-CoV-2 с антителами»" width="1277" height="1277"></figure>
-          <div class="drawing-links"><a href="#bumaga">Как сложить</a><a href="#razdatka">Раздатка</a></div>
-        </section><section data-page id="adenovirus" class="drawing-page">
-          <div class="page-head"><h2>Аденовирус</h2><a href="adenovirus.pdf">PDF</a></div>
-          <figure><img src="adenovirus.png" alt="Чертёж «Аденовирус»" width="1277" height="1277"></figure>
-          <div class="drawing-links"><a href="#bumaga">Как сложить</a><a href="#razdatka">Раздатка</a></div>
-        </section><section data-page id="rnk-vakcina" class="drawing-page">
-          <div class="page-head"><h2>Частица РНК-вакцины</h2><a href="rnk-vakcina.pdf">PDF</a></div>
-          <figure><img src="rnk-vakcina.png" alt="Чертёж «Частица РНК-вакцины»" width="1277" height="1277"></figure>
-          <div class="drawing-links"><a href="#bumaga">Как сложить</a><a href="#razdatka">Раздатка</a></div>
-        </section>
-      <section data-page id="razdatka" aria-label="Раздатка"><div class="page-head"><h2>Раздатка</h2></div><div class="print-book"><a class="book-page" href="pakety-a4.pdf" aria-label="Открыть PDF: Снежинка из бумажных пакетов · 1 лист А4"><img src="book-pakety-a4-1.png" alt=""></a>
-<a class="book-page" href="tri-chertezha.pdf#page=1" aria-label="Открыть PDF: Рабочие чертежи А4 · 1/3"><img src="book-tri-chertezha-1.png" alt=""></a></div><p class="guide">Три отдельных чертежа можно открыть в разделе <a href="#bumaga">«Из листа бумаги»</a>.</p></section>
-    </main>
-<script>const pages = [...document.querySelectorAll('[data-page]')];
-const knownPages = new Set(pages.map(page => page.id));
-const book = document.querySelector('.book');
-
-function showPage() {
-  const name = location.hash.slice(1);
-  const target = name === 'uzory' ? 'pakety' : knownPages.has(name) ? name : 'ekran';
-  for (const page of pages) page.hidden = page.id !== target;
-  if (target === 'razdatka') {
-    book.setAttribute('aria-current', 'page');
-    book.href = '#ekran';
-    book.setAttribute('aria-label', 'Вернуться к карточке');
-    book.title = 'Вернуться к карточке';
-  } else {
-    book.removeAttribute('aria-current');
-    book.href = '#razdatka';
-    book.setAttribute('aria-label', 'Раздатка');
-    book.title = 'Раздатка';
-  }
-  if (name === 'uzory') document.getElementById(name).scrollIntoView();
-  else window.scrollTo(0, 0);
-}
-
-showPage();
-window.addEventListener('hashchange', showPage);
-</script>
-<template data-address="Мастерская метели · III этаж · каб. 39" data-card="snezhinki" data-intro="Два варианта: вырезать снежинку из листа бумаги или сделать объёмную снежинку из пакетов. [Инструкция для бумажных пакетов · 1 лист А4](https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/snezhinki/pakety-a4.pdf) и [три чертежа А4](https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/snezhinki/tri-chertezha.pdf)." data-title="Снежинки" id="station-standalone"><button aria-label="Оглавление" class="atlas-catalog-toggle" popovertarget="station-catalog" title="Оглавление" type="button">
+<template data-address="Мастерская метели · III этаж · каб. 39" data-card="snezhinki-bumaga" data-intro="Выдайте один выбранный чертёж А4 на ребёнка. Сложите лист по схеме и вырежьте узор." data-title="Снежинки из листа бумаги" id="station-standalone"><button aria-label="Оглавление" class="atlas-catalog-toggle" popovertarget="station-catalog" title="Оглавление" type="button">
 <svg aria-hidden="true" viewbox="0 0 24 24"><path d="M8 5h12M8 12h12M8 19h12M4 5h.02M4 12h.02M4 19h.02"></path></svg>
-</button><nav aria-label="Оглавление" id="station-catalog" popover=""><section class="catalog-group"><h3>Игры</h3><ul><li><a data-card="krestiki-noliki" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/krestiki-noliki/index.html" target="_top">Крестики-нолики 9×9</a></li><li><a data-card="chernaya-dyra" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/chernaya-dyra/index.html" target="_top">Чёрная дыра</a></li><li><a data-card="tochki-i-kvadraty" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/tochki-i-kvadraty/index.html" target="_top">Точки и квадраты</a></li></ul></section><section class="catalog-group"><h3>Головоломки</h3><ul><li><a data-card="shikaku" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/shikaku/index.html" target="_top">Сикаку</a></li><li><a data-card="akari" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/akari/index.html" target="_top">Акари</a></li><li><a data-card="zamknutye-marshruty" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/zamknutye-marshruty/index.html" target="_top">Замкнутые маршруты</a></li></ul></section><section class="catalog-group"><h3>Задачки</h3><ul><li><a data-card="rycari-i-lzhecy" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/rycari-i-lzhecy/index.html" target="_top">Логические задачи</a></li><li><a data-card="perepravy" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/perepravy/index.html" target="_top">Джинн и облако</a></li><li><a data-card="tri-kuvshina" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/tri-kuvshina/index.html" target="_top">Три кувшина</a></li></ul></section><section class="catalog-group"><h3>Конструкции</h3><ul><li><a data-card="most-leonardo" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/most-leonardo/index.html" target="_top">Мост Леонардо</a></li><li><a data-card="giperboloid" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/giperboloid/index.html" target="_top">Гиперболоид</a></li></ul></section><section class="catalog-group"><h3>Разрезы</h3><ul><li><a data-card="moebius" href="https://d1-d57.github.io/kvest-57-2026/birchbay/moebius/index.html" target="_top">Лента Мёбиуса</a></li><li><a data-card="snezhinki" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/snezhinki/index.html" target="_top">Снежинки</a></li><li><a data-card="odin-razrez" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/odin-razrez/index.html" target="_top">Одним разрезом</a></li></ul></section><section class="catalog-group"><h3>Сборка</h3><ul><li><a data-card="miura" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/miura/index.html" target="_top">Складка Миуры</a></li><li><a data-card="fraktalnaya-otkrytka" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/fraktalnaya-otkrytka/index.html" target="_top">Фрактальная открытка</a></li><li><a data-card="balansiruyushchaya-ptica" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/balansiruyushchaya-ptica/index.html" target="_top">Балансирующая птица</a></li></ul></section></nav></template>
+</button><nav aria-label="Оглавление" id="station-catalog" popover=""><section class="catalog-group"><h3>Игры</h3><ul><li><a data-card="krestiki-noliki" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/krestiki-noliki/index.html" target="_top">Крестики-нолики 9×9</a></li><li><a data-card="chernaya-dyra" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/chernaya-dyra/index.html" target="_top">Чёрная дыра</a></li><li><a data-card="tochki-i-kvadraty" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/tochki-i-kvadraty/index.html" target="_top">Точки и квадраты</a></li></ul></section><section class="catalog-group"><h3>Головоломки</h3><ul><li><a data-card="shikaku" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/shikaku/index.html" target="_top">Сикаку</a></li><li><a data-card="akari" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/akari/index.html" target="_top">Акари</a></li><li><a data-card="zamknutye-marshruty" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/zamknutye-marshruty/index.html" target="_top">Замкнутые маршруты</a></li></ul></section><section class="catalog-group"><h3>Задачки</h3><ul><li><a data-card="rycari-i-lzhecy" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/rycari-i-lzhecy/index.html" target="_top">Логические задачи</a></li><li><a data-card="perepravy" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/perepravy/index.html" target="_top">Джинн и облако</a></li><li><a data-card="tri-kuvshina" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/tri-kuvshina/index.html" target="_top">Три кувшина</a></li></ul></section><section class="catalog-group"><h3>Конструкции</h3><ul><li><a data-card="most-leonardo" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/most-leonardo/index.html" target="_top">Мост Леонардо</a></li><li><a data-card="giperboloid" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/giperboloid/index.html" target="_top">Гиперболоид</a></li></ul></section><section class="catalog-group"><h3>Разрезы</h3><ul><li><a data-card="moebius" href="https://d1-d57.github.io/kvest-57-2026/birchbay/moebius/index.html" target="_top">Лента Мёбиуса</a></li><li><details class="station-choice-group" open=""><summary class="station-choice">Снежинки</summary><ul class="station-choice-items"><li><a aria-current="page" data-card="snezhinki-bumaga" href="index.html" target="_top">Из листа бумаги</a></li><li><a data-card="snezhinki-pakety" href="pakety/index.html" target="_top">Из бумажных пакетов</a></li></ul></details></li><li><a data-card="odin-razrez" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/odin-razrez/index.html" target="_top">Одним разрезом</a></li></ul></section><section class="catalog-group"><h3>Сборка</h3><ul><li><a data-card="miura" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/miura/index.html" target="_top">Складка Миуры</a></li><li><a data-card="fraktalnaya-otkrytka" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/fraktalnaya-otkrytka/index.html" target="_top">Фрактальная открытка</a></li><li><a data-card="balansiruyushchaya-ptica" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/balansiruyushchaya-ptica/index.html" target="_top">Балансирующая птица</a></li></ul></section></nav></template>
 <script defer="" src="../../../../station-card.js?v=860d37e14aaa"></script>
-</body></html>
+</body>
+</html>

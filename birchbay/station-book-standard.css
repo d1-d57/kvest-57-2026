@@ -1,0 +1,36 @@
+/* Keep the pages in PDF order. At narrow widths the same pages scroll in one column. */
+#razdatka .print-book {
+  --book-gap: clamp(.4rem, 1.25vw, 1rem);
+  --book-leaf: clamp(16rem, calc((100svh - var(--header-height, 3.65rem) - 1.3rem) * .707), 36rem);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(15rem, calc((100% - 2 * var(--book-gap)) / 3))), 1fr));
+  align-items: start;
+  gap: var(--book-gap);
+  width: 100%;
+  max-width: calc(3 * var(--book-leaf) + 2 * var(--book-gap));
+  margin-inline: auto;
+}
+#razdatka .print-book:has(> .book-page:nth-child(2)):not(:has(> .book-page:nth-child(3))) {
+  max-width: calc(2 * var(--book-leaf) + var(--book-gap));
+}
+#razdatka .print-book:has(> .book-page:only-child) { max-width: var(--book-leaf); }
+main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: none; }
+#razdatka .print-book .book-page {
+  display: block;
+  position: relative;
+  aspect-ratio: 210 / 297;
+  background: white;
+  box-shadow: 0 0 0 1px #dce1dc;
+}
+#razdatka .print-book .book-page img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+#razdatka .print-book .book-page:focus-visible { outline: 2px solid var(--accent); }
+#razdatka .print-book .book-page.landscape { aspect-ratio: 297 / 210; }
+@media (max-width: 700px) {
+  #razdatka .print-book { grid-template-columns: minmax(0, 1fr); }
+}
+
+#razdatka .print-book > .book-page { width: 100%; max-width: none; grid-column: auto; }
+#razdatka .print-book .book-page img {
+  inset: 0; width: 100%; height: 100%; max-width: none;
+  transform: none; rotate: none; object-fit: contain;
+}
