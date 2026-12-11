@@ -1,0 +1,131 @@
+.station-menu-toggle {
+  display: inline-grid;
+  flex: 0 0 2.75rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  align-self: center;
+  color: var(--accent, #235c53);
+  border-radius: .45rem;
+  text-decoration: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.header-row:has(.station-menu-toggle) > .tools { margin-inline-start: auto; }
+.header-row:not(:has(> .tools)) > .station-menu-toggle { margin-inline-start: auto; }
+.header-row > .station-materials-link { margin-inline-start: auto; }
+.header-row:has(> .station-materials-link) > .station-menu-toggle { margin-inline-start: 0; }
+.station-materials-link {
+  display: inline-grid;
+  flex: 0 0 2.75rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  align-self: center;
+  color: var(--accent, #235c53);
+  border-radius: .45rem;
+}
+.station-materials-link svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.station-materials-link:hover { background: #e6eee8; }
+.masthead .header nav:has(.station-materials-link) { align-items: center; gap: .35rem; }
+.masthead .header nav .station-materials-link { display: inline-grid; padding: 0; }
+@media (max-width: 760px) {
+  .header-row:has(.station-menu-toggle) { align-items: center; flex-wrap: wrap; row-gap: 0; }
+  .header-row:has(.station-menu-toggle) .task-line { order: 2; width: 100%; margin-inline: 0; }
+  .header-row:has(.station-menu-toggle) h1 { min-width: 0; white-space: normal; }
+}
+.station-menu-bars {
+  display: block;
+  width: 1.2rem;
+  height: 2px;
+  background: currentColor;
+  box-shadow: 0 -.36rem currentColor, 0 .36rem currentColor;
+}
+/* Shell and type from lenta2/css/85-navigaciya.css (.kl-toc, .kl-tch).
+   The festival uses the same floating contents, with six visible quarters. */
+.station-menu {
+  position: fixed;
+  inset: 68px 24px auto auto;
+  margin: 0;
+  width: min(560px, calc(100vw - 32px));
+  max-width: none;
+  height: auto;
+  max-height: calc(100dvh - 80px);
+  box-sizing: border-box;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  padding: 16px 12px;
+  color: var(--text, var(--ink, #202b2a));
+  background: var(--panel, var(--paper, #fcfcf8));
+  border-radius: 10px;
+  box-shadow: 0 10px 40px var(--ten-oglavlenie, #172c2640);
+  font-family: var(--sans, system-ui, sans-serif);
+}
+.station-menu:popover-open {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: .8rem 1.4rem;
+}
+.station-menu .catalog-group { min-width: 0; container-type: inline-size; }
+.station-menu .catalog-group h3 {
+  margin: 0;
+  padding: .4em .6em;
+  border: 0;
+  font: 600 24px/1.15 var(--sans, system-ui, sans-serif);
+}
+.station-menu ul { list-style: none; margin: 0 0 .3em; padding: 0 0 0 .7em; }
+.station-menu li { padding: 0; min-width: 0; }
+.station-menu li a, .station-menu .station-choice-group > summary.station-choice {
+  display: block;
+  padding: .3em .6em;
+  color: var(--muted, #52635b);
+  text-decoration: none;
+  border-radius: 6px;
+  font: 400 var(--item-font-size, 20px)/1.25 var(--sans, system-ui, sans-serif);
+  white-space: nowrap;
+}
+.station-menu li :is(a, summary):hover {
+  color: var(--text, var(--ink, #202b2a));
+  background: var(--shade, #e6eee8);
+}
+.station-menu .station-choice-group { margin: 0; padding: 0; border: 0; }
+.station-menu .station-choice-group summary {
+  list-style: none;
+  cursor: pointer;
+}
+.station-menu .station-choice-group summary::-webkit-details-marker { display: none; }
+.station-menu .station-choice-group summary::before { content: none; }
+.station-menu .station-choice-group ul { padding-inline-start: .55em; }
+.station-menu li a[aria-current="page"] {
+  color: var(--text, var(--ink, #202b2a));
+  background: color-mix(in srgb, var(--ui, var(--accent, #235c53)) 8%, transparent);
+}
+.station-menu :focus-visible, .station-menu-toggle:focus-visible {
+  outline: 2px solid var(--ui, var(--accent, #235c53));
+  outline-offset: -2px;
+}
+.station-menu li a:is([data-card="gorohovyj-konstruktor"],[data-card="origami-miura-uluchshennaya"]) {
+  font-size: min(16px, 6.4cqi);
+}
+@media (max-width: 580px) {
+  .station-menu { inset-inline-end: 16px; }
+  .station-menu:popover-open { column-gap: .6rem; }
+  .station-menu .catalog-group h3 { font-size: clamp(16px, 10.1cqi, 24px); }
+  .station-menu li { --item-font-size: clamp(10px, 7.5cqi, 20px); }
+  .station-menu ul { padding-inline-start: 0; }
+}
+@media print {
+  .station-menu-toggle, .station-menu, .station-materials-link { display: none !important; }
+}

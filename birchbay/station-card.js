@@ -1,6 +1,6 @@
 (() => {
   const catalogURL = new URL('../birchbay-illustrated/', document.currentScript.src);
-  const choiceURL = new URL('station-choices.css?v=compact-1', document.currentScript.src);
+  const menuStyleURL = new URL('station-menu.css?v=1ee91f30e13f', document.currentScript.src);
   function fillStationCatalog(catalog, panel, selected) {
     const doc = catalog.ownerDocument;
     function linkFrom(source) {
@@ -52,6 +52,28 @@
     if (sections.length) catalog.replaceChildren(...sections);
   }
 
+  function bindStationMenu(trigger, menu) {
+    if (typeof menu.showPopover !== 'function') return;
+    let enter, leave;
+    const clear = () => { clearTimeout(enter); clearTimeout(leave); };
+    for (const element of [trigger, menu]) {
+      element.addEventListener('pointerenter', event => {
+        if (event.pointerType !== 'mouse') return;
+        clear();
+        if (!menu.matches(':popover-open')) enter = setTimeout(() => menu.showPopover(), 120);
+      });
+      element.addEventListener('pointerleave', event => {
+        if (event.pointerType !== 'mouse') return;
+        clear();
+        if (menu.matches(':popover-open')) leave = setTimeout(() => menu.hidePopover(), 300);
+      });
+    }
+    trigger.addEventListener('click', event => {
+      clear();
+      if (event.pointerType === 'mouse' && menu.matches(':popover-open')) event.preventDefault();
+    });
+  }
+
   function installStationToolbar(doc, options) {
     const toolbar = doc?.querySelector('.masthead .header-row');
     if (!toolbar) return;
@@ -63,17 +85,6 @@
       .numervil-reader-tools button { flex:none; }
       .numervil-reader-tools svg { width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; }
       .numervil-reader-tools .atlas-catalog-toggle { display:grid; place-items:center; }
-      #station-catalog { position:fixed; inset:58px 12px auto auto; margin:0; width:min(540px,calc(100% - 24px));
-        max-height:calc(100dvh - 70px); box-sizing:border-box; overflow:auto; padding:.7rem 1rem;
-        background:var(--bg,#fcfcf8); color:var(--ink,#202b2a); border:1px solid #9db5a8;
-        border-radius:8px; box-shadow:0 6px 25px #0004; font-size:clamp(1.05rem,2.4vw,1.35rem); }
-      #station-catalog:popover-open { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.8rem 1.4rem; }
-      #station-catalog h3 { margin:0 0 .24rem; padding:.38em 0; border-top:1px solid #becbc0; font-size:.8em; color:#4a605b; }
-      #station-catalog .catalog-group:nth-child(-n+2) h3 { border-top:0; }
-      #station-catalog ul { list-style:none; margin:0; padding:0; }
-      #station-catalog .catalog-group { container-type:inline-size }
-      #station-catalog .catalog-group:has(details[open]) { grid-column:1/-1 }
-      @media (max-width:380px) { #station-catalog:popover-open { gap:.7rem; font-size:1rem; } }
       #station-teacher-info { margin:auto; box-sizing:border-box; width:min(560px,calc(100% - 2rem));
         padding:1.35rem; border:1px solid #b2c4b8; border-radius:8px; background:#fcfcf5f5; color:#202b2a;
         font:1.13rem/1.5 system-ui,sans-serif; }
@@ -87,10 +98,10 @@
       #station-teacher-info::backdrop { background:#17342b55; }
       @media (max-width:440px) { .numervil-reader-tools .icon-button { min-width:36px; width:36px; } }
     `;
-    const choices = doc.createElement('link');
-    choices.rel = 'stylesheet';
-    choices.href = choiceURL;
-    doc.head.append(style, choices);
+    const menuStyle = doc.createElement('link');
+    menuStyle.rel = 'stylesheet';
+    menuStyle.href = menuStyleURL;
+    doc.head.append(style, menuStyle);
     const controls = doc.createElement('div');
     controls.className = 'numervil-reader-tools';
     const info = doc.createElement('button');
@@ -168,6 +179,8 @@
     const menuToggle = menu.querySelector('.atlas-catalog-toggle');
     menuToggle.classList.add('icon-button');
     const catalog = menu.querySelector('#station-catalog');
+    catalog.classList.add('station-menu');
+    bindStationMenu(menuToggle, catalog);
     if (options.panel) {
       fillStationCatalog(catalog, options.panel, options.id);
     } else {
@@ -212,6 +225,18 @@
     }
     return close;
   }
+  const rootMenu = document.querySelector('#festival-station-menu');
+  const rootTrigger = document.querySelector('#festival-station-menu-toggle');
+  const rootPanel = document.querySelector('#festival-stations');
+  if (rootMenu && rootTrigger && rootPanel) {
+    document.body.append(rootMenu);
+    fillStationCatalog(rootMenu, rootPanel, location.hash.slice(1));
+    bindStationMenu(rootTrigger, rootMenu);
+    rootMenu.addEventListener('click', event => {
+      if (event.target.closest('a[data-card]')) rootMenu.hidePopover();
+    });
+  }
+
   window.installStationToolbar = installStationToolbar;
   const standalone = document.querySelector('#station-standalone');
   if (standalone && window.top === window) {

@@ -306,71 +306,84 @@
   background: currentColor;
   box-shadow: 0 -.36rem currentColor, 0 .36rem currentColor;
 }
+/* Shell and type from lenta2/css/85-navigaciya.css (.kl-toc, .kl-tch).
+   The festival uses the same floating contents, with six visible quarters. */
 .station-menu {
   position: fixed;
-  inset: 0 0 0 auto;
+  inset: 68px 24px auto auto;
   margin: 0;
-  width: min(25rem, calc(100vw - 2.25rem));
+  width: min(560px, calc(100vw - 32px));
   max-width: none;
-  height: 100dvh;
-  max-height: none;
+  height: auto;
+  max-height: calc(100dvh - 80px);
   box-sizing: border-box;
   overflow: auto;
   overscroll-behavior: contain;
   border: 0;
-  border-inline-start: 1px solid #d5dad3;
-  padding: 0;
-  color: #202b28;
-  background: #fafaf6;
-  box-shadow: -.25rem 0 2rem rgb(28 43 39 / .18);
-  font: 1rem/1.35 system-ui, sans-serif;
+  padding: 16px 12px;
+  color: var(--text, var(--ink, #202b2a));
+  background: var(--panel, var(--paper, #fcfcf8));
+  border-radius: 10px;
+  box-shadow: 0 10px 40px var(--ten-oglavlenie, #172c2640);
+  font-family: var(--sans, system-ui, sans-serif);
 }
-.station-menu:popover-open { animation: station-menu-enter 160ms ease-out; }
-.station-menu::backdrop { background: rgb(26 39 35 / .24); }
-@keyframes station-menu-enter {
-  from { transform: translateX(100%); }
-  to { transform: translateX(0); }
-}
-.station-menu-panel { min-height: 100%; padding: 1rem 1.15rem 1.25rem; box-sizing: border-box; }
-.station-menu-heading { display: flex; justify-content: flex-end; }
-.station-menu-close {
+.station-menu:popover-open {
   display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: .8rem 1.4rem;
+}
+.station-menu .catalog-group { min-width: 0; container-type: inline-size; }
+.station-menu .catalog-group h3 {
+  margin: 0;
+  padding: .4em .6em;
   border: 0;
-  border-radius: .45rem;
-  color: #235c53;
-  background: transparent;
+  font: 600 24px/1.15 var(--sans, system-ui, sans-serif);
+}
+.station-menu ul { list-style: none; margin: 0 0 .3em; padding: 0 0 0 .7em; }
+.station-menu li { padding: 0; min-width: 0; }
+.station-menu li a, .station-menu .station-choice-group > summary.station-choice {
+  display: block;
+  padding: .3em .6em;
+  color: var(--muted, #52635b);
+  text-decoration: none;
+  border-radius: 6px;
+  font: 400 var(--item-font-size, 20px)/1.25 var(--sans, system-ui, sans-serif);
+  white-space: nowrap;
+}
+.station-menu li :is(a, summary):hover {
+  color: var(--text, var(--ink, #202b2a));
+  background: var(--shade, #e6eee8);
+}
+.station-menu .station-choice-group { margin: 0; padding: 0; border: 0; }
+.station-menu .station-choice-group summary {
+  list-style: none;
   cursor: pointer;
 }
-.station-menu-close svg {
-  width: 18px;
-  height: 18px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
+.station-menu .station-choice-group summary::-webkit-details-marker { display: none; }
+.station-menu .station-choice-group summary::before { content: none; }
+.station-menu .station-choice-group ul { padding-inline-start: .55em; }
+.station-menu li a[aria-current="page"] {
+  color: var(--text, var(--ink, #202b2a));
+  background: color-mix(in srgb, var(--ui, var(--accent, #235c53)) 8%, transparent);
 }
-.station-menu-heading { margin-bottom: .65rem; }
-.station-menu details { border-bottom: 1px solid #d5dad3; }
-.station-menu summary { min-height: 44px; padding: .65rem .35rem; cursor: pointer; font-weight: 650; color: #235c53; }
-.station-menu ul { margin: 0 0 .45rem; padding: 0; list-style: none; }
-.station-menu li a {
-  display: block;
-  min-height: 44px;
-  align-content: center;
-  padding: .58rem .65rem;
-  border-radius: .35rem;
-  color: inherit;
-  text-decoration: none;
+.station-menu :focus-visible, .station-menu-toggle:focus-visible {
+  outline: 2px solid var(--ui, var(--accent, #235c53));
+  outline-offset: -2px;
 }
-.station-menu a[aria-current="page"] { color: #235c53; background: #e6eee8; font-weight: 650; }
-.station-menu a:hover, .station-menu summary:hover, .station-menu-close:hover,
-.station-menu-toggle:hover { background: #e6eee8; }
-.station-menu :focus-visible, .station-menu-toggle:focus-visible { outline: 2px solid #235c53; outline-offset: -2px; }
-@media (prefers-reduced-motion: reduce) { .station-menu:popover-open { animation: none; } }
-@media print { .station-menu-toggle, .station-menu, .station-materials-link { display: none !important; } }
+.station-menu li a:is([data-card="gorohovyj-konstruktor"],[data-card="origami-miura-uluchshennaya"]) {
+  font-size: min(16px, 6.4cqi);
+}
+@media (max-width: 580px) {
+  .station-menu { inset-inline-end: 16px; }
+  .station-menu:popover-open { column-gap: .6rem; }
+  .station-menu .catalog-group h3 { font-size: clamp(16px, 10.1cqi, 24px); }
+  .station-menu li { --item-font-size: clamp(10px, 7.5cqi, 20px); }
+  .station-menu ul { padding-inline-start: 0; }
+}
+@media print {
+  .station-menu-toggle, .station-menu, .station-materials-link { display: none !important; }
+}
 </style>
 <style id="station-print-book-style">
 .print-book {
@@ -547,50 +560,38 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
   </script>
 <!-- station-menu:start -->
 <nav id="station-menu" class="station-menu" popover aria-label="Оглавление">
-  <div class="station-menu-panel">
-    <div class="station-menu-heading">
-      <button type="button" class="station-menu-close" popovertarget="station-menu"
-              popovertargetaction="hide" aria-label="Закрыть список станций">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
-      </button>
-    </div>
-    <details name="station-quarter" open><summary>Головоломки</summary><ul><li><a href="../shikaku/index.html">Сикаку</a></li><li><a href="../akari/index.html">Акари</a></li><li><a href="index.html" aria-current="page">Замкнутые маршруты</a></li></ul></details><details name="station-quarter"><summary>Игры</summary><ul><li><a href="../krestiki-noliki/index.html">Крестики-нолики 9×9</a></li><li><a href="../chernaya-dyra/index.html">Чёрная дыра</a></li><li><a href="../tochki-i-kvadraty/index.html">Точки и квадраты</a></li></ul></details><details name="station-quarter"><summary>Задачки</summary><ul><li><a href="../perepravy/index.html">Джинн и облако</a></li></ul></details><details name="station-quarter"><summary>Конструкции</summary><ul><li><a href="../most-leonardo/index.html">Мост Леонардо</a></li><li><a href="../giperboloid/index.html">Гиперболоид</a></li></ul></details><details name="station-quarter"><summary>Разрезы</summary><ul><li><a href="../../../../moebius/index.html">Лента Мёбиуса</a></li><li><a href="../snezhinki/index.html">Снежинки</a></li><li><a href="../odin-razrez/index.html">Одним разрезом</a></li></ul></details><details name="station-quarter"><summary>Сборка</summary><ul><li><a href="../miura/index.html">Миура</a></li><li><a href="../fraktalnaya-otkrytka/index.html">Фрактальная открытка</a></li><li><a href="../balansiruyushchaya-ptica/index.html">Балансирующая птица</a></li></ul></details>
-  </div>
+  <section class="catalog-group"><h3>Игры</h3><ul><li><a data-card="krestiki-noliki" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/krestiki-noliki/index.html">Крестики-нолики 9×9</a></li><li><a data-card="chernaya-dyra" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/chernaya-dyra/index.html">Чёрная дыра</a></li><li><a data-card="tochki-i-kvadraty" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/tochki-i-kvadraty/index.html">Точки и квадраты</a></li></ul></section><section class="catalog-group"><h3>Головоломки</h3><ul><li><a data-card="shikaku" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/shikaku/index.html">Сикаку</a></li><li><a data-card="akari" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/akari/index.html">Акари</a></li><li><a data-card="zamknutye-marshruty" href="index.html" aria-current="page">Замкнутые маршруты</a></li></ul></section><section class="catalog-group"><h3>Задачки</h3><ul><li><a data-card="rycari-i-lzhecy" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/rycari-i-lzhecy/index.html">Логические задачи</a></li><li><a data-card="perepravy" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/perepravy/index.html">Джинн и облако</a></li><li><a data-card="tri-kuvshina" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/tri-kuvshina/index.html">Три кувшина</a></li></ul></section><section class="catalog-group"><h3>Конструкции</h3><ul><li><a data-card="most-leonardo" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/most-leonardo/index.html">Мост Леонардо</a></li><li><a data-card="giperboloid" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/giperboloid/index.html">Гиперболоид</a></li><li><a data-card="gorohovyj-konstruktor" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/gorohovyj-konstruktor/index.html">Гороховый конструктор</a></li></ul></section><section class="catalog-group"><h3>Разрезы</h3><ul><li><a data-card="moebius" href="https://d1-d57.github.io/kvest-57-2026/birchbay/moebius/index.html">Лента Мёбиуса</a></li><li><a data-card="snezhinki" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/snezhinki/index.html">Снежинки</a></li><li><a data-card="odin-razrez" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/odin-razrez/index.html">Одним разрезом</a></li><li><a data-card="tangram" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/tangram/index.html">Танграм</a></li></ul></section><section class="catalog-group"><h3>Сборка</h3><ul><li><details class="station-choice-group"><summary class="station-choice">Инженерное оригами</summary><ul><li><a data-card="solnechnaya-panel" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/miura/solnechnaya-panel/index.html">Солнечная панель</a></li><li><a data-card="miura" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/miura/miura/index.html">Складывание Миуры</a></li><li><a data-card="miura-uluchshennaya" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/miura/miura-uluchshennaya/index.html">Улучшенное складывание Миуры</a></li></ul></details></li><li><details class="station-choice-group"><summary class="station-choice">Фракталы</summary><ul><li><a data-card="fraktalnaya-otkrytka" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/fraktalnaya-otkrytka/index.html">Фрактальная открытка</a></li><li><a data-card="treugolnik-serpinskogo" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/treugolnik-serpinskogo/index.html">Треугольник Серпинского</a></li></ul></details></li><li><a data-card="balansiruyushchaya-ptica" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/balansiruyushchaya-ptica/index.html">Балансирующая птица</a></li></ul></section>
 </nav>
 <script>
 (() => {
   const panel = document.getElementById("station-menu");
   const trigger = document.querySelector(".station-menu-toggle");
-  const currentGroup = panel.querySelector('[aria-current="page"]')?.closest("details");
-  const close = panel.querySelector(".station-menu-close");
   const entry = new URLSearchParams(location.search).get("menu");
-  let firstOpen = entry === "1";
-
-  // As in the lenta table of contents, reopen on the current group.
-  panel.addEventListener("beforetoggle", event => {
-    if (event.newState !== "open" || !currentGroup) return;
-    currentGroup.open = !firstOpen;
-    firstOpen = false;
-  });
-  panel.addEventListener("toggle", event => {
-    if (event.newState === "open") close.focus({ preventScroll: true });
-  });
-  panel.addEventListener("keydown", event => {
-    if (event.key !== "Escape") return;
-    event.preventDefault();
-    panel.hidePopover();
-    trigger.focus({ preventScroll: true });
-  });
+  let enter, leave;
+  const clear = () => { clearTimeout(enter); clearTimeout(leave); };
+  for (const element of [trigger, panel]) {
+    element.addEventListener("pointerenter", event => {
+      if (event.pointerType !== "mouse") return;
+      clear();
+      if (!panel.matches(":popover-open")) enter = setTimeout(() => panel.showPopover(), 120);
+    });
+    element.addEventListener("pointerleave", event => {
+      if (event.pointerType !== "mouse") return;
+      clear();
+      if (panel.matches(":popover-open")) leave = setTimeout(() => panel.hidePopover(), 300);
+    });
+  }
+  trigger.addEventListener("click", clear);
   panel.addEventListener("click", event => {
     if (event.target.closest('a[aria-current="page"]')) panel.hidePopover();
   });
-  if (entry === "1" || entry === "quarter") trigger.click();
+  if (entry === "1" || entry === "quarter") panel.showPopover();
 })();
 </script>
 <!-- station-menu:end -->
 <template data-address="Зеркальный лабиринт · II этаж · каб. 28" data-card="zamknutye-marshruty" data-intro="Команда получает [лист с точками и числами](https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/zamknutye-marshruty/polya-a4.pdf) и знакомится с [правилами на доске](#ekran). Дети проводят замкнутую петлю и сверяют её с числами. Примерно за двадцать минут решают столько полей, сколько успеют, а ведущий проверяет решения и ставит печать." data-title="Замкнутые маршруты" id="station-standalone"><button aria-label="Оглавление" class="atlas-catalog-toggle" popovertarget="station-catalog" title="Оглавление" type="button">
 <svg aria-hidden="true" viewbox="0 0 24 24"><path d="M8 5h12M8 12h12M8 19h12M4 5h.02M4 12h.02M4 19h.02"></path></svg>
 </button><nav aria-label="Оглавление" id="station-catalog" popover=""><section class="catalog-group"><h3>Игры</h3><ul><li><a data-card="krestiki-noliki" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/krestiki-noliki/index.html" target="_top">Крестики-нолики 9×9</a></li><li><a data-card="chernaya-dyra" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/chernaya-dyra/index.html" target="_top">Чёрная дыра</a></li><li><a data-card="tochki-i-kvadraty" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/tochki-i-kvadraty/index.html" target="_top">Точки и квадраты</a></li></ul></section><section class="catalog-group"><h3>Головоломки</h3><ul><li><a data-card="shikaku" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/shikaku/index.html" target="_top">Сикаку</a></li><li><a data-card="akari" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/akari/index.html" target="_top">Акари</a></li><li><a data-card="zamknutye-marshruty" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/zamknutye-marshruty/index.html" target="_top">Замкнутые маршруты</a></li></ul></section><section class="catalog-group"><h3>Задачки</h3><ul><li><a data-card="rycari-i-lzhecy" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/rycari-i-lzhecy/index.html" target="_top">Логические задачи</a></li><li><a data-card="perepravy" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/perepravy/index.html" target="_top">Джинн и облако</a></li><li><a data-card="tri-kuvshina" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/tri-kuvshina/index.html" target="_top">Три кувшина</a></li></ul></section><section class="catalog-group"><h3>Конструкции</h3><ul><li><a data-card="most-leonardo" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/most-leonardo/index.html" target="_top">Мост Леонардо</a></li><li><a data-card="giperboloid" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/giperboloid/index.html" target="_top">Гиперболоид</a></li></ul></section><section class="catalog-group"><h3>Разрезы</h3><ul><li><a data-card="moebius" href="https://d1-d57.github.io/kvest-57-2026/birchbay/moebius/index.html" target="_top">Лента Мёбиуса</a></li><li><a data-card="snezhinki" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/snezhinki/index.html" target="_top">Снежинки</a></li><li><a data-card="odin-razrez" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/odin-razrez/index.html" target="_top">Одним разрезом</a></li><li><a data-card="tangram" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/tangram/index.html" target="_top">Танграм</a></li></ul></section><section class="catalog-group"><h3>Сборка</h3><ul><li><a data-card="miura" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/miura/index.html" target="_top">Складка Миуры</a></li><li><a data-card="fraktalnaya-otkrytka" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/fraktalnaya-otkrytka/index.html" target="_top">Фрактальная открытка</a></li><li><a data-card="balansiruyushchaya-ptica" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/balansiruyushchaya-ptica/index.html" target="_top">Балансирующая птица</a></li></ul></section></nav></template>
-<script defer="" src="../../../../station-card.js?v=9f44c61c945f"></script>
+<script defer="" src="../../../../station-card.js?v=df3cf54ac2de"></script>
 </body>
 </html>
