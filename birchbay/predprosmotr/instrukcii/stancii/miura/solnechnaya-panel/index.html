@@ -442,6 +442,7 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
   display: block; padding: .55rem; text-align: center; text-decoration: underline;
 }
 </style>
+<style>#ekran .panel-fold-rule{grid-column:1/-1;margin:0;padding:.24em .55em;font-size:.92em;line-height:1.25;border-inline-start:2px solid var(--accent)} @media(min-width:1200px) and (min-height:700px){#ekran .grid{grid-template-rows:auto auto auto;--drawing-height:max(12rem,calc((100dvh - 21.5rem) / 2))}}</style>
 </head>
 <body>
   <header class="masthead">
@@ -463,9 +464,9 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
       <div class="grid"><article class="glance">
       <div class="tile">
         <h2><span class="num">1</span>Вырежьте шестиугольник</h2>
-        <img class="drawing" src="01-kontur.webp" alt="Внешний толстый контур шестиугольника, внутри три сплошных вертикали и четыре пунктирные диагонали.">
+        <img class="drawing" src="01-kontur.webp" alt="Внешняя граница шестиугольника и линии сгибов внутри.">
 
-        <p class="prompt caption">Режьте по толстому контуру</p>
+        <p class="prompt caption">Режьте по внешней границе шестиугольника</p>
       </div>
     </article>
 <article class="glance">
@@ -473,9 +474,10 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
         <h2><span class="num">2</span>Прогладьте семь сгибов</h2>
         <img class="drawing" src="02-sgiby.webp" alt="Вертикальные сплошные линии выделены салатовым. Восходящие вправо пунктиры выделены голубым, нисходящие — зелёным.">
 
-        <p class="prompt caption">Метки к себе. Прогладьте с усилием в обе стороны. Три сплошные — к вам, четыре пунктирные — от вас</p>
+        <p class="prompt caption">Положите чертёж метками к себе. Прогладьте каждый сгиб в обе стороны</p>
       </div>
     </article>
+<p class="panel-fold-rule">После проглаживания задайте сгибам направление. Сплошные сгибы выступают к вам, пунктирные уходят от вас.</p>
 <article class="glance">
       <div class="tile">
         <h2><span class="num">3</span>Сложите один угол</h2>

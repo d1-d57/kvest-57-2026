@@ -18,7 +18,13 @@
       #station-catalog h3 { margin:0 0 .24rem; padding:.38em 0; border-top:1px solid #becbc0; font-size:.8em; color:#4a605b; }
       #station-catalog .catalog-group:nth-child(-n+2) h3 { border-top:0; }
       #station-catalog ul { list-style:none; margin:0; padding:0; }
-      #station-catalog li a { display:block; padding:.28em 0; color:inherit; line-height:1.2; text-underline-offset:.18em; }
+      #station-catalog .catalog-group { container-type:inline-size }
+      #station-catalog .catalog-group:has(details[open]) { grid-column:1/-1 }
+      #station-catalog li a, #station-catalog summary { white-space:nowrap }
+      #station-catalog li a { display:block; padding:.28em 0; color:inherit; line-height:1.2; text-underline-offset:.18em; font-size:clamp(.625rem,7.2cqi,1rem) }
+      #station-catalog li a:is([data-card="gorohovyj-konstruktor"],[data-card="origami-miura-uluchshennaya"]) { font-size:clamp(.60rem,6.1cqi,.86rem) }
+      #station-catalog summary { width:fit-content; padding:.16em 0; font-size:clamp(.7rem,7.5cqi,1rem); cursor:pointer }
+      #station-catalog details ul { padding-inline-start:.6em }
       #station-catalog li a[aria-current] { color:#236955; font-weight:700; }
       @media (max-width:380px) { #station-catalog:popover-open { gap:.7rem; font-size:1rem; } }
       #station-teacher-info { margin:auto; box-sizing:border-box; width:min(560px,calc(100% - 2rem));
