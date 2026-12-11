@@ -386,20 +386,12 @@
 </style>
 <style id="station-print-book-style">
 .print-book {
-  position: relative;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: start;
-  gap: clamp(.4rem, 1.25vw, 1rem);
-  max-width: calc((100svh - var(--header-height, 3.65rem) - 1.3rem) * 1.414 + 1rem);
+  gap: clamp(.6rem, 1.25vw, 1rem);
+  max-width: min(100%, 74rem);
   margin-inline: auto;
-}
-.print-book::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 50%;
-  border-inline-start: 1px solid #dce1dc;
-  pointer-events: none;
 }
 main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: none; }
 .book-page {
@@ -411,15 +403,8 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
 }
 .book-page img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .book-page:focus-visible { outline: 2px solid var(--accent); }
-.book-page.landscape img {
-  width: 141.43%;
-  height: auto;
-  max-width: none;
-  inset: 50% auto auto 50%;
-  transform: translate(-50%, -50%) rotate(90deg);
-}
 @media (max-width: 700px) {
-  .print-book { max-width: none; }
+  .print-book { grid-template-columns: minmax(0, 1fr); max-width: 27rem; }
 }
 .header-row:has(.station-menu-toggle) { column-gap: .45rem; }
 .header-row > .tools { align-self: center; }
@@ -483,8 +468,9 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
     </article></div>
     </section>
     <section class="panel" id="razdatka" aria-label="Раздатка">
-      <div class="print-book"><a class="book-page landscape" href="instruction-a4.pdf" aria-label="Открыть PDF: Инструкция А4"><img src="book-instruction-a4-1.png" alt=""></a>
-<a class="book-page" href="polya-a4.pdf#page=1" aria-label="Открыть PDF: Поля А4 · 1/2"><img src="book-polya-a4-1.png" alt=""></a></div>
+      <div class="print-book"><a class="book-page" href="instruction-a4.pdf" aria-label="Открыть PDF: Инструкция А4"><img src="book-instruction-a4-1.png" alt=""></a>
+<a class="book-page" href="polya-a4.pdf#page=1" aria-label="Открыть PDF: Поля А4 · 1/2"><img src="book-polya-a4-1.png" alt=""></a>
+<a class="book-page" href="polya-a4.pdf#page=2" aria-label="Открыть PDF: Поля А4 · 2/2"><img src="book-polya-a4-2.png" alt=""></a></div>
       <div class="spread" hidden></div>
     </section>
     <footer class="station-downloads"><p>GLmathgrant, ред. Axenicely. Добавлена учебная разметка. Исходное поле · CC BY-SA 3.0</p><p>Раздатка: <a href="https://aztest.org/static/main/logic/booklets/slitherlink-sample-booklet.pdf">AZTest Slitherlink</a>, № 8, 3, 4, 11 (Easy), № 13, 21, 23, 15 (Medium).</p></footer>
