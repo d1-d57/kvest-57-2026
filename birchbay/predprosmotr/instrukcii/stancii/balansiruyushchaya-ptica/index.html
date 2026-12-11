@@ -247,6 +247,158 @@
 @media (max-width: 760px) {
   #razdatka .spread[data-sheet="strips"] + #step-details { display: none; }
 }
+@media screen and (min-width: 761px) {
+  body:has(#ekran:not([hidden])) {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    height: 100dvh;
+  }
+  main:has(#ekran:not([hidden])) {
+    display: flex;
+    flex-direction: column;
+    margin-inline: 0;
+    min-height: 0;
+  }
+  #ekran {
+    flex: 1;
+    min-height: 0;
+    padding-block: clamp(.3rem, 1.4dvh, .7rem) clamp(.35rem, 1.6dvh, .8rem);
+  }
+  #ekran .grid {
+    height: 100%;
+    min-height: 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+    gap: clamp(.25rem, 1.15dvh, .85rem) clamp(.55rem, 2vw, 1.7rem);
+  }
+  #ekran .tile { height: 100%; min-height: 0; }
+  #ekran .tile > .drawing {
+    flex: 1 1 0;
+    height: 0;
+    min-height: 0;
+    aspect-ratio: auto;
+    margin-block: clamp(.15rem, .85dvh, .45rem);
+  }
+  #ekran .tile h2 {
+    flex: none;
+    font-size: clamp(.85rem, min(1.32vw, 2.45dvh), 1.35rem);
+  }
+  #ekran .caption {
+    flex: none;
+    font-size: clamp(.8rem, min(1.25vw, 2.35dvh), 1.25rem);
+  }
+}
+@media (min-width: 1000px) {
+  #razdatka .tasks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+#ekran .caption { font-style: normal; line-height: 1.25; white-space: pre-line; }
+
+@media screen and (min-width: 761px) {
+    #ekran .grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-rows: repeat(var(--paper-rows), minmax(0, 1fr));
+        row-gap: clamp(.28rem, .95dvh, .55rem);
+    }
+    #ekran .paper-seven { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    #ekran .paper-seven > article { grid-column: span 2; }
+    #ekran .paper-seven > article:nth-child(n+4) { grid-column: span 3; }
+    #ekran .grid > article { min-width: 0; }
+    #ekran .tile {
+        --caption-size: clamp(.77rem, min(1.13vw, 2.2dvh), 1.07rem);
+        --heading-slot: clamp(1.02rem, 3.1dvh, 1.65rem);
+        --caption-slot: calc(var(--caption-size) * 1.25 * var(--paper-caption-lines));
+        display: grid;
+        grid-template-rows: var(--heading-slot) minmax(0, 1fr) var(--caption-slot);
+        row-gap: clamp(.2rem, .75dvh, .4rem);
+    }
+    #ekran .tile h2 { margin: 0; }
+    #ekran .drawing-frame { position: relative; min-height: 0; }
+    #ekran .drawing-frame > .drawing {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        max-height: 100%;
+        aspect-ratio: auto;
+        margin: 0;
+        object-fit: contain;
+    }
+    #ekran .caption { margin: 0; font-size: var(--caption-size); }
+}
+
+@media screen and (min-width: 761px) and (max-height: 520px) {
+    body:has(#ekran:not([hidden])) {
+        height: auto;
+        min-height: 100dvh;
+        grid-template-rows: auto minmax(min-content, 1fr);
+    }
+    #ekran .grid { height: auto; grid-template-rows: repeat(var(--paper-rows), auto); }
+    #ekran .tile { grid-template-rows: var(--heading-slot) 83px auto; }
+}
+
+@media (max-width: 760px) {
+    #ekran .drawing-frame { display: contents; }
+}
+
+#ekran .grid { --paper-rows: 2; --paper-caption-lines: 4; }
+#ekran .drawing { --wash: #eaf0ec; }.print-book {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(.4rem, 1.25vw, 1rem);
+  max-width: calc((100svh - var(--header-height, 3.65rem) - 1.3rem) * 1.414 + 1rem);
+  margin-inline: auto;
+}
+.print-book::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 50%;
+  border-inline-start: 1px solid #dce1dc;
+  pointer-events: none;
+}
+main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: none; }
+.book-page {
+  display: block;
+  position: relative;
+  aspect-ratio: 210 / 297;
+  background: white;
+  box-shadow: 0 0 0 1px #dce1dc;
+}
+.book-page img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.book-page:focus-visible { outline: 2px solid var(--accent); }
+.book-page.landscape img {
+  width: 141.43%;
+  height: auto;
+  max-width: none;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+@media (max-width: 700px) {
+  .print-book { max-width: none; }
+}
+.header-row:has(.station-menu-toggle) { column-gap: .45rem; }
+.header-row > .tools { align-self: center; }
+.header-row:has(.station-menu-toggle) #handout-link .tooltip { display: none; }
+.header-row .station-menu-toggle,
+.header-row .tools .icon-button:not([aria-current]) { color: var(--muted, #4a605b); }
+.header-row .station-menu-toggle .station-menu-bars {
+  width: 18px;
+  box-shadow: 0 -6px currentColor, 0 6px currentColor;
+}
+
+.book-page.book-download {
+    display: grid;
+    place-items: center;
+    position: static;
+    min-height: 5rem;
+    aspect-ratio: auto;
+    padding: 1rem;
+    text-align: center;
+}
+
+#razdatka .print-sheet-image, #razdatka .strips { aspect-ratio: 297 / 210; }
 
 #razdatka .tasks { grid-template-columns: minmax(0, 1fr); }
   </style>
@@ -382,59 +534,18 @@
   .station-menu-toggle, .station-menu, .station-materials-link { display: none !important; }
 }
 </style>
-<style id="station-print-book-style">
-.print-book {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  gap: clamp(.4rem, 1.25vw, 1rem);
-  max-width: calc((100svh - var(--header-height, 3.65rem) - 1.3rem) * 1.414 + 1rem);
-  margin-inline: auto;
+<style>
+#ekran .drawing-frame picture { display: contents }
+@media (max-width: 760px) {
+  #ekran img.drawing { display: block; width: 100%; height: auto; max-height: none; aspect-ratio: auto }
 }
-.print-book::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 50%;
-  border-inline-start: 1px solid #dce1dc;
-  pointer-events: none;
-}
-main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: none; }
-.book-page {
-  display: block;
-  position: relative;
-  aspect-ratio: 210 / 297;
-  background: white;
-  box-shadow: 0 0 0 1px #dce1dc;
-}
-.book-page img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.book-page:focus-visible { outline: 2px solid var(--accent); }
-.book-page.landscape img {
-  width: 141.43%;
-  height: auto;
-  max-width: none;
-  inset: 50% auto auto 50%;
-  transform: translate(-50%, -50%) rotate(90deg);
-}
-@media (max-width: 700px) {
-  .print-book { max-width: none; }
-}
-.header-row:has(.station-menu-toggle) { column-gap: .45rem; }
-.header-row > .tools { align-self: center; }
-.header-row:has(.station-menu-toggle) #handout-link .tooltip { display: none; }
-.header-row .station-menu-toggle,
-.header-row .tools .icon-button:not([aria-current]) { color: var(--muted, #4a605b); }
-.header-row .station-menu-toggle .station-menu-bars {
-  width: 18px;
-  box-shadow: 0 -6px currentColor, 0 6px currentColor;
-}
-</style>
-<link href="../../../../station-viewport.css?v=4526b300b27e" rel="stylesheet"/>
+</style><link href="../../../../station-viewport.css?v=4526b300b27e" rel="stylesheet"/>
 </head>
 <body>
   <header class="masthead">
     <div class="shell header-row">
       <h1><a id="home" href="./">Балансирующая птица</a></h1><p class="task-line">Сложи птицу и поставь её на кончик клюва</p>
+
       <nav class="tools" aria-label="Виды станции">
         <a id="handout-link" class="icon-button" href="#razdatka" aria-label="Раздатка" aria-controls="razdatka">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.8C9.6 4.2 6.1 3.9 3.4 4.7v13.8c2.8-.8 6.3-.5 8.6 1.1 2.3-1.6 5.8-1.9 8.6-1.1V4.7c-2.7-.8-6.2-.5-8.6 1.1Zm0 0v13.7"/></svg>
@@ -442,49 +553,72 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
         </a>
 
       </nav>
-      <button aria-label="Список станций" class="station-menu-toggle" popovertarget="station-menu" type="button"><span aria-hidden="true" class="station-menu-bars"></span></button>
+      <button type="button" class="station-menu-toggle" popovertarget="station-menu" aria-label="Список станций"><span class="station-menu-bars" aria-hidden="true"></span></button>
     </div>
   </header>
   <main class="shell">
     <section class="panel" id="ekran" aria-label="Обзор">
       <div class="grid"><article class="glance">
       <div class="tile">
-        <h2><span class="num">1</span>Вырежи птицу</h2>
-        <img class="drawing" src="step-1.png" alt="Выкройка птицы с чёрным контуром и короткими чёрными линиями надрезов.">
+        <h2><span class="num">1</span>Вырежи птицу по контуру</h2>
+        <div class="drawing-frame"><img class="drawing" src="shag-1.webp" alt="Начни с внешнего чёрного контура верхней птицы на А4."></div>
         
-        <p class="prompt caption">Надрежь крылья и бумагу у клюва по чёрным линиям.</p>
+        <p class="prompt caption">Сначала нужно вырезать птицу по контуру.
+Режь по внешней чёрной линии.</p>
       </div>
     </article>
 <article class="glance">
       <div class="tile">
-        <h2><span class="num">2</span>Сложи крылья</h2>
-        <img class="drawing" src="step-2.png" alt="Сложи крылья">
+        <h2><span class="num">1</span>Сделай короткие надрезы</h2>
+        <div class="drawing-frame"><img class="drawing" src="shag-2.webp" alt="Надрежь по коротким чёрным линиям на обоих крыльях и возле клюва. Слева показано крыло, справа клюв."></div>
         
-        <p class="prompt caption">Согни по стрелкам и заправь выступы между слоями.</p>
+        <p class="prompt caption">Не забудьте про разрезы на фото.
+Надрежь оба крыла и бумагу у клюва.</p>
       </div>
     </article>
 <article class="glance">
       <div class="tile">
-        <h2><span class="num">3</span>Сложи клюв</h2>
-        <img class="drawing" src="step-3.png" alt="Бумажная птица с раскрытыми крыльями. Палец придерживает боковые складки у основания клюва.">
+        <h2><span class="num">2</span>Загни крылья</h2>
+        <div class="drawing-frame"><picture><source media="(max-width: 760px)" srcset="bird-mobile-3.webp"><img class="drawing" src="shag-3.webp" alt="На каждом крыле согни прямоугольный край по красной вертикали. Затем согни тот же край по красной горизонтали. На конце крыла получатся два слоя."></picture></div>
         
-        <p class="prompt caption">Согни складки к середине и загни клюв на 90° вниз.</p>
+        <p class="prompt caption">Загните крылья по вертикальной линии
+Затем согни по горизонтальной.</p>
       </div>
     </article>
 <article class="glance">
       <div class="tile">
-        <h2><span class="num">4</span>Проверь, держится ли птица на клюве</h2>
-        <img class="drawing" src="step-4.png" alt="Птица готова">
+        <h2><span class="num">3</span>Заправь выступы</h2>
+        <div class="drawing-frame"><picture><source media="(max-width: 760px)" srcset="bird-mobile-4.webp"><img class="drawing" src="shag-4.webp" alt="Приподними край верхнего прямоугольника. Вдвинь треугольный выступ в щель между двумя прямоугольными слоями. Повтори на другом крыле."></picture></div>
         
-        <p class="prompt caption">Поставь птицу кончиком клюва на крышку и отпусти.</p>
+        <p class="prompt caption">Затем заправьте треугольные выступы между прямоугольниками.
+Приоткрой щель между двумя слоями.</p>
+      </div>
+    </article>
+<article class="glance">
+      <div class="tile">
+        <h2><span class="num">4</span>Сделай клюв</h2>
+        <div class="drawing-frame"><picture><source media="(max-width: 760px)" srcset="bird-mobile-5.webp"><img class="drawing" src="shag-5.webp" alt="Согни бумагу по красным диагоналям. Сведи боковые складки к середине, придерживая клюв у основания, как на правом фото."></picture></div>
+        
+        <p class="prompt caption">Сделайте клюв.
+Согни по красным диагоналям, сведи складки к середине.</p>
+      </div>
+    </article>
+<article class="glance">
+      <div class="tile">
+        <h2><span class="num">5</span>Загни клюв на 90°</h2>
+        <div class="drawing-frame"><img class="drawing" src="shag-6.webp" alt="Загни клюв вниз по линии у основания. Поставь птицу кончиком клюва на крышку и отпусти."></div>
+        
+        <p class="prompt caption">Загните клюв на 90° по линии. Птица готова!
+Поставь птицу кончиком клюва на крышку.</p>
       </div>
     </article></div>
     </section>
     <section class="panel" id="razdatka" aria-label="Раздатка">
       <div class="print-book"><a class="book-page" href="instruction-a4.pdf" aria-label="Открыть PDF: Инструкция А4"><img src="book-instruction-a4-1.png" alt=""></a>
-<a class="book-page" href="birdprint-3.pdf" aria-label="Скачать схему А4: две птицы"><img src="book-birdprint-3-1.png" alt="Две птицы на А4"></a></div>
-      <div class="spread" hidden></div>
+<a class="book-page" href="birdprint-3.pdf" aria-label="Открыть PDF: Две птицы на А4"><img src="book-birdprint-3-1.png" alt=""></a></div>
+
     </section>
+    <footer class="station-downloads"><p>Автор модели — Полозков Сергей Сергеевич. Журнал «Квантик», 2025, № 10 (октябрь).</p></footer>
   </main>
   <script>
     (() => {
@@ -497,17 +631,19 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
       const mobile = matchMedia('(max-width: 760px)');
       let touchStart;
       function chooseSheet(sheet, resetScroll = false) {
+        if (!spread) return;
         spread.dataset.sheet = sheet;
         sheetButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.sheet === sheet)));
         if (resetScroll) window.scrollTo({top:0,left:0});
       }
       sheetButtons.forEach(button => button.addEventListener('click', () => chooseSheet(button.dataset.sheet, true)));
-      spread.addEventListener('touchstart', event => {
+      spread?.addEventListener('touchstart', event => {
+        return;
         touchStart = mobile.matches && event.touches.length === 1 && (window.visualViewport?.scale ?? 1) < 1.05
           ? event.touches[0] : null;
       }, {passive:true});
-      spread.addEventListener('touchcancel', () => { touchStart = null; });
-      spread.addEventListener('touchend', event => {
+      spread?.addEventListener('touchcancel', () => { touchStart = null; });
+      spread?.addEventListener('touchend', event => {
         const start = touchStart;
         touchStart = null;
         if (!start || event.touches.length || event.changedTouches.length !== 1) return;
@@ -520,7 +656,7 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
       chooseSheet('tasks');
       function update(scroll) {
         const hash = location.hash;
-        const isStep = /^#shag-[1-4]$/.test(hash);
+        const isStep = /^#shag-[1-6]$/.test(hash);
         const showHandout = isStep || hash === '#razdatka' || hash === '#instrukciya';
         overview.hidden = showHandout;
         handout.hidden = !showHandout;
@@ -553,6 +689,7 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
       update(false);
     })();
   </script>
+
 <!-- station-menu:start -->
 <nav id="station-menu" class="station-menu" popover aria-label="Оглавление">
   <section class="catalog-group"><h3>Игры</h3><ul><li><a data-card="krestiki-noliki" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/krestiki-noliki/index.html">Крестики-нолики 9×9</a></li><li><a data-card="chernaya-dyra" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/chernaya-dyra/index.html">Чёрная дыра</a></li><li><a data-card="tochki-i-kvadraty" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/tochki-i-kvadraty/index.html">Точки и квадраты</a></li></ul></section><section class="catalog-group"><h3>Головоломки</h3><ul><li><a data-card="shikaku" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/shikaku/index.html">Сикаку</a></li><li><a data-card="akari" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/akari/index.html">Акари</a></li><li><a data-card="zamknutye-marshruty" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/zamknutye-marshruty/index.html">Замкнутые маршруты</a></li></ul></section><section class="catalog-group"><h3>Задачки</h3><ul><li><a data-card="rycari-i-lzhecy" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/rycari-i-lzhecy/index.html">Логические задачи</a></li><li><a data-card="perepravy" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/perepravy/index.html">Джинн и облако</a></li><li><a data-card="tri-kuvshina" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/tri-kuvshina/index.html">Три кувшина</a></li></ul></section><section class="catalog-group"><h3>Конструкции</h3><ul><li><a data-card="most-leonardo" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/most-leonardo/index.html">Мост Леонардо</a></li><li><a data-card="giperboloid" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/giperboloid/index.html">Гиперболоид</a></li><li><a data-card="gorohovyj-konstruktor" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/gorohovyj-konstruktor/index.html">Нутовый конструктор</a></li></ul></section><section class="catalog-group"><h3>Разрезы</h3><ul><li><a data-card="moebius" href="https://d1-d57.github.io/kvest-57-2026/birchbay/moebius/index.html">Лента Мёбиуса</a></li><li><a data-card="snezhinki" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/snezhinki/index.html">Снежинки</a></li><li><a data-card="odin-razrez" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/odin-razrez/index.html">Одним разрезом</a></li><li><a data-card="tangram" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/tangram/index.html">Танграм</a></li></ul></section><section class="catalog-group"><h3>Сборка</h3><ul><li><details class="station-choice-group"><summary class="station-choice">Инженерное оригами</summary><ul><li><a data-card="solnechnaya-panel" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/miura/solnechnaya-panel/index.html">Солнечная панель</a></li><li><a data-card="miura" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/miura/miura/index.html">Складывание Миуры</a></li><li><a data-card="miura-uluchshennaya" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/miura/miura-uluchshennaya/index.html">Улучшенная Миура</a></li></ul></details></li><li><details class="station-choice-group"><summary class="station-choice">Фракталы</summary><ul><li><a data-card="fraktalnaya-otkrytka" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/fraktalnaya-otkrytka/index.html">Фрактальная открытка</a></li><li><a data-card="treugolnik-serpinskogo" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/treugolnik-serpinskogo/index.html">Треугольник Серпинского</a></li></ul></details></li><li><a data-card="balansiruyushchaya-ptica" href="index.html" aria-current="page">Балансирующая птица</a></li></ul></section>
@@ -584,7 +721,7 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
 })();
 </script>
 <!-- station-menu:end -->
-<template data-address="Совятня · III этаж · каб. 35" data-card="balansiruyushchaya-ptica" data-intro="Команда получает [выкройку](https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/balansiruyushchaya-ptica/vykroyka-a4-100.pdf) и по [рисункам на доске](#ekran) вырезает и складывает птицу. Печать ставят, когда дети покажут, что она держится на кончике клюва без рук." data-title="Балансирующая птица" id="station-standalone"><button aria-label="Оглавление" class="atlas-catalog-toggle" popovertarget="station-catalog" title="Оглавление" type="button">
+<template data-address="Совятня · III этаж · каб. 35" data-card="balansiruyushchaya-ptica" data-intro="Команда получает [схему с двумя птицами на А4](https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/balansiruyushchaya-ptica/birdprint-3.pdf) и по [рисункам на доске](#ekran) вырезает и складывает птицу. Печать ставят, когда птица держится на кончике клюва без рук." data-title="Балансирующая птица" id="station-standalone"><button aria-label="Оглавление" class="atlas-catalog-toggle" popovertarget="station-catalog" title="Оглавление" type="button">
 <svg aria-hidden="true" viewbox="0 0 24 24"><path d="M8 5h12M8 12h12M8 19h12M4 5h.02M4 12h.02M4 19h.02"></path></svg>
 </button><nav aria-label="Оглавление" id="station-catalog" popover=""><section class="catalog-group"><h3>Игры</h3><ul><li><a data-card="krestiki-noliki" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/krestiki-noliki/index.html" target="_top">Крестики-нолики 9×9</a></li><li><a data-card="chernaya-dyra" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/chernaya-dyra/index.html" target="_top">Чёрная дыра</a></li><li><a data-card="tochki-i-kvadraty" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/tochki-i-kvadraty/index.html" target="_top">Точки и квадраты</a></li></ul></section><section class="catalog-group"><h3>Головоломки</h3><ul><li><a data-card="shikaku" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/shikaku/index.html" target="_top">Сикаку</a></li><li><a data-card="akari" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/akari/index.html" target="_top">Акари</a></li><li><a data-card="zamknutye-marshruty" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/zamknutye-marshruty/index.html" target="_top">Замкнутые маршруты</a></li></ul></section><section class="catalog-group"><h3>Задачки</h3><ul><li><a data-card="rycari-i-lzhecy" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/rycari-i-lzhecy/index.html" target="_top">Логические задачи</a></li><li><a data-card="perepravy" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/perepravy/index.html" target="_top">Джинн и облако</a></li><li><a data-card="tri-kuvshina" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/tri-kuvshina/index.html" target="_top">Три кувшина</a></li></ul></section><section class="catalog-group"><h3>Конструкции</h3><ul><li><a data-card="most-leonardo" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/most-leonardo/index.html" target="_top">Мост Леонардо</a></li><li><a data-card="giperboloid" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/giperboloid/index.html" target="_top">Гиперболоид</a></li></ul></section><section class="catalog-group"><h3>Разрезы</h3><ul><li><a data-card="moebius" href="https://d1-d57.github.io/kvest-57-2026/birchbay/moebius/index.html" target="_top">Лента Мёбиуса</a></li><li><a data-card="snezhinki" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/snezhinki/index.html" target="_top">Снежинки</a></li><li><a data-card="odin-razrez" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/odin-razrez/index.html" target="_top">Одним разрезом</a></li><li><a data-card="tangram" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/tangram/index.html" target="_top">Танграм</a></li></ul></section><section class="catalog-group"><h3>Сборка</h3><ul><li><a data-card="miura" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/miura/index.html" target="_top">Складка Миуры</a></li><li><a data-card="fraktalnaya-otkrytka" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/fraktalnaya-otkrytka/index.html" target="_top">Фрактальная открытка</a></li><li><a data-card="balansiruyushchaya-ptica" href="https://d1-d57.github.io/kvest-57-2026/birchbay/predprosmotr/instrukcii/stancii/balansiruyushchaya-ptica/index.html" target="_top">Балансирующая птица</a></li></ul></section></nav></template>
 <script defer="" src="../../../../station-card.js?v=860d37e14aaa"></script>

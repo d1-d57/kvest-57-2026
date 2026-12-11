@@ -213,11 +213,66 @@
 }
 </style>
 <link rel="stylesheet" href="gallery-3d.css?v=c70cb5bca948">
+<style id="station-print-book-style">
+.print-book {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(.4rem, 1.25vw, 1rem);
+  max-width: calc((100svh - var(--header-height, 3.65rem) - 1.3rem) * 1.414 + 1rem);
+  margin-inline: auto;
+}
+.print-book::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 50%;
+  border-inline-start: 1px solid #dce1dc;
+  pointer-events: none;
+}
+main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: none; }
+.book-page {
+  display: block;
+  position: relative;
+  aspect-ratio: 210 / 297;
+  background: white;
+  box-shadow: 0 0 0 1px #dce1dc;
+}
+.book-page img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.book-page:focus-visible { outline: 2px solid var(--accent); }
+.book-page.landscape { aspect-ratio: 297 / 210; }
+.print-book:has(> .book-page:only-child) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.print-book:has(> .book-page.landscape:only-child) {
+  max-width: calc((100svh - var(--header-height, 3.65rem) - 1.3rem) * 1.414);
+}
+.print-book:has(> .book-page:only-child)::before { display: none; }
+@media (max-width: 700px) {
+  .print-book { max-width: none; }
+}
+.header-row:has(.station-menu-toggle) { column-gap: .45rem; }
+.header-row > .tools { align-self: center; }
+.header-row:has(.station-menu-toggle) #handout-link .tooltip { display: none; }
+.header-row .station-menu-toggle,
+.header-row .tools .icon-button:not([aria-current]) { color: var(--muted, #4a605b); }
+.header-row .station-menu-toggle .station-menu-bars {
+  width: 18px;
+  box-shadow: 0 -6px currentColor, 0 6px currentColor;
+}
+</style>
 </head>
 <body>
   <header class="masthead">
     <div class="shell header-row">
       <h1><a id="home" href="./">Нутовый конструктор</a></h1><p class="task-line">Из нута и зубочисток</p><button class="model-mode" type="button" aria-pressed="false" hidden>Каркас</button>
+      <nav class="tools" aria-label="Виды станции">
+        <a id="handout-link" class="icon-button" href="#razdatka" aria-label="Раздатка" aria-controls="razdatka">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5.8C9.6 4.2 6.1 3.9 3.4 4.7v13.8c2.8-.8 6.3-.5 8.6 1.1 2.3-1.6 5.8-1.9 8.6-1.1V4.7c-2.7-.8-6.2-.5-8.6 1.1Zm0 0v13.7"/></svg>
+          <span class="tooltip" aria-hidden="true">Раздатка</span>
+        </a>
+
+      </nav>
     </div>
   </header>
   <main class="shell"><span id="model-help" hidden>Модель можно повернуть перетаскиванием, кнопкой или клавишами со стрелками. Home возвращает первый ракурс.</span>
@@ -255,7 +310,80 @@
       </div>
     </article></div>
     </section>
+    <section class="panel" id="razdatka" hidden aria-label="Раздатка">
+      <div class="print-book"><a class="book-page" href="instruction-a4.pdf" aria-label="Открыть PDF: Ученическая инструкция А4"><img src="book-instruction-a4-1.png" alt=""></a></div>
+
+    </section>
   </main>
+  <script>
+    (() => {
+      const overview = document.querySelector('#ekran');
+      const handout = document.querySelector('#razdatka');
+      const handoutLink = document.querySelector('#handout-link');
+      const home = document.querySelector('#home');
+      const spread = document.querySelector('.spread');
+      const sheetButtons = [...document.querySelectorAll('.sheet-picker button')];
+      const mobile = matchMedia('(max-width: 760px)');
+      let touchStart;
+      function chooseSheet(sheet, resetScroll = false) {
+        if (!spread) return;
+        spread.dataset.sheet = sheet;
+        sheetButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.sheet === sheet)));
+        if (resetScroll) window.scrollTo({top:0,left:0});
+      }
+      sheetButtons.forEach(button => button.addEventListener('click', () => chooseSheet(button.dataset.sheet, true)));
+      spread?.addEventListener('touchstart', event => {
+        return;
+        touchStart = mobile.matches && event.touches.length === 1 && (window.visualViewport?.scale ?? 1) < 1.05
+          ? event.touches[0] : null;
+      }, {passive:true});
+      spread?.addEventListener('touchcancel', () => { touchStart = null; });
+      spread?.addEventListener('touchend', event => {
+        const start = touchStart;
+        touchStart = null;
+        if (!start || event.touches.length || event.changedTouches.length !== 1) return;
+        const end = event.changedTouches[0];
+        const horizontal = end.clientX - start.clientX;
+        const vertical = end.clientY - start.clientY;
+        if (Math.abs(horizontal) > 60 && Math.abs(horizontal) > Math.abs(vertical) * 1.7)
+          chooseSheet(horizontal < 0 ? 'strips' : 'tasks', true);
+      }, {passive:true});
+      chooseSheet('tasks');
+      function update(scroll) {
+        const hash = location.hash;
+        const isStep = /^#shag-[1-4]$/.test(hash);
+        const showHandout = isStep || hash === '#razdatka' || hash === '#instrukciya';
+        overview.hidden = showHandout;
+        handout.hidden = !showHandout;
+        handoutLink.setAttribute('aria-expanded', String(showHandout));
+        handoutLink.querySelector('.tooltip').textContent = showHandout ? 'Вернуться к карточке' : 'Раздатка';
+        if (showHandout) handoutLink.setAttribute('aria-current', 'page');
+        else handoutLink.removeAttribute('aria-current');
+        if (false) {
+          chooseSheet('tasks');
+          requestAnimationFrame(() => {
+            const step = document.querySelector(hash);
+            if (scroll) step.querySelector('h2').focus({preventScroll:true});
+            step.scrollIntoView({block:'nearest'});
+          });
+        } else if (scroll) window.scrollTo({top:0,left:0});
+      }
+      document.addEventListener('click', event => {
+        const link = event.target.closest('a');
+        if (!link || (link !== home && !link.getAttribute('href').startsWith('#')) ||
+          event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button) return;
+        event.preventDefault();
+        const goHome = link === home || (link === handoutLink && !handout.hidden);
+        const target = goHome ? location.pathname + location.search : link.hash;
+        if (goHome ? Boolean(location.hash) : location.hash !== link.hash)
+          history.pushState(null, '', target);
+        update(true);
+      });
+      window.addEventListener('popstate', () => update(true));
+      window.addEventListener('hashchange', () => update(true));
+      update(false);
+    })();
+  </script>
 <template id="station-standalone" data-card="gorohovyj-konstruktor" data-title="Нутовый конструктор" data-address="Мостовая мастерская · II этаж · каб. 17"><button aria-label="Оглавление" class="atlas-catalog-toggle" popovertarget="station-catalog" title="Оглавление" type="button">
 <svg aria-hidden="true" viewbox="0 0 24 24"><path d="M8 5h12M8 12h12M8 19h12M4 5h.02M4 12h.02M4 19h.02"></path></svg>
 </button><nav aria-label="Оглавление" id="station-catalog" popover=""><section class="catalog-group"><h3>Игры</h3><ul><li><a data-card="krestiki-noliki" href="https://d1-d57.github.io/kvest-57-2026/birchbay-illustrated/#krestiki-noliki" target="_top">Крестики-нолики 9×9</a></li><li><a data-card="chernaya-dyra" href="https://d1-d57.github.io/kvest-57-2026/birchbay-illustrated/#chernaya-dyra" target="_top">Чёрная дыра</a></li><li><a data-card="tochki-i-kvadraty" href="https://d1-d57.github.io/kvest-57-2026/birchbay-illustrated/#tochki-i-kvadraty" target="_top">Точки и квадраты</a></li></ul></section><section class="catalog-group"><h3>Головоломки</h3><ul><li><a data-card="shikaku" href="https://d1-d57.github.io/kvest-57-2026/birchbay-illustrated/#shikaku" target="_top">Сикаку</a></li><li><a data-card="akari" href="https://d1-d57.github.io/kvest-57-2026/birchbay-illustrated/#akari" target="_top">Акари</a></li><li><a data-card="zamknutye-marshruty" href="https://d1-d57.github.io/kvest-57-2026/birchbay-illustrated/#zamknutye-marshruty" target="_top">Замкнутые маршруты</a></li></ul></section><section class="catalog-group"><h3>Задачки</h3><ul><li><a data-card="rycari-i-lzhecy" href="https://d1-d57.github.io/kvest-57-2026/birchbay-illustrated/#rycari-i-lzhecy" target="_top">Логические задачи</a></li><li><a data-card="perepravy" href="https://d1-d57.github.io/kvest-57-2026/birchbay-illustrated/#perepravy" target="_top">Джинн и облако</a></li><li><a data-card="tri-kuvshina" href="https://d1-d57.github.io/kvest-57-2026/birchbay-illustrated/#tri-kuvshina" target="_top">Три кувшина</a></li></ul></section><section class="catalog-group"><h3>Конструкции</h3><ul><li><a data-card="most-leonardo" href="https://d1-d57.github.io/kvest-57-2026/birchbay-illustrated/#most-leonardo" target="_top">Мост Леонардо</a></li><li><a data-card="giperboloid" href="https://d1-d57.github.io/kvest-57-2026/birchbay-illustrated/#giperboloid" target="_top">Гиперболоид</a></li><li><a data-card="gorohovyj-konstruktor" href="https://d1-d57.github.io/kvest-57-2026/birchbay-illustrated/#gorohovyj-konstruktor" target="_top">Нутовый конструктор</a></li></ul></section><section class="catalog-group"><h3>Разрезы</h3><ul><li><a data-card="moebius" href="https://d1-d57.github.io/kvest-57-2026/birchbay-illustrated/#moebius" target="_top">Лента Мёбиуса</a></li><li><a data-card="snezhinki" href="https://d1-d57.github.io/kvest-57-2026/birchbay-illustrated/#snezhinki" target="_top">Снежинки</a></li><li><a data-card="odin-razrez" href="https://d1-d57.github.io/kvest-57-2026/birchbay-illustrated/#odin-razrez" target="_top">Одним разрезом</a></li><li><a data-card="tangram" href="https://d1-d57.github.io/kvest-57-2026/birchbay-illustrated/#tangram" target="_top">Танграм</a></li></ul></section><section class="catalog-group"><h3>Сборка</h3><ul><li><a data-card="miura" href="https://d1-d57.github.io/kvest-57-2026/birchbay-illustrated/#miura" target="_top">Складка Миуры</a></li><li><a data-card="fraktalnaya-otkrytka" href="https://d1-d57.github.io/kvest-57-2026/birchbay-illustrated/#fraktalnaya-otkrytka" target="_top">Фрактальная открытка</a></li><li><a data-card="balansiruyushchaya-ptica" href="https://d1-d57.github.io/kvest-57-2026/birchbay-illustrated/#balansiruyushchaya-ptica" target="_top">Балансирующая птица</a></li></ul></section></nav></template>
