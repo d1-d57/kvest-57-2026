@@ -1,4 +1,57 @@
 (() => {
+  const catalogURL = new URL('../birchbay-illustrated/', document.currentScript.src);
+  const choiceURL = new URL('station-choices.css?v=compact-1', document.currentScript.src);
+  function fillStationCatalog(catalog, panel, selected) {
+    const doc = catalog.ownerDocument;
+    function linkFrom(source) {
+      const result = doc.createElement('a');
+      result.className = 'station-card-ref';
+      result.dataset.card = source.dataset.card;
+      result.href = new URL('#' + source.dataset.card, catalogURL);
+      result.target = '_top';
+      result.textContent = source.textContent.trim();
+      if (selected === source.dataset.card) result.setAttribute('aria-current', 'page');
+      return result;
+    }
+    function appendItem(list, item) {
+      const li = doc.createElement('li');
+      li.append(item);
+      list.append(li);
+    }
+    const sections = [];
+    for (const zone of panel.querySelectorAll('.school-place')) {
+      const sources = [...zone.querySelectorAll('.station-choice-group, a[data-card]')]
+        .filter(item => item.matches('.station-choice-group') || !item.closest('.station-choice-group'));
+      if (!sources.length) continue;
+      const section = doc.createElement('section');
+      section.className = 'catalog-group';
+      const heading = doc.createElement('h3');
+      heading.textContent = zone.querySelector('.district-select')?.textContent.trim();
+      const list = doc.createElement('ul');
+      for (const source of sources) {
+        if (source.matches('a')) {
+          appendItem(list, linkFrom(source));
+        } else {
+          const group = doc.createElement('details');
+          group.className = 'station-choice-group';
+          const summary = doc.createElement('summary');
+          summary.className = 'station-choice';
+          summary.textContent = source.querySelector('summary').textContent.trim();
+          const children = doc.createElement('ul');
+          children.className = 'station-choice-items';
+          const links = [...source.querySelectorAll('a[data-card]')];
+          for (const link of links) appendItem(children, linkFrom(link));
+          group.open = links.some(link => link.dataset.card === selected);
+          group.append(summary, children);
+          appendItem(list, group);
+        }
+      }
+      section.append(heading, list);
+      sections.push(section);
+    }
+    if (sections.length) catalog.replaceChildren(...sections);
+  }
+
   function installStationToolbar(doc, options) {
     const toolbar = doc?.querySelector('.masthead .header-row');
     if (!toolbar) return;
@@ -20,12 +73,6 @@
       #station-catalog ul { list-style:none; margin:0; padding:0; }
       #station-catalog .catalog-group { container-type:inline-size }
       #station-catalog .catalog-group:has(details[open]) { grid-column:1/-1 }
-      #station-catalog li a, #station-catalog summary { white-space:nowrap }
-      #station-catalog li a { display:block; padding:.28em 0; color:inherit; line-height:1.2; text-underline-offset:.18em; font-size:clamp(.625rem,7.2cqi,1rem) }
-      #station-catalog li a:is([data-card="gorohovyj-konstruktor"],[data-card="origami-miura-uluchshennaya"]) { font-size:clamp(.60rem,6.1cqi,.86rem) }
-      #station-catalog summary { width:fit-content; padding:.16em 0; font-size:clamp(.7rem,7.5cqi,1rem); cursor:pointer }
-      #station-catalog details ul { padding-inline-start:.6em }
-      #station-catalog li a[aria-current] { color:#236955; font-weight:700; }
       @media (max-width:380px) { #station-catalog:popover-open { gap:.7rem; font-size:1rem; } }
       #station-teacher-info { margin:auto; box-sizing:border-box; width:min(560px,calc(100% - 2rem));
         padding:1.35rem; border:1px solid #b2c4b8; border-radius:8px; background:#fcfcf5f5; color:#202b2a;
@@ -40,7 +87,10 @@
       #station-teacher-info::backdrop { background:#17342b55; }
       @media (max-width:440px) { .numervil-reader-tools .icon-button { min-width:36px; width:36px; } }
     `;
-    doc.head.append(style);
+    const choices = doc.createElement('link');
+    choices.rel = 'stylesheet';
+    choices.href = choiceURL;
+    doc.head.append(style, choices);
     const controls = doc.createElement('div');
     controls.className = 'numervil-reader-tools';
     const info = doc.createElement('button');
@@ -118,7 +168,16 @@
     const menuToggle = menu.querySelector('.atlas-catalog-toggle');
     menuToggle.classList.add('icon-button');
     const catalog = menu.querySelector('#station-catalog');
-    catalog.querySelector(`[data-card="${options.id}"]`)?.setAttribute('aria-current', 'page');
+    if (options.panel) {
+      fillStationCatalog(catalog, options.panel, options.id);
+    } else {
+      // The embedded list is a fallback for older offline station exports.
+      fetch(catalogURL).then(response => response.ok ? response.text() : null).then(html => {
+        if (!html) return;
+        const live = new DOMParser().parseFromString(html, 'text/html').querySelector('#festival-stations');
+        if (live) fillStationCatalog(catalog, live, options.id);
+      }).catch(() => {});
+    }
     catalog.addEventListener('click', event => {
       const link = event.target.closest('[data-card]');
       if (!options.openCard || !link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;

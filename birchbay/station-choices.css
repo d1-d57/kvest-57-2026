@@ -1,0 +1,35 @@
+/* Shared station entries, from the listing to the reader menu. */
+.station-choice, .station-card-ref {
+  box-sizing:border-box; color:var(--station-link,#235c53);
+  font:500 .9rem/1.26 system-ui,sans-serif; text-decoration:none;
+  border:0; border-radius:.24em; background:transparent;
+}
+#cc #festival-stations .station-card-ref {
+  display:inline-block; color:var(--station-link,#235c53); font:500 .9rem/1.26 system-ui,sans-serif;
+  white-space:nowrap; padding:.06em .12em; text-decoration:underline;
+}
+#cc #festival-stations .station-choice-group { margin:0; padding:0; }
+.station-choice-group > summary.station-choice,
+#cc #festival-stations .station-choice-group > summary.station-choice {
+  display:block; list-style:none; width:fit-content; white-space:nowrap; cursor:pointer;
+  font:500 .9rem/1.26 system-ui,sans-serif; padding:.06em .12em; margin:0;
+  color:var(--station-link,#235c53); text-decoration:underline; text-underline-offset:.2em;
+}
+.station-choice-group > summary.station-choice::-webkit-details-marker { display:none; }
+.station-choice-group > summary.station-choice::before,
+#cc #festival-stations .station-choice-group > summary.station-choice::before { content:none; }
+.station-choice-group .station-choice-items { padding-inline-start:.85em; }
+#cc #festival-stations .station-choice-items > .station-card-ref { margin-inline-end:.45em; }
+#cc #festival-stations .station-choice:hover, #cc #festival-stations .station-card-ref:hover,
+#station-catalog .station-choice:hover, #station-catalog .station-card-ref:hover { background:#e6eee8; }
+#station-catalog .catalog-group :is(a.station-card-ref, summary.station-choice) {
+  display:block; width:fit-content; max-width:100%; padding:.22em .1em; margin:0;
+  font:500 clamp(.74rem,7.1cqi,.9rem)/1.26 system-ui,sans-serif;
+  color:var(--station-link,#235c53); white-space:nowrap;
+}
+#station-catalog .catalog-group a.station-card-ref[aria-current] { color:#235c53; text-decoration:underline; font-weight:650; }
+#station-catalog .station-choice-items { padding-inline-start:.85em; }
+@media (max-width:380px) {
+  #station-catalog .catalog-group:has(a[data-card="gorohovyj-konstruktor"]) { grid-column:1/-1; }
+  #cc #festival-stations :is(.station-card-ref,.station-choice-group > summary.station-choice) { font-size:.84rem; }
+}

@@ -5,7 +5,7 @@
   const reader = document.querySelector('#station-description');
   const readerClose = reader.querySelector('.description-close');
   const placeInfo = document.querySelector('#atlas-location-info');
-  const origami = panel.querySelector('#miura');
+  const groups = new Map([...panel.querySelectorAll('.station-choice-group[id]')].map(group => [group.id, group]));
   let content;
   let pending;
   const links = [...panel.querySelectorAll('a[data-card]')];
@@ -59,7 +59,7 @@
   function state() {
     const hash = location.hash;
     const shortId = hash.slice(1);
-    if (cards.has(shortId)) return {id: shortId};
+    if (cards.has(shortId) || groups.has(shortId)) return {id: shortId};
     if (hash.startsWith(stationsHash + '/station/')) {
       const [, , id, quarter, floor] = hash.slice(1).split('/');
       return {id, quarter, floor};
@@ -86,14 +86,15 @@
 
   function render() {
     const selection = state();
-    const isOrigamiGroup = origami && (location.hash === '#miura' || selection.id === 'miura');
+    const group = groups.get(selection.id);
     const card = cards.get(selection.id);
-    if (isOrigamiGroup) {
-      selection.quarter = 'stations-island';
-      origami.open = true;
-      reveal(origami);
-    } else if (card && origami?.contains(card)) {
-      origami.open = true;
+    if (group) {
+      selection.quarter = group.closest('.school-place').id;
+      group.open = true;
+      reveal(group);
+    } else {
+      const parentGroup = card?.closest('.station-choice-group');
+      if (parentGroup) parentGroup.open = true;
     }
     if (card && !selection.quarter) selection.quarter = card.dataset.quarter;
     for (const [id, button] of quarters) {
@@ -155,6 +156,7 @@
         intro: card.dataset.teacherInfo,
         address: card.dataset.address,
         template: document.querySelector('#station-reader-catalog'),
+        panel,
         close: readerClose,
         onClose: closeCard,
         openCard(id) {
@@ -252,8 +254,8 @@
       const button = [...quarters.values()].find(item =>
         Number(item.dataset.atlasFloor) === data.floor && item.dataset.atlasDistrict === data.district);
       if (button) chooseQuarter(button, true);
-    } else if (data?.type === 'numervil-open-station' && origami && data.id === 'miura') {
-      location.hash = 'miura';
+    } else if (data?.type === 'numervil-open-station' && groups.has(data.id)) {
+      location.hash = data.id;
     } else if (data?.type === 'numervil-open-station' && cards.has(data.id)) {
       openCard(cards.get(data.id), map);
     } else if (data?.type === 'numervil-open-place' && typeof data.name === 'string') {
