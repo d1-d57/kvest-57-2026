@@ -432,7 +432,6 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
 }
 </style>
 <link href="../station-viewport.css?v=4526b300b27e" rel="stylesheet"/>
-<style>.tile details {margin-top:.4rem;font-size:.92em} .tile details summary {cursor:pointer} .tile details p {margin:.3em 0}</style>
 <style id="station-examples-style">.station-examples {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -492,7 +491,6 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
         <img class="drawing" src="step-1.svg" alt="Полоска с круглыми и квадратными метками и стык с одним полуповоротом.">
         
         <p class="prompt caption">Склей круг с кругом, квадрат с квадратом</p>
-        <details name="mobius-steps"><summary>Ход опыта</summary><p>Вырежи длинную полоску вдоль длинной стороны А4. С двух концов нарисуй круг и квадрат, как на рисунке. Перекрути один конец на пол-оборота. Склей круг с кругом, квадрат с квадратом.</p><p>Отметь точку и веди карандаш по середине один круг. Он окажется с обратной стороны бумаги, напротив точки. Проверь, сколько у ленты краёв.</p></details>
       </div>
     </article>
 <article class="glance">
@@ -501,7 +499,6 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
         <img class="drawing" src="step-2.svg" alt="Ножницы идут по средней линии склеенной ленты.">
         
         <p class="prompt caption">Угадай число частей. Проверь разрезом</p>
-        <details name="mobius-steps"><summary>Ход опыта</summary><p>Сколько частей получится? Разрежь ленту по середине до начального надреза. Сколько краёв у получившегося кольца?</p></details>
       </div>
     </article>
 <article class="glance">
@@ -510,7 +507,6 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
         <img class="drawing" src="step-3.svg" alt="Новая лента с двумя направляющими делит ширину на три равные части.">
         
         <p class="prompt caption">Сколько частей? Можно ли их разнять?</p>
-        <details name="mobius-steps"><summary>Ход опыта</summary><p>Вырежи такую же длинную полоску. Двумя линиями вдоль полоски раздели её ширину на три равные части. Склей с одной перекруткой.</p><p>Угадай, сколько частей выйдет и можно ли их разнять. Режь по линии в трети ширины от края. После стыка продолжай по линии до первого надреза.</p></details>
       </div>
     </article>
 <article class="glance">
@@ -519,7 +515,6 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
         <img class="drawing" src="step-4.svg" alt="Один конец новой полоски получает три полуповорота в одну сторону.">
         
         <p class="prompt caption">Склей и разрежь посередине</p>
-        <details name="mobius-steps"><summary>Ход опыта</summary><p>Вырежи ещё одну длинную полоску. Трижды перекрути один конец на пол-оборота в одну сторону. Склей и разрежь посередине. Получится кольцо с узлом-трилистником.</p></details>
       </div>
     </article></div>
     <aside class="station-examples" aria-label="Где это встречается"><figure><img src="remen-mebiusa.webp" alt="Один ремень на двух роликах. На нижнем участке видна одна перекрутка."><figcaption><strong>Ремень конвейера</strong><p>Перекрутка по очереди подставляет под груз обе поверхности исходной полоски. При равномерной нагрузке каждая изнашивается вдвое медленнее.</p></figcaption></figure><figure><img src="dnk-trilistnik.webp" alt="Двойная спираль ДНК образует узел-трилистник из трёх перекрёстков."><figcaption><strong>Трилистник в ДНК</strong><p>Двойная спираль ДНК может завязаться в трилистник. Ферменты топоизомеразы помогают ей распутаться. Такие узлы умеют делать и в отдельных молекулах.</p></figcaption></figure></aside>
@@ -536,32 +531,6 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
       const handout = document.querySelector('#razdatka');
       const handoutLink = document.querySelector('#handout-link');
       const home = document.querySelector('#home');
-      const spread = document.querySelector('.spread');
-      const sheetButtons = [...document.querySelectorAll('.sheet-picker button')];
-      const mobile = matchMedia('(max-width: 760px)');
-      let touchStart;
-      function chooseSheet(sheet, resetScroll = false) {
-        spread.dataset.sheet = sheet;
-        sheetButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.sheet === sheet)));
-        if (resetScroll) window.scrollTo({top:0,left:0});
-      }
-      sheetButtons.forEach(button => button.addEventListener('click', () => chooseSheet(button.dataset.sheet, true)));
-      spread.addEventListener('touchstart', event => {
-        touchStart = mobile.matches && event.touches.length === 1 && (window.visualViewport?.scale ?? 1) < 1.05
-          ? event.touches[0] : null;
-      }, {passive:true});
-      spread.addEventListener('touchcancel', () => { touchStart = null; });
-      spread.addEventListener('touchend', event => {
-        const start = touchStart;
-        touchStart = null;
-        if (!start || event.touches.length || event.changedTouches.length !== 1) return;
-        const end = event.changedTouches[0];
-        const horizontal = end.clientX - start.clientX;
-        const vertical = end.clientY - start.clientY;
-        if (Math.abs(horizontal) > 60 && Math.abs(horizontal) > Math.abs(vertical) * 1.7)
-          chooseSheet(horizontal < 0 ? 'strips' : 'tasks', true);
-      }, {passive:true});
-      chooseSheet('tasks');
       function update(scroll) {
         const hash = location.hash;
         const isStep = /^#shag-[1-4]$/.test(hash);
@@ -572,14 +541,7 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
         handoutLink.querySelector('.tooltip').textContent = showHandout ? 'Вернуться к карточке' : 'Раздатка';
         if (showHandout) handoutLink.setAttribute('aria-current', 'page');
         else handoutLink.removeAttribute('aria-current');
-        if (false) {
-          chooseSheet('tasks');
-          requestAnimationFrame(() => {
-            const step = document.querySelector(hash);
-            if (scroll) step.querySelector('h2').focus({preventScroll:true});
-            step.scrollIntoView({block:'nearest'});
-          });
-        } else if (scroll) window.scrollTo({top:0,left:0});
+        if (scroll) window.scrollTo({top:0,left:0});
       }
       document.addEventListener('click', event => {
         const link = event.target.closest('a');
