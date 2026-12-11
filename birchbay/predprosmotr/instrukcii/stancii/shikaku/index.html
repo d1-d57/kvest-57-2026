@@ -386,20 +386,12 @@
 </style>
 <style id="station-print-book-style">
 .print-book {
-  position: relative;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: start;
   gap: clamp(.4rem, 1.25vw, 1rem);
-  max-width: calc((100svh - var(--header-height, 3.65rem) - 1.3rem) * 1.414 + 1rem);
+  max-width: calc((100svh - var(--header-height, 3.65rem) - 1.3rem) * 2.121 + 2rem);
   margin-inline: auto;
-}
-.print-book::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 50%;
-  border-inline-start: 1px solid #dce1dc;
-  pointer-events: none;
 }
 main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: none; }
 .book-page {
@@ -419,8 +411,12 @@ main:has(#razdatka:not([hidden]) .print-book) > .station-downloads { display: no
   transform: translate(-50%, -50%) rotate(90deg);
 }
 @media (max-width: 700px) {
-  .print-book { grid-template-columns: minmax(0, 1fr); max-width: none; }
-  .print-book::before { display: none; }
+  .print-book { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; }
+  .print-book .book-page:first-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: min(100%, 33svh);
+  }
 }
 .header-row:has(.station-menu-toggle) { column-gap: .45rem; }
 .header-row > .tools { align-self: center; }
