@@ -1,5 +1,5 @@
 if (new URLSearchParams(location.search).get('stations') === '1' && window.parent !== window) document.documentElement.dataset.stationsEmbed = '';
-const stationCardsByPoint = {"И1": "krestiki-noliki", "И2": "chernaya-dyra", "И3": "tochki-i-kvadraty", "Г1": "shikaku", "Г2": "akari", "Г3": "zamknutye-marshruty", "Л1": "rycari-i-lzhecy", "Л2": "perepravy", "Л3": "tri-kuvshina", "К1": "most-leonardo", "К2": "giperboloid", "Р2": "moebius", "Р1": "snezhinki", "Р3": "odin-razrez", "Р4": "tangram", "С3": "miura", "С2": "fraktalnaya-otkrytka", "С1": "balansiruyushchaya-ptica"};
+const stationCardsByPoint = {"И1": "krestiki-noliki", "И2": "chernaya-dyra", "И3": "tochki-i-kvadraty", "Г1": "shikaku", "Г2": "akari", "Г3": "zamknutye-marshruty", "Л1": "rycari-i-lzhecy", "Л2": "perepravy", "Л3": "tri-kuvshina", "К1": "most-leonardo", "К2": "giperboloid", "Р2": "moebius", "Р1": "snezhinki", "Р3": "odin-razrez", "С3": "miura", "С2": "fraktalnaya-otkrytka", "С1": "balansiruyushchaya-ptica"};
 'use strict';
 
 
@@ -145,7 +145,7 @@ function drawDistricts(data) {
 }
 
 function schoolAddress(place) {
-  if (document.documentElement.hasAttribute('data-stations-embed') && place.code.startsWith('α')) return place.station === 'Р4' ? place.place : '';
+  if (document.documentElement.hasAttribute('data-stations-embed') && place.code.startsWith('α')) return '';
   return place.code.startsWith('α') ? place.place : 'каб. ' + place.code;
 }
 

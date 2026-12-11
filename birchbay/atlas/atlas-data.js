@@ -420,13 +420,6 @@ const festivalAtlas = {
             "story": "Ножницы великана",
             "name": "Одним разрезом",
             "station": "Р3"
-          },
-          {
-            "code": "30",
-            "station": "Р4",
-            "name": "Танграм",
-            "story": "Театр силуэтов",
-            "place": "30"
           }
         ]
       },
