@@ -28,11 +28,25 @@ li + li { border-top: 1px solid var(--rule) }
 a { display: block; color: var(--accent); padding: 1rem .25rem;
      line-height: 1.25; font-size: 1.12rem; font-weight: 650; text-decoration: none }
 a:is(:hover, :focus-visible) { text-decoration: underline }
+
+.header-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between }
+nav li { display:flex; flex-wrap:wrap; align-items:baseline; gap:0 1rem; justify-content:space-between }
+.pdf-link { font-size:.95rem; font-weight:500; text-decoration:underline; padding-block:.45rem }
+.visually-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
 </style>
 </head>
-<body><header><div class="shell"><h1>Инженерное оригами</h1></div></header>
+<body><header class="masthead"><div class="shell header-row"><h1>Инженерное оригами</h1></div></header>
 <main class="shell"><nav aria-label="Инструкции"><ul>
-<li><a href="solnechnaya-panel/index.html">Солнечная панель</a></li>
-<li><a href="miura/index.html">Складывание Миуры</a></li>
-<li><a href="miura-uluchshennaya/index.html">Улучшенное складывание Миуры</a></li>
-</ul></nav></main><footer class="shell"><a href="../../index.html">Все станции</a></footer></body></html>
+<li><a href="solnechnaya-panel/index.html" data-station-hash="origami-panel">Солнечная панель</a><a class="pdf-link" href="solnechnaya-panel/vykroyka.pdf">Выкройка PDF<span class="visually-hidden"> — Солнечная панель</span></a></li>
+<li><a href="miura/index.html" data-station-hash="origami-miura">Складывание Миуры</a><a class="pdf-link" href="miura/vykroika.pdf">Выкройка PDF<span class="visually-hidden"> — Складывание Миуры</span></a></li>
+<li><a href="miura-uluchshennaya/index.html" data-station-hash="origami-miura-uluchshennaya">Улучшенное складывание Миуры</a><a class="pdf-link" href="miura-uluchshennaya/vykroika.pdf">Выкройка PDF<span class="visually-hidden"> — Улучшенное складывание Миуры</span></a></li>
+</ul></nav></main><footer class="shell"><a href="https://d1-d57.github.io/kvest-57-2026/birchbay-illustrated/#festival-stations" target="_top">Все станции</a></footer><script>
+if (window.top !== window) {
+  for (const link of document.querySelectorAll('[data-station-hash]')) {
+    const parentPage = document.referrer;
+    if (!parentPage) continue;
+    link.href = new URL('#' + link.dataset.stationHash, parentPage).href;
+    link.target = '_top';
+  }
+}
+</script></body></html>
