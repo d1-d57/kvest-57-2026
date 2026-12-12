@@ -262,6 +262,41 @@ body:has(#festival-people[data-layout="compact"]:not([hidden])) {
     font-size: 12px;
   }
 }
+
+/* Keep the existing composition on Chrome 113, which has no subgrid support. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 1151px) and (hover: hover) and (pointer: fine) {
+    #cc #festival-people[data-layout="compact"] :is(.people-team, .people-first) {
+      font-size: clamp(12px, min(1.075vw, 1.92vh), 18px);
+      line-height: 1.32;
+    }
+
+    #cc #festival-people[data-layout="compact"] .people-first {
+      display: grid;
+      grid-template-rows: max-content max-content max-content minmax(min-content, 1fr);
+      gap: 6px;
+      padding: 0;
+      border: 0;
+      background: none;
+    }
+
+    #cc #festival-people[data-layout="compact"] .people-first > :is(.people-team, .people-side) {
+      margin: 0;
+      padding: 6px 8px;
+      border: 0;
+      border-radius: 12px;
+      background: #edf2ef;
+    }
+
+    #cc #festival-people[data-layout="compact"] .people-first .people-side small {
+      font-weight: 650;
+    }
+
+    #cc #festival-people[data-layout="compact"] .people-experiments small:not(:first-child) {
+      margin-block-start: .45em;
+    }
+  }
+}
 </style>
 </head>
 <body>
