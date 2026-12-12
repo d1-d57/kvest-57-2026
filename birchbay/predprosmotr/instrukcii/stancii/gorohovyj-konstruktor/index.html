@@ -90,6 +90,9 @@
       .body { grid-template-columns: 1fr; }
       .strips { position: static; height: auto; aspect-ratio: 210 / 297 }
     }
+    @media (max-width: 900px) {
+      .header-row h1 { min-inline-size: 0; white-space: normal; overflow-wrap: anywhere }
+    }
     @media (max-width: 370px) {
       .header-row { gap: .32rem }
       .header-row.shell { padding-inline: .5rem }
