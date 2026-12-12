@@ -1,5 +1,5 @@
 if (new URLSearchParams(location.search).get('stations') === '1' && window.parent !== window) document.documentElement.dataset.stationsEmbed = '';
-const stationCardsByPoint = {"И1": "krestiki-noliki", "И2": "chernaya-dyra", "И3": "tochki-i-kvadraty", "Г1": "shikaku", "Г2": "akari", "Г3": "zamknutye-marshruty", "Л1": "rycari-i-lzhecy", "Л2": "perepravy", "Л3": "tri-kuvshina", "К1": "most-leonardo", "К2": "giperboloid", "α16": "gorohovyj-konstruktor", "Р2": "moebius", "Р1": "snezhinki", "Р3": "odin-razrez", "С3": "miura", "С2": "fraktalnaya-otkrytka", "С1": "balansiruyushchaya-ptica"};
+const stationCardsByPoint = {"И1": "krestiki-noliki", "И2": "chernaya-dyra", "И3": "tochki-i-kvadraty", "Г1": "shikaku", "Г2": "akari", "Г3": "zamknutye-marshruty", "Л1": "rycari-i-lzhecy", "Л2": "perepravy", "Л3": "tri-kuvshina", "К1": "most-leonardo", "К2": "giperboloid", "15": "gorohovyj-konstruktor", "Р2": "moebius", "Р1": "snezhinki", "Р3": "odin-razrez", "С3": "miura", "С2": "fraktalnaya-otkrytka", "С1": "balansiruyushchaya-ptica"};
 'use strict';
 
 
@@ -172,10 +172,10 @@ function drawLocation(place, anchor, list, groupName) {
   marker.style.setProperty('--y', anchor.y + '%');
   marker.type = 'button';
 
-  const displayName = mark + ' · ' + name;
-  const detail = [schoolAddress(place), note].filter(Boolean).join(' · ');
-  const fullDetail = [story !== name ? story : '', floorNames[floor], detail].filter(Boolean).join(' · ');
-  marker.setAttribute('aria-label', displayName + ' · ' + detail);
+  const title = story || name;
+  const displayName = mark + ' · ' + title;
+  const fullDetail = [title !== name ? name : '', floorNames[floor], schoolAddress(place), note].filter(Boolean).join(' · ');
+  marker.setAttribute('aria-label', displayName + ' · ' + fullDetail);
   marker.setAttribute('aria-pressed', 'false');
 
   const row = addText(list, 'li', '');
@@ -186,9 +186,9 @@ function drawLocation(place, anchor, list, groupName) {
   button.setAttribute('aria-label', displayName + ' · ' + fullDetail);
   const label = addText(button, 'span', '', 'location-name');
   addText(label, 'span', mark, 'station-code');
-  addText(label, 'strong', name);
-  attachPreview(marker, name, fullDetail);
-  attachPreview(button, name, fullDetail, marker);
+  addText(label, 'strong', title);
+  attachPreview(marker, title, fullDetail);
+  attachPreview(button, title, fullDetail, marker);
   marker.addEventListener('click', () => select(marker, displayName, fullDetail, button));
   button.addEventListener('click', () => select(marker, displayName, fullDetail, button));
 }
@@ -409,8 +409,8 @@ if (document.documentElement.hasAttribute('data-stations-embed')) {
         hidePreview(previewTarget);
         send({
           type:'numervil-open-place',
-          name: place.name,
-          story: place.story !== place.name ? place.story : '',
+          name: place.story || place.name,
+          story: place.story && place.story !== place.name ? place.name : '',
           address: [floorNames[floor], schoolAddress(place)].filter(Boolean).join(' · '),
           note: place.note,
         });
