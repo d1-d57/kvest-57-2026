@@ -283,7 +283,7 @@ const festivalAtlas = {
             "place": "15",
             "story": "Гороховый конструктор",
             "name": "Нутовый конструктор",
-            "station": "15"
+            "station": "К3"
           },
           {
             "code": "14",
