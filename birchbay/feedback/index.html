@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Axioma · Обратная связь</title>
+  <meta name="theme-color" content="#29514b">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://math-kluychiki.ru; base-uri 'none'; form-action 'none'">
+  <link rel="canonical" href="https://d1-d57.github.io/kvest-57-2026/birchbay/feedback/">
+  <link rel="stylesheet" href="./style.css?v=ae4ee7778a">
+  <script defer src="./pages.js?v=b24a1aab7c"></script>
+</head>
+<body class="feedback-page">
+<header class="festival-header">
+  <div class="festival-header-inner">
+    <a class="festival-brand" href="https://d1-d57.github.io/kvest-57-2026/birchbay-illustrated/">Axioma</a>
+  </div>
+</header>
+<main>
+  <h1>Спасибо, что помогли провести фестиваль!</h1>
+  <form method="post" action="https://math-kluychiki.ru/festival-57/feedback/api/submit" accept-charset="UTF-8">
+    <input type="hidden" name="key" value="">
+    <p id="feedback-status" class="feedback-error" role="alert"></p>
+    <div class="feedback-questions">
+      <fieldset>
+        <label for="general">Что поправить в следующий раз?</label>
+        <p class="field-help" id="general-help">Представьте, что мы снова проводим такой же фестиваль в тех же условиях. Что изменить в подготовке или проведении, чтобы участникам было интереснее, а проводящим удобнее?</p>
+        <textarea id="general" name="general" rows="4" maxlength="4000" aria-describedby="general-help"></textarea>
+      </fieldset>
+      <fieldset class="station-feedback">
+        <label for="place">На какой станции или в каком месте вы помогали?</label>
+        <input id="place" name="place" maxlength="160" value="">
+        <label for="improve">Что там стоит поправить?</label>
+        <p class="field-help" id="improve-help">Были ли ошибки в инструкциях? Чего не хватало? Где детям было слишком легко, трудно или скучно?</p>
+        <textarea id="improve" name="improve" rows="2" maxlength="2000" aria-describedby="improve-help"></textarea>
+        <label for="worked">Что сработало?</label>
+        <textarea id="worked" name="worked" rows="2" maxlength="1500"></textarea>
+      </fieldset>
+    </div>
+    <div class="feedback-actions">
+      <div class="name-field">
+        <label for="name">Как вас зовут?</label>
+        <input id="name" name="name" maxlength="120" autocomplete="name" value="">
+      </div>
+      <button disabled>Отправить отзыв</button>
+    </div>
+    <footer class="feedback-footer">
+      <p>Все поля необязательны.</p>
+      <p class="feedback-greeting">С наступающим Новым годом!</p>
+    </footer>
+  </form>
+  <noscript><p>Чтобы отправить отзыв, включите JavaScript в браузере.</p></noscript>
+  <section id="feedback-saved" hidden tabindex="-1" aria-live="polite">
+    <h2>Спасибо за отзыв!</h2>
+    <p>Ваш ответ сохранён.</p>
+    <p class="feedback-greeting">С наступающим Новым годом!</p>
+  </section>
+</main>
+</body>
+</html>
